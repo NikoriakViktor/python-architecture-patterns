@@ -3094,7 +3094,7 @@
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>The database schema of "Smachno" is ready, and Anna writes the classes: one per table, with the same fields. She puts the rule "you cannot refund more than was paid" into the function for the site. In June a support bot appears with its own refund function, written in a hurry. In July Iryna finds a payment of 155 UAH with 180 refunded. "But there was a check," says Anna. "It was in one of the two places," Maksym answers. "And who is <em>responsible</em> for this rule?"</p>
 <p><strong>In short.</strong> Tables are designed from facts, and classes from behaviour. A class gets a different question: not "what does it store" but "what does it decide and which rule will it not let anyone break". A class that only holds fields leaves the rules without an owner, and they scatter across functions.</p>
-<p>The examples on this page continue one another: run them from top to bottom. It continues the <a href="../schema_design/">chapter on the database schema</a>: a rule about several rows was left there, one that the database cannot check.</p>
+<p>The examples on this page continue one another: run them from top to bottom. This chapter continues the <a href="../schema_design/">chapter on the database schema</a>: a rule about several rows was left there, one that the database cannot check.</p>
 <h2 id="the-naive-attempt-a-class-per-table">The naive attempt: a class per table<a class="headerlink" href="#the-naive-attempt-a-class-per-table" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -3405,6 +3405,7 @@
 <p>Not by itself: each process loaded its own copy of the payment, and the rule holds in each copy. Protection at save time is also needed: a row version number or a lock. The next chapter covers it.</p>
 </details>
 <p><strong>Change one requirement.</strong> Iryna allows refunds only within 14 days after the payment. What appears in the lines "knows" and "rules" of the card, and who should give the payment today's date?</p>
+<p><strong>What comes next.</strong> The class and the tables now have different shapes, and one still has to be saved into the other. The <a href="../classes_and_tables/">next chapter</a> decides who does the translation.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

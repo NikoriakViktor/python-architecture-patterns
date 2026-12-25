@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, dependency inversion and others.">
+        <meta name="description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -79,7 +79,7 @@
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Glossary of architecture and patterns">
-<meta property="og:description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, dependency inversion and others.">
+<meta property="og:description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/reference/glossary/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Glossary of architecture and patterns">
-<meta name="twitter:description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, dependency inversion and others.">
+<meta name="twitter:description" content="Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
       "@id": "https://nikoriak.dev/python-architecture-patterns/en/reference/glossary/#chapter",
       "headline": "Glossary of architecture and patterns",
       "name": "Glossary of architecture and patterns",
-      "description": "Short definitions of architecture and pattern terms: aggregate, port, adapter, dependency inversion and others.",
+      "description": "Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others.",
       "url": "https://nikoriak.dev/python-architecture-patterns/en/reference/glossary/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/en/reference/glossary/",
       "image": "https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png",
@@ -2883,6 +2883,50 @@
 <tr>
 <td><strong>UML 2</strong></td>
 <td>a standard language of software diagrams: 14 types; the everyday ones are class, sequence, state and activity diagrams</td>
+</tr>
+<tr>
+<td><strong>Active Record</strong></td>
+<td>an object that is a table row itself and saves itself, like a <a href="../../architecture/classes_and_tables/">Django model</a></td>
+</tr>
+<tr>
+<td><strong>Data Mapper</strong></td>
+<td>a separate layer that translates between objects and tables; the class knows nothing about the database (<a href="../../architecture/classes_and_tables/">example</a>)</td>
+</tr>
+<tr>
+<td><strong>ADR</strong> (architecture decision record)</td>
+<td>a short record of a decision: the question, the choice, what was rejected and when to revisit it (<a href="../../architecture/choose_database/">example</a>)</td>
+</tr>
+<tr>
+<td><strong>Normalization</strong></td>
+<td>splitting tables so that <a href="../../architecture/schema_design/">each fact is recorded once</a></td>
+</tr>
+<tr>
+<td><strong>Lost update</strong></td>
+<td>two processes change their own copies of one row, and one write erases the other; a <a href="../../architecture/classes_and_tables/">version number</a> prevents it</td>
+</tr>
+<tr>
+<td><strong>Migration</strong></td>
+<td>a script in the repository that changes the schema, <a href="../../architecture/schema_evolution/">applied once and in order</a></td>
+</tr>
+<tr>
+<td><strong>Outbox</strong></td>
+<td>a table where an event is written in the same transaction as the change; it is <a href="../../architecture/domain_events/">sent separately</a></td>
+</tr>
+<tr>
+<td><strong>Idempotency</strong></td>
+<td>a repeated call does not change the result: an <a href="../../architecture/domain_events/">event</a> or a <a href="../../architecture/agent_tools/">refund</a> takes effect once</td>
+</tr>
+<tr>
+<td><strong>Agent</strong> (AI)</td>
+<td>a language model that <a href="../../architecture/agent_loop/">calls tools in a loop</a> to reach a goal</td>
+</tr>
+<tr>
+<td><strong>Eval</strong></td>
+<td>a set of examples with correct answers used to <a href="../../architecture/llm_port/">measure the quality of a model</a></td>
+</tr>
+<tr>
+<td><strong>Prompt injection</strong></td>
+<td>text in the data that a model takes for an instruction; this is why <a href="../../architecture/agent_tools/">code checks permissions</a></td>
 </tr>
 <tr>
 <td><strong>YAGNI / KISS / DRY</strong></td>

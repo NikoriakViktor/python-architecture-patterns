@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code.">
+        <meta name="description" content="Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -79,7 +79,7 @@
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Architecture patterns in Python">
-<meta property="og:description" content="Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code.">
+<meta property="og:description" content="Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture patterns in Python">
-<meta name="twitter:description" content="Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code.">
+<meta name="twitter:description" content="Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
       "@id": "https://nikoriak.dev/python-architecture-patterns/en/architecture/#chapter",
       "headline": "Architecture patterns in Python",
       "name": "Architecture patterns in Python",
-      "description": "Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code.",
+      "description": "Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents.",
       "url": "https://nikoriak.dev/python-architecture-patterns/en/architecture/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/en/architecture/",
       "image": "https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png",
@@ -2612,6 +2612,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Which problem to start with">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Patterns
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-database-and-the-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The database and the classes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#technologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Technologies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-language-model-and-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A language model and agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2731,10 +2781,14 @@
 <h1 id="architecture-patterns-in-python">Architecture patterns in Python<a class="headerlink" href="#architecture-patterns-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Section <a href="../foundations/clean_architecture/">“Clean architecture in Python: layers, ports and adapters”</a> drew the circles. This section has the patterns that fill these circles in Python. The main source is <em>Architecture Patterns with Python</em> by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.</p>
-<blockquote>
-<p>Here you will see Layers, Service Layer, Repository, Unit of Work and DI in "Smachno + Taxi", in minimal code that you can run.</p>
-</blockquote>
-<p>The patterns are divided into five groups:</p>
+<p>But architecture is more than patterns. This part has four blocks; read them in order or start with the one you need now:</p>
+<ol>
+<li><strong>Patterns:</strong> the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.</li>
+<li><strong><a href="schema_design/">Designing the database and the classes</a>:</strong> how to get from facts to tables, from a scenario to classes, and how to change the schema of a running application.</li>
+<li><strong><a href="choose_database/">Choosing technologies</a>:</strong> the database, data for reports, the framework and the frontend. We add each technology when a simpler one no longer answers the question.</li>
+<li><strong><a href="llm_port/">The application and AI agents</a>:</strong> a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.</li>
+</ol>
+<p>The patterns of the first block are divided into five groups:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2788,6 +2842,7 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  12.5;9 → 180 UAH
 </code></pre></div>
 <h2 id="which-problem-to-start-with">Which problem to start with<a class="headerlink" href="#which-problem-to-start-with" title="Permanent link">&para;</a></h2>
+<h3 id="patterns">Patterns<a class="headerlink" href="#patterns" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2816,6 +2871,17 @@
 <td>Why does a page with a list make a hundred queries?</td>
 <td><a href="cqrs_and_events/">CQRS in Python: writing apart from reading</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="the-database-and-the-classes">The database and the classes<a class="headerlink" href="#the-database-and-the-classes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>A customer has two phones in the database. How do I store each fact once?</td>
 <td><a href="schema_design/">Database design in Python: from facts to tables</a></td>
@@ -2832,6 +2898,17 @@
 <td>How do I rename a column without stopping the application?</td>
 <td><a href="schema_evolution/">Database migrations in Python: changing a live schema</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="technologies">Technologies<a class="headerlink" href="#technologies" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>One database or four: document, graph, vector?</td>
 <td><a href="choose_database/">Which database to choose: SQL, documents, graph, vectors</a></td>
@@ -2848,6 +2925,17 @@
 <td>When are templates not enough, and when do I need Vue or React?</td>
 <td><a href="choose_frontend/">Django templates, HTMX, Vue or React: choosing a frontend</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="a-language-model-and-agents">A language model and agents<a class="headerlink" href="#a-language-model-and-agents" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>How do I plug in a language model and keep the tests independent of it?</td>
 <td><a href="llm_port/">LLM behind a port in Python: the model as a dependency</a></td>

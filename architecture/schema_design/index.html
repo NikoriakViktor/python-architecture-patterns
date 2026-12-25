@@ -3558,7 +3558,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>(0, 1)
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>(0.30000000000000004,)
 </code></pre></div>
-<p>Для бази 0.1 + 0.2 не дорівнює 0.3. Це властивість двійкових дробів, а не помилка SQLite; її документація попереджає: «If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product» (<a href="https://www.sqlite.org/floatingpoint.html">джерело</a>). У цій книзі гроші зберігаються цілим числом у найменших одиницях. У PostgreSQL є ще точний тип <code>numeric</code>, і документація радить саме його: «If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead» (<a href="https://www.postgresql.org/docs/current/datatype-numeric.html">джерело</a>).</p>
+<p>Для бази 0.1 + 0.2 не дорівнює 0.3. Це властивість двійкових дробів, а не помилка SQLite; її документація попереджає: «If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product» (<a href="https://www.sqlite.org/floatingpoint.html">джерело</a>). Тому гроші зберігають цілим числом у найменших одиницях, у копійках. У прикладах цієї книги ціни теж цілі, але в гривнях: так числа легше читати. У PostgreSQL є ще точний тип <code>numeric</code>, і документація радить саме його: «If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead» (<a href="https://www.postgresql.org/docs/current/datatype-numeric.html">джерело</a>).</p>
 <h2 id="індекс-копія-під-відомий-запит">Індекс: копія під відомий запит<a class="headerlink" href="#індекс-копія-під-відомий-запит" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> сторінка «Мої замовлення» шукає замовлення за <code>customer_id</code>. На цьому стовпці стоїть зовнішній ключ. Чи є на ньому індекс?</p>
@@ -3575,7 +3575,7 @@
 <p><code>SCAN</code> означає, що база читає всю таблицю; <code>SEARCH ... USING INDEX</code> — що вона йде одразу до потрібних рядків. Зовнішній ключ індексу не створює: його додають окремо, і це стосується й PostgreSQL.</p>
 <p>Індекс не безплатний. Маркус Вінанд називає його так: «an index is pure redundancy» (<a href="https://use-the-index-luke.com/sql/anatomy">Use The Index, Luke</a>): це впорядкована копія частини таблиці, яку база оновлює при кожному записі. Тому індекси не ставлять «про всяк випадок». Початковий набір простий: стовпці зовнішніх ключів, за якими шукаєш, і те, що вже має <code>UNIQUE</code>. Решту додають, коли план показав <code>SCAN</code> на великій таблиці.</p>
 <h2 id="картка-таблиці">Картка таблиці<a class="headerlink" href="#картка-таблиці" title="Permanent link">&para;</a></h2>
-<p>Перед кодом класу в цій книзі заповнюють картку класу. Таблиці мають свою картку, і її варто заповнити до <code>CREATE TABLE</code>:</p>
+<p>Перед кодом класу заповнюють картку класу, до неї дійдемо в <a href="../class_design/">наступному розділі</a>. Таблиці мають свою картку, і її варто заповнити до <code>CREATE TABLE</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3672,6 +3672,7 @@
 <p>Її можна порахувати з позицій, тож окремий стовпець був би другим записом того самого факту, і вони могли б розійтися. Якщо рахувати стає повільно, копію додають свідомо й оновлюють у тій самій транзакції.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> Ірина хоче знижки для постійних клієнтів: у кожного свій відсоток. Який це факт, у якій таблиці він живе і яке обмеження йому потрібне?</p>
+<p><strong>Далі.</strong> Таблиці готові, і перша думка тепер: зробити по класу на кожну. <a href="../class_design/">Наступний розділ</a> показує, чому правило від цього лишається без господаря.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

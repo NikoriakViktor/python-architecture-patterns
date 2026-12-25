@@ -2137,10 +2137,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-migration-generator-does-not-know-what-you-meant" class="md-nav__link">
+  <a href="#a-migration-generator-sees-the-difference-not-the-intent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        A migration generator does not know what you meant
+        A migration generator sees the difference, not the intent
       </span>
     </span>
   </a>
@@ -2912,10 +2912,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-migration-generator-does-not-know-what-you-meant" class="md-nav__link">
+  <a href="#a-migration-generator-sees-the-difference-not-the-intent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        A migration generator does not know what you meant
+        A migration generator sees the difference, not the intent
       </span>
     </span>
   </a>
@@ -3309,8 +3309,8 @@
 </code></pre></div>
 <p>An old version managed to write a customer after the copy, and the check caught it. Two rules follow: the copy is repeated while the old code is still alive somewhere, and before every drop you check that dropping is already safe.</p>
 <p>One more trap in the same place. If the old column were <code>NOT NULL</code>, version v3, which does not write to it, would fail until the very drop. Then one more expansion step goes before v3: the old column is made optional.</p>
-<h2 id="a-migration-generator-does-not-know-what-you-meant">A migration generator does not know what you meant<a class="headerlink" href="#a-migration-generator-does-not-know-what-you-meant" title="Permanent link">&para;</a></h2>
-<p>Django and Alembic can write migrations themselves by comparing the classes with the schema. They see the <em>difference</em>, not the <em>intent</em>. A renamed column looks in the difference like "one vanished, another appeared". The Alembic documentation says it plainly: "Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change", and in general: "It is always necessary to manually review and correct the candidate migrations that autogenerate produces" (<a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html">source</a>).</p>
+<h2 id="a-migration-generator-sees-the-difference-not-the-intent">A migration generator sees the difference, not the intent<a class="headerlink" href="#a-migration-generator-sees-the-difference-not-the-intent" title="Permanent link">&para;</a></h2>
+<p>Django and Alembic can write migrations themselves by comparing the classes with the schema. Nobody tells them why the schema changed. A renamed column looks in the difference like "one vanished, another appeared". The Alembic documentation says it plainly: "Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change", and in general: "It is always necessary to manually review and correct the candidate migrations that autogenerate produces" (<a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html">source</a>).</p>
 <p>A "drop and add" pair means lost data. So a generated migration is always read before it is applied, just like a change in code. This holds for migrations written by an <a href="../agent_codebase/">AI agent</a> too.</p>
 <h2 id="postgresql-a-change-can-be-compatible-and-still-stop-the-site">PostgreSQL: a change can be compatible and still stop the site<a class="headerlink" href="#postgresql-a-change-can-be-compatible-and-still-stop-the-site" title="Permanent link">&para;</a></h2>
 <p>On a large table a second danger appears, one you cannot see in SQLite on two rows: <strong>locks</strong>. While the database alters a table, other queries to it wait. This section relies on the PostgreSQL documentation; it was not run on this page.</p>
@@ -3370,6 +3370,7 @@
 <p>No: on the server it is marked as applied and will not run again, and on a new machine a different text will be executed. The databases will diverge. The fix is written as migration 004.</p>
 </details>
 <p><strong>Change one requirement.</strong> Instead of a rename you have to split <code>name</code> into <code>first_name</code> and <code>last_name</code>. Which migrations and code versions are needed, and what do you do with the name "Olena" without a surname?</p>
+<p><strong>What comes next.</strong> All four chapters quietly assumed that the database is relational. Whether that is always the right choice is tested in the <a href="../choose_database/">next group of chapters</a>, the one about technologies.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

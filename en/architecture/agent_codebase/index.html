@@ -3350,7 +3350,7 @@
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">-</span><span class="w"> </span><span class="sb">`mypy cafe`</span>
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="gu">## Traps</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">-</span><span class="w"> </span>We store money in kopecks, as an integer. Do not use <span class="sb">`float`</span> for money.
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">-</span><span class="w"> </span>We store money in kopiykas, as an integer. Do not use <span class="sb">`float`</span> for money.
 <a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="k">-</span><span class="w"> </span>Tests do not go to the network: Telegram and payments are replaced in <span class="sb">`tests/fakes.py`</span>.
 <a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="k">-</span><span class="w"> </span>Do not edit database migrations, add a new one.
 </code></pre></div>
@@ -3382,6 +3382,7 @@
 <p>Someone has to connect the ports to the adapters, and it is better for that to be one known place. The rule is not "nobody knows about adapters" but "only the composition point knows about them".</p>
 </details>
 <p><strong>Change one requirement.</strong> The project gets a layer <code>api</code> that may call services but not adapters directly. What do you add to <code>ALLOWED</code> and to the import-linter contract?</p>
+<p><strong>What comes next.</strong> Rules protect a structure that is already there. <a href="../../refactoring/smachno_taxi/">Refactoring step by step</a> shows how to reach it from code that came out "however it came out".</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

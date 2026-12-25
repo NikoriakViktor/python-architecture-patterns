@@ -3261,7 +3261,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>дописували: 465
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>файл на день: 385
 </code></pre></div>
-<p>Правильно 385: 155, 150 і 80. Дописування порахувало останній день двічі. Файл, який належить одному дню, можна перезаписати скільки завгодно разів, і результат той самий. Таку операцію називають <strong>ідемпотентною</strong>, а поділ на теки за днями <strong>партиціюванням</strong>. Якщо подія запізнилася, перезапускають лише її день.</p>
+<p>Правильно 385: 155, 150 і 80. Дописування порахувало останній день двічі. Файл, який належить одному дню, можна перезаписати скільки завгодно разів, і результат той самий. Це та сама <strong>ідемпотентність</strong>, що й в обробника <a href="../domain_events/">подій</a>, а поділ на теки за днями називають <strong>партиціюванням</strong>. Якщо подія запізнилася, перезапускають лише її день.</p>
 <h2 id="крок-3-рядки-чи-стовпці">Крок 3. Рядки чи стовпці<a class="headerlink" href="#крок-3-рядки-чи-стовпці" title="Permanent link">&para;</a></h2>
 <p>Звіт за рік читає мільйони рядків, але зазвичай два-три стовпці. CSV зберігає рядок цілим, тож читати доводиться все.</p>
 <blockquote>
@@ -3370,7 +3370,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>звіт посередині: 200
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>після: 400 | стара версія: 200
 </code></pre></div>
-<p>Щойно ти написав спрощений <strong>табличний формат</strong>: список файлів, що складають таблицю, плюс вказівник, який переставляють однією дією. Так влаштовано <a href="https://iceberg.apache.org/spec/">Apache Iceberg</a>: «All changes to table state create a new metadata file and replace the old metadata with an atomic swap». А стара версія лишилася безкоштовно: це називають подорожжю в часі.</p>
+<p>Це вже спрощений <strong>табличний формат</strong>: список файлів, що складають таблицю, плюс вказівник, який переставляють однією дією. Так влаштовано <a href="https://iceberg.apache.org/spec/">Apache Iceberg</a>: «All changes to table state create a new metadata file and replace the old metadata with an atomic swap». А стара версія лишилася безкоштовно: це називають подорожжю в часі.</p>
 <p>Справжні формати вміють більше: двох авторів одночасно, зміну стовпців, видалення рядків. Найвідоміші — Iceberg і <a href="https://delta.io/">Delta Lake</a>. <a href="https://ducklake.select/">DuckLake</a> тримає список файлів у звичайній базі SQL, тож для спроби досить SQLite.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
@@ -3494,6 +3494,7 @@
 <p>У копії <code>orders</code> немає історії, і звіт прив'язується до внутрішньої схеми: перейменований стовпець ламає його. Подія є навмисним договором: її поля обрали для інших.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> Замовлення оформили 1 грудня о 23:58, а подія про нього дійшла 2 грудня. У файл якого дня її покласти, і яке завдання доведеться перезапустити?</p>
+<p><strong>Далі.</strong> Де лежать дані, вирішено. Тепер про те, що стоїть між ними й людиною: спершу <a href="../choose_framework/">фреймворк</a>, потім <a href="../choose_frontend/">фронтенд</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

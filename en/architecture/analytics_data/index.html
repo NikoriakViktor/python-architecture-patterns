@@ -3261,7 +3261,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>appended: 465
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>a file per day: 385
 </code></pre></div>
-<p>The right answer is 385: 155, 150 and 80. Appending counted the last day twice. A file that belongs to one day can be overwritten any number of times with the same result. Such an operation is called <strong>idempotent</strong>, and the split into folders by day is called <strong>partitioning</strong>. If an event came late, only its day is run again.</p>
+<p>The right answer is 385: 155, 150 and 80. Appending counted the last day twice. A file that belongs to one day can be overwritten any number of times with the same result. This is the same <strong>idempotency</strong> as in the handler of <a href="../domain_events/">events</a>, and the split into folders by day is called <strong>partitioning</strong>. If an event came late, only its day is run again.</p>
 <h2 id="step-3-rows-or-columns">Step 3. Rows or columns<a class="headerlink" href="#step-3-rows-or-columns" title="Permanent link">&para;</a></h2>
 <p>A report for a year reads millions of rows but usually two or three columns. CSV stores a row whole, so everything has to be read.</p>
 <blockquote>
@@ -3370,7 +3370,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>a report in the middle: 200
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>after: 400 | the old version: 200
 </code></pre></div>
-<p>You have just written a simplified <strong>table format</strong>: a list of the files that make up the table, plus a pointer that is moved in one action. <a href="https://iceberg.apache.org/spec/">Apache Iceberg</a> works this way: "All changes to table state create a new metadata file and replace the old metadata with an atomic swap". And the old version stayed for free: this is called time travel.</p>
+<p>This is already a simplified <strong>table format</strong>: a list of the files that make up the table, plus a pointer that is moved in one action. <a href="https://iceberg.apache.org/spec/">Apache Iceberg</a> works this way: "All changes to table state create a new metadata file and replace the old metadata with an atomic swap". And the old version stayed for free: this is called time travel.</p>
 <p>Real formats can do more: two writers at once, changes of columns, deletion of rows. The best known are Iceberg and <a href="https://delta.io/">Delta Lake</a>. <a href="https://ducklake.select/">DuckLake</a> keeps the list of files in an ordinary SQL database, so SQLite is enough to try it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
@@ -3494,6 +3494,7 @@
 <p>A copy of <code>orders</code> has no history, and the report becomes tied to the internal schema: a renamed column breaks it. An event is a deliberate contract: its fields were chosen for others.</p>
 </details>
 <p><strong>Change one requirement.</strong> An order was placed on 1 December at 23:58, and the event about it arrived on 2 December. Which day's file should it go into, and which job has to be run again?</p>
+<p><strong>What comes next.</strong> Where the data lives is decided. Now to what stands between the data and a person: first the <a href="../choose_framework/">framework</a>, then the <a href="../choose_frontend/">frontend</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

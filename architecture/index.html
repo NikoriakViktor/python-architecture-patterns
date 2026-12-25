@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Архітектурні патерни на Python: стиль, ізоляція домену, порти й адаптери. Як чиста архітектура виглядає в коді.">
+        <meta name="description" content="Архітектура застосунку на Python: порти й адаптери, Repository, Service Layer, проєктування бази й класів, вибір технологій, AI-агенти.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -79,7 +79,7 @@
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Архітектурні патерни на Python">
-<meta property="og:description" content="Архітектурні патерни на Python: стиль, ізоляція домену, порти й адаптери. Як чиста архітектура виглядає в коді.">
+<meta property="og:description" content="Архітектура застосунку на Python: порти й адаптери, Repository, Service Layer, проєктування бази й класів, вибір технологій, AI-агенти.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Архітектурні патерни на Python">
-<meta name="twitter:description" content="Архітектурні патерни на Python: стиль, ізоляція домену, порти й адаптери. Як чиста архітектура виглядає в коді.">
+<meta name="twitter:description" content="Архітектура застосунку на Python: порти й адаптери, Repository, Service Layer, проєктування бази й класів, вибір технологій, AI-агенти.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
       "@id": "https://nikoriak.dev/python-architecture-patterns/architecture/#chapter",
       "headline": "Архітектурні патерни на Python",
       "name": "Архітектурні патерни на Python",
-      "description": "Архітектурні патерни на Python: стиль, ізоляція домену, порти й адаптери. Як чиста архітектура виглядає в коді.",
+      "description": "Архітектура застосунку на Python: порти й адаптери, Repository, Service Layer, проєктування бази й класів, вибір технологій, AI-агенти.",
       "url": "https://nikoriak.dev/python-architecture-patterns/architecture/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/architecture/",
       "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
@@ -2612,6 +2612,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="З якої проблеми почати">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#патерни" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Патерни
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#база-й-класи" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        База й класи
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#технології" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Технології
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#мовна-модель-і-агенти" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Мовна модель і агенти
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2731,10 +2781,14 @@
 <h1 id="архітектурні-патерни-на-python">Архітектурні патерни на Python<a class="headerlink" href="#архітектурні-патерни-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Розділ <a href="../foundations/clean_architecture/">«Чиста архітектура на Python: шари, порти, адаптери»</a> намалював кола. Тут — патерни, якими ці кола заповнюють у Python. Головне джерело — книга Гаррі Персіваля та Боба Грегорі <em>Architecture Patterns with Python</em> (2020, відома як «Cosmic Python»), що переносить ідеї DDD і чистої архітектури в Python з Flask, SQLAlchemy і pytest.</p>
-<blockquote>
-<p>Тут — Layers, Service Layer, Repository, Unit of Work і DI на «Смачно + Таксі», у мінімальному коді, який можна запустити.</p>
-</blockquote>
-<p>Патерни поділено на п'ять груп:</p>
+<p>Але архітектура — це не лише патерни. Частина має чотири блоки, і читати їх можна підряд або з того, який потрібен зараз:</p>
+<ol>
+<li><strong>Патерни:</strong> модель предметної області, Repository, Unit of Work, Service Layer, події, CQRS і Composition Root на «Смачно + Таксі», у мінімальному коді, який можна запустити.</li>
+<li><strong><a href="schema_design/">Проєктування бази й класів</a>:</strong> як від фактів дійти до таблиць, від сценарію до класів і як змінювати схему, коли застосунок працює.</li>
+<li><strong><a href="choose_database/">Вибір технологій</a>:</strong> база, дані для звітів, фреймворк і фронтенд. Кожну технологію додаємо тоді, коли простіша вже не відповідає на питання.</li>
+<li><strong><a href="llm_port/">Застосунок і AI-агенти</a>:</strong> мовна модель як залежність, цикл агента, права інструментів і правила для агента, який пише код.</li>
+</ol>
+<p>Патерни першого блоку поділено на п'ять груп:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2788,6 +2842,7 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  12.5;9 → 180 грн
 </code></pre></div>
 <h2 id="з-якої-проблеми-почати">З якої проблеми почати<a class="headerlink" href="#з-якої-проблеми-почати" title="Permanent link">&para;</a></h2>
+<h3 id="патерни">Патерни<a class="headerlink" href="#патерни" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2816,6 +2871,17 @@
 <td>Чому сторінка зі списком робить сто запитів?</td>
 <td><a href="cqrs_and_events/">CQRS на Python: запис окремо від читання</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="база-й-класи">База й класи<a class="headerlink" href="#база-й-класи" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Клієнтка має в базі два телефони. Як зберігати кожен факт один раз?</td>
 <td><a href="schema_design/">Проєктування бази даних на Python: від фактів до таблиць</a></td>
@@ -2832,6 +2898,17 @@
 <td>Як перейменувати стовпець, не зупиняючи застосунок?</td>
 <td><a href="schema_evolution/">Міграції бази даних на Python: зміна схеми без простою</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="технології">Технології<a class="headerlink" href="#технології" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Одна база чи чотири: документна, графова, векторна?</td>
 <td><a href="choose_database/">Яку базу даних обрати: SQL, документи, граф, вектори</a></td>
@@ -2848,6 +2925,17 @@
 <td>Коли шаблонів уже не досить і потрібен Vue чи React?</td>
 <td><a href="choose_frontend/">Шаблони Django, HTMX, Vue чи React: як обрати фронтенд</a></td>
 </tr>
+</tbody>
+</table>
+<h3 id="мовна-модель-і-агенти">Мовна модель і агенти<a class="headerlink" href="#мовна-модель-і-агенти" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Як підключити мовну модель і не залежати від неї в тестах?</td>
 <td><a href="llm_port/">LLM за портом на Python: модель як зовнішня залежність</a></td>

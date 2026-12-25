@@ -3532,7 +3532,7 @@
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Rejected:**</span> FastAPI: we would have to assemble the admin and login; Flask: the same plus input checks
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**We will revisit if:**</span> most requests wait for other services rather than for our database
 </code></pre></div>
-<p>Such a record is called an ADR; the format was proposed by Michael Nygard (<a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">article</a>).</p>
+<p>It is the same kind of ADR as in the <a href="../choose_database/">chapter on the database</a>; the format was proposed by Michael Nygard (<a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">article</a>).</p>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Why did Flask answer "201" to <code>"quantity": "two"</code> while FastAPI and Ninja refused?</summary>
@@ -3547,6 +3547,7 @@
 <p>Nothing. The entry function changes, and so does where the data comes from. If <code>place_order</code> took a <code>request</code>, it would have to be rewritten too.</p>
 </details>
 <p><strong>Change one requirement.</strong> Iryna says there will be no pages: only an API for a mobile app, and the users already exist in another system. Which rows of the table of decisions no longer matter, and would your choice change?</p>
+<p><strong>What comes next.</strong> The table of decisions had a line "HTML pages". The <a href="../choose_frontend/">chapter on the frontend</a> looks at when the templates from that line are no longer enough.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

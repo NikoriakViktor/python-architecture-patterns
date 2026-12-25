@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, інверсія залежностей та інші.">
+        <meta name="description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, Data Mapper, outbox, ідемпотентність, AI-агент та інші.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -79,7 +79,7 @@
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Глосарій: архітектура і патерни">
-<meta property="og:description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, інверсія залежностей та інші.">
+<meta property="og:description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, Data Mapper, outbox, ідемпотентність, AI-агент та інші.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/reference/glossary/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Глосарій: архітектура і патерни">
-<meta name="twitter:description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, інверсія залежностей та інші.">
+<meta name="twitter:description" content="Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, Data Mapper, outbox, ідемпотентність, AI-агент та інші.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
       "@id": "https://nikoriak.dev/python-architecture-patterns/reference/glossary/#chapter",
       "headline": "Глосарій: архітектура і патерни",
       "name": "Глосарій: архітектура і патерни",
-      "description": "Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, інверсія залежностей та інші.",
+      "description": "Короткі означення термінів архітектури й патернів: агрегат, порт, адаптер, Data Mapper, outbox, ідемпотентність, AI-агент та інші.",
       "url": "https://nikoriak.dev/python-architecture-patterns/reference/glossary/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/reference/glossary/",
       "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
@@ -2883,6 +2883,50 @@
 <tr>
 <td><strong>UML 2</strong></td>
 <td>стандартна мова діаграм ПЗ: 14 типів, з них щодня — класів, послідовності, станів, активностей</td>
+</tr>
+<tr>
+<td><strong>Active Record</strong></td>
+<td>об'єкт, який сам є рядком таблиці й сам себе зберігає, як <a href="../../architecture/classes_and_tables/">модель Django</a></td>
+</tr>
+<tr>
+<td><strong>Data Mapper</strong></td>
+<td>окремий шар, що перекладає між об'єктами й таблицями; клас про базу не знає (<a href="../../architecture/classes_and_tables/">приклад</a>)</td>
+</tr>
+<tr>
+<td><strong>ADR</strong> (architecture decision record)</td>
+<td>короткий запис рішення: питання, вибір, що відкинули й коли переглянути (<a href="../../architecture/choose_database/">приклад</a>)</td>
+</tr>
+<tr>
+<td><strong>Нормалізація</strong></td>
+<td>поділ таблиць так, щоб <a href="../../architecture/schema_design/">кожен факт було записано один раз</a></td>
+</tr>
+<tr>
+<td><strong>Втрачене оновлення</strong></td>
+<td>два процеси змінюють свої копії одного рядка, і один запис затирає інший; рятує <a href="../../architecture/classes_and_tables/">номер версії</a></td>
+</tr>
+<tr>
+<td><strong>Міграція</strong></td>
+<td>скрипт зміни схеми в репозиторії, який <a href="../../architecture/schema_evolution/">застосовують один раз і по порядку</a></td>
+</tr>
+<tr>
+<td><strong>Outbox</strong></td>
+<td>таблиця, куди подію записують у тій самій транзакції, що й зміну; <a href="../../architecture/domain_events/">надсилають її окремо</a></td>
+</tr>
+<tr>
+<td><strong>Ідемпотентність</strong></td>
+<td>повторний виклик не змінює результату: <a href="../../architecture/domain_events/">подія</a> чи <a href="../../architecture/agent_tools/">повернення грошей</a> спрацьовують один раз</td>
+</tr>
+<tr>
+<td><strong>Агент</strong> (AI)</td>
+<td>мовна модель, яка <a href="../../architecture/agent_loop/">викликає інструменти в циклі</a> заради мети</td>
+</tr>
+<tr>
+<td><strong>Eval</strong></td>
+<td>набір прикладів із правильними відповідями, яким <a href="../../architecture/llm_port/">вимірюють якість моделі</a></td>
+</tr>
+<tr>
+<td><strong>Prompt injection</strong></td>
+<td>текст у даних, який модель сприймає як вказівку; тому <a href="../../architecture/agent_tools/">права перевіряє код</a></td>
 </tr>
 <tr>
 <td><strong>YAGNI / KISS / DRY</strong></td>

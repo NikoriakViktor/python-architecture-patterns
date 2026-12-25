@@ -2137,10 +2137,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#генератор-міграцій-не-знає-що-ти-мала-на-увазі" class="md-nav__link">
+  <a href="#генератор-міграцій-бачить-різницю-а-не-намір" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Генератор міграцій не знає, що ти мала на увазі
+        Генератор міграцій бачить різницю, а не намір
       </span>
     </span>
   </a>
@@ -2912,10 +2912,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#генератор-міграцій-не-знає-що-ти-мала-на-увазі" class="md-nav__link">
+  <a href="#генератор-міграцій-бачить-різницю-а-не-намір" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Генератор міграцій не знає, що ти мала на увазі
+        Генератор міграцій бачить різницю, а не намір
       </span>
     </span>
   </a>
@@ -3309,8 +3309,8 @@
 </code></pre></div>
 <p>Стара версія встигла записати клієнта вже після копіювання, і перевірка це спіймала. Звідси два правила: копіювання повторюють, поки старий код ще десь живий, і перед кожним видаленням перевіряють, що видаляти вже безпечно.</p>
 <p>Ще одна пастка тут же. Якби старий стовпець був <code>NOT NULL</code>, версія v3, яка в нього не пише, падала б до самого видалення. Тоді перед v3 додають ще один крок розширення: роблять старий стовпець необов'язковим.</p>
-<h2 id="генератор-міграцій-не-знає-що-ти-мала-на-увазі">Генератор міграцій не знає, що ти мала на увазі<a class="headerlink" href="#генератор-міграцій-не-знає-що-ти-мала-на-увазі" title="Permanent link">&para;</a></h2>
-<p>Django й Alembic уміють писати міграції самі, порівнюючи класи зі схемою. Вони бачать <em>різницю</em>, а не <em>намір</em>. Перейменований стовпець у різниці виглядає як «один зник, інший з'явився». Документація Alembic каже прямо: «Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change», і загалом: «It is always necessary to manually review and correct the candidate migrations that autogenerate produces» (<a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html">джерело</a>).</p>
+<h2 id="генератор-міграцій-бачить-різницю-а-не-намір">Генератор міграцій бачить різницю, а не намір<a class="headerlink" href="#генератор-міграцій-бачить-різницю-а-не-намір" title="Permanent link">&para;</a></h2>
+<p>Django й Alembic уміють писати міграції самі, порівнюючи класи зі схемою. Навіщо схема змінилася, їм ніхто не каже. Перейменований стовпець у різниці виглядає як «один зник, інший з'явився». Документація Alembic каже прямо: «Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change», і загалом: «It is always necessary to manually review and correct the candidate migrations that autogenerate produces» (<a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html">джерело</a>).</p>
 <p>Пара «видалити й додати» означає втрачені дані. Тому згенеровану міграцію завжди читають перед тим, як застосувати, так само як зміну в коді. Це стосується й міграцій, які написав <a href="../agent_codebase/">AI-агент</a>.</p>
 <h2 id="postgresql-зміна-може-бути-сумісною-і-все-одно-зупинити-сайт">PostgreSQL: зміна може бути сумісною і все одно зупинити сайт<a class="headerlink" href="#postgresql-зміна-може-бути-сумісною-і-все-одно-зупинити-сайт" title="Permanent link">&para;</a></h2>
 <p>На великій таблиці з'являється друга небезпека, якої не видно в SQLite на двох рядках: <strong>блокування</strong>. Поки база змінює таблицю, інші запити до неї чекають. Цей підрозділ спирається на документацію PostgreSQL; на цій сторінці його не запущено.</p>
@@ -3370,6 +3370,7 @@
 <p>Ні: на сервері вона позначена як застосована й удруге не запуститься, а на новій машині виконається вже інший текст. Бази розійдуться. Виправлення пишуть міграцією 004.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> Замість перейменування треба розділити <code>name</code> на <code>first_name</code> і <code>last_name</code>. Які міграції й версії коду потрібні і що робити з іменем «Олена» без прізвища?</p>
+<p><strong>Далі.</strong> Усі чотири розділи мовчки припускали, що база реляційна. Чи завжди це правильний вибір, перевіряє <a href="../choose_database/">наступна глава</a>, уже про технології.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

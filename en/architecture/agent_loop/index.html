@@ -3287,7 +3287,7 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Sorry about the soup! A refund of 155 UAH has been issued.
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>refunds: [('A-17', 155)]
 </code></pre></div>
-<p>The last sentence is the same as in the naive version, but now a record in the database stands behind it. The whole state of the agent is a list of events. You can put it into a database, read it in another process and continue: in the morning the model object was already a different one. If you recall the chapter on <a href="../domain_events/">events</a>, it is the same technique: the state is restored by replaying the recorded steps.</p>
+<p>The last sentence is the same as in the naive version, but now a record in the database stands behind it. The whole state of the agent is a list of events. You can put it into a database, read it in another process and continue: in the morning the model object was already a different one. In the chapter on <a href="../domain_events/">events</a> a recorded event survived a crash; here the whole state is restored from the list of events. This technique is called <a href="https://martinfowler.com/eaaDev/EventSourcing.html">event sourcing</a>.</p>
 <p>One hole is left here, and it matters: if the server crashes <em>after</em> the refund and <em>before</em> the result is written to the history, the loop refunds a second time after the restart. An idempotent tool closes it, and that is the subject of the <a href="../agent_tools/">next chapter</a>.</p>
 <h2 id="the-real-model-the-same-loop">The real model: the same loop<a class="headerlink" href="#the-real-model-the-same-loop" title="Permanent link">&para;</a></h2>
 <p>This block needs an API key, so it was not run here. It is a shortened loop from the <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Claude documentation</a>. Compare it with <code>run_agent</code>: <code>stop_reason == "tool_use"</code> corresponds to our check <code>isinstance(reply, ToolCall)</code>.</p>
@@ -3358,6 +3358,7 @@
 <p>They have to be plain data: strings, numbers, dictionaries. You cannot put an <code>Order</code> object or a database connection into the history, and that is good: the model sees only text anyway.</p>
 </details>
 <p><strong>Change one requirement.</strong> Iryna allows refunds up to 100 UAH without approval. Where does this condition appear, and does the model learn about it?</p>
+<p><strong>What comes next.</strong> The loop is ready, but it will carry out any request, even a stranger's and even a repeated one. Who may ask and what a repeat does is decided in the <a href="../agent_tools/">tools</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

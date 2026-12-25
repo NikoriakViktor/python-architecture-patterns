@@ -3532,7 +3532,7 @@
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Відкинули:**</span> FastAPI: адмінку й вхід довелося б збирати; Flask: те саме і ще перевірка входу
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Переглянемо, якщо:**</span> більшість запитів чекатиме на чужі сервіси, а не на нашу базу
 </code></pre></div>
-<p>Такий запис називають ADR; формат запропонував Майкл Найгард (<a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">стаття</a>).</p>
+<p>Це такий самий ADR, як у <a href="../choose_database/">розділі про базу</a>; формат запропонував Майкл Найгард (<a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">стаття</a>).</p>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Чому Flask відповів «201» на <code>"quantity": "two"</code>, а FastAPI й Ninja відмовили?</summary>
@@ -3547,6 +3547,7 @@
 <p>Нічого. Зміниться функція входу і те, звідки беруться дані. Якби <code>place_order</code> приймала <code>request</code>, довелося б переписати і її.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> Ірина каже, що сторінок не буде: лише API для мобільного застосунку, а користувачі вже є в іншій системі. Які рядки таблиці рішень тепер не важать, і чи змінився б твій вибір?</p>
+<p><strong>Далі.</strong> У таблиці рішень був рядок «сторінки HTML». Коли шаблонів із нього вже не досить, розбирає <a href="../choose_frontend/">розділ про фронтенд</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

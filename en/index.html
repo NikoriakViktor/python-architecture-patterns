@@ -2932,13 +2932,15 @@
 <h1 id="architecture-and-patterns-in-python">Architecture and Patterns in Python<a class="headerlink" href="#architecture-and-patterns-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Anna can write classes, but each one comes out "however it comes out". One day the dispatch office of "Smachno + Taxi" asks for a fourth way to calculate delivery, and that means opening a function with 40 lines of <code>if/elif</code> that everyone is afraid to touch. Maksym says: "It is not your mistake. There are known shapes of code for problems like this, and they have names."</p>
-<p>This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.</p>
+<p>This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.</p>
 <h2 id="who-it-is-for">Who it is for<a class="headerlink" href="#who-it-is-for" title="Permanent link">&para;</a></h2>
 <p>For people who already write classes in Python and have a project that is getting hard to change. If classes, inheritance or <code>@property</code> are still new to you, start with the chapters on <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/">classes</a> and <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/">inheritance</a> in Python Fundamentals.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Reading in order:</strong> <a href="foundations/what_is_a_pattern/">what a pattern is</a>, then <a href="foundations/clean_architecture/">clean architecture</a> and <a href="foundations/solid/">SOLID</a>.</li>
 <li><strong>Something hurts in your code:</strong> the table in <a href="choosing/how_to_choose/">How to choose a design pattern</a> leads from the problem to the pattern.</li>
+<li><strong>You are starting a new application:</strong> <a href="architecture/schema_design/">from facts to tables</a>, then <a href="architecture/choose_database/">choosing a database</a> and a <a href="architecture/choose_framework/">framework</a>.</li>
+<li><strong>You are adding a language model or an agent:</strong> <a href="architecture/llm_port/">the model behind a port</a>.</li>
 <li><strong>You want to see it all in one project:</strong> <a href="refactoring/smachno_taxi/">refactoring step by step</a>.</li>
 <li><strong>Checking yourself:</strong> <a href="reference/self_check/">questions with answers</a>.</li>
 </ul>
@@ -2992,6 +2994,7 @@
 <li><a href="behavioral/comparison/">Behavioral patterns compared: Strategy vs State and others</a></li>
 </ul>
 <h3 id="part-v-application-architecture">Part V. Application architecture<a class="headerlink" href="#part-v-application-architecture" title="Permanent link">&para;</a></h3>
+<p><strong>Patterns</strong></p>
 <ul>
 <li><a href="architecture/">Architecture patterns in Python</a></li>
 <li><a href="architecture/ddd_building_blocks/">DDD in Python: entity, value object and aggregate</a></li>
@@ -3002,18 +3005,30 @@
 <li><a href="architecture/cqrs_and_events/">CQRS in Python: writing apart from reading</a></li>
 <li><a href="architecture/all_together/">Architecture patterns together: a complete Python example</a></li>
 <li><a href="architecture/composition_root/">Composition Root and bootstrap.py in Python</a></li>
+</ul>
+<p><strong>Designing the database and the classes</strong></p>
+<ul>
 <li><a href="architecture/schema_design/">Database design in Python: from facts to tables</a></li>
 <li><a href="architecture/class_design/">Class design in Python: from a scenario to rules</a></li>
 <li><a href="architecture/classes_and_tables/">Classes and tables in Python: Active Record or Data Mapper</a></li>
 <li><a href="architecture/schema_evolution/">Database migrations in Python: changing a live schema</a></li>
+</ul>
+<p><strong>Choosing technologies</strong></p>
+<ul>
 <li><a href="architecture/choose_database/">Which database to choose: SQL, documents, graph, vectors</a></li>
 <li><a href="architecture/analytics_data/">Data for reports: Parquet, DuckDB and a data lake in Python</a></li>
 <li><a href="architecture/choose_framework/">Django, FastAPI or Flask: how to choose a framework</a></li>
 <li><a href="architecture/choose_frontend/">Django templates, HTMX, Vue or React: choosing a frontend</a></li>
+</ul>
+<p><strong>The application and AI agents</strong></p>
+<ul>
 <li><a href="architecture/llm_port/">LLM behind a port in Python: the model as a dependency</a></li>
 <li><a href="architecture/agent_loop/">The agent loop in Python: a model, tools and limits</a></li>
 <li><a href="architecture/agent_tools/">Agent tools in Python: login, permissions, idempotency</a></li>
 <li><a href="architecture/agent_codebase/">Architecture for AI agents in Python: rules as tests</a></li>
+</ul>
+<p><strong>Several services</strong></p>
+<ul>
 <li><a href="architecture/distributed_and_ui/">Patterns of distributed systems, APIs and user interfaces</a></li>
 </ul>
 <h3 id="part-vi-refactoring-to-patterns">Part VI. Refactoring to patterns<a class="headerlink" href="#part-vi-refactoring-to-patterns" title="Permanent link">&para;</a></h3>

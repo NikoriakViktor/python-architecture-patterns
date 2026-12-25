@@ -2931,13 +2931,15 @@
 <h1 id="архітектура-і-патерни-на-python">Архітектура і патерни на Python<a class="headerlink" href="#архітектура-і-патерни-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Анна вміє писати класи, але вони народжуються «як вийшло». Одного дня диспетчерська «Смачно + Таксі» просить четвертий спосіб рахувати доставку, і для цього доводиться відкрити функцію на 40 рядків <code>if/elif</code>, яку всі бояться чіпати. Максим каже: «Це не твоя помилка. Для таких задач уже є відомі форми коду, і в них є назви».</p>
-<p>Ця книга про ці форми: як розкласти програму на шари, які патерни проєктування справді потрібні в Python і коли замість патерну вистачить однієї функції. Усі приклади живуть в одній системі: ресторани готують замовлення, кур'єри їх возять, диспетчерська все координує.</p>
+<p>Ця книга про ці форми: як розкласти програму на шари, які патерни проєктування справді потрібні в Python і коли замість патерну вистачить однієї функції. А ще про рішення поза патернами: як спроєктувати базу й класи, яку базу, фреймворк і фронтенд обрати, як підключити мовну модель. Усі приклади живуть в одній системі: ресторани готують замовлення, кур'єри їх возять, диспетчерська все координує.</p>
 <h2 id="для-кого">Для кого<a class="headerlink" href="#для-кого" title="Permanent link">&para;</a></h2>
 <p>Для тих, хто вже пише класи на Python і має проєкт, який стає важко змінювати. Якщо класи, наслідування чи <code>@property</code> ще нові, почни з розділів про <a href="https://nikoriak.dev/python-fundamentals/05_oop/01_classes/">класи</a> і <a href="https://nikoriak.dev/python-fundamentals/05_oop/03_inheritance_polymorphism/">наслідування</a> у книзі Python Fundamentals.</p>
 <h2 id="з-чого-почати">З чого почати<a class="headerlink" href="#з-чого-почати" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Читаєш підряд:</strong> <a href="foundations/what_is_a_pattern/">що таке патерн</a>, далі <a href="foundations/clean_architecture/">чиста архітектура</a> і <a href="foundations/solid/">SOLID</a>.</li>
 <li><strong>Є біль у коді:</strong> таблиця <a href="choosing/how_to_choose/">«Як обрати патерн»</a> веде від проблеми до патерну.</li>
+<li><strong>Починаєш новий застосунок:</strong> <a href="architecture/schema_design/">від фактів до таблиць</a>, далі <a href="architecture/choose_database/">вибір бази</a> і <a href="architecture/choose_framework/">фреймворку</a>.</li>
+<li><strong>Додаєш мовну модель чи агента:</strong> <a href="architecture/llm_port/">модель за портом</a>.</li>
 <li><strong>Хочеш побачити все на одному проєкті:</strong> <a href="refactoring/smachno_taxi/">рефакторинг крок за кроком</a>.</li>
 <li><strong>Перевіряєш себе:</strong> <a href="reference/self_check/">питання з відповідями</a>.</li>
 </ul>
@@ -2991,6 +2993,7 @@
 <li><a href="behavioral/comparison/">Порівняння поведінкових патернів</a></li>
 </ul>
 <h3 id="частина-v-архітектура-застосунку">Частина V. Архітектура застосунку<a class="headerlink" href="#частина-v-архітектура-застосунку" title="Permanent link">&para;</a></h3>
+<p><strong>Патерни</strong></p>
 <ul>
 <li><a href="architecture/">Архітектурні патерни на Python</a></li>
 <li><a href="architecture/ddd_building_blocks/">DDD на Python: сутність, об'єкт-значення, агрегат</a></li>
@@ -3001,18 +3004,30 @@
 <li><a href="architecture/cqrs_and_events/">CQRS на Python: запис окремо від читання</a></li>
 <li><a href="architecture/all_together/">Архітектурні патерни разом: повний приклад на Python</a></li>
 <li><a href="architecture/composition_root/">Composition Root і bootstrap.py на Python</a></li>
+</ul>
+<p><strong>Проєктування бази даних і класів</strong></p>
+<ul>
 <li><a href="architecture/schema_design/">Проєктування бази даних на Python: від фактів до таблиць</a></li>
 <li><a href="architecture/class_design/">Проєктування класів на Python: від сценарію до правил</a></li>
 <li><a href="architecture/classes_and_tables/">Класи і таблиці на Python: Active Record чи Data Mapper</a></li>
 <li><a href="architecture/schema_evolution/">Міграції бази даних на Python: зміна схеми без простою</a></li>
+</ul>
+<p><strong>Вибір технологій</strong></p>
+<ul>
 <li><a href="architecture/choose_database/">Яку базу даних обрати: SQL, документи, граф, вектори</a></li>
 <li><a href="architecture/analytics_data/">Дані для звітів: Parquet, DuckDB й озеро даних на Python</a></li>
 <li><a href="architecture/choose_framework/">Django, FastAPI чи Flask: як обрати фреймворк</a></li>
 <li><a href="architecture/choose_frontend/">Шаблони Django, HTMX, Vue чи React: як обрати фронтенд</a></li>
+</ul>
+<p><strong>Застосунок і AI-агенти</strong></p>
+<ul>
 <li><a href="architecture/llm_port/">LLM за портом на Python: модель як зовнішня залежність</a></li>
 <li><a href="architecture/agent_loop/">Цикл агента на Python: модель, інструменти й ліміти</a></li>
 <li><a href="architecture/agent_tools/">Інструменти агента на Python: вхід, права, ідемпотентність</a></li>
 <li><a href="architecture/agent_codebase/">Архітектура для AI-агентів на Python: правила в тестах</a></li>
+</ul>
+<p><strong>Кілька сервісів</strong></p>
+<ul>
 <li><a href="architecture/distributed_and_ui/">Патерни розподілених систем, API та інтерфейсу</a></li>
 </ul>
 <h3 id="частина-vi-рефакторинг-до-патернів">Частина VI. Рефакторинг до патернів<a class="headerlink" href="#частина-vi-рефакторинг-до-патернів" title="Permanent link">&para;</a></h3>

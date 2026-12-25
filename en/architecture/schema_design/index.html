@@ -3558,7 +3558,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>(0, 1)
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>(0.30000000000000004,)
 </code></pre></div>
-<p>For the database, 0.1 + 0.2 does not equal 0.3. It is a property of binary fractions, not a bug in SQLite; its documentation warns: "If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product" (<a href="https://www.sqlite.org/floatingpoint.html">source</a>). In this book money is stored as an integer in the smallest units. PostgreSQL also has the exact type <code>numeric</code>, and its documentation recommends it: "If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead" (<a href="https://www.postgresql.org/docs/current/datatype-numeric.html">source</a>).</p>
+<p>For the database, 0.1 + 0.2 does not equal 0.3. It is a property of binary fractions, not a bug in SQLite; its documentation warns: "If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product" (<a href="https://www.sqlite.org/floatingpoint.html">source</a>). So money is stored as an integer in the smallest units: cents, or kopiykas for the hryvnia. The prices in the examples of this book are integers too, but in whole hryvnias: the numbers are easier to read that way. PostgreSQL also has the exact type <code>numeric</code>, and its documentation recommends it: "If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead" (<a href="https://www.postgresql.org/docs/current/datatype-numeric.html">source</a>).</p>
 <h2 id="an-index-a-copy-for-a-known-query">An index: a copy for a known query<a class="headerlink" href="#an-index-a-copy-for-a-known-query" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> the "My orders" page looks for orders by <code>customer_id</code>. There is a foreign key on this column. Is there an index on it?</p>
@@ -3575,7 +3575,7 @@
 <p><code>SCAN</code> means that the database reads the whole table; <code>SEARCH ... USING INDEX</code> means that it goes straight to the rows it needs. A foreign key does not create an index: you add it separately, and this is true for PostgreSQL too.</p>
 <p>An index is not free. Markus Winand puts it this way: "an index is pure redundancy" (<a href="https://use-the-index-luke.com/sql/anatomy">Use The Index, Luke</a>): it is an ordered copy of a part of the table that the database updates on every write. So indexes are not added "just in case". The starting set is simple: the foreign key columns you search by, and whatever already has <code>UNIQUE</code>. The rest is added when a plan shows <code>SCAN</code> on a large table.</p>
 <h2 id="a-table-card">A table card<a class="headerlink" href="#a-table-card" title="Permanent link">&para;</a></h2>
-<p>Before the code of a class, this book fills in a class card. Tables have a card of their own, and it is worth filling in before <code>CREATE TABLE</code>:</p>
+<p>Before the code of a class you fill in a class card; we get to it in the <a href="../class_design/">next chapter</a>. Tables have a card of their own, and it is worth filling in before <code>CREATE TABLE</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3672,6 +3672,7 @@
 <p>It can be computed from the lines, so a separate column would be a second record of the same fact, and the two could diverge. If computing it becomes slow, a copy is added deliberately and updated in the same transaction.</p>
 </details>
 <p><strong>Change one requirement.</strong> Iryna wants discounts for regular customers: each has their own percentage. What fact is it, in which table does it live, and which constraint does it need?</p>
+<p><strong>What comes next.</strong> The tables are ready, and the first idea now is a class for each of them. The <a href="../class_design/">next chapter</a> shows why this leaves a rule without an owner.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

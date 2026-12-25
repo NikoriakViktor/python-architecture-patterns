@@ -3500,6 +3500,7 @@
 <p>Only the database constraint. <code>update()</code> writes straight to the table and calls no model method. So a rule that a constraint can express is worth expressing as a constraint.</p>
 </details>
 <p><strong>Change one requirement.</strong> A refund now has a reason: "cold dish", "long wait". What changes in the class <code>Payment</code>, what in the table <code>refunds</code>, and how many places have to change in <code>PaymentMapper</code>?</p>
+<p><strong>What comes next.</strong> The reason for a refund has to be stored somewhere, but the application is already running and the table has data. The chapter on <a href="../schema_evolution/">migrations</a> shows how to add a column without stopping anyone.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
