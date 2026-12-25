@@ -13,6 +13,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/agent_codebase/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/agent_codebase/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/agent_codebase/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/agent_loop/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/agent_loop/" />
