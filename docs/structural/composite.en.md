@@ -99,13 +99,45 @@ for node in (menu, drinks, Dish("Borscht", 120)):  # the same call for all of th
     print(f"{node.name}: dishes: {node.count()}, price: {node.price()} UAH")
 ```
 
+> 🤔 **Predict first:** the category "Drinks" holds uzvar and another category with tea. What does `drinks.count()` return?
+
 ```text
 Borscht & Co: dishes: 4, price: 285 UAH
 Drinks: dishes: 2, price: 75 UAH
 Borscht: dishes: 1, price: 120 UAH
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+2\. A category does not count each child as one. It asks every child: uzvar answers 1, and the hot drinks answer 1 too.
+
+</details>
+
 The client loop does not check `isinstance`: both a dish and a category respond to `price()` and `count()`. The recursion is hidden inside `Category`.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does a dish need a <code>count()</code> that always returns 1?</summary>
+
+So that a category can ask everyone in the same way and never check the type with `isinstance`.
+
+</details>
+
+<details markdown="1">
+<summary>How much does an empty category cost?</summary>
+
+0: the `sum` of an empty sequence is zero. No separate check is needed.
+
+</details>
+
+<details markdown="1">
+<summary>What happens if a category is added to itself by mistake?</summary>
+
+`price()` calls itself without end, and Python stops it with `RecursionError`. A tree must not contain cycles.
+
+</details>
 
 <!-- links -->
 

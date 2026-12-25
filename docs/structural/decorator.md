@@ -117,15 +117,24 @@ class Pet(Extra):
         return self.ride.describe() + " + тварина"
 
 
-ride = Pet(Night(BaseRide(10)))                 # обгортки в будь-якому порядку
+ride = Pet(Night(BaseRide(10)))                 # порядок обгорток впливає на ціну
 print(ride.describe(), "=", ride.cost())
 print(ChildSeat(BaseRide(10)).cost())
 ```
+
+> 🤔 **Як думаєш:** `Pet(Night(BaseRide(10)))` коштує 230. А скільки коштуватиме `Night(Pet(BaseRide(10)))`?
 
 ```text
 поїздка 10 км + ніч + тварина = 230
 150
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+255\. Тепер нічний коефіцієнт множить і доплату за тварину: (120 + 50) × 1,5. Обгортки можна міняти місцями, але порядок змінює ціну.
+
+</details>
 
 **Пітонічно:** декоратор-функція додає поведінку **функції** — тут повтори при збої зовнішнього API:
 
@@ -166,6 +175,29 @@ print(free_drivers(), "|", free_drivers.__name__)
 спроба 2: таймаут
 7 водіїв поруч | free_drivers
 ```
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Чому <code>Night</code> тримає поїздку в собі, а не наслідує <code>BaseRide</code>?</summary>
+
+Так вона обгортає будь-що з методами `cost` і `describe`: базову поїздку чи вже загорнуту. Наслідування вимагало б класу на кожну комбінацію.
+
+</details>
+
+<details markdown="1">
+<summary>Чи можна прочитати <code>ride.km</code> у загорнутої поїздки?</summary>
+
+Ні, буде `AttributeError`: `Extra` передає лише `cost` і `describe`. Решту можна делегувати через `__getattr__`.
+
+</details>
+
+<details markdown="1">
+<summary>Що буде з <code>Night(Night(BaseRide(10)))</code>?</summary>
+
+270: надбавка порахується двічі. Сам патерн від цього не захищає, таке правило треба перевіряти там, де збирають обгортки.
+
+</details>
 
 <!-- links -->
 

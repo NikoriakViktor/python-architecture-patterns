@@ -117,10 +117,19 @@ for service in (BikeDelivery(), CityDelivery()):
     print(service.plan(6))
 ```
 
+> 🤔 **Як думаєш:** у методі `plan` немає ні `Bike`, ні `Car`. Звідки він дізнається, яким транспортом їхати?
+
 ```text
 велосипед: 6 км за 24 хв
 авто: 6 км за 9 хв
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+`self` тут — об'єкт підкласу. `self.create_transport()` викликає метод `BikeDelivery` або `CityDelivery`, і транспорт обирає саме підклас.
+
+</details>
 
 `plan` не знає жодного конкретного класу транспорту. Додати самокат — новий підклас `ScooterDelivery`, без правок у `Delivery`.
 
@@ -146,6 +155,29 @@ print(Delivery(Bike).plan(6))
 ```text
 велосипед: 24 хв
 ```
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Служба купила самокати. Які класи з'являться, а який не зміниться?</summary>
+
+З'являться `Scooter` і `ScooterDelivery`. Базовий `Delivery` з його розрахунком часу лишається як був.
+
+</details>
+
+<details markdown="1">
+<summary>Що станеться, якщо написати <code>Delivery()</code> у першому прикладі?</summary>
+
+`TypeError`: у класу лишився абстрактний метод `create_transport`. Python не дає створити службу, яка не знає свого транспорту.
+
+</details>
+
+<details markdown="1">
+<summary>Коли вистачить передати клас параметром?</summary>
+
+Коли служби різняться лише транспортом. Окремі підкласи виправдані, якщо в кожної служби є ще й своя поведінка.
+
+</details>
 
 <!-- links -->
 

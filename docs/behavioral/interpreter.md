@@ -118,11 +118,43 @@ for ctx in ({"ніч": True, "сума": 620, "vip": False},
     print(ctx, "→", rule.evaluate(ctx))
 ```
 
+> 🤔 **Як думаєш:** сума лише 200, але клієнт має статус vip, і зараз ніч. Чи спрацює акція?
+
 ```text
 {'ніч': True, 'сума': 620, 'vip': False} → True
 {'ніч': True, 'сума': 200, 'vip': True} → True
 {'ніч': False, 'сума': 900, 'vip': True} → False
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+Так. У дужках `або`, тож вистачає vip, а ніч теж справджується.
+
+</details>
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Що дав би для третього клієнта звичайний Python: <code>night and total > 500 or vip</code>?</summary>
+
+`True`. У Python `and` зв'язує сильніше, тож vip вистачило б і вдень. Наша мова має інші правила, і про це треба сказати маркетологам.
+
+</details>
+
+<details markdown="1">
+<summary>Маркетолог помилився в назві змінної. Коли це стане видно?</summary>
+
+Аж під час обчислення: `ctx[self.name]` кине `KeyError`. Краще перевіряти назви одразу в `parse`.
+
+</details>
+
+<details markdown="1">
+<summary>Чому б просто не викликати <code>eval</code>?</summary>
+
+`eval` виконає будь-який код Python, який хтось упише в правило. Наше дерево вміє лише порівняння, «і» та «або».
+
+</details>
 
 <!-- links -->
 

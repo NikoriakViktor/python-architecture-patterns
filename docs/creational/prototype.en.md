@@ -79,11 +79,20 @@ print("original:", yesterday.items, yesterday.day)
 print("copy:    ", today.items, today.day)
 ```
 
+> 🤔 **Predict first:** we add garlic bread only to `shallow.items`. What do we see in `yesterday.items`?
+
 ```text
 original after shallow: ['borscht', 'uzvar', 'pampushky']
 original: ['borscht', 'uzvar', 'pampushky'] Mon
 copy:     ['borscht', 'uzvar', 'pampushky', 'varenyky'] Tue
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+It appears there too. `copy.copy` copied the order, but the two orders share one list of dishes.
+
+</details>
 
 ```mermaid
 flowchart TD
@@ -110,6 +119,29 @@ flowchart TD
     class Y2,T2,L2 step
     class L3 success
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>If we changed <code>shallow.day</code>, would the day of the original change?</summary>
+
+No. Assignment gives the copy a new value of the field. Only things that are changed in place stay shared, such as a list with `append`.
+
+</details>
+
+<details markdown="1">
+<summary>Does <code>dataclasses.replace</code> make a deep copy?</summary>
+
+No. The fields you do not mention go into the new object as they are, so a nested list is shared. A tuple instead of a list removes the problem.
+
+</details>
+
+<details markdown="1">
+<summary>An order holds a <code>threading.Lock</code>. What does <code>deepcopy</code> do?</summary>
+
+It fails with `TypeError`: a lock cannot be copied. Then you write your own `__deepcopy__` or keep such resources out of the object.
+
+</details>
 
 <!-- links -->
 

@@ -123,10 +123,42 @@ print(checkout(MonoFactory(), 175))
 print(checkout(PrivatFactory(), 320))
 ```
 
+> 🤔 **Predict first:** what stops `checkout` from taking a monobank payment and a PrivatBank receipt?
+
 ```text
 mono: charged 175 UAH | 🐈 monobank receipt for 175 UAH
 privat24: charged 320 UAH | PrivatBank receipt for 320 UAH
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The same `factory` creates both objects. To mix the banks you would have to pass two factories, and there is only one parameter.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>A third bank appears. Does <code>checkout</code> change?</summary>
+
+No. You need two new products and one factory with the same methods.
+
+</details>
+
+<details markdown="1">
+<summary>Now every bank must also support refunds. What changes?</summary>
+
+Every factory: each one needs `create_refund`. A new family is easy to add, and a new kind of product is expensive. This is the main price of the pattern.
+
+</details>
+
+<details markdown="1">
+<summary>How does it differ from Factory Method?</summary>
+
+Factory Method creates one product and chooses it through inheritance. An abstract factory is a separate object that creates a whole set.
+
+</details>
 
 <!-- links -->
 

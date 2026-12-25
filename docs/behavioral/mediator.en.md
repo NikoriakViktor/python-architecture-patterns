@@ -106,6 +106,8 @@ restaurant.send("ready")
 driver.send("delivered")
 ```
 
+> 🤔 **Predict first:** the restaurant says the order is ready. How does it know which driver to call?
+
 ```text
 customer → dispatch office: order
    dispatch office → restaurant: cook
@@ -115,7 +117,37 @@ driver → dispatch office: delivered
    dispatch office → customer: rate the ride
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+It does not. It tells the dispatch office, and `Dispatch.notify` decides who gets the message.
+
+</details>
+
 The participants do not know about each other, only about the dispatch office. A new participant (the support team) changes only `Dispatch`.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>How many directed links do 6 participants have if everyone knows everyone? And with a mediator?</summary>
+
+6 × 5 = 30. With a mediator each one knows only the dispatch office: 6 references.
+
+</details>
+
+<details markdown="1">
+<summary>The driver was never registered, and the restaurant sends "ready". What happens?</summary>
+
+`KeyError` inside `notify`: `parties` has no such role. At least there is only one place to look for the mistake.
+
+</details>
+
+<details markdown="1">
+<summary>When is it better to switch to events?</summary>
+
+When `notify` grows a long `if/elif` and the reactions do not depend on each other. Then everyone subscribes to the event they need.
+
+</details>
 
 <!-- links -->
 

@@ -99,12 +99,44 @@ history.undo()
 print(cart)
 ```
 
+> 🤔 **Predict first:** a snapshot was saved before each of the three dishes, and then "back" was pressed twice. What is in the cart?
+
 ```text
 ['borscht', 'uzvar', 'pampushky']
 ['borscht']
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Only the first dish. The last snapshot was made before the third dish, and the one before it was made before the second.
+
+</details>
+
 **Command or Memento for undo?** Command remembers the *action* and knows how to reverse it. This saves memory, but every command must know its own `undo`. Memento remembers the *whole state*. This is simple and reliable, but it takes more memory.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does the snapshot keep a tuple although the class is <code>frozen</code>?</summary>
+
+`frozen` forbids replacing the field, but not changing a list inside it. With the same list the next `add` would spoil the old snapshot.
+
+</details>
+
+<details markdown="1">
+<summary>What happens if you press "back" two more times?</summary>
+
+After the third time the cart is empty. The fourth changes nothing: there are no snapshots left, and `if self.stack` checks it.
+
+</details>
+
+<details markdown="1">
+<summary>What is missing for a "redo" button?</summary>
+
+A second stack: before going back, you put the current state there.
+
+</details>
 
 <!-- links -->
 

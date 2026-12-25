@@ -119,11 +119,43 @@ for ctx in ({"night": True, "total": 620, "vip": False},
     print(ctx, "→", rule.evaluate(ctx))
 ```
 
+> 🤔 **Predict first:** the total is only 200, but the customer is a vip and it is night. Does the promo apply?
+
 ```text
 {'night': True, 'total': 620, 'vip': False} → True
 {'night': True, 'total': 200, 'vip': True} → True
 {'night': False, 'total': 900, 'vip': True} → False
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Yes. Inside the brackets there is an "or", so vip is enough, and the night condition holds too.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>What would plain Python give for the third customer: <code>night and total > 500 or vip</code>?</summary>
+
+`True`. In Python `and` binds more tightly, so vip would be enough even by day. Our language has other rules, and the marketing team must know it.
+
+</details>
+
+<details markdown="1">
+<summary>A marketer mistypes the name of a variable. When does it show?</summary>
+
+Only during evaluation: `ctx[self.name]` raises `KeyError`. It is better to check the names in `parse`.
+
+</details>
+
+<details markdown="1">
+<summary>Why not just call <code>eval</code>?</summary>
+
+`eval` runs any Python code that someone writes into a rule. Our tree can only compare and combine with "and" and "or".
+
+</details>
 
 <!-- links -->
 
