@@ -336,7 +336,7 @@ The service returns the old reply about 155 UAH and does nothing. The money is s
 
 ## Related pages and links
 
-- **In this book:** [The agent loop](agent_loop.md) · [Service Layer](service_layer.md) · [Events and the outbox](domain_events.md) · [Proxy](../structural/proxy.md)
+- **In this book:** [The agent loop](agent_loop.md) · [Service Layer](service_layer.md) · [Events and the outbox](domain_events.md) · [Proxy](../structural/proxy.md) · [Architecture for AI agents: rules as tests](agent_codebase.md)
 - **Other books:** [login and permissions in Django](https://nikoriak.dev/notes_chat_app/) · [authentication in FastAPI](https://nikoriak.dev/news_hub/08_security/authentication/)
 - **Documentation:** [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) · [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) · [authorization in MCP](https://modelcontextprotocol.io/specification/latest/basic/authorization) · [Idempotent requests (Stripe)](https://docs.stripe.com/api/idempotent_requests)
 - **Read more:** [The lethal trifecta (Simon Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)

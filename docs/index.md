@@ -85,6 +85,7 @@ description: "Відкрита книга про архітектуру й па�
 - [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
 - [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
 - [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
+- [Архітектура для AI-агентів на Python: правила в тестах](architecture/agent_codebase.md)
 - [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)
 
 ### Частина VI. Рефакторинг до патернів

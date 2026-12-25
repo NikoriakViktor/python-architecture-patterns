@@ -85,6 +85,7 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
 | Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
 | How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |
+| An agent wrote working code but broke the layers. How do I stop that? | [Architecture for AI agents in Python: rules as tests](agent_codebase.md) |
 
 <!-- links -->
 
