@@ -37,6 +37,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/all_together/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/analytics_data/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/analytics_data/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/analytics_data/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/choose_database/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/choose_database/" />
