@@ -1,30 +1,73 @@
 ---
 title: "Architecture patterns together: a complete Python example"
-description: "Service, Unit of Work, repository, events and CQRS in one Python example that you can run."
+description: "An aggregate, Repository, Unit of Work, a service, events with an outbox, CQRS and bootstrap in one Python and SQLite example that you can run."
 ---
 
 # Architecture patterns together: a complete Python example
 
-This is a minimal but complete version. It has no database, so that you can run it. In a real project only the adapters change: `FakeRepository` → SQLAlchemy, `FakeUnitOfWork` → a session with a transaction, `print` → Telegram.
+Last Friday everything failed at once: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."
+
+Below is one program in four parts. It runs on SQLite from the Python library, so you can run it as it is. Each part repeats a chapter where it is explained in detail.
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    Boot["bootstrap()"] -.->|"wires"| Route
+    Route["post_pay<br>the entrance"] --> Service["pay_order<br>the use case"]
+    Service --> Order["Order.pay()<br>the rule + an event"]
+    Service --> UoW["SqlUnitOfWork.commit()"]
+    UoW -->|"one transaction"| DB[("orders + outbox")]
+    DB --> Relay["relay"]
+    Relay --> Notify["notify_customer"]
+    Relay --> Revenue["add_to_revenue"]
+    Revenue --> View[("revenue")]
+    View --> Query["the revenue page"]
+
+    class Route,Relay,Notify,Revenue,Query step
+    class Service,Boot warning
+    class Order,UoW decision
+    class DB,View success
+```
+
+## 1. The domain: a rule and a fact
 
 ```python
-from dataclasses import dataclass, field
+import json
+import sqlite3
+from dataclasses import asdict, dataclass, field
+from functools import partial
 
 
-# ── domain: aggregate and events ─────────────────────────────────────────
 @dataclass(frozen=True)
-class OrderPaid:                              # event: a fact, in the past tense
+class OrderPaid:                              # an event: a fact in the past tense
     ref: str
     customer: str
     total: int
 
 
 @dataclass(frozen=True)
-class PayOrder:                               # command: an intention, in the imperative
+class PayOrder:                               # a command: an intention in the imperative
     ref: str
 
 
-@dataclass(eq=False)                          # entity: identity by object, not by fields
+class OrderError(Exception):
+    pass
+
+
+class OrderNotFound(OrderError):
+    pass
+
+
+class AlreadyPaid(OrderError):
+    pass
+
+
+@dataclass(eq=False)                          # an entity: identity by object, not by fields
 class Order:
     ref: str
     customer: str
@@ -34,122 +77,254 @@ class Order:
 
     def pay(self):
         if self.status != "new":
-            raise ValueError(f"{self.ref}: already {self.status}")
+            raise AlreadyPaid(f"{self.ref}: already {self.status}")
         self.status = "paid"
         self.events.append(OrderPaid(self.ref, self.customer, self.total))
+```
+
+There is no SQL and no HTTP here. In detail: [DDD](ddd_building_blocks.md) and [events](domain_events.md).
+
+## 2. The adapters: a repository and a Unit of Work
+
+```python
+def open_db():
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.executescript("""
+        CREATE TABLE orders (ref TEXT PRIMARY KEY, customer TEXT, total INTEGER, status TEXT);
+        CREATE TABLE outbox (id INTEGER PRIMARY KEY, body TEXT, done INTEGER DEFAULT 0);
+        CREATE TABLE handled (event_id INTEGER, handler TEXT, PRIMARY KEY (event_id, handler));
+        CREATE TABLE revenue (customer TEXT PRIMARY KEY, total INTEGER);
+    """)
+    return db
 
 
-# ── adapters: repository and UoW (in-memory fakes) ───────────────────
-class FakeRepository:
-    def __init__(self, orders):
-        self._orders = {o.ref: o for o in orders}
-        self.seen = set()
+class SqlOrders:
+    def __init__(self, db):
+        self.db = db
+        self.seen = []
 
     def get(self, ref):
-        order = self._orders[ref]
-        self.seen.add(order)                  # remember it to collect its events later
+        row = self.db.execute("SELECT ref, customer, total, status FROM orders WHERE ref = ?", (ref,)).fetchone()
+        if row is None:
+            raise OrderNotFound(f"{ref}: no such order")
+        order = Order(*row)
+        self.seen.append(order)               # remember it to collect the events
         return order
 
+    def save(self, order):
+        self.db.execute("UPDATE orders SET status = ? WHERE ref = ?", (order.status, order.ref))
 
-class FakeUnitOfWork:
-    def __init__(self, orders):
-        self.orders = FakeRepository(orders)
-        self.committed = False
+
+class SqlUnitOfWork:
+    def __init__(self, db):
+        self.db = db
 
     def __enter__(self):
-        self.committed = False                # every with starts from zero
+        self.db.execute("BEGIN")
+        self.orders = SqlOrders(self.db)
         return self
 
     def __exit__(self, exc_type, exc, tb):
-        if exc_type or not self.committed:
-            self.rollback()
+        if self.db.in_transaction:
+            self.db.execute("ROLLBACK")
+            print("   ↩ rollback")
 
     def commit(self):
-        self.committed = True
-
-    def rollback(self):
-        print("   ↩ rollback")
-
-    def collect_events(self):
-        for order in self.orders.seen:
+        for order in self.orders.seen:        # the events go into the same transaction
             while order.events:
-                yield order.events.pop(0)
+                self.db.execute("INSERT INTO outbox (body) VALUES (?)", (json.dumps(asdict(order.events.pop(0))),))
+        self.db.execute("COMMIT")
+```
 
+The payment and the record of the event are saved together or not at all. In detail: [Repository](repository.md), [Unit of Work](unit_of_work.md) and the outbox table in the chapter on [events](domain_events.md).
 
-# ── service layer: handlers ────────────────────────────────────────
-def pay_order(cmd, uow):
+## 3. The use case, the handlers and the delivery of events
+
+```python
+def pay_order(cmd, uow):                      # the service layer
     with uow:
         order = uow.orders.get(cmd.ref)
         order.pay()
+        uow.orders.save(order)
         uow.commit()
 
 
-def notify_customer(event, uow):
-    print(f"   [telegram] {event.customer}, payment of {event.total} UAH received")
+def notify_customer(event, db, notifier):     # a handler: an action outside
+    notifier.send(event.customer, f"payment of {event.total} UAH received")
 
 
-def add_to_revenue(event, uow):
-    REVENUE[event.customer] = REVENUE.get(event.customer, 0) + event.total
+def add_to_revenue(event, db):                # a handler: the read model (CQRS)
+    db.execute("INSERT INTO revenue VALUES (?, ?) ON CONFLICT (customer) "
+               "DO UPDATE SET total = total + excluded.total", (event.customer, event.total))
 
 
-REVENUE = {}                                  # CQRS: a simple read model
+def relay(db, handlers):                      # delivery from the outbox
+    for event_id, body in db.execute("SELECT id, body FROM outbox WHERE done = 0 ORDER BY id").fetchall():
+        event = OrderPaid(**json.loads(body))
+        for name, handler in handlers.items():
+            if db.execute("SELECT 1 FROM handled WHERE event_id = ? AND handler = ?", (event_id, name)).fetchone():
+                continue                      # this handler has already done its job
+            db.execute("BEGIN")
+            try:
+                handler(event, db)
+                db.execute("INSERT INTO handled VALUES (?, ?)", (event_id, name))
+                db.execute("COMMIT")
+            except Exception as error:
+                db.execute("ROLLBACK")
+                print(f"   ! {name}: {error}")
+        count = db.execute("SELECT count(*) FROM handled WHERE event_id = ?", (event_id,)).fetchone()[0]
+        if count == len(handlers):
+            db.execute("UPDATE outbox SET done = 1 WHERE id = ?", (event_id,))
 
-HANDLERS = {PayOrder: [pay_order],
-            OrderPaid: [notify_customer, add_to_revenue]}
+
+def revenue_page(db):                         # a query: reads the ready table
+    return db.execute("SELECT customer, total FROM revenue ORDER BY customer").fetchall()
+```
+
+`relay` records that a handler has done its job in the same transaction as the handler's result. So a repeated run does not add the revenue twice. In detail: [Service Layer](service_layer.md), [events](domain_events.md), [CQRS](cqrs_and_events.md).
+
+## 4. Wiring and the entrance
+
+```python
+class Telegram:                               # an adapter that can be "down"
+    down = False
+
+    def send(self, customer, text):
+        if self.down:
+            raise ConnectionError("Telegram does not answer")
+        print(f"   [telegram] {customer}, {text}")
 
 
-# ── message bus ─────────────────────────────────────────────────────
-def handle(message, uow):
-    queue = [message]
-    while queue:
-        message = queue.pop(0)
-        for handler in HANDLERS[type(message)]:
-            handler(message, uow)
-            queue.extend(uow.collect_events())
+def bootstrap(db, notifier):                  # Composition Root
+    handlers = {"notify_customer": partial(notify_customer, notifier=notifier),
+                "add_to_revenue": add_to_revenue}
+    return {"pay": lambda ref: pay_order(PayOrder(ref), SqlUnitOfWork(db)),
+            "relay": partial(relay, db, handlers),
+            "revenue": partial(revenue_page, db)}
 
 
-# ── entrypoint: what a FastAPI route would do ─────────────────────
-uow = FakeUnitOfWork([Order("A-1", "Olena", 155), Order("A-2", "Taras", 320)])
-for ref in ("A-1", "A-2", "A-1"):
+def post_pay(app, ref):                       # what a FastAPI route would do
     print(f"POST /orders/{ref}/pay")
     try:
-        handle(PayOrder(ref), uow)
-    except ValueError as error:
-        print("   409:", error)
+        app["pay"](ref)
+    except OrderNotFound as error:
+        return print("   404:", error)
+    except OrderError as error:
+        return print("   409:", error)
+    print("   200")
+```
 
-print("query (a read without aggregates):", REVENUE)
+In detail: [Composition Root](composition_root.md).
+
+## Friday
+
+> 🤔 **Predict first:** before you look at the output, answer three questions. What does a customer who pressed "Pay" twice see? Does Taras's payment go through while Telegram is down? How much revenue is recorded for Taras if the delivery of events runs twice: 320 or 640?
+
+```python
+db = open_db()
+db.execute("INSERT INTO orders VALUES ('A-1', 'Olena', 155, 'new'), ('A-2', 'Taras', 320, 'new')")
+telegram = Telegram()
+app = bootstrap(db, telegram)
+
+post_pay(app, "A-1")
+app["relay"]()
+post_pay(app, "A-1")                          # a double click
+
+telegram.down = True                          # Telegram went down
+post_pay(app, "A-2")
+app["relay"]()
+print("   waiting in the outbox:", db.execute("SELECT count(*) FROM outbox WHERE done = 0").fetchone()[0])
+
+telegram.down = False                         # the server restarted, Telegram is back
+app["relay"]()
+app["relay"]()
+post_pay(app, "A-9")
+print("revenue:", app["revenue"]())
 ```
 
 ```text
 POST /orders/A-1/pay
+   200
    [telegram] Olena, payment of 155 UAH received
-POST /orders/A-2/pay
-   [telegram] Taras, payment of 320 UAH received
 POST /orders/A-1/pay
    ↩ rollback
    409: A-1: already paid
-query (a read without aggregates): {'Olena': 155, 'Taras': 320}
+POST /orders/A-2/pay
+   200
+   ! notify_customer: Telegram does not answer
+   waiting in the outbox: 1
+   [telegram] Taras, payment of 320 UAH received
+POST /orders/A-9/pay
+   ↩ rollback
+   404: A-9: no such order
+revenue: [('Olena', 155), ('Taras', 320)]
 ```
 
-Which pattern each part comes from:
+The three answers:
+
+1. **The double click** was stopped by the aggregate: `Order.pay()` refused, the Unit of Work rolled the transaction back, and the entrance translated it into 409. No event was born, so no handler ran.
+2. **Taras's payment went through** although Telegram was down. The message was not lost: it waited in the outbox and went out when the service came back.
+3. **The revenue is 320**, not 640. The revenue handler succeeded at the first attempt, and `relay` remembered it.
+
+## Which pattern gives what
 
 | Lines | Pattern |
 |---|---|
-| `OrderPaid`, `PayOrder`: `frozen` dataclasses | Domain Event, Command (Value Objects) |
-| `Order.pay()` checks the status and records an event | Aggregate + Domain Event |
-| `FakeRepository.get` | Repository |
-| `with uow: … uow.commit()`; `__exit__` → `rollback` | Unit of Work (a context manager) |
-| `pay_order`, `notify_customer` | Service Layer / Handlers |
-| `HANDLERS` + `handle` | Message Bus (Observer + Command) |
-| `REVENUE` is updated by an event and read directly | CQRS: a separate read model |
+| `OrderPaid`, `PayOrder`: a `frozen` dataclass | Domain Event, Command (Value Objects) |
+| `Order.pay()` checks the status and records the event | Aggregate + Domain Event |
+| `SqlOrders.get`, `save` | Repository |
+| `with uow: … uow.commit()`; `__exit__` does a `rollback` | Unit of Work |
+| `commit` writes the events to `outbox` | Transactional Outbox |
+| `pay_order` | Service Layer |
+| `relay` + the dictionary of handlers | Message Bus (Observer) |
+| the table `handled` | an idempotent handler |
+| an event updates `revenue`, `revenue_page` reads it | CQRS: a separate read model |
+| `bootstrap`, `partial` | Composition Root |
+| `post_pay` | a thin entrance |
 
-The second payment for `A-1` failed in the aggregate. The UoW did a `rollback`, and the event handlers were not called, because no event was created.
+## What is deliberately missing
+
+The example shows how the parts hold together. For real load it lacks a few things, and each needs separate thought:
+
+| What is missing | What will happen | How it is solved |
+|---|---|---|
+| two `relay` processes at once | both take the same event, and the customer gets two messages | `SELECT … FOR UPDATE SKIP LOCKED` in PostgreSQL |
+| a limit of attempts | a broken event will be retried forever | a counter of attempts and a separate table for "dead" events |
+| two payment requests at the same instant | both read the status `new` | a row lock or a version number of the order |
+| a message exactly once | if the program crashes between the sending and the record in `handled`, the message goes out again | an idempotency key on the receiving side |
+
+In a real project only the adapters and the entrance change: SQLite becomes PostgreSQL, Celery or a separate process runs `relay`, and `post_pay` becomes a FastAPI route or a Django view. The domain and the use case stay the same.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does the method <code>commit</code> write the events to the outbox, and not the use case <code>pay_order</code>?</summary>
+
+So that no use case can forget it. The Unit of Work already knows which aggregates the use case loaded, so it collects their events itself.
+
+</details>
+
+<details markdown="1">
+<summary>Telegram was down, but <code>add_to_revenue</code> ran. Why did one handler not stop the other?</summary>
+
+Each handler has its own transaction and its own row in `handled`. A failure of one rolls back only that one.
+
+</details>
+
+<details markdown="1">
+<summary>The revenue page showed Taras's data only after <code>relay</code>. Is it a bug?</summary>
+
+No, it is the price of a separate read model: eventual consistency. If the number is needed at once, calculate it with a query over the orders table.
+
+</details>
+
+**Change one requirement.** After a payment the kitchen must get the order. How many of the four parts of the program do you change, and which lines do you add?
 
 <!-- links -->
 
 ## Related pages and links
 
-- **In this book:** [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md) · [Domain events in Python: a message bus and an outbox](domain_events.md) · [CQRS in Python: writing apart from reading](cqrs_and_events.md) · [Composition Root and bootstrap.py in Python](composition_root.md)
+- **In this book:** [Repository](repository.md) · [Unit of Work](unit_of_work.md) · [Service Layer](service_layer.md) · [Domain events](domain_events.md) · [CQRS](cqrs_and_events.md) · [Composition Root](composition_root.md)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/)
-- **Python documentation:** [`contextlib`](https://docs.python.org/3/library/contextlib.html)
+- **Python documentation:** [`sqlite3`](https://docs.python.org/3/library/sqlite3.html) · [`contextlib`](https://docs.python.org/3/library/contextlib.html)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)
