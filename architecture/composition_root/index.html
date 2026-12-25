@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Composition Root на Python: де збирати залежності, bootstrap.py і заміна адаптерів для тестів.">
+        <meta name="description" content="Composition Root на Python: одне місце, де збирають залежності. bootstrap.py, Protocol, підміна адаптера в тестах і пастка Service Locator.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Composition Root і bootstrap.py на Python - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta property="og:description" content="Composition Root на Python: де збирати залежності, bootstrap.py і заміна адаптерів для тестів.">
+<meta property="og:description" content="Composition Root на Python: одне місце, де збирають залежності. bootstrap.py, Protocol, підміна адаптера в тестах і пастка Service Locator.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/composition_root/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Composition Root і bootstrap.py на Python - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Composition Root на Python: де збирати залежності, bootstrap.py і заміна адаптерів для тестів.">
+<meta name="twitter:description" content="Composition Root на Python: одне місце, де збирають залежності. bootstrap.py, Protocol, підміна адаптера в тестах і пастка Service Locator.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 
   </head>
@@ -1874,6 +1874,94 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#наївна-спроба-функція-сама-створює-що-їй-треба" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Наївна спроба: функція сама створює, що їй треба
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#рішення-порт-адаптери-й-одне-місце-збирання" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Рішення: порт, адаптери й одне місце збирання
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#чотири-рівні-поліморфізму" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чотири рівні поліморфізму
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#пастка-перевірка-яка-дивиться-лише-на-назву" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пастка: перевірка, яка дивиться лише на назву
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#пастка-service-locator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пастка: Service Locator
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#у-справжніх-проєктах" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        У справжніх проєктах
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-це-зайве" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли це зайве
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2419,6 +2507,94 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#наївна-спроба-функція-сама-створює-що-їй-треба" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Наївна спроба: функція сама створює, що їй треба
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#рішення-порт-адаптери-й-одне-місце-збирання" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Рішення: порт, адаптери й одне місце збирання
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#чотири-рівні-поліморфізму" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чотири рівні поліморфізму
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#пастка-перевірка-яка-дивиться-лише-на-назву" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пастка: перевірка, яка дивиться лише на назву
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#пастка-service-locator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пастка: Service Locator
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#у-справжніх-проєктах" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        У справжніх проєктах
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-це-зайве" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли це зайве
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2528,7 +2704,90 @@
 
 
 <h1 id="composition-root-і-bootstrappy-на-python">Composition Root і bootstrap.py на Python<a class="headerlink" href="#composition-root-і-bootstrappy-на-python" title="Permanent link">&para;</a></h1>
-<p>У великому проєкті поліморфізм — це вже не «<code>describe()</code> у трьох підкласах», а спосіб <strong>підмінити цілу частину системи</strong>. Таких рівнів чотири:</p>
+<p>О третій ночі Олена отримує повідомлення: «T-1: вас везе тест». Це Анна запустила тести перед сном. «Тест перевіряв текст повідомлення», каже вона. «А надіслав його хто?» питає Максим. «І хто вирішив, що надсилати треба саме в Telegram?»</p>
+<p><strong>Composition Root</strong> — одне місце в програмі, де створюють справжні залежності й передають їх коду, який ними користується. У книзі Cosmic Python це модуль <code>bootstrap.py</code>.</p>
+<p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу.</p>
+<h2 id="наївна-спроба-функція-сама-створює-що-їй-треба">Наївна спроба: функція сама створює, що їй треба<a class="headerlink" href="#наївна-спроба-функція-сама-створює-що-їй-треба" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TelegramNotifier</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[telegram → </span><span class="si">{</span><span class="n">recipient</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>       <span class="c1"># у житті тут запит у мережу</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">driver_assigned</span><span class="p">(</span><span class="n">order_ref</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">notifier</span> <span class="o">=</span> <span class="n">TelegramNotifier</span><span class="p">()</span>                           <span class="c1"># рішення сховане всередині</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">notifier</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_ref</span><span class="si">}</span><span class="s2">: вас везе </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">driver_assigned</span><span class="p">(</span><span class="s2">"T-1"</span><span class="p">,</span> <span class="s2">"тест"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>     <span class="c1"># це «тест»</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[telegram → Олена] T-1: вас везе тест
+</code></pre></div>
+<p>Функція вирішила дві різні речі: <em>що</em> сказати клієнту і <em>чим</em> це надіслати. Тест хотів перевірити лише перше, а отримав і друге.</p>
+<p>Перша думка — додати <code>if TESTING:</code> усередину. Тоді такий <code>if</code> з'явиться в кожній функції, що щось надсилає, і бойовий код знатиме про тести.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> якщо функція не створює сповіщувач сама, звідки він у неї візьметься? І скільки місць у програмі мають знати слово <code>Telegram</code>?</p>
+</blockquote>
+<h2 id="рішення-порт-адаптери-й-одне-місце-збирання">Рішення: порт, адаптери й одне місце збирання<a class="headerlink" href="#рішення-порт-адаптери-й-одне-місце-збирання" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    Entry["точка входу&lt;br&gt;FastAPI · CLI · тест"] --&gt; Boot["bootstrap()"]
+    Boot --&gt;|"створює"| Real["TelegramNotifier"]
+    Boot --&gt;|"або"| Fake["FakeNotifier"]
+    Boot --&gt;|"partial(..., notifier=...)"| Handler["driver_assigned"]
+    Handler --&gt;|"знає лише порт"| Port["Notifier"]
+
+    class Entry step
+    class Boot warning
+    class Real,Fake decision
+    class Handler,Port success</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nd">@runtime_checkable</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notifier</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                         <span class="c1"># порт</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">FakeNotifier</span><span class="p">:</span>                               <span class="c1"># адаптер для тестів</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sent</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sent</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">driver_assigned</span><span class="p">(</span><span class="n">order_ref</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">notifier</span><span class="p">:</span> <span class="n">Notifier</span><span class="p">):</span>  <span class="c1"># обробник</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">notifier</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_ref</span><span class="si">}</span><span class="s2">: вас везе </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">bootstrap</span><span class="p">(</span><span class="n">env</span><span class="o">=</span><span class="s2">"prod"</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>         <span class="c1"># Composition Root</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="n">notifier</span> <span class="o">=</span> <span class="n">notifier</span> <span class="ow">or</span> <span class="p">(</span><span class="n">TelegramNotifier</span><span class="p">()</span> <span class="k">if</span> <span class="n">env</span> <span class="o">==</span> <span class="s2">"prod"</span> <span class="k">else</span> <span class="n">FakeNotifier</span><span class="p">())</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">notifier</span><span class="p">,</span> <span class="n">Notifier</span><span class="p">)</span>         <span class="c1"># перевірка форми</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"driver_assigned"</span><span class="p">:</span> <span class="n">partial</span><span class="p">(</span><span class="n">driver_assigned</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="n">notifier</span><span class="p">)}</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="n">handlers</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">(</span><span class="s2">"prod"</span><span class="p">)</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="n">handlers</span><span class="p">[</span><span class="s2">"driver_assigned"</span><span class="p">](</span><span class="s2">"A-1"</span><span class="p">,</span> <span class="s2">"Тарас"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">fake</span> <span class="o">=</span> <span class="n">FakeNotifier</span><span class="p">()</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="n">handlers</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="n">fake</span><span class="p">)</span>       <span class="c1"># той самий код, інший адаптер</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="n">handlers</span><span class="p">[</span><span class="s2">"driver_assigned"</span><span class="p">](</span><span class="s2">"T-1"</span><span class="p">,</span> <span class="s2">"тест"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">fake</span><span class="o">.</span><span class="n">sent</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[telegram → Олена] A-1: вас везе Тарас
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[('Олена', 'T-1: вас везе тест')]
+</code></pre></div>
+<p>Тест тепер читає <code>fake.sent</code> і нікого не будить. Слово <code>Telegram</code> знає одне місце: <code>bootstrap</code>. Його викликає точка входу (FastAPI, CLI, воркер Celery, тест), а бізнес-код про вибір адаптера нічого не знає.</p>
+<h2 id="чотири-рівні-поліморфізму">Чотири рівні поліморфізму<a class="headerlink" href="#чотири-рівні-поліморфізму" title="Permanent link">&para;</a></h2>
+<p>У великому проєкті поліморфізм — це вже не «<code>describe()</code> у трьох підкласах», а спосіб <strong>підмінити цілу частину системи</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -2545,7 +2804,7 @@
 </tr>
 <tr>
 <td><strong>Структурний</strong></td>
-<td><code>Protocol</code> — форма без наслідування, перевіряє mypy/pyright у CI</td>
+<td><code>Protocol</code>: форма без наслідування, перевіряє mypy чи pyright у CI</td>
 <td><code>Notifier</code> з методом <code>send</code></td>
 </tr>
 <tr>
@@ -2560,62 +2819,107 @@
 </tr>
 </tbody>
 </table>
-<p>Останній рівень потребує місця, де деталі <strong>з'єднуються</strong>: <strong>Composition Root</strong>. У Cosmic Python це модуль <code>bootstrap.py</code>: його викликає точка входу (FastAPI, CLI, воркер Celery), він за налаштуваннями створює адаптери й «вшиває» їх у обробники через <code>partial</code>. Бізнес-код про це нічого не знає.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nd">@runtime_checkable</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notifier</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                         <span class="c1"># порт</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span> <span class="o">...</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">TelegramNotifier</span><span class="p">:</span>                           <span class="c1"># адаптер для продакшену</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[telegram → </span><span class="si">{</span><span class="n">recipient</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="k">return</span> <span class="kc">True</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">FakeNotifier</span><span class="p">:</span>                               <span class="c1"># адаптер для тестів</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sent</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sent</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">recipient</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="kc">True</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">driver_assigned</span><span class="p">(</span><span class="n">order_ref</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">notifier</span><span class="p">:</span> <span class="n">Notifier</span><span class="p">):</span>  <span class="c1"># обробник</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">notifier</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_ref</span><span class="si">}</span><span class="s2">: вас везе </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">def</span><span class="w"> </span><span class="nf">bootstrap</span><span class="p">(</span><span class="n">env</span><span class="o">=</span><span class="s2">"prod"</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>         <span class="c1"># Composition Root</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">notifier</span> <span class="o">=</span> <span class="n">notifier</span> <span class="ow">or</span> <span class="p">(</span><span class="n">TelegramNotifier</span><span class="p">()</span> <span class="k">if</span> <span class="n">env</span> <span class="o">==</span> <span class="s2">"prod"</span> <span class="k">else</span> <span class="n">FakeNotifier</span><span class="p">())</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">notifier</span><span class="p">,</span> <span class="n">Notifier</span><span class="p">)</span>         <span class="c1"># @runtime_checkable: перевірка форми</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"driver_assigned"</span><span class="p">:</span> <span class="n">partial</span><span class="p">(</span><span class="n">driver_assigned</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="n">notifier</span><span class="p">)}</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="n">handlers</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">(</span><span class="s2">"prod"</span><span class="p">)</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="n">handlers</span><span class="p">[</span><span class="s2">"driver_assigned"</span><span class="p">](</span><span class="s2">"A-1"</span><span class="p">,</span> <span class="s2">"Тарас"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="n">fake</span> <span class="o">=</span> <span class="n">FakeNotifier</span><span class="p">()</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="n">handlers</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="n">fake</span><span class="p">)</span>       <span class="c1"># той самий код, інший адаптер</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="n">handlers</span><span class="p">[</span><span class="s2">"driver_assigned"</span><span class="p">](</span><span class="s2">"A-2"</span><span class="p">,</span> <span class="s2">"Марія"</span><span class="p">,</span> <span class="s2">"Ігор"</span><span class="p">)</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="nb">print</span><span class="p">(</span><span class="n">fake</span><span class="o">.</span><span class="n">sent</span><span class="p">)</span>
+<p>Останній рівень і потребує Composition Root: хтось має з'єднати деталі.</p>
+<h2 id="пастка-перевірка-яка-дивиться-лише-на-назву">Пастка: перевірка, яка дивиться лише на назву<a class="headerlink" href="#пастка-перевірка-яка-дивиться-лише-на-назву" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у нового адаптера метод <code>send</code> не приймає аргументів. Чи зупинить його <code>assert isinstance(notifier, Notifier)</code> у <code>bootstrap</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BrokenNotifier</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                               <span class="c1"># не та сигнатура</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">BrokenNotifier</span><span class="p">(),</span> <span class="n">Notifier</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">object</span><span class="p">(),</span> <span class="n">Notifier</span><span class="p">))</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">handlers</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">(</span><span class="s2">"prod"</span><span class="p">,</span> <span class="n">notifier</span><span class="o">=</span><span class="n">BrokenNotifier</span><span class="p">())</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">handlers</span><span class="p">[</span><span class="s2">"driver_assigned"</span><span class="p">](</span><span class="s2">"A-2"</span><span class="p">,</span> <span class="s2">"Тарас"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[telegram → Олена] A-1: вас везе Тарас
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[('Ігор', 'A-2: вас везе Марія')]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True False
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>TypeError: BrokenNotifier.send() takes 1 positional argument but 3 were given
 </code></pre></div>
-<p><code>isinstance(x, Notifier)</code> з <code>@runtime_checkable</code> перевіряє лише <strong>наявність</strong> методів, а не їхні сигнатури — повну перевірку робить mypy. У FastAPI роль composition root грає <code>Depends(...)</code> з <code>app.dependency_overrides</code> у тестах, у Django — налаштування в <code>settings.py</code>.</p>
+<p>Не зупинить. <code>isinstance</code> з <code>@runtime_checkable</code> перевіряє лише <strong>наявність</strong> методу, а не його параметри. Об'єкт зовсім без <code>send</code> він відсіє, а помилку в сигнатурі ти побачиш аж під час виклику. Повну перевірку робить mypy або pyright до запуску, тому їх ставлять у CI.</p>
+<h2 id="пастка-service-locator">Пастка: Service Locator<a class="headerlink" href="#пастка-service-locator" title="Permanent link">&para;</a></h2>
+<p>Є спокуса зробити простіше: покласти залежності в глобальний словник і брати їх звідти, де треба.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">CONTAINER</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">driver_assigned_locator</span><span class="p">(</span><span class="n">order_ref</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">CONTAINER</span><span class="p">[</span><span class="s2">"notifier"</span><span class="p">]</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_ref</span><span class="si">}</span><span class="s2">: вас везе </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">driver_assigned</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">))</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">driver_assigned_locator</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">))</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="n">driver_assigned_locator</span><span class="p">(</span><span class="s2">"A-3"</span><span class="p">,</span> <span class="s2">"Тарас"</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"KeyError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>['order_ref', 'driver', 'customer', 'notifier']
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>['order_ref', 'driver', 'customer']
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>KeyError: 'notifier'
+</code></pre></div>
+<p>Перша сигнатура чесно каже, що функції потрібен <code>notifier</code>. Друга це приховує, і про забуту залежність ти дізнаєшся під час виклику, можливо, вже в клієнта. До того ж два тести, які пишуть в один глобальний словник, заважатимуть один одному.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Передати аргументом</th>
+<th>Service Locator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Залежність видно в сигнатурі</td>
+<td>так</td>
+<td>ні</td>
+</tr>
+<tr>
+<td>Забута залежність</td>
+<td>помилка під час збирання</td>
+<td>помилка під час виклику</td>
+</tr>
+<tr>
+<td>Тести поруч</td>
+<td>кожен зі своїм адаптером</td>
+<td>ділять глобальний стан</td>
+</tr>
+</tbody>
+</table>
+<h2 id="у-справжніх-проєктах">У справжніх проєктах<a class="headerlink" href="#у-справжніх-проєктах" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>FastAPI.</strong> Роль Composition Root грає <code>Depends(...)</code>, а в тестах адаптер підміняє <a href="https://fastapi.tiangolo.com/advanced/testing-dependencies/"><code>app.dependency_overrides</code></a>. Як влаштовано <code>Depends</code>, пояснює <a href="https://nikoriak.dev/news_hub/03_fastapi_core/dependencies/">News Hub</a>.</li>
+<li><strong>Django.</strong> Адаптер вибирають налаштування. <code>EMAIL_BACKEND</code> — саме цей патерн: у програмі SMTP, а під час тестів Django сам ставить <a href="https://docs.djangoproject.com/en/stable/topics/testing/tools/#email-services">сховище в пам'яті</a>, і листи збираються в <code>mail.outbox</code>.</li>
+<li><strong>Не лише сповіщення.</strong> Так само передають усе, що живе за межами програми: базу, платіжний сервіс, годинник, мовну модель.</li>
+</ul>
+<h2 id="коли-це-зайве">Коли це зайве<a class="headerlink" href="#коли-це-зайве" title="Permanent link">&para;</a></h2>
+<p>Сценарій на сто рядків з одним зовнішнім сервісом не потребує <code>bootstrap.py</code>: вистачить параметра функції зі значенням за замовчуванням. Окремий модуль збирання виправданий, коли точок входу кілька і кожна збирала б ті самі залежності по-своєму.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому <code>bootstrap</code> повертає <code>partial</code>, а не просить точку входу передавати <code>notifier</code> у кожен виклик?</summary>
+<p>Тоді маршрут мусив би знати про сповіщувач і сам його зберігати. З <code>partial</code> він отримує готову функцію з трьома бізнес-аргументами.</p>
+</details>
+<details>
+<summary>Де ще, крім <code>bootstrap</code>, можна імпортувати <code>TelegramNotifier</code>?</summary>
+<p>У тестах самого адаптера. Якщо його імпортує сценарій чи модель, межа зникла, і наступний тест знову когось розбудить.</p>
+</details>
+<details>
+<summary>Нічний тариф залежить від години. Як перевірити його вдень?</summary>
+<p>Годинник — така сама залежність. Функція отримує <code>now</code> або <code>clock</code> параметром, <code>bootstrap</code> передає справжній годинник, а тест будь-яку годину.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Клієнти з Польщі мають отримувати SMS, а не Telegram. Що зміниться в <code>driver_assigned</code>, а що в <code>bootstrap</code>?</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>У цій книзі:</strong> <a href="../../foundations/clean_architecture/">Чиста архітектура на Python: шари, порти, адаптери</a> · <a href="../../creational/singleton/">Одинак (Singleton) на Python: п'ять способів</a></li>
-<li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/">Патерн: впровадження залежності і тестовий двійник — SmsGateway</a></li>
+<li><strong>У цій книзі:</strong> <a href="../../foundations/clean_architecture/">Чиста архітектура на Python: шари, порти, адаптери</a> · <a href="../all_together/">Усе разом</a> · <a href="../../creational/singleton/">Одинак (Singleton)</a></li>
+<li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/">Впровадження залежності і тестовий двійник</a></li>
 <li><strong>News Hub (FastAPI):</strong> <a href="https://nikoriak.dev/news_hub/03_fastapi_core/dependencies/">Залежності: Depends</a></li>
-<li><strong>Документація Python:</strong> <a href="https://docs.python.org/3/library/unittest.mock.html"><code>unittest.mock</code></a></li>
-<li><strong>Додатково:</strong> <a href="https://www.cosmicpython.com/book/preface.html">Architecture Patterns with Python</a></li>
+<li><strong>Документація Python:</strong> <a href="https://docs.python.org/3/library/typing.html#typing.Protocol"><code>typing.Protocol</code></a> · <a href="https://docs.python.org/3/library/functools.html#functools.partial"><code>functools.partial</code></a> · <a href="https://docs.python.org/3/library/unittest.mock.html"><code>unittest.mock</code></a></li>
+<li><strong>Додатково:</strong> <a href="https://www.cosmicpython.com/book/chapter_13_dependency_injection.html">Architecture Patterns with Python: Dependency Injection (and Bootstrapping)</a></li>
 </ul>
 
 

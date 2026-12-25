@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The building blocks of DDD in Python: Entity, Value Object and Aggregate. Equality, consistency boundaries and an order example.">
+        <meta name="description" content="The DDD building blocks in Python: Entity, Value Object and Aggregate. Equality, immutability, aggregate boundaries and an order example you can run.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="DDD in Python: entity, value object and aggregate - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta property="og:description" content="The building blocks of DDD in Python: Entity, Value Object and Aggregate. Equality, consistency boundaries and an order example.">
+<meta property="og:description" content="The DDD building blocks in Python: Entity, Value Object and Aggregate. Equality, immutability, aggregate boundaries and an order example you can run.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/ddd_building_blocks/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DDD in Python: entity, value object and aggregate - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta name="twitter:description" content="The building blocks of DDD in Python: Entity, Value Object and Aggregate. Equality, consistency boundaries and an order example.">
+<meta name="twitter:description" content="The DDD building blocks in Python: Entity, Value Object and Aggregate. Equality, immutability, aggregate boundaries and an order example you can run.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 
   </head>
@@ -1685,6 +1685,94 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-naive-attempt-a-class-as-a-bag-of-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The naive attempt: a class as a bag of fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-value-object-money-that-cannot-be-negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A value object: money that cannot be negative
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-entity-the-same-order-even-after-it-has-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An entity: the same order even after it has changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-aggregate-changes-only-through-the-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An aggregate: changes only through the root
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-aggregate-boundary-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where the aggregate boundary goes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-real-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In real projects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-do-not-need-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When you do not need it
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2419,6 +2507,94 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-naive-attempt-a-class-as-a-bag-of-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The naive attempt: a class as a bag of fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-value-object-money-that-cannot-be-negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A value object: money that cannot be negative
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-entity-the-same-order-even-after-it-has-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An entity: the same order even after it has changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-aggregate-changes-only-through-the-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An aggregate: changes only through the root
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-aggregate-boundary-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where the aggregate boundary goes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-real-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In real projects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-do-not-need-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When you do not need it
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2528,12 +2704,13 @@
 
 
 <h1 id="ddd-in-python-entity-value-object-and-aggregate">DDD in Python: entity, value object and aggregate<a class="headerlink" href="#ddd-in-python-entity-value-object-and-aggregate" title="Permanent link">&para;</a></h1>
-<p><strong>DDD</strong> (Domain-Driven Design, Eric Evans, 2003) is an approach in which the code speaks the language of the business. It has three basic blocks:</p>
+<p>Friday's report lacks one order, and another one has a negative total. Anna looks for a mistake in the SQL and finds none: the database saved exactly what it was given. "The program did what it was told," says Maksym. "So who was supposed to say no?"</p>
+<p><strong>DDD</strong> (Domain-Driven Design, Eric Evans, 2003) is an approach in which the code speaks the language of the business. Its three basic blocks:</p>
 <table>
 <thead>
 <tr>
 <th>Block</th>
-<th>What defines identity</th>
+<th>Identity is defined by</th>
 <th>Mutability</th>
 <th>In Python</th>
 <th>In "Smachno + Taxi"</th>
@@ -2549,29 +2726,104 @@
 </tr>
 <tr>
 <td><strong>Value Object</strong></td>
-<td><strong>all the attributes</strong>: two amounts of "120 UAH" are the same</td>
+<td><strong>all attributes</strong>: two amounts of "120 UAH" are the same</td>
 <td>immutable; a "change" is a new object</td>
 <td><code>@dataclass(frozen=True)</code></td>
 <td><code>Money</code>, <code>Address</code>, <code>Item</code></td>
 </tr>
 <tr>
 <td><strong>Aggregate</strong></td>
-<td>the root entity</td>
+<td>its root entity</td>
 <td>changes only through the root</td>
 <td>a root class that holds the inner objects</td>
-<td><code>Order</code> with its items: you can add an item only through <code>order.add(...)</code></td>
+<td><code>Order</code> with items: an item can be added only through <code>order.add(...)</code></td>
 </tr>
 </tbody>
 </table>
-<p>An <strong>aggregate</strong> is a consistency boundary: everything inside it changes together, in one transaction, and the root checks the rules (for example, "no more than 20 items", "a paid order does not change"). From the outside, an aggregate is loaded and saved <strong>as a whole</strong>, through a repository.</p>
+<p>The examples on this page continue one another: run them from top to bottom.</p>
+<h2 id="the-naive-attempt-a-class-as-a-bag-of-fields">The naive attempt: a class as a bag of fields<a class="headerlink" href="#the-naive-attempt-a-class-as-a-bag-of-fields" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>       <span class="c1"># (dish, price)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"new"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"borsch"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)])</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"borsch"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)])</span>    <span class="c1"># Olena ordered once more</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">unique</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>                            <span class="c1"># remove duplicates</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">if</span> <span class="n">order</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">unique</span><span class="p">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="n">unique</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">unique</span><span class="p">))</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">a</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"paid"</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">a</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"cake"</span><span class="p">,</span> <span class="o">-</span><span class="mi">500</span><span class="p">))</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">price</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">a</span><span class="o">.</span><span class="n">items</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True 1
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>paid -380
+</code></pre></div>
+<p>Three mistakes, and Python objected to none of them:</p>
+<ol>
+<li>Two different orders are "equal", so the code that removes duplicates kept one.</li>
+<li>A price is negative.</li>
+<li>A paid order was changed.</li>
+</ol>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> some object should have stopped each of the three mistakes. Which one: the price, the order or the list?</p>
+</blockquote>
+<h2 id="a-value-object-money-that-cannot-be-negative">A value object: money that cannot be negative<a class="headerlink" href="#a-value-object-money-that-cannot-be-negative" title="Permanent link">&para;</a></h2>
+<p>A price is not just a number. It has a rule (not below zero) and a currency. A value object checks the rule once, when it is created, and never changes afterwards.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">Money</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">currency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"UAH"</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"an amount cannot be negative"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">if</span> <span class="n">other</span><span class="o">.</span><span class="n">currency</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot add </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">other</span><span class="o">.</span><span class="n">currency</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="n">Money</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span> <span class="o">+</span> <span class="n">Money</span><span class="p">(</span><span class="mi">35</span><span class="p">))</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span> <span class="o">==</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span> <span class="nb">len</span><span class="p">({</span><span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)}))</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">attempts</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="s2">"a negative price"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">Money</span><span class="p">(</span><span class="o">-</span><span class="mi">500</span><span class="p">),</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="s2">"hryvnias + dollars"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span> <span class="o">+</span> <span class="n">Money</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"USD"</span><span class="p">),</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="s2">"change the amount"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="p">}</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="n">attempts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">attempt</span><span class="p">()</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Money(amount=155, currency='UAH')
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>True 1
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>a negative price: ValueError: an amount cannot be negative
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>hryvnias + dollars: ValueError: cannot add UAH and USD
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>change the amount: FrozenInstanceError: cannot assign to field 'amount'
+</code></pre></div>
+<p>Two amounts of 120 UAH are equal and take one place in a set: a value has no "personality". And an error now appears where the bad number came in, not in a report a week later.</p>
+<h2 id="an-entity-the-same-order-even-after-it-has-changed">An entity: the same order even after it has changed<a class="headerlink" href="#an-entity-the-same-order-even-after-it-has-changed" title="Permanent link">&para;</a></h2>
+<p>An order is the opposite. It changes (new, paid, delivered) and stays itself. Its identity is its number.</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
     class Order {
         &lt;&lt;aggregate root&gt;&gt;
         +str ref
+        +int customer_id
         +str status
         -list~Item~ _items
-        +list events
         +add(item)
         +pay()
         +total() Money
@@ -2584,82 +2836,158 @@
     class Money {
         &lt;&lt;value object&gt;&gt;
         +int amount
-        +__add__(other) Money
+        +str currency
+        Money + Money = Money
     }
-    Order "1" *-- "1..20" Item
+    Order "1" *-- "0..20" Item
     Item --&gt; Money</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Money</span><span class="p">:</span>                                    <span class="c1"># Value Object</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the amount cannot be negative"</span><span class="p">)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="k">return</span> <span class="n">Money</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Item</span><span class="p">:</span>                                     <span class="c1"># Value Object</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">dish</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">price</span><span class="p">:</span> <span class="n">Money</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                    <span class="c1"># Entity + aggregate root</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"new"</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">_items</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="n">MAX_ITEMS</span> <span class="o">=</span> <span class="mi">20</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"new"</span><span class="p">:</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a paid order cannot be changed"</span><span class="p">)</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_ITEMS</span><span class="p">:</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too many items"</span><span class="p">)</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"paid"</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">i</span><span class="o">.</span><span class="n">price</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="n">Money</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>                    <span class="c1"># identity is the ref</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Order</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ref</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">ref</span>
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="nb">print</span><span class="p">(</span><span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span> <span class="o">==</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">)</span> <span class="o">==</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">),</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">)</span> <span class="o">==</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-2"</span><span class="p">))</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="n">order</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">)</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)))</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">35</span><span class="p">)))</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="n">order</span><span class="o">.</span><span class="n">pay</span><span class="p">()</span>
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    <span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"garlic rolls"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">40</span><span class="p">)))</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">Item</span><span class="p">:</span>                                     <span class="c1"># Value Object</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">dish</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">price</span><span class="p">:</span> <span class="n">Money</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                    <span class="c1"># an Entity and the aggregate root</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">customer_id</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"new"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">_items</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">MAX_ITEMS</span> <span class="o">=</span> <span class="mi">20</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="nd">@property</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">items</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">)</span>               <span class="c1"># outside only a read-only copy</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"new"</span><span class="p">:</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a paid order cannot be changed"</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_ITEMS</span><span class="p">:</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too many items"</span><span class="p">)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">:</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"an empty order cannot be paid"</span><span class="p">)</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"paid"</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">item</span><span class="o">.</span><span class="n">price</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="n">Money</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>                    <span class="c1"># identity by ref</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Order</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ref</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">ref</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="n">morning</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">,</span> <span class="n">customer_id</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="n">evening</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">,</span> <span class="n">customer_id</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">"paid"</span><span class="p">)</span>    <span class="c1"># the same order, read later</span>
+<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="n">other</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-2"</span><span class="p">,</span> <span class="n">customer_id</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="nb">print</span><span class="p">(</span><span class="n">morning</span> <span class="o">==</span> <span class="n">evening</span><span class="p">,</span> <span class="n">morning</span> <span class="o">==</span> <span class="n">other</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="n">morning</span><span class="p">,</span> <span class="n">evening</span><span class="p">,</span> <span class="n">other</span><span class="p">}))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True True False
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Money(amount=155)
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ValueError: a paid order cannot be changed
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True False 2
 </code></pre></div>
+<p>Olena's two orders with the same borsch are now different, because their numbers differ. And one order that was read twice stays one.</p>
+<h2 id="an-aggregate-changes-only-through-the-root">An aggregate: changes only through the root<a class="headerlink" href="#an-aggregate-changes-only-through-the-root" title="Permanent link">&para;</a></h2>
+<p>An <strong>aggregate</strong> is a consistency boundary: everything inside changes together, in one transaction, and the root checks the rules. From outside, an aggregate is loaded and saved <strong>as a whole</strong> through a <a href="../repository/">repository</a>.</p>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> in the naive version the line <code>order.items.append(...)</code> spoiled a paid order. What will it do now?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">order</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"A-3"</span><span class="p">,</span> <span class="n">customer_id</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">attempts</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">"pay for an empty order"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">order</span><span class="o">.</span><span class="n">pay</span><span class="p">(),</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">"add around the root"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"cake"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">70</span><span class="p">))),</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="n">attempts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">attempt</span><span class="p">()</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"borsch"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">120</span><span class="p">)))</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">35</span><span class="p">)))</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">order</span><span class="o">.</span><span class="n">pay</span><span class="p">()</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="n">order</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"garlic buns"</span><span class="p">,</span> <span class="n">Money</span><span class="p">(</span><span class="mi">40</span><span class="p">)))</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pay for an empty order: ValueError: an empty order cannot be paid
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>add around the root: AttributeError: 'tuple' object has no attribute 'append'
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>paid Money(amount=155, currency='UAH')
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ValueError: a paid order cannot be changed
+</code></pre></div>
+<p>The rule "an empty order cannot be paid" sees both the status and the items at once. Neither of the two objects could check it alone, so it lives in the root.</p>
+<h2 id="where-the-aggregate-boundary-goes">Where the aggregate boundary goes<a class="headerlink" href="#where-the-aggregate-boundary-goes" title="Permanent link">&para;</a></h2>
+<p>Notice that the order holds a <code>customer_id</code>, not a <code>Customer</code> object.</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Inside <code>Order</code>?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an item (<code>Item</code>)</td>
+<td>yes</td>
+<td>it does not exist without the order; the rule about the number concerns them together</td>
+</tr>
+<tr>
+<td>the customer</td>
+<td>no, only <code>customer_id</code></td>
+<td>lives longer than the order and changes separately</td>
+</tr>
+<tr>
+<td>the courier</td>
+<td>no, only an identifier</td>
+<td>carries several orders at once</td>
+</tr>
+<tr>
+<td>the price in the menu</td>
+<td>no; the value is copied into the item</td>
+<td>the menu will change tomorrow, and yesterday's order will not</td>
+</tr>
+</tbody>
+</table>
+<p>A practical rule: one transaction changes one aggregate. If a rule touches two (the order and the courier's cash), a use case joins them in a <a href="../unit_of_work/">Unit of Work</a>, or an <a href="../domain_events/">event</a> does. The larger the aggregate, the more data it pulls from the database for every small change.</p>
+<h2 id="in-real-projects">In real projects<a class="headerlink" href="#in-real-projects" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Django.</strong> A model is already an entity: <code>Model.__eq__</code> compares <a href="https://docs.djangoproject.com/en/stable/ref/models/instances/#eq">primary keys</a>, not fields. The rules of an aggregate usually live in model methods and in <a href="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/">services</a>.</li>
+<li><strong>SQLAlchemy.</strong> <a href="https://docs.sqlalchemy.org/en/20/orm/composites.html"><code>composite()</code></a> describes a value object made of several columns: <code>amount</code> and <code>currency</code> in the table, one <code>Money</code> in the code.</li>
+<li><strong>Pydantic.</strong> A model with <code>frozen=True</code> is handy as a value object at the edge of the application, where the data still has to be validated.</li>
+</ul>
+<h2 id="when-you-do-not-need-it">When you do not need it<a class="headerlink" href="#when-you-do-not-need-it" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The application only stores and shows rows, and there are no rules. Then an ORM model is enough.</li>
+<li>A value object for every string. <code>Money</code> is justified because it has a rule and a currency. A <code>CustomerName</code> without any rule only adds code.</li>
+</ul>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why is <code>Order</code> declared with <code>eq=False</code>?</summary>
+<p>Otherwise the dataclass would compare all fields, and an order would "stop being itself" after payment. Besides, an object with a generated <code>__eq__</code> cannot be put into a set.</p>
+</details>
+<details>
+<summary>Is a delivery address an entity or a value object?</summary>
+<p>In an order it is a value: two identical addresses are interchangeable, and the address of a dispatched order is not "edited". In a customer's address book, where it can be renamed to "Home", it is an entity. The answer depends on the task.</p>
+</details>
+<details>
+<summary>Why does <code>items</code> return a tuple and not the list itself?</summary>
+<p>A list can be changed around <code>add</code>, and the rules of the root would not run. A tuple lets you read and does not let you add.</p>
+</details>
+<p><strong>Change one requirement.</strong> Iryna introduces a minimum order amount: 100 UAH. Which object checks this rule, and in which method?</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>In this book:</strong> <a href="../repository/">Repository pattern in Python: the database behind a port</a> · <a href="../unit_of_work/">Unit of Work in Python: all or nothing</a> · <a href="../service_layer/">Service Layer in Python: one use case for every entrance</a> · <a href="../../creational/builder/">Builder pattern in Python</a></li>
-<li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_value_object/">Value object — compare money by meaning</a> · <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_service_aggregate/">Service and aggregate — dispatch a paid order</a></li>
+<li><strong>In this book:</strong> <a href="../repository/">Repository: the database behind a port</a> · <a href="../unit_of_work/">Unit of Work: all or nothing</a> · <a href="../../creational/builder/">Builder</a></li>
+<li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_value_object/">Value object: Money</a> · <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_service_aggregate/">Service and aggregate</a></li>
 <li><strong>Python documentation:</strong> <a href="https://docs.python.org/3/library/dataclasses.html"><code>dataclasses</code></a></li>
-<li><strong>Read more:</strong> <a href="https://www.cosmicpython.com/book/preface.html">Architecture Patterns with Python</a></li>
+<li><strong>Read more:</strong> <a href="https://www.cosmicpython.com/book/chapter_01_domain_model.html">Architecture Patterns with Python: Domain Modeling</a> · <a href="https://www.cosmicpython.com/book/chapter_07_aggregate.html">Aggregates and Consistency Boundaries</a></li>
 </ul>
 
 
