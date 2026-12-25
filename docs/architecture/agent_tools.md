@@ -336,7 +336,7 @@ print(db.execute("SELECT key, amount FROM refunds").fetchall())
 
 ## Далі за темою
 
-- **У цій книзі:** [Цикл агента](agent_loop.md) · [Service Layer](service_layer.md) · [Події й outbox](domain_events.md) · [Замісник (Proxy)](../structural/proxy.md)
+- **У цій книзі:** [Цикл агента](agent_loop.md) · [Service Layer](service_layer.md) · [Події й outbox](domain_events.md) · [Замісник (Proxy)](../structural/proxy.md) · [Архітектура для AI-агентів: правила в тестах](agent_codebase.md)
 - **Інші книги:** [вхід і права в Django](https://nikoriak.dev/notes_chat_app/) · [автентифікація у FastAPI](https://nikoriak.dev/news_hub/08_security/authentication/)
 - **Документація:** [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) · [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) · [авторизація в MCP](https://modelcontextprotocol.io/specification/latest/basic/authorization) · [Idempotent requests (Stripe)](https://docs.stripe.com/api/idempotent_requests)
 - **Додатково:** [The lethal trifecta (Simon Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)

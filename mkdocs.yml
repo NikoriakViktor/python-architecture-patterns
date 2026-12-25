@@ -140,6 +140,7 @@ plugins:
             "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
             "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
             "Інструменти агента на Python: вхід, права, ідемпотентність": "Agent tools in Python: login, permissions, idempotency"
+            "Архітектура для AI-агентів на Python: правила в тестах": "Architecture for AI agents in Python: rules as tests"
             "Патерни розподілених систем, API та інтерфейсу": "Patterns of distributed systems, APIs and user interfaces"
             "Частина VI. Рефакторинг до патернів": "Part VI. Refactoring to patterns"
             "Рефакторинг до патернів: сервіс доставки крок за кроком": "Refactoring to patterns in Python, step by step"
@@ -217,6 +218,7 @@ nav:
       - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
       - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md
       - "Інструменти агента на Python: вхід, права, ідемпотентність": architecture/agent_tools.md
+      - "Архітектура для AI-агентів на Python: правила в тестах": architecture/agent_codebase.md
     - "Патерни розподілених систем, API та інтерфейсу": architecture/distributed_and_ui.md
   - "Частина VI. Рефакторинг до патернів":
     - "Рефакторинг до патернів: сервіс доставки крок за кроком": refactoring/smachno_taxi.md
