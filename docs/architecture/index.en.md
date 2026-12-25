@@ -82,6 +82,8 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | Why do the website and the bot behave differently? | [Service Layer in Python: one use case for every entrance](service_layer.md) |
 | Why did a payment fail because of an SMS? | [Domain events in Python: a message bus and an outbox](domain_events.md) |
 | Why does a page with a list make a hundred queries? | [CQRS in Python: writing apart from reading](cqrs_and_events.md) |
+| How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
+| Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
 
 <!-- links -->
 

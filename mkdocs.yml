@@ -136,6 +136,9 @@ plugins:
             "CQRS на Python: запис окремо від читання": "CQRS in Python: writing apart from reading"
             "Архітектурні патерни разом: повний приклад на Python": "Architecture patterns together: a complete Python example"
             "Composition Root і bootstrap.py на Python": "Composition Root and bootstrap.py in Python"
+            "Застосунок і AI-агенти": "The application and AI agents"
+            "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
+            "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
             "Патерни розподілених систем, API та інтерфейсу": "Patterns of distributed systems, APIs and user interfaces"
             "Частина VI. Рефакторинг до патернів": "Part VI. Refactoring to patterns"
             "Рефакторинг до патернів: сервіс доставки крок за кроком": "Refactoring to patterns in Python, step by step"
@@ -209,6 +212,9 @@ nav:
     - "CQRS на Python: запис окремо від читання": architecture/cqrs_and_events.md
     - "Архітектурні патерни разом: повний приклад на Python": architecture/all_together.md
     - "Composition Root і bootstrap.py на Python": architecture/composition_root.md
+    - "Застосунок і AI-агенти":
+      - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
+      - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md
     - "Патерни розподілених систем, API та інтерфейсу": architecture/distributed_and_ui.md
   - "Частина VI. Рефакторинг до патернів":
     - "Рефакторинг до патернів: сервіс доставки крок за кроком": refactoring/smachno_taxi.md

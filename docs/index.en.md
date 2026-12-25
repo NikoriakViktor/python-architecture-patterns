@@ -82,6 +82,8 @@ You can copy and run every code example: the output shown under it comes from a 
 - [CQRS in Python: writing apart from reading](architecture/cqrs_and_events.md)
 - [Architecture patterns together: a complete Python example](architecture/all_together.md)
 - [Composition Root and bootstrap.py in Python](architecture/composition_root.md)
+- [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
+- [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
 - [Patterns of distributed systems, APIs and user interfaces](architecture/distributed_and_ui.md)
 
 ### Part VI. Refactoring to patterns

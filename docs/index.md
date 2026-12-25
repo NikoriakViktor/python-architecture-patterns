@@ -82,6 +82,8 @@ description: "Відкрита книга про архітектуру й па�
 - [CQRS на Python: запис окремо від читання](architecture/cqrs_and_events.md)
 - [Архітектурні патерни разом: повний приклад на Python](architecture/all_together.md)
 - [Composition Root і bootstrap.py на Python](architecture/composition_root.md)
+- [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
+- [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
 - [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)
 
 ### Частина VI. Рефакторинг до патернів
