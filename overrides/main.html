@@ -19,6 +19,9 @@
 <meta property="og:locale" content="{{ 'en_US' if en else 'uk_UA' }}">
 <meta property="og:title" content="{{ ptitle }}">
 <meta property="og:description" content="{{ desc }}">
+{%- if not home %}
+<meta property="article:author" content="https://nikoriak.dev/about/">
+{%- endif %}
 {%- if page and page.canonical_url %}
 <meta property="og:url" content="{{ page.canonical_url }}">
 {%- endif %}
@@ -138,8 +141,15 @@
 </script>
 {% endblock %}
 
-{#- «Поділитися» under every page's content. -#}
+{#- The author's line under the heading of every page and «Поділитися» under its content.
+    The line is a <div>, so that tools/page_descriptions.py does not take it for the first paragraph. -#}
 {% block content %}
-{{ super() }}
+{%- set en = config.theme.language == "en" -%}
+{%- set body %}{{ super() }}{% endset -%}
+{%- set byline -%}
+</h1>
+<div class="nk-author">{{ "Author" if en else "Автор" }}: <a rel="author" href="https://nikoriak.dev/{{ 'en/' if en else '' }}about/">{{ "Viktor Nikoriak" if en else "Віктор Нікоряк" }}</a></div>
+{%- endset -%}
+{{ body | replace("</h1>", byline) | safe }}
 {% include "partials/share.html" %}
 {% endblock %}
