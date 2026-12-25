@@ -96,7 +96,7 @@ Facade and Mediator are the Law of Demeter at the level of subsystems.
 
 #### Command–Query Separation (CQS)
 
-A method either **changes** state (a command, returns `None`) or **answers** a question (a query, changes nothing). `list.sort()` is a command, `sorted()` is a query. A method `set_status("x")` that returns `True`/`False` makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section [“CQRS, domain events and a message bus in Python”](../architecture/cqrs_and_events.md)).
+A method either **changes** state (a command, returns `None`) or **answers** a question (a query, changes nothing). `list.sort()` is a command, `sorted()` is a query. A method `set_status("x")` that returns `True`/`False` makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section [“CQRS in Python: writing apart from reading”](../architecture/cqrs_and_events.md)).
 
 #### Temporal Coupling
 

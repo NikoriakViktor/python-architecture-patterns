@@ -130,7 +130,7 @@ print(OrderFacade().place_order("Олена", ["борщ", "узвар"], 155))
 
 ## Далі за темою
 
-- **У цій книзі:** [Адаптер (Adapter) на Python](adapter.md) · [Repository, Unit of Work і Service Layer на Python](../architecture/repository.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **У цій книзі:** [Адаптер (Adapter) на Python](adapter.md) · [Service Layer на Python: один сценарій для всіх входів](../architecture/service_layer.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
 - **Python Fundamentals:** [Патерн: фасад — Dispatcher](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_facade/)
 - **Notes Chat App (Django):** [Django Services — Шар бізнес-логіки](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/facade)

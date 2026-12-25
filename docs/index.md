@@ -75,8 +75,11 @@ description: "Відкрита книга про архітектуру й па�
 
 - [Архітектурні патерни на Python](architecture/index.md)
 - [DDD на Python: сутність, об'єкт-значення, агрегат](architecture/ddd_building_blocks.md)
-- [Repository, Unit of Work і Service Layer на Python](architecture/repository.md)
-- [CQRS, події предметної області і Message Bus](architecture/cqrs_and_events.md)
+- [Патерн Repository на Python: база даних за портом](architecture/repository.md)
+- [Unit of Work на Python: усе або нічого](architecture/unit_of_work.md)
+- [Service Layer на Python: один сценарій для всіх входів](architecture/service_layer.md)
+- [Події предметної області на Python: шина й outbox](architecture/domain_events.md)
+- [CQRS на Python: запис окремо від читання](architecture/cqrs_and_events.md)
 - [Архітектурні патерни разом: повний приклад на Python](architecture/all_together.md)
 - [Composition Root і bootstrap.py на Python](architecture/composition_root.md)
 - [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)

@@ -255,7 +255,7 @@ WeakSet тримає: 0
 
 ## Далі за темою
 
-- **У цій книзі:** [Посередник (Mediator) на Python](mediator.md) · [CQRS, події предметної області і Message Bus](../architecture/cqrs_and_events.md)
+- **У цій книзі:** [Посередник (Mediator) на Python](mediator.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн 1: Callback (Зворотний виклик)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_callback/)
 - **Документація Python:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/observer)

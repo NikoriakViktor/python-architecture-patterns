@@ -73,11 +73,21 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
   12.5;9 → 180 UAH
 ```
 
+## Which problem to start with
+
+| Question | Chapter |
+|---|---|
+| How do I test a rule without a database? | [Repository pattern in Python: the database behind a port](repository.md) |
+| Why was one half of the changes saved and the other not? | [Unit of Work in Python: all or nothing](unit_of_work.md) |
+| Why do the website and the bot behave differently? | [Service Layer in Python: one use case for every entrance](service_layer.md) |
+| Why did a payment fail because of an SMS? | [Domain events in Python: a message bus and an outbox](domain_events.md) |
+| Why does a page with a list make a hundred queries? | [CQRS in Python: writing apart from reading](cqrs_and_events.md) |
+
 <!-- links -->
 
 ## Related pages and links
 
-- **In this book:** [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository, Unit of Work and Service Layer in Python](repository.md)
+- **In this book:** [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md)
 - **Notes Chat App (Django):** [Part VI. Application architecture](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

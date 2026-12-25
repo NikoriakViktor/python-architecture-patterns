@@ -153,6 +153,6 @@ driver.send("доставлено")
 
 ## Далі за темою
 
-- **У цій книзі:** [Спостерігач (Observer) на Python: події й підписки](observer.md) · [Фасад (Facade) на Python](../structural/facade.md) · [CQRS, події предметної області і Message Bus](../architecture/cqrs_and_events.md)
+- **У цій книзі:** [Спостерігач (Observer) на Python: події й підписки](observer.md) · [Фасад (Facade) на Python](../structural/facade.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн: сервіс і агрегат — DeliveryService](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_service_aggregate/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/mediator)

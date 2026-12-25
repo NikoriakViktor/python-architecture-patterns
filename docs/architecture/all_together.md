@@ -149,7 +149,7 @@ POST /orders/A-1/pay
 
 ## Далі за темою
 
-- **У цій книзі:** [Repository, Unit of Work і Service Layer на Python](repository.md) · [CQRS, події предметної області і Message Bus](cqrs_and_events.md) · [Composition Root і bootstrap.py на Python](composition_root.md)
+- **У цій книзі:** [Патерн Repository на Python: база даних за портом](repository.md) · [Unit of Work на Python: усе або нічого](unit_of_work.md) · [Service Layer на Python: один сценарій для всіх входів](service_layer.md) · [Події предметної області на Python: шина й outbox](domain_events.md) · [CQRS на Python: запис окремо від читання](cqrs_and_events.md) · [Composition Root і bootstrap.py на Python](composition_root.md)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/06_application_architecture/services_selectors/)
 - **Документація Python:** [`contextlib`](https://docs.python.org/3/library/contextlib.html)
 - **Додатково:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

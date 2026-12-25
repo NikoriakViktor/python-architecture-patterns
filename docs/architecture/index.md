@@ -73,11 +73,21 @@ assert fare(Ride(5, 14)) == 90                  # ядро тестується 
   12.5;9 → 180 грн
 ```
 
+## З якої проблеми почати
+
+| Питання | Розділ |
+|---|---|
+| Як перевірити правило без бази даних? | [Патерн Repository на Python: база даних за портом](repository.md) |
+| Чому половина змін збереглася, а половина ні? | [Unit of Work на Python: усе або нічого](unit_of_work.md) |
+| Чому сайт і бот поводяться по-різному? | [Service Layer на Python: один сценарій для всіх входів](service_layer.md) |
+| Чому оплата впала через SMS? | [Події предметної області на Python: шина й outbox](domain_events.md) |
+| Чому сторінка зі списком робить сто запитів? | [CQRS на Python: запис окремо від читання](cqrs_and_events.md) |
+
 <!-- links -->
 
 ## Далі за темою
 
-- **У цій книзі:** [Чиста архітектура на Python: шари, порти, адаптери](../foundations/clean_architecture.md) · [DDD на Python: сутність, об'єкт-значення, агрегат](ddd_building_blocks.md) · [Repository, Unit of Work і Service Layer на Python](repository.md)
+- **У цій книзі:** [Чиста архітектура на Python: шари, порти, адаптери](../foundations/clean_architecture.md) · [DDD на Python: сутність, об'єкт-значення, агрегат](ddd_building_blocks.md) · [Патерн Repository на Python: база даних за портом](repository.md) · [Unit of Work на Python: усе або нічого](unit_of_work.md) · [Service Layer на Python: один сценарій для всіх входів](service_layer.md)
 - **Notes Chat App (Django):** [Частина VI. Архітектура застосунку](https://nikoriak.dev/notes_chat_app/06_application_architecture/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/)
 - **Додатково:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

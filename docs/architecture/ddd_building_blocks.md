@@ -114,7 +114,7 @@ ValueError: оплачене замовлення не змінюють
 
 ## Далі за темою
 
-- **У цій книзі:** [Repository, Unit of Work і Service Layer на Python](repository.md) · [Будівельник (Builder) на Python](../creational/builder.md)
+- **У цій книзі:** [Патерн Repository на Python: база даних за портом](repository.md) · [Unit of Work на Python: усе або нічого](unit_of_work.md) · [Service Layer на Python: один сценарій для всіх входів](service_layer.md) · [Будівельник (Builder) на Python](../creational/builder.md)
 - **Python Fundamentals:** [Патерн: об'єкт-значення — Money](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_value_object/) · [Патерн: сервіс і агрегат — DeliveryService](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_service_aggregate/)
 - **Документація Python:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Додатково:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)
