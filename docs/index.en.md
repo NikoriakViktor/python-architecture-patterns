@@ -75,8 +75,11 @@ You can copy and run every code example: the output shown under it comes from a 
 
 - [Architecture patterns in Python](architecture/index.md)
 - [DDD in Python: entity, value object and aggregate](architecture/ddd_building_blocks.md)
-- [Repository, Unit of Work and Service Layer in Python](architecture/repository.md)
-- [CQRS, domain events and a message bus in Python](architecture/cqrs_and_events.md)
+- [Repository pattern in Python: the database behind a port](architecture/repository.md)
+- [Unit of Work in Python: all or nothing](architecture/unit_of_work.md)
+- [Service Layer in Python: one use case for every entrance](architecture/service_layer.md)
+- [Domain events in Python: a message bus and an outbox](architecture/domain_events.md)
+- [CQRS in Python: writing apart from reading](architecture/cqrs_and_events.md)
 - [Architecture patterns together: a complete Python example](architecture/all_together.md)
 - [Composition Root and bootstrap.py in Python](architecture/composition_root.md)
 - [Patterns of distributed systems, APIs and user interfaces](architecture/distributed_and_ui.md)

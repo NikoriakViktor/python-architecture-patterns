@@ -183,7 +183,7 @@ for command in queue:                     # виконавець не знає, 
 
 ## Далі за темою
 
-- **У цій книзі:** [Знімок (Memento) на Python](memento.md) · [Стратегія (Strategy) на Python](strategy.md) · [CQRS, події предметної області і Message Bus](../architecture/cqrs_and_events.md)
+- **У цій книзі:** [Знімок (Memento) на Python](memento.md) · [Стратегія (Strategy) на Python](strategy.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн: об'єкт-функція — Surge](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_04_callable_object/)
 - **Notes Chat App (Django):** [Django Tasks — Celery та Асинхронні Задачі](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_tasks_full/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html)

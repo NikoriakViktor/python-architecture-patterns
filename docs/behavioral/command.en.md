@@ -183,7 +183,7 @@ Not always. `remove` deletes the first one, so the order of the dishes may chang
 
 ## Related pages and links
 
-- **In this book:** [Memento pattern in Python](memento.md) · [Strategy pattern in Python](strategy.md) · [CQRS, domain events and a message bus in Python](../architecture/cqrs_and_events.md)
+- **In this book:** [Memento pattern in Python](memento.md) · [Strategy pattern in Python](strategy.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Callable object — a configurable surge fee](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_04_callable_object/)
 - **Notes Chat App (Django):** [Django Tasks — Celery and Asynchronous Tasks](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_tasks_full/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html)

@@ -114,7 +114,7 @@ ValueError: a paid order cannot be changed
 
 ## Related pages and links
 
-- **In this book:** [Repository, Unit of Work and Service Layer in Python](repository.md) · [Builder pattern in Python](../creational/builder.md)
+- **In this book:** [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md) · [Builder pattern in Python](../creational/builder.md)
 - **Python Fundamentals:** [Value object — compare money by meaning](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_value_object/) · [Service and aggregate — dispatch a paid order](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_service_aggregate/)
 - **Python documentation:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

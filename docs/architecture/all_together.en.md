@@ -149,7 +149,7 @@ The second payment for `A-1` failed in the aggregate. The UoW did a `rollback`, 
 
 ## Related pages and links
 
-- **In this book:** [Repository, Unit of Work and Service Layer in Python](repository.md) · [CQRS, domain events and a message bus in Python](cqrs_and_events.md) · [Composition Root and bootstrap.py in Python](composition_root.md)
+- **In this book:** [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md) · [Domain events in Python: a message bus and an outbox](domain_events.md) · [CQRS in Python: writing apart from reading](cqrs_and_events.md) · [Composition Root and bootstrap.py in Python](composition_root.md)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/)
 - **Python documentation:** [`contextlib`](https://docs.python.org/3/library/contextlib.html)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

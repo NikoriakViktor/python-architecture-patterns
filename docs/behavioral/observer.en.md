@@ -255,7 +255,7 @@ The list gets shorter in the middle of the loop, and the next subscriber is skip
 
 ## Related pages and links
 
-- **In this book:** [Mediator pattern in Python](mediator.md) · [CQRS, domain events and a message bus in Python](../architecture/cqrs_and_events.md)
+- **In this book:** [Mediator pattern in Python](mediator.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/)
 - **Python documentation:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/observer)

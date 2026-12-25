@@ -153,6 +153,6 @@ When `notify` grows a long `if/elif` and the reactions do not depend on each oth
 
 ## Related pages and links
 
-- **In this book:** [Observer pattern in Python: events and subscribers](observer.md) · [Facade pattern in Python](../structural/facade.md) · [CQRS, domain events and a message bus in Python](../architecture/cqrs_and_events.md)
+- **In this book:** [Observer pattern in Python: events and subscribers](observer.md) · [Facade pattern in Python](../structural/facade.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Service and aggregate — dispatch a paid order](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_service_aggregate/)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/mediator)

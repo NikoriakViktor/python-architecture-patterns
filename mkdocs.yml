@@ -129,8 +129,11 @@ plugins:
             "Частина V. Архітектура застосунку": "Part V. Application architecture"
             "Архітектурні патерни на Python": "Architecture patterns in Python"
             "DDD на Python: сутність, об'єкт-значення, агрегат": "DDD in Python: entity, value object and aggregate"
-            "Repository, Unit of Work і Service Layer на Python": "Repository, Unit of Work and Service Layer in Python"
-            "CQRS, події предметної області і Message Bus": "CQRS, domain events and a message bus in Python"
+            "Патерн Repository на Python: база даних за портом": "Repository pattern in Python: the database behind a port"
+            "Unit of Work на Python: усе або нічого": "Unit of Work in Python: all or nothing"
+            "Service Layer на Python: один сценарій для всіх входів": "Service Layer in Python: one use case for every entrance"
+            "Події предметної області на Python: шина й outbox": "Domain events in Python: a message bus and an outbox"
+            "CQRS на Python: запис окремо від читання": "CQRS in Python: writing apart from reading"
             "Архітектурні патерни разом: повний приклад на Python": "Architecture patterns together: a complete Python example"
             "Composition Root і bootstrap.py на Python": "Composition Root and bootstrap.py in Python"
             "Патерни розподілених систем, API та інтерфейсу": "Patterns of distributed systems, APIs and user interfaces"
@@ -199,8 +202,11 @@ nav:
   - "Частина V. Архітектура застосунку":
     - "Архітектурні патерни на Python": architecture/index.md
     - "DDD на Python: сутність, об'єкт-значення, агрегат": architecture/ddd_building_blocks.md
-    - "Repository, Unit of Work і Service Layer на Python": architecture/repository.md
-    - "CQRS, події предметної області і Message Bus": architecture/cqrs_and_events.md
+    - "Патерн Repository на Python: база даних за портом": architecture/repository.md
+    - "Unit of Work на Python: усе або нічого": architecture/unit_of_work.md
+    - "Service Layer на Python: один сценарій для всіх входів": architecture/service_layer.md
+    - "Події предметної області на Python: шина й outbox": architecture/domain_events.md
+    - "CQRS на Python: запис окремо від читання": architecture/cqrs_and_events.md
     - "Архітектурні патерни разом: повний приклад на Python": architecture/all_together.md
     - "Composition Root і bootstrap.py на Python": architecture/composition_root.md
     - "Патерни розподілених систем, API та інтерфейсу": architecture/distributed_and_ui.md
