@@ -125,7 +125,7 @@ appended: 465
 a file per day: 385
 ```
 
-The right answer is 385: 155, 150 and 80. Appending counted the last day twice. A file that belongs to one day can be overwritten any number of times with the same result. Such an operation is called **idempotent**, and the split into folders by day is called **partitioning**. If an event came late, only its day is run again.
+The right answer is 385: 155, 150 and 80. Appending counted the last day twice. A file that belongs to one day can be overwritten any number of times with the same result. This is the same **idempotency** as in the handler of [events](domain_events.md), and the split into folders by day is called **partitioning**. If an event came late, only its day is run again.
 
 ## Step 3. Rows or columns
 
@@ -259,7 +259,7 @@ a report in the middle: 200
 after: 400 | the old version: 200
 ```
 
-You have just written a simplified **table format**: a list of the files that make up the table, plus a pointer that is moved in one action. [Apache Iceberg](https://iceberg.apache.org/spec/) works this way: "All changes to table state create a new metadata file and replace the old metadata with an atomic swap". And the old version stayed for free: this is called time travel.
+This is already a simplified **table format**: a list of the files that make up the table, plus a pointer that is moved in one action. [Apache Iceberg](https://iceberg.apache.org/spec/) works this way: "All changes to table state create a new metadata file and replace the old metadata with an atomic swap". And the old version stayed for free: this is called time travel.
 
 Real formats can do more: two writers at once, changes of columns, deletion of rows. The best known are Iceberg and [Delta Lake](https://delta.io/). [DuckLake](https://ducklake.select/) keeps the list of files in an ordinary SQL database, so SQLite is enough to try it.
 
@@ -361,6 +361,8 @@ A copy of `orders` has no history, and the report becomes tied to the internal s
 </details>
 
 **Change one requirement.** An order was placed on 1 December at 23:58, and the event about it arrived on 2 December. Which day's file should it go into, and which job has to be run again?
+
+**What comes next.** Where the data lives is decided. Now to what stands between the data and a person: first the [framework](choose_framework.md), then the [frontend](choose_frontend.md).
 
 <!-- links -->
 

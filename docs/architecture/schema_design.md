@@ -296,7 +296,7 @@ print(db.execute("SELECT 0.1 + 0.2").fetchone())
 (0.30000000000000004,)
 ```
 
-Для бази 0.1 + 0.2 не дорівнює 0.3. Це властивість двійкових дробів, а не помилка SQLite; її документація попереджає: «If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product» ([джерело](https://www.sqlite.org/floatingpoint.html)). У цій книзі гроші зберігаються цілим числом у найменших одиницях. У PostgreSQL є ще точний тип `numeric`, і документація радить саме його: «If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead» ([джерело](https://www.postgresql.org/docs/current/datatype-numeric.html)).
+Для бази 0.1 + 0.2 не дорівнює 0.3. Це властивість двійкових дробів, а не помилка SQLite; її документація попереджає: «If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product» ([джерело](https://www.sqlite.org/floatingpoint.html)). Тому гроші зберігають цілим числом у найменших одиницях, у копійках. У прикладах цієї книги ціни теж цілі, але в гривнях: так числа легше читати. У PostgreSQL є ще точний тип `numeric`, і документація радить саме його: «If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead» ([джерело](https://www.postgresql.org/docs/current/datatype-numeric.html)).
 
 ## Індекс: копія під відомий запит
 
@@ -321,7 +321,7 @@ SEARCH orders USING INDEX orders_by_customer (customer_id=?)
 
 ## Картка таблиці
 
-Перед кодом класу в цій книзі заповнюють картку класу. Таблиці мають свою картку, і її варто заповнити до `CREATE TABLE`:
+Перед кодом класу заповнюють картку класу, до неї дійдемо в [наступному розділі](class_design.md). Таблиці мають свою картку, і її варто заповнити до `CREATE TABLE`:
 
 | Питання | `order_items` |
 |---|---|
@@ -380,6 +380,8 @@ SEARCH orders USING INDEX orders_by_customer (customer_id=?)
 </details>
 
 **Зміни одну вимогу.** Ірина хоче знижки для постійних клієнтів: у кожного свій відсоток. Який це факт, у якій таблиці він живе і яке обмеження йому потрібне?
+
+**Далі.** Таблиці готові, і перша думка тепер: зробити по класу на кожну. [Наступний розділ](class_design.md) показує, чому правило від цього лишається без господаря.
 
 <!-- links -->
 

@@ -1,6 +1,6 @@
 ---
 title: "Glossary of architecture and patterns"
-description: "Short definitions of architecture and pattern terms: aggregate, port, adapter, dependency inversion and others."
+description: "Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others."
 ---
 
 # Glossary of architecture and patterns
@@ -40,6 +40,17 @@ description: "Short definitions of architecture and pattern terms: aggregate, po
 | **Temporal coupling** | functions must be called in a certain order, but the code does not express it |
 | **Unit of Work** | an atomic group of changes: `commit` everything or `rollback` everything |
 | **UML 2** | a standard language of software diagrams: 14 types; the everyday ones are class, sequence, state and activity diagrams |
+| **Active Record** | an object that is a table row itself and saves itself, like a [Django model](../architecture/classes_and_tables.md) |
+| **Data Mapper** | a separate layer that translates between objects and tables; the class knows nothing about the database ([example](../architecture/classes_and_tables.md)) |
+| **ADR** (architecture decision record) | a short record of a decision: the question, the choice, what was rejected and when to revisit it ([example](../architecture/choose_database.md)) |
+| **Normalization** | splitting tables so that [each fact is recorded once](../architecture/schema_design.md) |
+| **Lost update** | two processes change their own copies of one row, and one write erases the other; a [version number](../architecture/classes_and_tables.md) prevents it |
+| **Migration** | a script in the repository that changes the schema, [applied once and in order](../architecture/schema_evolution.md) |
+| **Outbox** | a table where an event is written in the same transaction as the change; it is [sent separately](../architecture/domain_events.md) |
+| **Idempotency** | a repeated call does not change the result: an [event](../architecture/domain_events.md) or a [refund](../architecture/agent_tools.md) takes effect once |
+| **Agent** (AI) | a language model that [calls tools in a loop](../architecture/agent_loop.md) to reach a goal |
+| **Eval** | a set of examples with correct answers used to [measure the quality of a model](../architecture/llm_port.md) |
+| **Prompt injection** | text in the data that a model takes for an instruction; this is why [code checks permissions](../architecture/agent_tools.md) |
 | **YAGNI / KISS / DRY** | do not do what is not needed / keep it simple / one piece of knowledge in one place |
 
 <!-- links -->

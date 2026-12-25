@@ -285,7 +285,7 @@ There is a measurement too, so far as a preprint. In [SlopCodeBench](https://arx
 - `mypy cafe`
 
 ## Traps
-- We store money in kopecks, as an integer. Do not use `float` for money.
+- We store money in kopiykas, as an integer. Do not use `float` for money.
 - Tests do not go to the network: Telegram and payments are replaced in `tests/fakes.py`.
 - Do not edit database migrations, add a new one.
 ```
@@ -330,6 +330,8 @@ Someone has to connect the ports to the adapters, and it is better for that to b
 </details>
 
 **Change one requirement.** The project gets a layer `api` that may call services but not adapters directly. What do you add to `ALLOWED` and to the import-linter contract?
+
+**What comes next.** Rules protect a structure that is already there. [Refactoring step by step](../refactoring/smachno_taxi.md) shows how to reach it from code that came out "however it came out".
 
 <!-- links -->
 

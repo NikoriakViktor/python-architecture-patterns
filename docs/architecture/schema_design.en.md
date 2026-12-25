@@ -296,7 +296,7 @@ print(db.execute("SELECT 0.1 + 0.2").fetchone())
 (0.30000000000000004,)
 ```
 
-For the database, 0.1 + 0.2 does not equal 0.3. It is a property of binary fractions, not a bug in SQLite; its documentation warns: "If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product" ([source](https://www.sqlite.org/floatingpoint.html)). In this book money is stored as an integer in the smallest units. PostgreSQL also has the exact type `numeric`, and its documentation recommends it: "If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead" ([source](https://www.postgresql.org/docs/current/datatype-numeric.html)).
+For the database, 0.1 + 0.2 does not equal 0.3. It is a property of binary fractions, not a bug in SQLite; its documentation warns: "If you need an exact answer, you should not use binary-64 floating-point values, in SQLite or in any other product" ([source](https://www.sqlite.org/floatingpoint.html)). So money is stored as an integer in the smallest units: cents, or kopiykas for the hryvnia. The prices in the examples of this book are integers too, but in whole hryvnias: the numbers are easier to read that way. PostgreSQL also has the exact type `numeric`, and its documentation recommends it: "If you require exact storage and calculations (such as for monetary amounts), use the numeric type instead" ([source](https://www.postgresql.org/docs/current/datatype-numeric.html)).
 
 ## An index: a copy for a known query
 
@@ -321,7 +321,7 @@ An index is not free. Markus Winand puts it this way: "an index is pure redundan
 
 ## A table card
 
-Before the code of a class, this book fills in a class card. Tables have a card of their own, and it is worth filling in before `CREATE TABLE`:
+Before the code of a class you fill in a class card; we get to it in the [next chapter](class_design.md). Tables have a card of their own, and it is worth filling in before `CREATE TABLE`:
 
 | Question | `order_items` |
 |---|---|
@@ -380,6 +380,8 @@ It can be computed from the lines, so a separate column would be a second record
 </details>
 
 **Change one requirement.** Iryna wants discounts for regular customers: each has their own percentage. What fact is it, in which table does it live, and which constraint does it need?
+
+**What comes next.** The tables are ready, and the first idea now is a class for each of them. The [next chapter](class_design.md) shows why this leaves a rule without an owner.
 
 <!-- links -->
 

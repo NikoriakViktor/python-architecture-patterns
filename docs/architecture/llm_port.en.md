@@ -329,6 +329,8 @@ The model is non-deterministic, so one run is not enough. Enlarge the set of exa
 
 **Change one requirement.** Iryna wants a new intent: "change the address". Which lines change, and what in the eval shows whether it got better?
 
+**What comes next.** Here the model only interpreted text, and the code chose the steps. The [agent loop](agent_loop.md) shows what happens when the model itself chooses the next step.
+
 <!-- links -->
 
 ## Related pages and links

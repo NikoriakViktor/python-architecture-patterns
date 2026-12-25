@@ -7,7 +7,7 @@ description: "An open book on architecture and design patterns in Python: clean 
 
 Anna can write classes, but each one comes out "however it comes out". One day the dispatch office of "Smachno + Taxi" asks for a fourth way to calculate delivery, and that means opening a function with 40 lines of `if/elif` that everyone is afraid to touch. Maksym says: "It is not your mistake. There are known shapes of code for problems like this, and they have names."
 
-This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
+This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
 
 ## Who it is for
 
@@ -17,6 +17,8 @@ For people who already write classes in Python and have a project that is gettin
 
 - **Reading in order:** [what a pattern is](foundations/what_is_a_pattern.md), then [clean architecture](foundations/clean_architecture.md) and [SOLID](foundations/solid.md).
 - **Something hurts in your code:** the table in [How to choose a design pattern](choosing/how_to_choose.md) leads from the problem to the pattern.
+- **You are starting a new application:** [from facts to tables](architecture/schema_design.md), then [choosing a database](architecture/choose_database.md) and a [framework](architecture/choose_framework.md).
+- **You are adding a language model or an agent:** [the model behind a port](architecture/llm_port.md).
 - **You want to see it all in one project:** [refactoring step by step](refactoring/smachno_taxi.md).
 - **Checking yourself:** [questions with answers](reference/self_check.md).
 
@@ -73,6 +75,8 @@ You can copy and run every code example: the output shown under it comes from a 
 
 ### Part V. Application architecture
 
+**Patterns**
+
 - [Architecture patterns in Python](architecture/index.md)
 - [DDD in Python: entity, value object and aggregate](architecture/ddd_building_blocks.md)
 - [Repository pattern in Python: the database behind a port](architecture/repository.md)
@@ -82,18 +86,30 @@ You can copy and run every code example: the output shown under it comes from a 
 - [CQRS in Python: writing apart from reading](architecture/cqrs_and_events.md)
 - [Architecture patterns together: a complete Python example](architecture/all_together.md)
 - [Composition Root and bootstrap.py in Python](architecture/composition_root.md)
+
+**Designing the database and the classes**
+
 - [Database design in Python: from facts to tables](architecture/schema_design.md)
 - [Class design in Python: from a scenario to rules](architecture/class_design.md)
 - [Classes and tables in Python: Active Record or Data Mapper](architecture/classes_and_tables.md)
 - [Database migrations in Python: changing a live schema](architecture/schema_evolution.md)
+
+**Choosing technologies**
+
 - [Which database to choose: SQL, documents, graph, vectors](architecture/choose_database.md)
 - [Data for reports: Parquet, DuckDB and a data lake in Python](architecture/analytics_data.md)
 - [Django, FastAPI or Flask: how to choose a framework](architecture/choose_framework.md)
 - [Django templates, HTMX, Vue or React: choosing a frontend](architecture/choose_frontend.md)
+
+**The application and AI agents**
+
 - [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
 - [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
 - [Agent tools in Python: login, permissions, idempotency](architecture/agent_tools.md)
 - [Architecture for AI agents in Python: rules as tests](architecture/agent_codebase.md)
+
+**Several services**
+
 - [Patterns of distributed systems, APIs and user interfaces](architecture/distributed_and_ui.md)
 
 ### Part VI. Refactoring to patterns

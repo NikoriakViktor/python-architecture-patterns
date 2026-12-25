@@ -1,15 +1,20 @@
 ---
 title: "Architecture patterns in Python"
-description: "Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code."
+description: "Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents."
 ---
 
 # Architecture patterns in Python
 
 Section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
 
-> Here you will see Layers, Service Layer, Repository, Unit of Work and DI in "Smachno + Taxi", in minimal code that you can run.
+But architecture is more than patterns. This part has four blocks; read them in order or start with the one you need now:
 
-The patterns are divided into five groups:
+1. **Patterns:** the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.
+2. **[Designing the database and the classes](schema_design.md):** how to get from facts to tables, from a scenario to classes, and how to change the schema of a running application.
+3. **[Choosing technologies](choose_database.md):** the database, data for reports, the framework and the frontend. We add each technology when a simpler one no longer answers the question.
+4. **[The application and AI agents](llm_port.md):** a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.
+
+The patterns of the first block are divided into five groups:
 
 ```mermaid
 flowchart TD
@@ -75,6 +80,8 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 
 ## Which problem to start with
 
+### Patterns
+
 | Question | Chapter |
 |---|---|
 | How do I test a rule without a database? | [Repository pattern in Python: the database behind a port](repository.md) |
@@ -82,14 +89,29 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | Why do the website and the bot behave differently? | [Service Layer in Python: one use case for every entrance](service_layer.md) |
 | Why did a payment fail because of an SMS? | [Domain events in Python: a message bus and an outbox](domain_events.md) |
 | Why does a page with a list make a hundred queries? | [CQRS in Python: writing apart from reading](cqrs_and_events.md) |
+
+### The database and the classes
+
+| Question | Chapter |
+|---|---|
 | A customer has two phones in the database. How do I store each fact once? | [Database design in Python: from facts to tables](schema_design.md) |
 | The check is in one function and forgotten in another. Who owns the rule? | [Class design in Python: from a scenario to rules](class_design.md) |
 | Should classes mirror tables? | [Classes and tables in Python: Active Record or Data Mapper](classes_and_tables.md) |
 | How do I rename a column without stopping the application? | [Database migrations in Python: changing a live schema](schema_evolution.md) |
+
+### Technologies
+
+| Question | Chapter |
+|---|---|
 | One database or four: document, graph, vector? | [Which database to choose: SQL, documents, graph, vectors](choose_database.md) |
 | Where do I keep history for reports, and do I need a data lake? | [Data for reports: Parquet, DuckDB and a data lake in Python](analytics_data.md) |
 | Which decisions does a framework make for me, and which does it leave? | [Django, FastAPI or Flask: how to choose a framework](choose_framework.md) |
 | When are templates not enough, and when do I need Vue or React? | [Django templates, HTMX, Vue or React: choosing a frontend](choose_frontend.md) |
+
+### A language model and agents
+
+| Question | Chapter |
+|---|---|
 | How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
 | Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
 | How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |

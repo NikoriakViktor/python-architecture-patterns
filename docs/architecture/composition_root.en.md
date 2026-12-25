@@ -214,6 +214,8 @@ The clock is the same kind of dependency. The function takes `now` or a `clock` 
 
 **Change one requirement.** Customers from Poland must get an SMS and not a Telegram message. What changes in `driver_assigned`, and what in `bootstrap`?
 
+**What comes next.** So far the classes and the tables were ready, and we connected them. The next four chapters show where they come from, starting with the [tables](schema_design.md).
+
 <!-- links -->
 
 ## Related pages and links

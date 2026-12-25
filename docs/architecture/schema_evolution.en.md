@@ -209,9 +209,9 @@ An old version managed to write a customer after the copy, and the check caught 
 
 One more trap in the same place. If the old column were `NOT NULL`, version v3, which does not write to it, would fail until the very drop. Then one more expansion step goes before v3: the old column is made optional.
 
-## A migration generator does not know what you meant
+## A migration generator sees the difference, not the intent
 
-Django and Alembic can write migrations themselves by comparing the classes with the schema. They see the *difference*, not the *intent*. A renamed column looks in the difference like "one vanished, another appeared". The Alembic documentation says it plainly: "Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change", and in general: "It is always necessary to manually review and correct the candidate migrations that autogenerate produces" ([source](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)).
+Django and Alembic can write migrations themselves by comparing the classes with the schema. Nobody tells them why the schema changed. A renamed column looks in the difference like "one vanished, another appeared". The Alembic documentation says it plainly: "Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change", and in general: "It is always necessary to manually review and correct the candidate migrations that autogenerate produces" ([source](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)).
 
 A "drop and add" pair means lost data. So a generated migration is always read before it is applied, just like a change in code. This holds for migrations written by an [AI agent](agent_codebase.md) too.
 
@@ -268,6 +268,8 @@ No: on the server it is marked as applied and will not run again, and on a new m
 </details>
 
 **Change one requirement.** Instead of a rename you have to split `name` into `first_name` and `last_name`. Which migrations and code versions are needed, and what do you do with the name "Olena" without a surname?
+
+**What comes next.** All four chapters quietly assumed that the database is relational. Whether that is always the right choice is tested in the [next group of chapters](choose_database.md), the one about technologies.
 
 <!-- links -->
 

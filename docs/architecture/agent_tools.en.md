@@ -332,6 +332,8 @@ The service returns the old reply about 155 UAH and does nothing. The money is s
 
 **Change one requirement.** Iryna wants the café administrator to be able to refund any order. What changes in `Actor`, what in the query, and does anything change in the prompt?
 
+**What comes next.** So far the agent worked inside the application. Another agent writes the application itself, and requests in text are not enough for it either: see the [chapter on rules as tests](agent_codebase.md).
+
 <!-- links -->
 
 ## Related pages and links
