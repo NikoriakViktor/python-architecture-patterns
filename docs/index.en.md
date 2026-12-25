@@ -86,6 +86,7 @@ You can copy and run every code example: the output shown under it comes from a 
 - [Class design in Python: from a scenario to rules](architecture/class_design.md)
 - [Classes and tables in Python: Active Record or Data Mapper](architecture/classes_and_tables.md)
 - [Database migrations in Python: changing a live schema](architecture/schema_evolution.md)
+- [Which database to choose: SQL, documents, graph, vectors](architecture/choose_database.md)
 - [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
 - [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
 - [Agent tools in Python: login, permissions, idempotency](architecture/agent_tools.md)
