@@ -290,6 +290,18 @@ Two calls, one refund, and the guest sees no tools. There are two differences fr
 - **The client provides the key.** Someone else's program now controls the repeats, so only it knows that two calls are one intent. The tool says so in its description: the model reads the description, and it is part of the contract.
 - **`Actor` comes from the token.** In the example the server is built for one person. A real server serves many and identifies the user by the access token in every request; the [authorization section of the specification](https://modelcontextprotocol.io/specification/latest/basic/authorization) describes how. The rule is the same: the login says who the user is, not a tool argument.
 
+## What is simplified here
+
+The split of responsibilities in the example is right: the login is checked at the boundary, permissions and rules are in the service, and the database stops repeats. But the code itself is shorter than in a real application:
+
+| In the example | In a real application |
+|---|---|
+| SQL right in the service | a [repository](repository.md) and a method `Order.refund()` that checks the status itself |
+| a "refund" is a row in a table | a payment provider returns the money; the call goes through the [outbox](domain_events.md) with the same key |
+| first a `SELECT` of the key, then an `INSERT` | two simultaneous requests both pass the `SELECT`; the `PRIMARY KEY` stops the second, and this error has to be caught and turned into the stored reply |
+| only the amount is stored with the key | the arguments are stored too, so that the same key with another order is an error |
+| the refund happens at once | a pause for a human before an action that cannot be undone |
+
 ## When you do not need it
 
 - The tool only reads public things: opening hours, the menu. It needs neither `Actor` nor a key.
