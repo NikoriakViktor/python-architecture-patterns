@@ -89,6 +89,7 @@ You can copy and run every code example: the output shown under it comes from a 
 - [Which database to choose: SQL, documents, graph, vectors](architecture/choose_database.md)
 - [Data for reports: Parquet, DuckDB and a data lake in Python](architecture/analytics_data.md)
 - [Django, FastAPI or Flask: how to choose a framework](architecture/choose_framework.md)
+- [Django templates, HTMX, Vue or React: choosing a frontend](architecture/choose_frontend.md)
 - [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
 - [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
 - [Agent tools in Python: login, permissions, idempotency](architecture/agent_tools.md)

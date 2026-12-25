@@ -338,7 +338,7 @@ Async справді потрібен, коли застосунок довго 
 
 ## Далі за темою
 
-- **У цій книзі:** [Service Layer](service_layer.md) · [Composition Root](composition_root.md) · [Яку базу даних обрати](choose_database.md) · [Класи і таблиці](classes_and_tables.md)
+- **У цій книзі:** [Service Layer](service_layer.md) · [Composition Root](composition_root.md) · [Як обрати фронтенд](choose_frontend.md) · [Яку базу даних обрати](choose_database.md) · [Класи і таблиці](classes_and_tables.md)
 - **Інші книги:** [книга про Django](https://nikoriak.dev/notes_chat_app/) · [книга про FastAPI](https://nikoriak.dev/news_hub/)
 - **Документація:** [Django](https://docs.djangoproject.com/en/6.1/) · [Django Ninja](https://django-ninja.dev/) · [FastAPI](https://fastapi.tiangolo.com/) · [Flask](https://flask.palletsprojects.com/en/stable/) · [async у Django](https://docs.djangoproject.com/en/6.1/topics/async/) · [потокові відповіді у FastAPI](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
 - **Додатково:** [MonolithFirst (Fowler)](https://martinfowler.com/bliki/MonolithFirst.html) · [Django Styleguide (HackSoft)](https://github.com/HackSoftware/Django-Styleguide) · [Cosmic Python: додаток про Django](https://www.cosmicpython.com/book/appendix_django.html)

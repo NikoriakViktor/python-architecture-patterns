@@ -338,7 +338,7 @@ Nothing. The entry function changes, and so does where the data comes from. If `
 
 ## Related pages and links
 
-- **In this book:** [Service Layer](service_layer.md) · [Composition Root](composition_root.md) · [Which database to choose](choose_database.md) · [Classes and tables](classes_and_tables.md)
+- **In this book:** [Service Layer](service_layer.md) · [Composition Root](composition_root.md) · [How to choose a frontend](choose_frontend.md) · [Which database to choose](choose_database.md) · [Classes and tables](classes_and_tables.md)
 - **Other books:** [the Django book](https://nikoriak.dev/notes_chat_app/) · [the FastAPI book](https://nikoriak.dev/news_hub/)
 - **Documentation:** [Django](https://docs.djangoproject.com/en/6.1/) · [Django Ninja](https://django-ninja.dev/) · [FastAPI](https://fastapi.tiangolo.com/) · [Flask](https://flask.palletsprojects.com/en/stable/) · [async in Django](https://docs.djangoproject.com/en/6.1/topics/async/) · [streamed answers in FastAPI](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
 - **Read more:** [MonolithFirst (Fowler)](https://martinfowler.com/bliki/MonolithFirst.html) · [Django Styleguide (HackSoft)](https://github.com/HackSoftware/Django-Styleguide) · [Cosmic Python: the Django appendix](https://www.cosmicpython.com/book/appendix_django.html)
