@@ -1,0 +1,133 @@
+---
+title: "Інтерпретатор (Interpreter) на Python"
+description: "Патерн Interpreter на Python: маленька мова правил, дерево виразів і обчислення без eval."
+---
+
+# Інтерпретатор (Interpreter) на Python
+
+| Картка | |
+|---|---|
+| **Намір** | Описати граматику маленької мови класами й обчислювати речення цієї мови, обходячи дерево |
+| **Задача в «Смачно + Таксі»** | Маркетологи пишуть умови промоакцій самі: `ніч і (сума > 500 або vip)`. Не хочемо міняти код на кожну акцію |
+| **Учасники** | `Expression` (інтерфейс `evaluate(context)`); `TerminalExpression` (лист: змінна чи число); `NonterminalExpression` (`And`, `Or`, `Greater` — містять інші вирази); `Context` (значення змінних) |
+| **Коли брати** | маленька стабільна мова: правила знижок, фільтри пошуку, формули в таблицях, запити |
+| **Коли не брати** | граматика велика — бери парсер-генератор (`lark`) чи готову мову (JSON-правила, SQL) |
+| **Пітонічно** | модуль `ast` уже робить це для Python; дерево виразів — це Composite з методом `evaluate` |
+| **Шар** | сутності (правила) |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Expression {
+        <<interface>>
+        +evaluate(context)
+    }
+    class TerminalExpression {
+        +evaluate(context)
+    }
+    class NonterminalExpression {
+        -list~Expression~ parts
+        +evaluate(context)
+    }
+    Client ..> Context
+    Client --> Expression
+    Expression <|.. TerminalExpression
+    Expression <|.. NonterminalExpression
+    NonterminalExpression o-- Expression
+```
+
+Дерево виразу `ніч і (сума > 500 або vip)`:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    A["And"] --> N["Var ніч"]
+    A --> O["Or"]
+    O --> G["Greater"]
+    O --> V["Var vip"]
+    G --> S["Var сума"]
+    G --> C["Const 500"]
+
+    class A,O,G decision
+    class N,V,S,C success
+```
+
+```python
+class Var:
+    def __init__(self, name):
+        self.name = name
+
+    def evaluate(self, ctx):
+        return ctx[self.name]
+
+
+class Const:
+    def __init__(self, value):
+        self.value = value
+
+    def evaluate(self, ctx):
+        return self.value
+
+
+class Greater:
+    def __init__(self, left, right):
+        self.left, self.right = left, right
+
+    def evaluate(self, ctx):
+        return self.left.evaluate(ctx) > self.right.evaluate(ctx)
+
+
+class And:
+    def __init__(self, *parts):
+        self.parts = parts
+
+    def evaluate(self, ctx):
+        return all(p.evaluate(ctx) for p in self.parts)
+
+
+class Or:
+    def __init__(self, *parts):
+        self.parts = parts
+
+    def evaluate(self, ctx):
+        return any(p.evaluate(ctx) for p in self.parts)
+
+
+def parse(text):                          # крихітний парсер: «a і b», «a або b», «x > n»
+    if " і " in text:
+        return And(*(parse(p) for p in text.split(" і ")))
+    if " або " in text:
+        return Or(*(parse(p) for p in text.split(" або ")))
+    if " > " in text:
+        left, right = text.split(" > ")
+        return Greater(Var(left), Const(int(right)))
+    return Var(text)
+
+
+rule = parse("ніч і сума > 500 або vip")  # тут, на відміну від Python, «або» зв'язує сильніше: ніч і (сума>500 або vip)
+for ctx in ({"ніч": True, "сума": 620, "vip": False},
+            {"ніч": True, "сума": 200, "vip": True},
+            {"ніч": False, "сума": 900, "vip": True}):
+    print(ctx, "→", rule.evaluate(ctx))
+```
+
+```text
+{'ніч': True, 'сума': 620, 'vip': False} → True
+{'ніч': True, 'сума': 200, 'vip': True} → True
+{'ніч': False, 'сума': 900, 'vip': True} → False
+```
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Компонувальник (Composite) на Python](../structural/composite.md) · [Відвідувач (Visitor) на Python і singledispatch](visitor.md)
+- **Python Fundamentals:** [Рекурсія, «розділяй і володарюй», перебір з поверненням](https://nikoriak.dev/python-fundamentals/03_functions/10_recursion/)
+- **Документація Python:** [`ast`](https://docs.python.org/3/library/ast.html)

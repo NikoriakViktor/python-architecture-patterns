@@ -1,0 +1,157 @@
+---
+title: "Factory Method pattern in Python"
+description: "The Factory Method pattern in Python: the problem, a UML diagram, classic code, the Pythonic version and when not to use it."
+---
+
+# Factory Method pattern in Python
+
+| Card | |
+|---|---|
+| **Intent** | The parent class decides *when* to create an object, and the subclasses decide *which one* |
+| **Task in "Smachno + Taxi"** | All delivery services handle an order in the same way (find a vehicle → calculate the time), but the Bike service uses a bicycle and the City service uses a car |
+| **Participants** | `Creator` (the service: the shared algorithm + the abstract `create_transport`); `ConcreteCreator` (a particular service); `Product` (the vehicle interface); `ConcreteProduct` (bicycle, car) |
+| **When to use it** | the overall algorithm is the same, and only the class of one object inside it differs; a library provides a base class, and its user plugs in their own products |
+| **When not to use it** | choosing the class is simply "name → class": a simple factory with a registry is shorter |
+| **The Pythonic way** | pass a class or a factory function as a parameter: `Delivery(transport_factory=Bike)` |
+
+**The canonical GoF structure**, with the roles named as in the books:
+
+```mermaid
+classDiagram
+    direction LR
+    class Creator {
+        <<abstract>>
+        +an_operation()
+        +factory_method()* Product
+    }
+    class ConcreteCreator {
+        +factory_method() Product
+    }
+    class Product {
+        <<interface>>
+        +do_stuff()
+    }
+    Creator <|-- ConcreteCreator
+    Product <|.. ConcreteProduct
+    Creator ..> Product : works with
+    ConcreteCreator ..> ConcreteProduct : creates
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    direction LR
+    class Delivery {
+        <<abstract>>
+        +plan(km) str
+        +create_transport()* Transport
+    }
+    class BikeDelivery {
+        +create_transport() Transport
+    }
+    class CityDelivery {
+        +create_transport() Transport
+    }
+    class Transport {
+        <<interface>>
+        +speed int
+        +name str
+    }
+    Delivery <|-- BikeDelivery
+    Delivery <|-- CityDelivery
+    Transport <|.. Bike
+    Transport <|.. Car
+    Delivery ..> Transport : uses
+    BikeDelivery ..> Bike : creates
+    CityDelivery ..> Car : creates
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client code
+    participant D as BikeDelivery
+    participant B as Bike
+    C->>D: plan(6)
+    activate D
+    D->>D: create_transport()
+    D->>B: Bike()
+    B-->>D: bicycle
+    D-->>C: "bicycle: 6 km in 24 min"
+    deactivate D
+```
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Bike:
+    name, speed = "bicycle", 15
+
+
+class Car:
+    name, speed = "car", 40
+
+
+class Delivery(ABC):
+    def plan(self, km):                       # the shared algorithm, the same for all
+        transport = self.create_transport()   # factory method
+        minutes = round(km / transport.speed * 60)
+        return f"{transport.name}: {km} km in {minutes} min"
+
+    @abstractmethod
+    def create_transport(self): ...
+
+
+class BikeDelivery(Delivery):
+    def create_transport(self):
+        return Bike()
+
+
+class CityDelivery(Delivery):
+    def create_transport(self):
+        return Car()
+
+
+for service in (BikeDelivery(), CityDelivery()):
+    print(service.plan(6))
+```
+
+```text
+bicycle: 6 km in 24 min
+car: 6 km in 9 min
+```
+
+`plan` does not know a single concrete vehicle class. To add a scooter, you write a new subclass `ScooterDelivery` and change nothing in `Delivery`.
+
+**The Pythonic way** gives the same flexibility without a hierarchy of services:
+
+```python
+class Bike:
+    name, speed = "bicycle", 15
+
+
+class Delivery:
+    def __init__(self, transport_factory):    # a class is a "factory" too
+        self.transport_factory = transport_factory
+
+    def plan(self, km):
+        transport = self.transport_factory()
+        return f"{transport.name}: {round(km / transport.speed * 60)} min"
+
+
+print(Delivery(Bike).plan(6))
+```
+
+```text
+bicycle: 24 min
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Creational patterns and Simple Factory in Python](index.md) · [Abstract Factory pattern in Python](abstract_factory.md) · [Template Method pattern in Python](../behavioral/template_method.md)
+- **Python Fundamentals:** [Factory method — construct an order from text](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_factory_method/) · [Function factory — configure a discount](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_factory/)
+- **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/factory-method)

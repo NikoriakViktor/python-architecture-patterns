@@ -1,0 +1,125 @@
+---
+title: "Visitor pattern in Python and singledispatch"
+description: "The Visitor pattern in Python: new operations over a stable hierarchy, double dispatch, singledispatch and match."
+---
+
+# Visitor pattern in Python and singledispatch
+
+| Card | |
+|---|---|
+| **Intent** | Add new **operations** over a structure of objects without changing the classes of these objects |
+| **Task in "Smachno + Taxi"** | Order lines come in three kinds: a dish, a drink, a delivery. Accounting needs the tax, the kitchen needs the cooking time, analytics needs the calories. Every new operation is a new method in all three classes |
+| **Participants** | `Visitor` (a method for each kind of element: `visit_dish`, `visit_drink`…); `ConcreteVisitor` (one operation); `Element` (`accept(visitor)` → calls "its own" method of the visitor: **double dispatch**) |
+| **When to use** | the hierarchy of elements is stable, but there are many operations over it and new ones get added: compilers (walking an AST), export to different formats, reports |
+| **When not to use** | new kinds of elements appear often: each one will make you change all the visitors (this is the other side of Visitor) |
+| **Pythonic** | `functools.singledispatch` or `match`/`case` on the type, without `accept` in the classes |
+| **Layer** | entities, adapters (export) |
+
+```mermaid
+classDiagram
+    direction LR
+    class Visitor {
+        <<interface>>
+        +visit_dish(dish)
+        +visit_drink(drink)
+    }
+    class Element {
+        <<interface>>
+        +accept(visitor)
+    }
+    Visitor <|.. TaxVisitor
+    Visitor <|.. CookTimeVisitor
+    Element <|.. Dish
+    Element <|.. Drink
+    Dish ..> Visitor : visitor.visit_dish(self)
+    Drink ..> Visitor : visitor.visit_drink(self)
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant D as Dish
+    participant V as TaxVisitor
+    C->>D: accept(tax)
+    D->>V: visit_dish(self)
+    V-->>D: 24
+    D-->>C: 24
+```
+
+```python
+from dataclasses import dataclass
+from functools import singledispatch
+
+
+@dataclass
+class Dish:
+    name: str
+    price: int
+
+    def accept(self, visitor):
+        return visitor.visit_dish(self)
+
+
+@dataclass
+class Drink:
+    name: str
+    price: int
+    alcohol: bool = False
+
+    def accept(self, visitor):
+        return visitor.visit_drink(self)
+
+
+class TaxVisitor:                              # operation 1: a separate class
+    def visit_dish(self, dish):
+        return round(dish.price * 0.2)
+
+    def visit_drink(self, drink):
+        return round(drink.price * (0.5 if drink.alcohol else 0.2))
+
+
+class CookTimeVisitor:                         # operation 2: no changes in Dish/Drink
+    def visit_dish(self, dish):
+        return 15
+
+    def visit_drink(self, drink):
+        return 2
+
+
+items = [Dish("borscht", 120), Drink("uzvar", 35), Drink("beer", 80, alcohol=True)]
+print("tax:", sum(i.accept(TaxVisitor()) for i in items))
+print("kitchen, min:", max(i.accept(CookTimeVisitor()) for i in items))
+
+
+@singledispatch                                # Pythonic: an operation as a function
+def label(item):
+    raise TypeError(type(item).__name__)
+
+
+@label.register
+def _(item: Dish):
+    return f"🍲 {item.name}"
+
+
+@label.register
+def _(item: Drink):
+    return f"{'🍺' if item.alcohol else '🥤'} {item.name}"
+
+
+print([label(i) for i in items])
+```
+
+```text
+tax: 71
+kitchen, min: 15
+['🍲 borscht', '🥤 uzvar', '🍺 beer']
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Composite pattern in Python](../structural/composite.md) · [Interpreter pattern in Python](interpreter.md)
+- **Python Fundamentals:** [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)
+- **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [the match statement](https://docs.python.org/3/reference/compound_stmts.html#the-match-statement)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/visitor)

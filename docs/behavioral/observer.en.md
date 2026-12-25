@@ -1,0 +1,229 @@
+---
+title: "Observer pattern in Python: events and subscribers"
+description: "The Observer pattern in Python: one event, many reactions. Subscribing, unsubscribing, failing subscribers and a list of functions."
+---
+
+# Observer pattern in Python: events and subscribers
+
+| Card | |
+|---|---|
+| **Intent** | A "one to many" link: when one object (the publisher) changes, all its subscribers are notified automatically |
+| **Task in "Smachno + Taxi"** | The status of an order changed to "on the way". We need to show it to the customer in the app, send an SMS, update the restaurant's board and record it in analytics. The order should not know about any of them |
+| **Participants** | `Subject` / publisher (the list of subscribers, `attach`, `detach`, `notify`); `Observer` / subscriber (`update`); concrete publishers and subscribers |
+| **When to use** | one event, many independent reactions, and the list of reactions changes; a UI that updates when the model changes; domain events |
+| **When not to use** | there is one permanent reaction: just call it; chains of notifications where it is hard to see who changed what |
+| **Pythonic** | a list of callback functions; Django signals (`post_save`); Message Bus (section [“Architecture patterns in Python”](../architecture/index.md)) |
+| **Layer** | entities produce events, adapters subscribe |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Subject {
+        -list~Observer~ observers
+        +attach(observer)
+        +detach(observer)
+        +notify()
+    }
+    class Observer {
+        <<interface>>
+        +update(subject)
+    }
+    class ConcreteSubject {
+        -state
+        +get_state()
+    }
+    Subject <|-- ConcreteSubject
+    Subject o-- "0..*" Observer
+    Observer <|.. ConcreteObserverA
+    Observer <|.. ConcreteObserverB
+    ConcreteObserverA ..> ConcreteSubject : reads the state
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    participant O as Order
+    participant A as AppScreen
+    participant S as SmsAlert
+    participant B as Analytics
+    Note over O: status = "on the way"
+    O->>O: notify()
+    loop every subscriber
+        O->>A: update(order)
+        A->>O: order.status
+        O->>S: update(order)
+        O->>B: update(order)
+    end
+```
+
+**The classic OOP form**, with an interface and the **pull model** (a subscriber gets a reference to the publisher and reads what it needs):
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Observer(ABC):
+    @abstractmethod
+    def update(self, order): ...
+
+
+class Subject:
+    def __init__(self):
+        self._observers = []
+
+    def attach(self, observer):
+        if observer not in self._observers:
+            self._observers.append(observer)
+
+    def detach(self, observer):
+        if observer in self._observers:
+            self._observers.remove(observer)
+
+    def notify(self):
+        for observer in self._observers:
+            observer.update(self)
+
+
+class Order(Subject):
+    def __init__(self, customer):
+        super().__init__()
+        self.customer, self._status = customer, "new"
+
+    @property
+    def status(self):
+        return self._status
+
+    def set_status(self, status):
+        self._status = status                # first update the state…
+        self.notify()                        # …then notify
+
+
+class AppScreen(Observer):
+    def update(self, order):
+        print(f"[app] {order.customer}: {order.status}")
+
+
+class SmsAlert(Observer):
+    def update(self, order):
+        if order.status == "on the way":     # reacts only to its own case
+            print(f"[sms] {order.customer}, the courier is on the way!")
+
+
+order = Order("Olena")
+screen, sms = AppScreen(), SmsAlert()
+order.attach(screen)
+order.attach(sms)
+order.set_status("cooking")
+order.set_status("on the way")
+order.detach(sms)
+order.set_status("delivered")
+```
+
+```text
+[app] Olena: cooking
+[app] Olena: on the way
+[sms] Olena, the courier is on the way!
+[app] Olena: delivered
+```
+
+**The Pythonic form**: subscribers are plain functions, events have names, and the data is passed as arguments (the **push model**):
+
+```python
+from collections import defaultdict
+from typing import Callable
+
+Handler = Callable[..., None]
+
+
+class Events:
+    def __init__(self):
+        self._handlers: dict[str, list[Handler]] = defaultdict(list)
+
+    def on(self, event, handler=None):
+        if handler is None:                      # lets you write @events.on("...")
+            return lambda func: self.on(event, func)
+        self._handlers[event].append(handler)
+        return handler
+
+    def off(self, event, handler):
+        self._handlers[event].remove(handler)
+
+    def emit(self, event, **data):
+        for handler in self._handlers[event]:
+            handler(**data)
+
+
+events = Events()
+
+
+@events.on("order_shipped")
+def to_app(customer, driver):
+    print(f"[app] {customer}: {driver} is bringing the order")
+
+
+@events.on("order_shipped")
+def to_analytics(customer, driver):
+    print(f"[analytics] +1 ride for driver {driver}")
+
+
+events.emit("order_shipped", customer="Olena", driver="Taras")
+events.off("order_shipped", to_analytics)
+events.emit("order_shipped", customer="Marko", driver="Maria")
+```
+
+```text
+[app] Olena: Taras is bringing the order
+[analytics] +1 ride for driver Taras
+[app] Marko: Maria is bringing the order
+```
+
+#### Three important details
+
+**1. Push or pull.**
+
+| Model | What the publisher passes | Plus | Minus |
+|---|---|---|---|
+| **Push** | all the event data as arguments: `emit("shipped", customer=..., driver=...)` | the subscriber does not know the publisher | a new field → the signature of every subscriber changes |
+| **Pull** | only a reference to itself: `update(self)` | the subscriber takes only what it needs | the subscriber depends on the publisher's interface |
+
+**2. Forgotten subscribers.** The publisher keeps its subscribers in a list, so the garbage collector will not delete them, even when the rest of the program has forgotten about them. This is a memory leak. The `weakref` module holds **weak references**, which do not prevent deletion:
+
+```python
+import gc
+import weakref
+
+
+class Screen:
+    def update(self, status):
+        print("screen:", status)
+
+
+strong, weak = [], weakref.WeakSet()
+screen1, screen2 = Screen(), Screen()
+strong.append(screen1)
+weak.add(screen2)
+
+del screen1, screen2                       # the screens were closed
+gc.collect()
+print("a plain list holds:", len(strong))
+print("WeakSet holds:", len(weak))
+```
+
+```text
+a plain list holds: 1
+WeakSet holds: 0
+```
+
+**3. Consistent state.** Call `notify()` **after** the state is fully updated (as in `set_status` above). If you notify in the middle of a change, a subscriber will read a half-updated object.
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Mediator pattern in Python](mediator.md) · [CQRS, domain events and a message bus in Python](../architecture/cqrs_and_events.md)
+- **Python Fundamentals:** [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/)
+- **Python documentation:** [`weakref`](https://docs.python.org/3/library/weakref.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/observer)

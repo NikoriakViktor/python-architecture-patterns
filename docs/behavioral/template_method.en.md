@@ -1,0 +1,119 @@
+---
+title: "Template Method pattern in Python"
+description: "The Template Method pattern in Python: a shared order of steps with different details, abstract classes and a skeleton function."
+---
+
+# Template Method pattern in Python
+
+| Card | |
+|---|---|
+| **Intent** | The base class sets the **skeleton of an algorithm**, and subclasses override separate steps without changing their order |
+| **Task in "Smachno + Taxi"** | Daily reports for restaurants and for drivers: both "load → calculate → format → send", and only the data and the format differ |
+| **Participants** | `AbstractClass` (the template method with the order of the steps; abstract steps; optional "hooks" with default behavior); `ConcreteClass` (implements the steps) |
+| **When to use** | several algorithms with the same sequence and different details; frameworks (Django `View.dispatch` → `get`/`post`, `unittest.TestCase` → `setUp`/`test_*`/`tearDown`) |
+| **When not to use** | the steps differ a lot: a composition of strategies is more flexible |
+| **Pythonic** | a skeleton function that takes the steps as functions; context managers (`with`) are the template "prepare → act → clean up" |
+| **Layer** | use cases, frameworks |
+
+The Hollywood principle: **"don't call us, we'll call you"**. The subclass does not call the base class; the base class calls the steps of the subclass.
+
+```mermaid
+classDiagram
+    direction LR
+    class DailyReport {
+        <<abstract>>
+        +run() str
+        +load()* list
+        +summarize(rows)* str
+        +header() str
+    }
+    class RestaurantReport {
+        +load() list
+        +summarize(rows) str
+    }
+    class DriverReport {
+        +load() list
+        +summarize(rows) str
+        +header() str
+    }
+    DailyReport <|-- RestaurantReport
+    DailyReport <|-- DriverReport
+```
+
+```mermaid
+flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    R["run()<br>the order never changes"] --> L["load()<br>subclass"]
+    L --> S["summarize()<br>subclass"]
+    S --> H["header()<br>hook"]
+    H --> OUT["report"]
+
+    class R warning
+    class L,S step
+    class H decision
+    class OUT success
+```
+
+```python
+from abc import ABC, abstractmethod
+
+
+class DailyReport(ABC):
+    def run(self):                               # the template method: do not override it
+        rows = self.load()
+        return f"{self.header()}\n{self.summarize(rows)}"
+
+    @abstractmethod
+    def load(self): ...
+
+    @abstractmethod
+    def summarize(self, rows): ...
+
+    def header(self):                            # a hook: it has default behavior
+        return "=== Daily report ==="
+
+
+class RestaurantReport(DailyReport):
+    def load(self):
+        return [("borscht", 14), ("varenyky", 9)]
+
+    def summarize(self, rows):
+        return ", ".join(f"{dish}: {n}" for dish, n in rows)
+
+
+class DriverReport(DailyReport):
+    def load(self):
+        return [("Taras", 11), ("Maria", 15)]
+
+    def summarize(self, rows):
+        best = max(rows, key=lambda r: r[1])
+        return f"most rides: {best[0]} ({best[1]})"
+
+    def header(self):
+        return "=== Drivers ==="
+
+
+print(RestaurantReport().run())
+print(DriverReport().run())
+```
+
+```text
+=== Daily report ===
+borscht: 14, varenyky: 9
+=== Drivers ===
+most rides: Maria (15)
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Strategy pattern in Python](strategy.md) · [Factory Method pattern in Python](../creational/factory_method.md)
+- **Python Fundamentals:** [Template method — share the order of operations](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_template_method/) · [Context managers and cleanup](https://nikoriak.dev/python-fundamentals/en/04_program/07_context_managers/)
+- **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html) · [`contextlib`](https://docs.python.org/3/library/contextlib.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/template-method)

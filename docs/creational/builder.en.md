@@ -1,0 +1,179 @@
+---
+title: "Builder pattern in Python"
+description: "The Builder pattern in Python: assemble a complex object step by step, check it as a whole, and see why a dataclass is often enough."
+---
+
+# Builder pattern in Python
+
+| Card | |
+|---|---|
+| **Intent** | Build a complex object **step by step** and get it only at the end, when it is complete and valid |
+| **Task in "Smachno + Taxi"** | An order: the restaurant, the dishes (one or many), the address, and an optional promo code, comment and "contactless" flag. A constructor with 9 parameters is unreadable, and an order without an address must never appear at all |
+| **Participants** | `Builder` (step methods that return `self`, and `build()`); `Product` (the finished immutable order); `Director` (optional: a ready recipe of steps, for example "repeat yesterday's order") |
+| **When to use it** | many optional parts; integrity rules that can be checked only at the end; several representations from one process (an order → JSON, → a receipt) |
+| **When not to use it** | 3–5 fields without complex rules: a `@dataclass` with default values and keyword arguments is already readable |
+| **The Pythonic way** | `@dataclass(frozen=True)` + `__post_init__` for the checks; a Builder when the steps really happen one by one |
+
+**The canonical GoF structure**, with the roles named as in the books:
+
+```mermaid
+classDiagram
+    direction LR
+    class Director {
+        -Builder builder
+        +construct()
+    }
+    class Builder {
+        <<interface>>
+        +reset()
+        +build_part_a()
+        +build_part_b()
+    }
+    class ConcreteBuilder {
+        +build_part_a()
+        +build_part_b()
+        +get_result() Product
+    }
+    Director o-- Builder : directs the steps
+    Builder <|.. ConcreteBuilder
+    ConcreteBuilder ..> Product : constructs
+    Client ..> Director
+    Client ..> ConcreteBuilder : get_result()
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    direction LR
+    class OrderBuilder {
+        -str _restaurant
+        -list _items
+        -str _address
+        -str _promo
+        +from_restaurant(name) OrderBuilder
+        +add(dish, price) OrderBuilder
+        +deliver_to(address) OrderBuilder
+        +with_promo(code) OrderBuilder
+        +build() Order
+    }
+    class Order {
+        <<dataclass frozen>>
+        +str restaurant
+        +tuple items
+        +str address
+        +int discount
+        +total() int
+    }
+    OrderBuilder ..> Order : build()
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant B as OrderBuilder
+    participant O as Order
+    C->>B: from_restaurant("Pizza Podil")
+    B-->>C: self
+    C->>B: add("Margherita", 210)
+    B-->>C: self
+    C->>B: deliver_to("5 Khoryva St")
+    B-->>C: self
+    C->>B: build()
+    activate B
+    B->>B: check integrity
+    B->>O: Order(...)
+    O-->>B: order
+    B-->>C: finished order
+    deactivate B
+```
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Order:
+    restaurant: str
+    items: tuple
+    address: str
+    discount: int = 0
+
+    def total(self):
+        return sum(price for _, price in self.items) - self.discount
+
+
+class OrderBuilder:
+    PROMOS = {"SMACHNO50": 50}
+
+    def __init__(self):
+        self._restaurant = None
+        self._items = []
+        self._address = None
+        self._promo = None
+
+    def from_restaurant(self, name):
+        self._restaurant = name
+        return self                       # return self → calls can be chained
+
+    def add(self, dish, price):
+        self._items.append((dish, price))
+        return self
+
+    def deliver_to(self, address):
+        self._address = address
+        return self
+
+    def with_promo(self, code):
+        self._promo = code
+        return self
+
+    def build(self):
+        missing = [name for name, value in [("restaurant", self._restaurant),
+                   ("dishes", self._items), ("address", self._address)] if not value]
+        if missing:
+            raise ValueError("missing: " + ", ".join(missing))
+        discount = self.PROMOS.get(self._promo, 0)
+        return Order(self._restaurant, tuple(self._items), self._address, discount)
+
+
+order = (OrderBuilder()
+         .from_restaurant("Pizza Podil")
+         .add("Margherita", 210)
+         .add("Lemonade", 60)
+         .deliver_to("5 Khoryva St")
+         .with_promo("SMACHNO50")
+         .build())
+print(order.restaurant, order.total())
+
+def repeat_yesterday(builder):            # Director: a ready recipe of steps
+    return (builder.from_restaurant("Borscht & Co")
+            .add("Borscht", 120).add("Uzvar", 35)
+            .deliver_to("12 Sichovykh Striltsiv St")
+            .build())
+
+
+print(repeat_yesterday(OrderBuilder()).total())
+
+try:
+    OrderBuilder().add("Borscht", 120).build()
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+Pizza Podil 220
+155
+ValueError: missing: restaurant, address
+```
+
+An incomplete order cannot exist: before `build()` there is only the builder, and after it there is a complete, immutable `Order`. `repeat_yesterday` plays the role of the **Director**: it knows the *order* of the steps but not how the builder carries them out. The `build()` method here is `get_result()` from the canonical diagram.
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Abstract Factory pattern in Python](abstract_factory.md) · [Prototype pattern in Python: copy and deepcopy](prototype.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **Python Fundamentals:** [Properties and special methods](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/)
+- **Python documentation:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/builder)

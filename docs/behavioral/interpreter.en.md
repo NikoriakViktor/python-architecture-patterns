@@ -1,0 +1,134 @@
+---
+title: "Interpreter pattern in Python"
+description: "The Interpreter pattern in Python: a small language of rules, an expression tree and evaluation."
+---
+
+# Interpreter pattern in Python
+
+| Card | |
+|---|---|
+| **Intent** | Describe the grammar of a small language with classes, and evaluate sentences of this language by walking a tree |
+| **Task in "Smachno + Taxi"** | The marketing team writes the conditions of promotions itself: `night and (total > 500 or vip)`. We do not want to change the code for every promotion |
+| **Participants** | `Expression` (the interface `evaluate(context)`); `TerminalExpression` (a leaf: a variable or a number); `NonterminalExpression` (`And`, `Or`, `Greater`: they contain other expressions); `Context` (the values of the variables) |
+| **When to use** | a small, stable language: discount rules, search filters, spreadsheet formulas, queries |
+| **When not to use** | the grammar is large: take a parser generator (`lark`) or a ready language (JSON rules, SQL) |
+| **Pythonic** | the `ast` module already does this for Python; an expression tree is a Composite with an `evaluate` method |
+| **Layer** | entities (rules) |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Expression {
+        <<interface>>
+        +evaluate(context)
+    }
+    class TerminalExpression {
+        +evaluate(context)
+    }
+    class NonterminalExpression {
+        -list~Expression~ parts
+        +evaluate(context)
+    }
+    Client ..> Context
+    Client --> Expression
+    Expression <|.. TerminalExpression
+    Expression <|.. NonterminalExpression
+    NonterminalExpression o-- Expression
+```
+
+The tree of the expression `night and (total > 500 or vip)`:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    A["And"] --> N["Var night"]
+    A --> O["Or"]
+    O --> G["Greater"]
+    O --> V["Var vip"]
+    G --> S["Var total"]
+    G --> C["Const 500"]
+
+    class A,O,G decision
+    class N,V,S,C success
+```
+
+```python
+class Var:
+    def __init__(self, name):
+        self.name = name
+
+    def evaluate(self, ctx):
+        return ctx[self.name]
+
+
+class Const:
+    def __init__(self, value):
+        self.value = value
+
+    def evaluate(self, ctx):
+        return self.value
+
+
+class Greater:
+    def __init__(self, left, right):
+        self.left, self.right = left, right
+
+    def evaluate(self, ctx):
+        return self.left.evaluate(ctx) > self.right.evaluate(ctx)
+
+
+class And:
+    def __init__(self, *parts):
+        self.parts = parts
+
+    def evaluate(self, ctx):
+        return all(p.evaluate(ctx) for p in self.parts)
+
+
+class Or:
+    def __init__(self, *parts):
+        self.parts = parts
+
+    def evaluate(self, ctx):
+        return any(p.evaluate(ctx) for p in self.parts)
+
+
+def parse(text):                          # a tiny parser: "a and b", "a or b", "x > n"
+    if " and " in text:
+        return And(*(parse(p) for p in text.split(" and ")))
+    if " or " in text:
+        return Or(*(parse(p) for p in text.split(" or ")))
+    if " > " in text:
+        left, right = text.split(" > ")
+        return Greater(Var(left), Const(int(right)))
+    return Var(text)
+
+
+# unlike in Python, "or" binds tighter here: night and (total > 500 or vip)
+rule = parse("night and total > 500 or vip")
+for ctx in ({"night": True, "total": 620, "vip": False},
+            {"night": True, "total": 200, "vip": True},
+            {"night": False, "total": 900, "vip": True}):
+    print(ctx, "→", rule.evaluate(ctx))
+```
+
+```text
+{'night': True, 'total': 620, 'vip': False} → True
+{'night': True, 'total': 200, 'vip': True} → True
+{'night': False, 'total': 900, 'vip': True} → False
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Composite pattern in Python](../structural/composite.md) · [Visitor pattern in Python and singledispatch](visitor.md)
+- **Python Fundamentals:** [Recursion, merge sort and backtracking](https://nikoriak.dev/python-fundamentals/en/03_functions/10_recursion/)
+- **Python documentation:** [`ast`](https://docs.python.org/3/library/ast.html)

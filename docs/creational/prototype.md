@@ -1,0 +1,121 @@
+---
+title: "Прототип (Prototype) на Python: copy і deepcopy"
+description: "Патерн Prototype на Python: копія готового об'єкта, різниця між copy і deepcopy, dataclasses.replace."
+---
+
+# Прототип (Prototype) на Python: copy і deepcopy
+
+| Картка | |
+|---|---|
+| **Намір** | Створювати нові об'єкти **копіюванням** готового зразка, а не з нуля |
+| **Задача в «Смачно + Таксі»** | Кнопка «Повторити замовлення»: взяти вчорашнє замовлення, змінити дату й, можливо, одну страву. Збирати заново — довго; копіювати поле за полем вручну — легко забути вкладені списки |
+| **Учасники** | `Prototype` (метод `clone()`); `ConcretePrototype` (замовлення); клієнт, що клонує й змінює копію |
+| **Коли брати** | об'єкт дорого створювати (запит до бази, складне налаштування), а потрібні схожі копії; набір «шаблонів» замовлень |
+| **Коли не брати** | об'єкт простий — простіше викликати конструктор |
+| **Пітонічно** | `copy.deepcopy(obj)` або `dataclasses.replace(obj, поле=...)`; власний `__deepcopy__`, якщо щось не можна копіювати |
+
+**Канонічна структура GoF** — ролі, як їх називають у книгах:
+
+```mermaid
+classDiagram
+    direction LR
+    class Client {
+        +operation()
+    }
+    class Prototype {
+        <<interface>>
+        +clone() Prototype
+    }
+    Client --> Prototype : clone()
+    Prototype <|.. ConcretePrototype1
+    Prototype <|.. ConcretePrototype2
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Prototype {
+        <<interface>>
+        +clone() Prototype
+    }
+    class Order {
+        +str customer
+        +list items
+        +str day
+        +clone() Order
+    }
+    Prototype <|.. Order
+    Order ..> Order : clone() створює копію
+```
+
+Головна пастка прототипу — **поверхнева копія**: вкладений список спільний для оригіналу й копії.
+
+```python
+import copy
+
+
+class Order:
+    def __init__(self, customer, items, day):
+        self.customer = customer
+        self.items = items                 # вкладений список
+        self.day = day
+
+    def clone(self):
+        return copy.deepcopy(self)         # глибока копія — свої списки
+
+
+yesterday = Order("Олена", ["борщ", "узвар"], "пн")
+
+shallow = copy.copy(yesterday)             # ❌ поверхнева
+shallow.items.append("пампушки")
+print("оригінал після shallow:", yesterday.items)
+
+today = yesterday.clone()                  # ✅ глибока
+today.day = "вт"
+today.items.append("вареники")
+print("оригінал:", yesterday.items, yesterday.day)
+print("копія:   ", today.items, today.day)
+```
+
+```text
+оригінал після shallow: ['борщ', 'узвар', 'пампушки']
+оригінал: ['борщ', 'узвар', 'пампушки'] пн
+копія:    ['борщ', 'узвар', 'пампушки', 'вареники'] вт
+```
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph SH ["copy.copy — поверхнева"]
+        direction LR
+        Y1["yesterday"] --> L1["список страв"]
+        S1["shallow"] --> L1
+    end
+    subgraph DP ["copy.deepcopy — глибока"]
+        direction LR
+        Y2["yesterday"] --> L2["список страв"]
+        T2["today"] --> L3["власний список"]
+    end
+    SH ~~~ DP
+
+    class Y1,S1 step
+    class L1 error
+    class Y2,T2,L2 step
+    class L3 success
+```
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Будівельник (Builder) на Python](builder.md) · [Знімок (Memento) на Python](../behavioral/memento.md) · [Порівняння породжувальних патернів](comparison.md)
+- **Python Fundamentals:** [Класи, простір імен: сервіс доставки тримає свої правила](https://nikoriak.dev/python-fundamentals/05_oop/01_classes/)
+- **Документація Python:** [`copy`](https://docs.python.org/3/library/copy.html) · [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/prototype)

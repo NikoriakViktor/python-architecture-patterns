@@ -1,0 +1,179 @@
+---
+title: "Будівельник (Builder) на Python"
+description: "Патерн Builder на Python: складний об'єкт крок за кроком, перевірка цілісності і чому часто вистачає dataclass."
+---
+
+# Будівельник (Builder) на Python
+
+| Картка | |
+|---|---|
+| **Намір** | Будувати складний об'єкт **покроково** і отримати його лише в кінці, коли він цілісний |
+| **Задача в «Смачно + Таксі»** | Замовлення: ресторан, страви (від однієї до багатьох), адреса, необов'язкові промокод, коментар, «без контакту». Конструктор з 9 параметрами нечитабельний, а замовлення без адреси не має з'явитися взагалі |
+| **Учасники** | `Builder` (методи-кроки, що повертають `self`, і `build()`); `Product` (готове незмінне замовлення); `Director` (необов'язково: готовий рецепт кроків, наприклад «повторити вчорашнє») |
+| **Коли брати** | багато необов'язкових частин; правила цілісності, які можна перевірити лише в кінці; кілька представлень з одного процесу (замовлення → JSON, → чек) |
+| **Коли не брати** | 3–5 полів без складних правил: `@dataclass` з аргументами за замовчуванням і keyword-аргументами вже читабельний |
+| **Пітонічно** | `@dataclass(frozen=True)` + `__post_init__` для перевірок; Builder — коли кроки справді покрокові |
+
+**Канонічна структура GoF** — ролі, як їх називають у книгах:
+
+```mermaid
+classDiagram
+    direction LR
+    class Director {
+        -Builder builder
+        +construct()
+    }
+    class Builder {
+        <<interface>>
+        +reset()
+        +build_part_a()
+        +build_part_b()
+    }
+    class ConcreteBuilder {
+        +build_part_a()
+        +build_part_b()
+        +get_result() Product
+    }
+    Director o-- Builder : керує кроками
+    Builder <|.. ConcreteBuilder
+    ConcreteBuilder ..> Product : конструює
+    Client ..> Director
+    Client ..> ConcreteBuilder : get_result()
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+classDiagram
+    direction LR
+    class OrderBuilder {
+        -str _restaurant
+        -list _items
+        -str _address
+        -str _promo
+        +from_restaurant(name) OrderBuilder
+        +add(dish, price) OrderBuilder
+        +deliver_to(address) OrderBuilder
+        +with_promo(code) OrderBuilder
+        +build() Order
+    }
+    class Order {
+        <<dataclass frozen>>
+        +str restaurant
+        +tuple items
+        +str address
+        +int discount
+        +total() int
+    }
+    OrderBuilder ..> Order : build()
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Клієнт
+    participant B as OrderBuilder
+    participant O as Order
+    C->>B: from_restaurant("Піца Поділ")
+    B-->>C: self
+    C->>B: add("Маргарита", 210)
+    B-->>C: self
+    C->>B: deliver_to("Хорива, 5")
+    B-->>C: self
+    C->>B: build()
+    activate B
+    B->>B: перевірити цілісність
+    B->>O: Order(...)
+    O-->>B: замовлення
+    B-->>C: готове замовлення
+    deactivate B
+```
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Order:
+    restaurant: str
+    items: tuple
+    address: str
+    discount: int = 0
+
+    def total(self):
+        return sum(price for _, price in self.items) - self.discount
+
+
+class OrderBuilder:
+    PROMOS = {"SMACHNO50": 50}
+
+    def __init__(self):
+        self._restaurant = None
+        self._items = []
+        self._address = None
+        self._promo = None
+
+    def from_restaurant(self, name):
+        self._restaurant = name
+        return self                       # повертаємо self → ланцюжок викликів
+
+    def add(self, dish, price):
+        self._items.append((dish, price))
+        return self
+
+    def deliver_to(self, address):
+        self._address = address
+        return self
+
+    def with_promo(self, code):
+        self._promo = code
+        return self
+
+    def build(self):
+        missing = [name for name, value in [("ресторан", self._restaurant),
+                   ("страви", self._items), ("адреса", self._address)] if not value]
+        if missing:
+            raise ValueError("бракує: " + ", ".join(missing))
+        discount = self.PROMOS.get(self._promo, 0)
+        return Order(self._restaurant, tuple(self._items), self._address, discount)
+
+
+order = (OrderBuilder()
+         .from_restaurant("Піца Поділ")
+         .add("Маргарита", 210)
+         .add("Лимонад", 60)
+         .deliver_to("Хорива, 5")
+         .with_promo("SMACHNO50")
+         .build())
+print(order.restaurant, order.total())
+
+def repeat_yesterday(builder):            # Director: готовий рецепт кроків
+    return (builder.from_restaurant("Борщ і Ко")
+            .add("Борщ", 120).add("Узвар", 35)
+            .deliver_to("Січових Стрільців, 12")
+            .build())
+
+
+print(repeat_yesterday(OrderBuilder()).total())
+
+try:
+    OrderBuilder().add("Борщ", 120).build()
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+Піца Поділ 220
+155
+ValueError: бракує: ресторан, адреса
+```
+
+Неповне замовлення не може існувати: до `build()` є лише будівельник, після — цілісний незмінний `Order`. `repeat_yesterday` — роль **Director**: він знає *порядок* кроків, але не знає, як будівельник їх виконує. Метод `build()` тут — це `get_result()` з канонічної схеми.
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Прототип (Prototype) на Python: copy і deepcopy](prototype.md) · [Порівняння породжувальних патернів](comparison.md)
+- **Python Fundamentals:** [@property, декоратори класів, dunder](https://nikoriak.dev/python-fundamentals/05_oop/07_property_dunder/)
+- **Документація Python:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/builder)

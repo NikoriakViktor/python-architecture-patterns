@@ -1,0 +1,121 @@
+---
+title: "Prototype pattern in Python: copy and deepcopy"
+description: "The Prototype pattern in Python: copy a ready object, the difference between copy and deepcopy, and dataclasses.replace."
+---
+
+# Prototype pattern in Python: copy and deepcopy
+
+| Card | |
+|---|---|
+| **Intent** | Create new objects by **copying** a ready sample, not from scratch |
+| **Task in "Smachno + Taxi"** | The "Repeat order" button: take yesterday's order, change the date and perhaps one dish. Building it again takes a long time, and if you copy it by hand, field by field, it is easy to forget the nested lists |
+| **Participants** | `Prototype` (the `clone()` method); `ConcretePrototype` (the order); a client that clones the object and changes the copy |
+| **When to use it** | the object is expensive to create (a database query, complex setup), and you need similar copies; a set of order "templates" |
+| **When not to use it** | the object is simple: calling the constructor is easier |
+| **The Pythonic way** | `copy.deepcopy(obj)` or `dataclasses.replace(obj, field=...)`; your own `__deepcopy__` if some part must not be copied |
+
+**The canonical GoF structure**, with the roles named as in the books:
+
+```mermaid
+classDiagram
+    direction LR
+    class Client {
+        +operation()
+    }
+    class Prototype {
+        <<interface>>
+        +clone() Prototype
+    }
+    Client --> Prototype : clone()
+    Prototype <|.. ConcretePrototype1
+    Prototype <|.. ConcretePrototype2
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    direction LR
+    class Prototype {
+        <<interface>>
+        +clone() Prototype
+    }
+    class Order {
+        +str customer
+        +list items
+        +str day
+        +clone() Order
+    }
+    Prototype <|.. Order
+    Order ..> Order : clone() creates a copy
+```
+
+The main trap of a prototype is a **shallow copy**: the original and the copy share the nested list.
+
+```python
+import copy
+
+
+class Order:
+    def __init__(self, customer, items, day):
+        self.customer = customer
+        self.items = items                 # nested list
+        self.day = day
+
+    def clone(self):
+        return copy.deepcopy(self)         # deep copy: its own lists
+
+
+yesterday = Order("Olena", ["borscht", "uzvar"], "Mon")
+
+shallow = copy.copy(yesterday)             # ❌ shallow
+shallow.items.append("pampushky")
+print("original after shallow:", yesterday.items)
+
+today = yesterday.clone()                  # ✅ deep
+today.day = "Tue"
+today.items.append("varenyky")
+print("original:", yesterday.items, yesterday.day)
+print("copy:    ", today.items, today.day)
+```
+
+```text
+original after shallow: ['borscht', 'uzvar', 'pampushky']
+original: ['borscht', 'uzvar', 'pampushky'] Mon
+copy:     ['borscht', 'uzvar', 'pampushky', 'varenyky'] Tue
+```
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph SH ["copy.copy: shallow"]
+        direction LR
+        Y1["yesterday"] --> L1["list of dishes"]
+        S1["shallow"] --> L1
+    end
+    subgraph DP ["copy.deepcopy: deep"]
+        direction LR
+        Y2["yesterday"] --> L2["list of dishes"]
+        T2["today"] --> L3["its own list"]
+    end
+    SH ~~~ DP
+
+    class Y1,S1 step
+    class L1 error
+    class Y2,T2,L2 step
+    class L3 success
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Builder pattern in Python](builder.md) · [Memento pattern in Python](../behavioral/memento.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **Python Fundamentals:** [Who owns the receipts? Classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/)
+- **Python documentation:** [`copy`](https://docs.python.org/3/library/copy.html) · [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/prototype)

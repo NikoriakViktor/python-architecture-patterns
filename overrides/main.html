@@ -1,0 +1,94 @@
+{#- Social previews (Open Graph, Twitter) on every page and, on the book's home page, a schema.org Book.
+    Zensical and MkDocs both render this through theme.custom_dir. -#}
+{% extends "base.html" %}
+{% block extrahead %}
+{%- set en = config.theme.language == "en" -%}
+{%- set home = page and page.canonical_url == config.site_url -%}
+{%- set desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) -%}
+{%- set ptitle = config.site_name if home or not (page and page.title) else page.title ~ " - " ~ config.site_name -%}
+{%- set img = config.site_url ~ "assets/og-card.png" -%}
+<meta property="og:type" content="{{ 'book' if home else 'article' }}">
+<meta property="og:site_name" content="{{ config.site_name }}">
+<meta property="og:locale" content="{{ 'en_US' if en else 'uk_UA' }}">
+<meta property="og:title" content="{{ ptitle }}">
+<meta property="og:description" content="{{ desc }}">
+{%- if page and page.canonical_url %}
+<meta property="og:url" content="{{ page.canonical_url }}">
+{%- endif %}
+<meta property="og:image" content="{{ img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ config.site_name }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ptitle }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ img }}">
+{#- The @id of the book and of its author, and the book's title, are those of nikoriak.dev (tools/brand-graph.json in
+    NikoriakViktor.github.io) and geohydroai.org: change them together. -#}
+{%- if home %}
+{%- set book = "Architecture and Patterns in Python" if en else "Архітектура і патерни на Python" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": {{ (config.site_url ~ "#book") | tojson }},
+  "name": {{ book | tojson }},
+  "description": {{ config.site_description | tojson }},
+  "url": {{ config.site_url | tojson }},
+  "image": {{ img | tojson }},
+  "inLanguage": "{{ 'en' if en else 'uk' }}",
+  "bookFormat": "https://schema.org/EBook",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  {%- if en %}
+  "translationOfWork": { "@id": "https://nikoriak.dev/python-architecture-patterns/#book" },
+  {%- endif %}
+  "author": {
+    "@type": "Person",
+    "@id": "https://nikoriak.dev/about/#person",
+    "name": "{{ 'Viktor Nikoriak' if en else 'Віктор Нікоряк' }}",
+    "alternateName": "{{ 'Віктор Нікоряк' if en else 'Viktor Nikoriak' }}",
+    "url": "https://nikoriak.dev/about/"
+  }
+}
+</script>
+{%- endif %}
+{% endblock %}
+
+{#- A bar with the nikoriak.dev menu above the book's header, on every page: the way back to the author's site. -#}
+{% block announce %}
+{%- set en = config.theme.language == "en" -%}
+{%- set base = "https://nikoriak.dev/" ~ ("en/" if en else "") -%}
+<nav class="nk-sitebar" aria-label="{{ 'nikoriak.dev' if en else 'Сайт nikoriak.dev' }}">
+  <a class="nk-sitebar__home" href="{{ base }}">← nikoriak.dev</a>
+  <a href="{{ base }}projects/">{{ 'Projects' if en else 'Проєкти' }}</a>
+  <a href="{{ base }}books/">{{ 'Books' if en else 'Книги' }}</a>
+  <a href="{{ base }}about/">{{ 'About' if en else 'Про мене' }}</a>
+  <a href="{{ base }}contact/">{{ 'Contact' if en else 'Контакти' }}</a>
+</nav>
+{% endblock %}
+
+{#- On phones the book menu (drawer) covers the bar, so the same links go on top of the drawer too. -#}
+{% block scripts %}
+{{ super() }}
+<script>
+(function () {
+  function addSiteLinks() {
+    var bar = document.querySelector(".nk-sitebar");
+    var title = document.querySelector(".md-nav--primary > .md-nav__title");
+    if (!bar || !title || document.querySelector(".nk-drawer-links")) return;
+    var box = bar.cloneNode(true);
+    box.className = "nk-drawer-links";
+    title.insertAdjacentElement("afterend", box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSiteLinks);
+  else addSiteLinks();
+})();
+</script>
+{% endblock %}
+
+{#- «Поділитися» under every page's content. -#}
+{% block content %}
+{{ super() }}
+{% include "partials/share.html" %}
+{% endblock %}

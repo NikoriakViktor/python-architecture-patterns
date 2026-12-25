@@ -1,0 +1,129 @@
+---
+title: "Міст (Bridge) на Python"
+description: "Патерн Bridge на Python: дві незалежні осі змін без вибуху підкласів. UML, код і порівняння з композицією."
+---
+
+# Міст (Bridge) на Python
+
+| Картка | |
+|---|---|
+| **Намір** | Розділити дві незалежні осі змін на дві ієрархії й з'єднати їх композицією |
+| **Задача в «Смачно + Таксі»** | Сповіщення бувають різних видів (замовлення готове, промо, водій прибув) і йдуть різними каналами (Telegram, SMS, e-mail). Через наслідування треба 3 × 3 = 9 класів, а кожен новий канал додає ще 3 |
+| **Учасники** | `Abstraction` (вид сповіщення; тримає посилання на реалізацію); `RefinedAbstraction` (конкретний вид); `Implementor` (інтерфейс каналу); `ConcreteImplementor` (Telegram, SMS) |
+| **Коли брати** | класи множаться по двох осях («вид × платформа», «фігура × рендерер»); реалізацію треба перемикати під час роботи |
+| **Коли не брати** | вісь змін лише одна |
+| **Пітонічно** | та сама композиція; канал може бути навіть функцією `send(text)` |
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph BAD ["наслідування: 3 × 3 = 9 класів"]
+        direction LR
+        A1["ReadyTelegram"] ~~~ A2["ReadySMS"] ~~~ A3["ReadyEmail"]
+        B1["PromoTelegram"] ~~~ B2["PromoSMS"] ~~~ B3["PromoEmail"]
+    end
+    subgraph GOOD ["міст: 3 + 3 = 6 класів"]
+        direction LR
+        N["види сповіщень<br>Ready · Promo · Arrived"] -- "має канал" --> C["канали<br>Telegram · SMS · Email"]
+    end
+    BAD ~~~ GOOD
+
+    class A1,A2,A3,B1,B2,B3 error
+    class N,C success
+```
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Abstraction {
+        -Implementor impl
+        +operation()
+    }
+    class Implementor {
+        <<interface>>
+        +operation_impl()
+    }
+    Abstraction <|-- RefinedAbstraction
+    Abstraction o-- Implementor : міст
+    Implementor <|.. ConcreteImplementorA
+    Implementor <|.. ConcreteImplementorB
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Notification {
+        -Channel channel
+        +send(customer)
+        +text(customer)* str
+    }
+    class OrderReady
+    class Promo
+    class Channel {
+        <<interface>>
+        +deliver(customer, text) str
+    }
+    Notification <|-- OrderReady
+    Notification <|-- Promo
+    Notification o-- Channel
+    Channel <|.. Telegram
+    Channel <|.. SMS
+```
+
+```python
+class Telegram:
+    def deliver(self, customer, text):
+        return f"telegram @{customer}: {text}"
+
+
+class SMS:
+    def deliver(self, customer, text):
+        return f"sms {customer}: {text[:20]}…"      # SMS коротші
+
+
+class Notification:
+    def __init__(self, channel):
+        self.channel = channel                      # міст до другої ієрархії
+
+    def send(self, customer):
+        return self.channel.deliver(customer, self.text(customer))
+
+
+class OrderReady(Notification):
+    def text(self, customer):
+        return f"{customer}, ваше замовлення вже їде до вас!"
+
+
+class Promo(Notification):
+    def text(self, customer):
+        return "−20% на піцу до неділі"
+
+
+print(OrderReady(Telegram()).send("olena"))
+print(OrderReady(SMS()).send("олена"))
+print(Promo(Telegram()).send("taras"))
+```
+
+```text
+telegram @olena: olena, ваше замовлення вже їде до вас!
+sms олена: олена, ваше замовлен…
+telegram @taras: −20% на піцу до неділі
+```
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Стратегія (Strategy) на Python](../behavioral/strategy.md) · [Адаптер (Adapter) на Python](adapter.md) · [Принципи ООП, на яких стоять патерни](../foundations/oop_principles.md)
+- **Python Fundamentals:** [Патерн: композиція замість успадкування — ComposedDelivery](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_03_composition/)
+- **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/bridge)

@@ -1,0 +1,158 @@
+---
+title: "Command pattern in Python: undo and history"
+description: "The Command pattern in Python: an action as an object, undo, history and a queue. Classic and functional versions."
+---
+
+# Command pattern in Python: undo and history
+
+| Card | |
+|---|---|
+| **Intent** | Turn an action into an object: you can store it, put it in a queue, write it to a log, undo it |
+| **Task in "Smachno + Taxi"** | A dispatcher changes an order (adds a dish, changes the address) and wants an "Undo the last action" button; every action must get into the log |
+| **Participants** | `Command` (`execute()`, `undo()`); `ConcreteCommand` (knows the receiver and the parameters); `Receiver` (the order: the object that really changes); `Invoker` (the history: runs commands and remembers them) |
+| **When to use** | undo/redo; task queues (a Celery task is a command); a log of operations; macros; buttons and menu items with the same action |
+| **When not to use** | the action is simply called right away and is not stored anywhere |
+| **Pythonic** | `functools.partial` or a closure is already a command without `undo`; for undo, use a class or a pair of functions |
+| **Layer** | use cases (a command = "what the user wants"), queues in the adapters |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Command {
+        <<interface>>
+        +execute()
+        +undo()
+    }
+    class ConcreteCommand {
+        -Receiver receiver
+        -params
+        +execute()
+        +undo()
+    }
+    class Invoker {
+        -list history
+        +run(command)
+        +undo_last()
+    }
+    Client ..> ConcreteCommand : creates
+    Invoker o-- Command
+    Command <|.. ConcreteCommand
+    ConcreteCommand --> Receiver
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    actor D as Dispatcher
+    participant H as History
+    participant C as AddDish
+    participant O as Order
+    D->>H: run(AddDish(order, "uzvar"))
+    H->>C: execute()
+    C->>O: items.append("uzvar")
+    H->>H: history.append(command)
+    D->>H: undo_last()
+    H->>C: undo()
+    C->>O: items.remove("uzvar")
+```
+
+```python
+class Order:                                       # Receiver
+    def __init__(self):
+        self.items, self.address = ["borscht"], "5 Khoryva St"
+
+
+class AddDish:
+    def __init__(self, order, dish):
+        self.order, self.dish = order, dish
+
+    def execute(self):
+        self.order.items.append(self.dish)
+
+    def undo(self):
+        self.order.items.remove(self.dish)
+
+    def __str__(self):
+        return f"add {self.dish}"
+
+
+class ChangeAddress:
+    def __init__(self, order, address):
+        self.order, self.address, self.old = order, address, None
+
+    def execute(self):
+        self.old, self.order.address = self.order.address, self.address
+
+    def undo(self):
+        self.order.address = self.old
+
+    def __str__(self):
+        return f"address → {self.address}"
+
+
+class History:                                     # Invoker
+    def __init__(self):
+        self.done = []
+
+    def run(self, command):
+        command.execute()
+        self.done.append(command)
+        print("log:", command)
+
+    def undo_last(self):
+        command = self.done.pop()
+        command.undo()
+        print("undone:", command)
+
+
+order, history = Order(), History()
+history.run(AddDish(order, "uzvar"))
+history.run(ChangeAddress(order, "12 Obolonska St"))
+print(order.items, order.address)
+history.undo_last()
+history.undo_last()
+print(order.items, order.address)
+```
+
+```text
+log: add uzvar
+log: address → 12 Obolonska St
+['borscht', 'uzvar'] 12 Obolonska St
+undone: address → 12 Obolonska St
+undone: add uzvar
+['borscht'] 5 Khoryva St
+```
+
+**Pythonic**: a command without undo is just an object you can call. A task queue stores "postponed actions":
+
+```python
+from functools import partial
+
+
+def notify(customer, text):
+    print(f"{customer}: {text}")
+
+
+queue = [partial(notify, "Olena", "the courier has left"),
+         lambda: notify("Taras", "new order")]
+for command in queue:                     # the runner does not know what is inside
+    command()
+```
+
+```text
+Olena: the courier has left
+Taras: new order
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Memento pattern in Python](memento.md) · [Strategy pattern in Python](strategy.md) · [CQRS, domain events and a message bus in Python](../architecture/cqrs_and_events.md)
+- **Python Fundamentals:** [Callable object — a configurable surge fee](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_04_callable_object/)
+- **Notes Chat App (Django):** [Django Tasks — Celery and Asynchronous Tasks](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_tasks_full/)
+- **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html)
+- **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/command)

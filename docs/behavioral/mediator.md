@@ -1,0 +1,126 @@
+---
+title: "Посередник (Mediator) на Python"
+description: "Патерн Mediator на Python: об'єкти спілкуються через один центр, а не кожен з кожним. UML, код і межі."
+---
+
+# Посередник (Mediator) на Python
+
+| Картка | |
+|---|---|
+| **Намір** | Замість того щоб об'єкти кликали один одного напряму («кожен з кожним»), вони спілкуються через одного координатора |
+| **Задача в «Смачно + Таксі»** | Клієнт, ресторан, водій і служба підтримки мають реагувати на дії одне одного. Якщо кожен знає кожного — 4 учасники дають 12 зв'язків, і новий учасник ламає всіх |
+| **Учасники** | `Mediator` (диспетчерська: знає всіх, вирішує, кому що передати); `Colleague` (учасник: знає лише посередника) |
+| **Коли брати** | багато об'єктів зі заплутаними взаємними викликами: форма з полями, що залежать одне від одного; чат-кімната; диспетчерська |
+| **Коли не брати** | посередник розростається в «божественний об'єкт» — розбий його або перейди на події (Observer, Message Bus) |
+| **Пітонічно** | так само; часто посередник — це сценарій використання чи шина повідомлень |
+| **Шар** | сценарії |
+
+Діаграма **комунікації** (UML communication diagram) показує, як зменшується кількість зв'язків:
+
+```mermaid
+flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph BEFORE ["без посередника"]
+        K1["Клієнт"] <--> R1["Ресторан"]
+        K1 <--> D1["Водій"]
+        R1 <--> D1
+        K1 <--> S1["Підтримка"]
+        R1 <--> S1
+        D1 <--> S1
+    end
+    subgraph AFTER ["з посередником"]
+        M["Диспетчерська"]
+        K2["Клієнт"] <--> M
+        R2["Ресторан"] <--> M
+        D2["Водій"] <--> M
+        S2["Підтримка"] <--> M
+    end
+    BEFORE ~~~ AFTER
+
+    class K1,R1,D1,S1 error
+    class M warning
+    class K2,R2,D2,S2 success
+```
+
+```mermaid
+classDiagram
+    direction LR
+    class Dispatch {
+        +register(participant)
+        +notify(sender, event)
+    }
+    class Participant {
+        +str name
+        -Dispatch dispatch
+        +receive(event)
+    }
+    Dispatch o-- "1..*" Participant
+    Participant --> Dispatch
+    Participant <|-- Restaurant
+    Participant <|-- Driver
+    Participant <|-- Customer
+```
+
+```python
+class Dispatch:                                   # Mediator
+    def __init__(self):
+        self.parties = {}
+
+    def register(self, party):
+        self.parties[party.role] = party
+        party.dispatch = self
+
+    def notify(self, sender, event):              # уся логіка зв'язків — тут
+        if event == "замовлення":
+            self.parties["ресторан"].receive("готувати")
+        elif event == "готово":
+            self.parties["водій"].receive("забрати з ресторану")
+        elif event == "доставлено":
+            self.parties["клієнт"].receive("оцініть поїздку")
+
+
+class Party:                                      # Colleague
+    def __init__(self, role):
+        self.role, self.dispatch = role, None
+
+    def send(self, event):
+        print(f"{self.role} → диспетчерська: {event}")
+        self.dispatch.notify(self, event)
+
+    def receive(self, event):
+        print(f"   диспетчерська → {self.role}: {event}")
+
+
+dispatch = Dispatch()
+customer, restaurant, driver = Party("клієнт"), Party("ресторан"), Party("водій")
+for party in (customer, restaurant, driver):
+    dispatch.register(party)
+
+customer.send("замовлення")
+restaurant.send("готово")
+driver.send("доставлено")
+```
+
+```text
+клієнт → диспетчерська: замовлення
+   диспетчерська → ресторан: готувати
+ресторан → диспетчерська: готово
+   диспетчерська → водій: забрати з ресторану
+водій → диспетчерська: доставлено
+   диспетчерська → клієнт: оцініть поїздку
+```
+
+Учасники не знають один про одного — лише про диспетчерську. Новий учасник (служба підтримки) змінює тільки `Dispatch`.
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Спостерігач (Observer) на Python: події й підписки](observer.md) · [Фасад (Facade) на Python](../structural/facade.md) · [CQRS, події предметної області і Message Bus](../architecture/cqrs_and_events.md)
+- **Python Fundamentals:** [Патерн: сервіс і агрегат — DeliveryService](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_service_aggregate/)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/mediator)

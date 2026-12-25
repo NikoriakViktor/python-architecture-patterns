@@ -1,0 +1,432 @@
+---
+title: "Clean architecture in Python: layers, ports and adapters"
+description: "Clean architecture with one Python example: four circles, the dependency rule, ports and adapters, and the same code before and after."
+---
+
+# Clean architecture in Python: layers, ports and adapters
+
+GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: **where in the program does each class live, and what is it allowed to depend on?** Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.
+
+In the book *Clean Architecture* (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: **clean architecture**.
+
+## The problem: everything in one function
+
+This is what the first version of placing an order in "Smachno + Taxi" often looks like:
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (customer TEXT, total INT, status TEXT)")
+
+
+def handle_post_order(request_json):           # the "controller" does everything
+    items = request_json["items"]
+    total = sum(item["price"] * item["qty"] for item in items)
+    if total < 100:                            # a business rule
+        return {"status": 400, "error": "the minimum order is 100 UAH"}
+    if request_json.get("night"):
+        total = round(total * 1.2)             # one more business rule
+    db.execute("INSERT INTO orders VALUES (?, ?, 'new')",
+               (request_json["customer"], total))          # the database
+    print(f"SMS {request_json['customer']}: accepted, {total} UAH")  # the notification
+    return {"status": 201, "total": total}
+
+
+print(handle_post_order({"customer": "Olena", "items": [{"price": 120, "qty": 1}]}))
+```
+
+```text
+SMS Olena: accepted, 120 UAH
+{'status': 201, 'total': 120}
+```
+
+It works. But:
+
+- to check the rule "at least 100 UAH", a test has to create a database and catch an SMS;
+- a Telegram bot that also places orders will copy these rules, and in a month the two copies will differ;
+- moving from SQLite to PostgreSQL will touch the function that holds the rules about money.
+
+There is one cause: **the business rules are mixed with the details**, that is, the web, the database and SMS.
+
+## Four circles
+
+Clean architecture splits the code into concentric layers. The closer to the center, the more stable and valuable the code is, and the less it knows about the outside world.
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph FW ["4 · Frameworks and drivers: FastAPI, Django, SQLite, Telegram API"]
+        subgraph IA ["3 · Interface adapters: controllers, repositories, presenters"]
+            subgraph UC ["2 · Use cases: PlaceOrder, CancelOrder"]
+                EN["1 · Entities<br>Order, Money, rules"]
+            end
+        end
+    end
+
+    class EN success
+```
+
+| Circle | What lives there | In "Smachno + Taxi" | It changes when… |
+|---|---|---|---|
+| **1. Entities** | business objects and rules that would exist even without the program | `Order`, `Money`, the rule "at least 100 UAH", "the night surcharge is 20%" | the business itself changes |
+| **2. Use Cases** | what the application *does*: the sequence of steps in one user action | `PlaceOrder`: check → save → notify | the product gets a new feature |
+| **3. Interface Adapters** | translators between the format of the use cases and the format of the outside world | the HTTP controller, `SqliteOrderRepository`, `SmsNotifier`, the JSON presenter | the API, the database schema or the response format changes |
+| **4. Frameworks & Drivers** | other people's code that we only configure | FastAPI, Django ORM, `sqlite3`, the Telegram library | a library is updated or we change the provider |
+
+## The dependency rule
+
+Everything rests on one rule:
+
+> **Dependencies in the code point only inward.** An inner circle knows nothing about an outer one: it does not import its modules and does not mention its classes, functions or data formats.
+
+```mermaid
+flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    F["Frameworks<br>FastAPI, sqlite3"] --> A["Adapters<br>controller, repository"]
+    A --> U["Use cases<br>PlaceOrder"]
+    U --> E["Entities<br>Order"]
+    E -. "❌ forbidden" .-> A
+
+    class F step
+    class A decision
+    class U warning
+    class E success
+```
+
+`domain/order.py` does not do `import sqlite3` and does not do `from fastapi import ...`. You can check this literally, by searching for imports (large projects automate it with a tool called `import-linter`).
+
+## How a use case calls the database if it cannot import it
+
+The use case `PlaceOrder` has to save the order. The database is in the outer circle. How do you call something outside without depending on it?
+
+The answer is **dependency inversion** (the letter D in SOLID). The inner circle **itself declares the interface** it needs: a **port**. The outer circle **implements** it: an **adapter**. The call goes outward, but the dependency in the code points inward.
+
+```mermaid
+classDiagram
+    direction LR
+    class PlaceOrder {
+        -OrderRepository repo
+        -Notifier notifier
+        +execute(customer, items, night) int
+    }
+    class OrderRepository {
+        <<interface>>
+        +add(order)
+    }
+    class Notifier {
+        <<interface>>
+        +send(customer, text)
+    }
+    class SqliteOrderRepository {
+        +add(order)
+    }
+    class SmsNotifier {
+        +send(customer, text)
+    }
+    PlaceOrder --> OrderRepository : port
+    PlaceOrder --> Notifier : port
+    OrderRepository <|.. SqliteOrderRepository : adapter
+    Notifier <|.. SmsNotifier : adapter
+```
+
+`PlaceOrder` and both interfaces are in the inner circle. `SqliteOrderRepository` and `SmsNotifier` are in the outer one, and their realization arrows point **inward**.
+
+At run time a request crosses the boundaries like this:
+
+```mermaid
+sequenceDiagram
+    actor K as Customer
+    participant C as Controller<br>adapter
+    participant U as PlaceOrder<br>use case
+    participant O as Order<br>entity
+    participant R as SqliteOrderRepository<br>adapter
+    participant N as SmsNotifier<br>adapter
+    K->>C: POST /orders JSON
+    C->>U: execute("Olena", items, night=True)
+    U->>O: Order(...)
+    O-->>U: the order, rules checked
+    U->>R: add(order) through the port
+    U->>N: send("Olena", ...) through the port
+    U-->>C: 432
+    C-->>K: 201 {"total": 432}
+```
+
+## The same code, split into layers
+
+Below is the same scenario, split into circles. In a project these would be separate packages (see 1.6). Here it is one file, so that you can run it.
+
+```python
+# ───────── 1. Entities: domain/ ─────────────────────────────────────
+from dataclasses import dataclass
+from typing import Protocol
+
+
+class DomainError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Item:
+    dish: str
+    price: int
+    qty: int = 1
+
+
+@dataclass
+class Order:
+    customer: str
+    items: tuple
+    night: bool = False
+    status: str = "new"
+
+    MIN_TOTAL = 100
+
+    def __post_init__(self):
+        if self.subtotal() < self.MIN_TOTAL:
+            raise DomainError(f"the minimum order is {self.MIN_TOTAL} UAH")
+
+    def subtotal(self):
+        return sum(item.price * item.qty for item in self.items)
+
+    def total(self):
+        return round(self.subtotal() * 1.2) if self.night else self.subtotal()
+
+
+# ───────── 2. Use cases: application/ (+ the ports they need) ───────
+class OrderRepository(Protocol):
+    def add(self, order: Order) -> None: ...
+
+
+class Notifier(Protocol):
+    def send(self, customer: str, text: str) -> None: ...
+
+
+class PlaceOrder:
+    def __init__(self, repo: OrderRepository, notifier: Notifier):
+        self.repo, self.notifier = repo, notifier
+
+    def execute(self, customer, items, night=False):
+        order = Order(customer, tuple(Item(**i) for i in items), night)
+        self.repo.add(order)
+        self.notifier.send(customer, f"accepted, {order.total()} UAH")
+        return order.total()
+
+
+# ───────── 3. Adapters: adapters/ ───────────────────────────────────
+import sqlite3
+
+
+class SqliteOrderRepository:
+    def __init__(self, connection):
+        self.db = connection
+        self.db.execute("CREATE TABLE IF NOT EXISTS orders (customer, total, status)")
+
+    def add(self, order):
+        self.db.execute("INSERT INTO orders VALUES (?, ?, ?)",
+                        (order.customer, order.total(), order.status))
+
+
+class SmsNotifier:
+    def send(self, customer, text):
+        print(f"SMS {customer}: {text}")
+
+
+def post_order_controller(request_json, use_case):   # HTTP → use case → HTTP
+    try:
+        total = use_case.execute(request_json["customer"], request_json["items"],
+                                 request_json.get("night", False))
+        return {"status": 201, "total": total}
+    except DomainError as error:
+        return {"status": 400, "error": str(error)}
+
+
+# ───────── 4. Assembly (composition root): main.py ─────────────────
+use_case = PlaceOrder(SqliteOrderRepository(sqlite3.connect(":memory:")), SmsNotifier())
+print(post_order_controller({"customer": "Olena", "night": True,
+                             "items": [{"dish": "borscht", "price": 120, "qty": 3}]}, use_case))
+print(post_order_controller({"customer": "Taras",
+                             "items": [{"dish": "uzvar", "price": 35}]}, use_case))
+```
+
+```text
+SMS Olena: accepted, 432 UAH
+{'status': 201, 'total': 432}
+{'status': 400, 'error': 'the minimum order is 100 UAH'}
+```
+
+Now you can check the business rules **without a database, without HTTP and without SMS**: put simple fakes into the ports ([Testing with pytest](https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/)):
+
+```python
+from dataclasses import dataclass
+
+
+class DomainError(Exception):
+    pass
+
+
+@dataclass
+class Order:
+    customer: str
+    subtotal: int
+    night: bool = False
+
+    def __post_init__(self):
+        if self.subtotal < 100:
+            raise DomainError("the minimum order is 100 UAH")
+
+    def total(self):
+        return round(self.subtotal * 1.2) if self.night else self.subtotal
+
+
+class PlaceOrder:
+    def __init__(self, repo, notifier):
+        self.repo, self.notifier = repo, notifier
+
+    def execute(self, customer, subtotal, night=False):
+        order = Order(customer, subtotal, night)
+        self.repo.add(order)
+        self.notifier.send(customer, f"accepted, {order.total()} UAH")
+        return order.total()
+
+
+class FakeRepo:                         # an adapter for tests: a list in memory
+    def __init__(self):
+        self.saved = []
+
+    def add(self, order):
+        self.saved.append(order)
+
+
+class FakeNotifier:
+    def __init__(self):
+        self.sent = []
+
+    def send(self, customer, text):
+        self.sent.append((customer, text))
+
+
+def test_night_surcharge():
+    repo, notifier = FakeRepo(), FakeNotifier()
+    assert PlaceOrder(repo, notifier).execute("Olena", 360, night=True) == 432
+    assert len(repo.saved) == 1
+    assert notifier.sent == [("Olena", "accepted, 432 UAH")]
+
+
+def test_minimum_rejected_and_nothing_saved():
+    repo = FakeRepo()
+    try:
+        PlaceOrder(repo, FakeNotifier()).execute("Taras", 35)
+    except DomainError:
+        pass
+    assert repo.saved == []
+
+
+test_night_surcharge()
+test_minimum_rejected_and_nothing_saved()
+print("the use case tests passed, with no database and no network")
+```
+
+```text
+the use case tests passed, with no database and no network
+```
+
+## Layers as packages (the UML package diagram)
+
+In a real project the circles are packages. The arrows on a package diagram are the allowed `import`s:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    M["main.py<br>puts everything together"]
+    API["adapters/api.py<br>FastAPI routes"]
+    DB["adapters/sqlite_repo.py"]
+    SMS["adapters/sms.py"]
+    APP["application/<br>place_order.py, ports.py"]
+    DOM["domain/<br>order.py, money.py"]
+    M --> API
+    M --> DB
+    M --> SMS
+    API --> APP
+    DB --> APP
+    SMS --> APP
+    DB --> DOM
+    APP --> DOM
+
+    class M step
+    class API,DB,SMS decision
+    class APP warning
+    class DOM success
+```
+
+```text
+smachno_taxi/
+├── domain/              # 1 · entities: pure Python, no framework imports
+│   ├── order.py
+│   └── money.py
+├── application/         # 2 · use cases + ports (Protocol / ABC)
+│   ├── ports.py
+│   └── place_order.py
+├── adapters/            # 3 · port implementations and inbound adapters
+│   ├── api.py           #     FastAPI routes → a use case call
+│   ├── sqlite_repo.py
+│   └── sms.py
+└── main.py              # 4 · composition root: creates adapters and passes them to use cases
+```
+
+The only place that knows **everything** is `main.py` (the **composition root**). This is where concrete adapters are plugged into the ports. In FastAPI this role is often played by `Depends(...)`, and in Django by `settings.py` and `apps.py`.
+
+## The boundary between layers: what crosses it
+
+**Plain data** crosses the boundary, not framework objects. The use case receives `customer: str` and a list of dictionaries, not a `fastapi.Request`. It returns a number or a `dataclass`, not a `JSONResponse`. Otherwise the inner circle starts to depend on the outer one through "foreign" types: the dependency rule is broken even though there is no `import`.
+
+| What we pass across the boundary | What we do not pass |
+|---|---|
+| `str`, `int`, a `dataclass`, a DTO, a dictionary | `Request`, `HttpResponse`, a Django ORM model, a database cursor |
+| the domain error `DomainError` | `HTTPException(status_code=400)` |
+| an interface (a port) | a concrete adapter class |
+
+## Where GoF patterns live in the layers
+
+Clean architecture is the frame, and patterns are the details inside each circle. So later in the chapter, for each pattern, we will mention the layer where it usually appears.
+
+| Layer | Typical patterns | What they do there |
+|---|---|---|
+| **Entities** | State, Strategy, Composite, Value Object, Specification | business behavior and rules without I/O |
+| **Use cases** | Command, Template Method, Observer (domain events), Unit of Work, ports | orchestrate the steps of one action |
+| **Adapters** | Adapter, Repository, Facade, Proxy (cache), Decorator (retries, logging), Presenter | translate to and from the outside world |
+| **Assembly** | Factory, Abstract Factory, Builder, Singleton (one configuration) | create and connect objects |
+
+## When clean architecture is too much
+
+Four circles have a price: more files, more interfaces and more "translation" of data between layers. For a 200-line script, a weekend prototype or a simple CRUD admin in Django they do not pay off. Martin himself advises you to start simple and **draw boundaries when a change appears that you need protection from**: a second database, a second channel (a bot and a website), complex rules that have to be tested separately.
+
+The minimal version, which almost always pays off: **move the business rules out of the handlers into ordinary functions or classes that import no framework**. That is already half of clean architecture.
+
+> **More detail:** the layers Layers → Service Layer → Repository → Unit of Work are explained in section [“Architecture patterns in Python”](../architecture/index.md).
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [SOLID principles in Python with examples](solid.md) · [Architecture patterns in Python](../architecture/index.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md)
+- **Python Fundamentals:** [Dependency injection — test an SMS gateway offline](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/)
+- **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/)
+- **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)
+- **Python documentation:** [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol) · [`abc`](https://docs.python.org/3/library/abc.html)
+- **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

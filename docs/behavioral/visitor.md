@@ -1,0 +1,125 @@
+---
+title: "Відвідувач (Visitor) на Python і singledispatch"
+description: "Патерн Visitor на Python: нові операції над стабільною ієрархією, подвійна диспетчеризація, singledispatch і match."
+---
+
+# Відвідувач (Visitor) на Python і singledispatch
+
+| Картка | |
+|---|---|
+| **Намір** | Додавати нові **операції** над структурою об'єктів, не змінюючи класів цих об'єктів |
+| **Задача в «Смачно + Таксі»** | Позиції замовлення бувають трьох видів: страва, напій, доставка. Бухгалтерії потрібен податок, кухні — час приготування, аналітиці — калорії. Кожна нова операція — новий метод у всіх трьох класах |
+| **Учасники** | `Visitor` (метод на кожен вид елемента: `visit_dish`, `visit_drink`…); `ConcreteVisitor` (одна операція); `Element` (`accept(visitor)` → викликає «свій» метод відвідувача — **подвійна диспетчеризація**) |
+| **Коли брати** | ієрархія елементів стабільна, а операцій над нею багато й вони додаються: компілятори (обхід AST), експорт у різні формати, звіти |
+| **Коли не брати** | нові види елементів з'являються часто — кожен змусить змінити всіх відвідувачів (це обернена сторона Visitor) |
+| **Пітонічно** | `functools.singledispatch` або `match`/`case` за типом — без `accept` у класах |
+| **Шар** | сутності, адаптери (експорт) |
+
+```mermaid
+classDiagram
+    direction LR
+    class Visitor {
+        <<interface>>
+        +visit_dish(dish)
+        +visit_drink(drink)
+    }
+    class Element {
+        <<interface>>
+        +accept(visitor)
+    }
+    Visitor <|.. TaxVisitor
+    Visitor <|.. CookTimeVisitor
+    Element <|.. Dish
+    Element <|.. Drink
+    Dish ..> Visitor : visitor.visit_dish(self)
+    Drink ..> Visitor : visitor.visit_drink(self)
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Клієнт
+    participant D as Dish
+    participant V as TaxVisitor
+    C->>D: accept(tax)
+    D->>V: visit_dish(self)
+    V-->>D: 24
+    D-->>C: 24
+```
+
+```python
+from dataclasses import dataclass
+from functools import singledispatch
+
+
+@dataclass
+class Dish:
+    name: str
+    price: int
+
+    def accept(self, visitor):
+        return visitor.visit_dish(self)
+
+
+@dataclass
+class Drink:
+    name: str
+    price: int
+    alcohol: bool = False
+
+    def accept(self, visitor):
+        return visitor.visit_drink(self)
+
+
+class TaxVisitor:                              # операція 1 — окремий клас
+    def visit_dish(self, dish):
+        return round(dish.price * 0.2)
+
+    def visit_drink(self, drink):
+        return round(drink.price * (0.5 if drink.alcohol else 0.2))
+
+
+class CookTimeVisitor:                         # операція 2 — без змін у Dish/Drink
+    def visit_dish(self, dish):
+        return 15
+
+    def visit_drink(self, drink):
+        return 2
+
+
+items = [Dish("борщ", 120), Drink("узвар", 35), Drink("пиво", 80, alcohol=True)]
+print("податок:", sum(i.accept(TaxVisitor()) for i in items))
+print("кухня, хв:", max(i.accept(CookTimeVisitor()) for i in items))
+
+
+@singledispatch                                # пітонічно: операція-функція
+def label(item):
+    raise TypeError(type(item).__name__)
+
+
+@label.register
+def _(item: Dish):
+    return f"🍲 {item.name}"
+
+
+@label.register
+def _(item: Drink):
+    return f"{'🍺' if item.alcohol else '🥤'} {item.name}"
+
+
+print([label(i) for i in items])
+```
+
+```text
+податок: 71
+кухня, хв: 15
+['🍲 борщ', '🥤 узвар', '🍺 пиво']
+```
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Компонувальник (Composite) на Python](../structural/composite.md) · [Інтерпретатор (Interpreter) на Python](interpreter.md)
+- **Python Fundamentals:** [Наслідування, поліморфізм: таксі, кур'єр, самовивіз](https://nikoriak.dev/python-fundamentals/05_oop/03_inheritance_polymorphism/)
+- **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [інструкція match](https://docs.python.org/3/reference/compound_stmts.html#the-match-statement)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/visitor)

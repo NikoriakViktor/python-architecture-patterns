@@ -1,0 +1,104 @@
+---
+title: "Фасад (Facade) на Python"
+description: "Патерн Facade на Python: один простий вхід до складної підсистеми. UML, приклад і межа з божественним об'єктом."
+---
+
+# Фасад (Facade) на Python
+
+| Картка | |
+|---|---|
+| **Намір** | Дати один простий вхід у складну підсистему |
+| **Задача в «Смачно + Таксі»** | Оформлення замовлення торкається складу ресторану, оплати, кухні, пошуку водія й сповіщень. Кнопка «Замовити», бот і API мають робити це однаково й не знати про п'ять підсистем |
+| **Учасники** | `Facade` (знає, кого й у якому порядку викликати); класи підсистеми (працюють і без фасаду); клієнт (знає лише фасад) |
+| **Коли брати** | кілька клієнтів повторюють ту саму послідовність викликів; треба сховати складність бібліотеки |
+| **Коли не брати** | фасад перетворюється на «божественний об'єкт», який робить усе й знає все — розділи на кілька |
+| **Пітонічно** | модуль або функція сервісного шару: `place_order(...)` (розділ [«Архітектурні патерни на Python»](../architecture/index.md), Service Layer) |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Client
+    class Facade {
+        +operation()
+    }
+    Client --> Facade
+    Facade --> SubsystemA
+    Facade --> SubsystemB
+    Facade --> SubsystemC
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+sequenceDiagram
+    actor К as Клієнт
+    participant F as OrderFacade
+    participant S as Stock
+    participant P as Payments
+    participant K as Kitchen
+    participant D as Drivers
+    К->>F: place_order("Олена", ["борщ"], 120)
+    activate F
+    F->>S: reserve(["борщ"])
+    F->>P: charge("Олена", 120)
+    F->>K: cook(["борщ"])
+    F->>D: assign()
+    D-->>F: "Тарас"
+    F-->>К: "замовлення прийнято, везе Тарас"
+    deactivate F
+```
+
+```python
+class Stock:
+    def reserve(self, dishes):
+        print("склад: зарезервовано", ", ".join(dishes))
+
+
+class Payments:
+    def charge(self, customer, amount):
+        print(f"оплата: {customer} −{amount} грн")
+
+
+class Kitchen:
+    def cook(self, dishes):
+        print("кухня: готуємо", len(dishes), "страв")
+
+
+class Drivers:
+    def assign(self):
+        return "Тарас"
+
+
+class OrderFacade:
+    def __init__(self):
+        self.stock, self.payments = Stock(), Payments()
+        self.kitchen, self.drivers = Kitchen(), Drivers()
+
+    def place_order(self, customer, dishes, amount):   # один вхід
+        self.stock.reserve(dishes)
+        self.payments.charge(customer, amount)
+        self.kitchen.cook(dishes)
+        driver = self.drivers.assign()
+        return f"замовлення прийнято, везе {driver}"
+
+
+print(OrderFacade().place_order("Олена", ["борщ", "узвар"], 155))
+```
+
+```text
+склад: зарезервовано борщ, узвар
+оплата: Олена −155 грн
+кухня: готуємо 2 страв
+замовлення прийнято, везе Тарас
+```
+
+<!-- links -->
+
+## Далі за темою
+
+- **У цій книзі:** [Адаптер (Adapter) на Python](adapter.md) · [Repository, Unit of Work і Service Layer на Python](../architecture/repository.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **Python Fundamentals:** [Патерн: фасад — Dispatcher](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_facade/)
+- **Notes Chat App (Django):** [Django Services — Шар бізнес-логіки](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/)
+- **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/facade)

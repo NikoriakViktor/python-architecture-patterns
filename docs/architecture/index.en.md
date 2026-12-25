@@ -1,0 +1,83 @@
+---
+title: "Architecture patterns in Python"
+description: "Architecture patterns in Python: style, isolating the domain, ports and adapters. What clean architecture looks like in code."
+---
+
+# Architecture patterns in Python
+
+Section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
+
+> Here you will see Layers, Service Layer, Repository, Unit of Work and DI in "Smachno + Taxi", in minimal code that you can run.
+
+The patterns are divided into five groups:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    A["Architecture patterns in Python"]
+    G1["1 · Style and isolation<br>ports and adapters, FCIS"]
+    G2["2 · Domain model<br>Entity, Value Object, Aggregate"]
+    G3["3 · Data access<br>Repository, Unit of Work"]
+    G4["4 · Application layer<br>Service Layer, CQRS"]
+    G5["5 · Events<br>Domain Events, Message Bus, Handlers"]
+    A --> G1
+    A --> G2
+    A --> G3
+    A --> G4
+    A --> G5
+
+    class A warning
+    class G1,G2,G3,G4,G5 step
+```
+
+## Style and isolation
+
+**Ports and adapters** (the hexagonal architecture of Alistair Cockburn, 2005) is the same idea as the clean architecture from section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md): the core declares **ports** (`abc.ABC` or `typing.Protocol`), and the outside world connects through **adapters** (a SQLAlchemy repository, a FastAPI route, a queue client).
+
+**Functional Core, Imperative Shell** (Gary Bernhardt) is another view of the same boundary: in the center there are **pure functions** and immutable data (no `print`, no database, no clock), and all input and output is in a thin shell around them.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Ride:
+    km: float
+    hour: int
+
+
+def fare(ride: Ride) -> int:                    # core: a pure function
+    base = 30 + ride.km * 12
+    night = ride.hour >= 23 or ride.hour < 6
+    return round(base * 1.5 if night else base)
+
+
+def main(rows):                                 # shell: reads and prints
+    for line in rows:                           # (in real life: a file, a database, HTTP)
+        km, hour = line.split(";")
+        print(f"{line:>8} → {fare(Ride(float(km), int(hour)))} UAH")
+
+
+main(["5;14", "5;23", "12.5;9"])
+assert fare(Ride(5, 14)) == 90                  # the core is tested without any fakes
+```
+
+```text
+    5;14 → 90 UAH
+    5;23 → 135 UAH
+  12.5;9 → 180 UAH
+```
+
+<!-- links -->
+
+## Related pages and links
+
+- **In this book:** [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository, Unit of Work and Service Layer in Python](repository.md)
+- **Notes Chat App (Django):** [Part VI. Application architecture](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/)
+- **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)
+- **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)
