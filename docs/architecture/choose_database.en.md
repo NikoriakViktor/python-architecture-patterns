@@ -334,6 +334,8 @@ If it is a copy, it is unpleasant: the search does not work until it is rebuilt 
 
 **Change one requirement.** "Smachno" becomes a chain of 300 cafés, and each of them writes orders around the clock. Which of the questions on this page change, and which do not? Which line of the ADR fires first?
 
+**What comes next.** One line of the table was left without an answer: "reports have started to disturb the application". The [chapter on data for reports](analytics_data.md) starts from it.
+
 <!-- links -->
 
 ## Related pages and links

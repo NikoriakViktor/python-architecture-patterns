@@ -7,7 +7,7 @@ description: "Відкрита книга про архітектуру й па�
 
 Анна вміє писати класи, але вони народжуються «як вийшло». Одного дня диспетчерська «Смачно + Таксі» просить четвертий спосіб рахувати доставку, і для цього доводиться відкрити функцію на 40 рядків `if/elif`, яку всі бояться чіпати. Максим каже: «Це не твоя помилка. Для таких задач уже є відомі форми коду, і в них є назви».
 
-Ця книга про ці форми: як розкласти програму на шари, які патерни проєктування справді потрібні в Python і коли замість патерну вистачить однієї функції. Усі приклади живуть в одній системі: ресторани готують замовлення, кур'єри їх возять, диспетчерська все координує.
+Ця книга про ці форми: як розкласти програму на шари, які патерни проєктування справді потрібні в Python і коли замість патерну вистачить однієї функції. А ще про рішення поза патернами: як спроєктувати базу й класи, яку базу, фреймворк і фронтенд обрати, як підключити мовну модель. Усі приклади живуть в одній системі: ресторани готують замовлення, кур'єри їх возять, диспетчерська все координує.
 
 ## Для кого
 
@@ -17,6 +17,8 @@ description: "Відкрита книга про архітектуру й па�
 
 - **Читаєш підряд:** [що таке патерн](foundations/what_is_a_pattern.md), далі [чиста архітектура](foundations/clean_architecture.md) і [SOLID](foundations/solid.md).
 - **Є біль у коді:** таблиця [«Як обрати патерн»](choosing/how_to_choose.md) веде від проблеми до патерну.
+- **Починаєш новий застосунок:** [від фактів до таблиць](architecture/schema_design.md), далі [вибір бази](architecture/choose_database.md) і [фреймворку](architecture/choose_framework.md).
+- **Додаєш мовну модель чи агента:** [модель за портом](architecture/llm_port.md).
 - **Хочеш побачити все на одному проєкті:** [рефакторинг крок за кроком](refactoring/smachno_taxi.md).
 - **Перевіряєш себе:** [питання з відповідями](reference/self_check.md).
 
@@ -73,6 +75,8 @@ description: "Відкрита книга про архітектуру й па�
 
 ### Частина V. Архітектура застосунку
 
+**Патерни**
+
 - [Архітектурні патерни на Python](architecture/index.md)
 - [DDD на Python: сутність, об'єкт-значення, агрегат](architecture/ddd_building_blocks.md)
 - [Патерн Repository на Python: база даних за портом](architecture/repository.md)
@@ -82,18 +86,30 @@ description: "Відкрита книга про архітектуру й па�
 - [CQRS на Python: запис окремо від читання](architecture/cqrs_and_events.md)
 - [Архітектурні патерни разом: повний приклад на Python](architecture/all_together.md)
 - [Composition Root і bootstrap.py на Python](architecture/composition_root.md)
+
+**Проєктування бази даних і класів**
+
 - [Проєктування бази даних на Python: від фактів до таблиць](architecture/schema_design.md)
 - [Проєктування класів на Python: від сценарію до правил](architecture/class_design.md)
 - [Класи і таблиці на Python: Active Record чи Data Mapper](architecture/classes_and_tables.md)
 - [Міграції бази даних на Python: зміна схеми без простою](architecture/schema_evolution.md)
+
+**Вибір технологій**
+
 - [Яку базу даних обрати: SQL, документи, граф, вектори](architecture/choose_database.md)
 - [Дані для звітів: Parquet, DuckDB й озеро даних на Python](architecture/analytics_data.md)
 - [Django, FastAPI чи Flask: як обрати фреймворк](architecture/choose_framework.md)
 - [Шаблони Django, HTMX, Vue чи React: як обрати фронтенд](architecture/choose_frontend.md)
+
+**Застосунок і AI-агенти**
+
 - [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
 - [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
 - [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
 - [Архітектура для AI-агентів на Python: правила в тестах](architecture/agent_codebase.md)
+
+**Кілька сервісів**
+
 - [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)
 
 ### Частина VI. Рефакторинг до патернів

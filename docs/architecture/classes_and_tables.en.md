@@ -418,6 +418,8 @@ Only the database constraint. `update()` writes straight to the table and calls 
 
 **Change one requirement.** A refund now has a reason: "cold dish", "long wait". What changes in the class `Payment`, what in the table `refunds`, and how many places have to change in `PaymentMapper`?
 
+**What comes next.** The reason for a refund has to be stored somewhere, but the application is already running and the table has data. The chapter on [migrations](schema_evolution.md) shows how to add a column without stopping anyone.
+
 <!-- links -->
 
 ## Related pages and links

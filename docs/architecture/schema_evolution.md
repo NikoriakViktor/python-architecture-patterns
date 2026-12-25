@@ -209,9 +209,9 @@ RuntimeError: не скопійовано рядків: 1
 
 Ще одна пастка тут же. Якби старий стовпець був `NOT NULL`, версія v3, яка в нього не пише, падала б до самого видалення. Тоді перед v3 додають ще один крок розширення: роблять старий стовпець необов'язковим.
 
-## Генератор міграцій не знає, що ти мала на увазі
+## Генератор міграцій бачить різницю, а не намір
 
-Django й Alembic уміють писати міграції самі, порівнюючи класи зі схемою. Вони бачать *різницю*, а не *намір*. Перейменований стовпець у різниці виглядає як «один зник, інший з'явився». Документація Alembic каже прямо: «Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change», і загалом: «It is always necessary to manually review and correct the candidate migrations that autogenerate produces» ([джерело](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)).
+Django й Alembic уміють писати міграції самі, порівнюючи класи зі схемою. Навіщо схема змінилася, їм ніхто не каже. Перейменований стовпець у різниці виглядає як «один зник, інший з'явився». Документація Alembic каже прямо: «Changes of column name. Like table name changes, these are detected as a column add/drop pair, which is not at all the same as a name change», і загалом: «It is always necessary to manually review and correct the candidate migrations that autogenerate produces» ([джерело](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)).
 
 Пара «видалити й додати» означає втрачені дані. Тому згенеровану міграцію завжди читають перед тим, як застосувати, так само як зміну в коді. Це стосується й міграцій, які написав [AI-агент](agent_codebase.md).
 
@@ -268,6 +268,8 @@ Django й Alembic уміють писати міграції самі, порі�
 </details>
 
 **Зміни одну вимогу.** Замість перейменування треба розділити `name` на `first_name` і `last_name`. Які міграції й версії коду потрібні і що робити з іменем «Олена» без прізвища?
+
+**Далі.** Усі чотири розділи мовчки припускали, що база реляційна. Чи завжди це правильний вибір, перевіряє [наступна глава](choose_database.md), уже про технології.
 
 <!-- links -->
 

@@ -307,7 +307,7 @@ So in Django start with service functions, and add a repository where there are 
 - **We will revisit if:** most requests wait for other services rather than for our database
 ```
 
-Such a record is called an ADR; the format was proposed by Michael Nygard ([article](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)).
+It is the same kind of ADR as in the [chapter on the database](choose_database.md); the format was proposed by Michael Nygard ([article](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)).
 
 ## Check your understanding
 
@@ -333,6 +333,8 @@ Nothing. The entry function changes, and so does where the data comes from. If `
 </details>
 
 **Change one requirement.** Iryna says there will be no pages: only an API for a mobile app, and the users already exist in another system. Which rows of the table of decisions no longer matter, and would your choice change?
+
+**What comes next.** The table of decisions had a line "HTML pages". The [chapter on the frontend](choose_frontend.md) looks at when the templates from that line are no longer enough.
 
 <!-- links -->
 

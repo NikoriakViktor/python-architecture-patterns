@@ -230,7 +230,7 @@ Sorry about the soup! A refund of 155 UAH has been issued.
 refunds: [('A-17', 155)]
 ```
 
-The last sentence is the same as in the naive version, but now a record in the database stands behind it. The whole state of the agent is a list of events. You can put it into a database, read it in another process and continue: in the morning the model object was already a different one. If you recall the chapter on [events](domain_events.md), it is the same technique: the state is restored by replaying the recorded steps.
+The last sentence is the same as in the naive version, but now a record in the database stands behind it. The whole state of the agent is a list of events. You can put it into a database, read it in another process and continue: in the morning the model object was already a different one. In the chapter on [events](domain_events.md) a recorded event survived a crash; here the whole state is restored from the list of events. This technique is called [event sourcing](https://martinfowler.com/eaaDev/EventSourcing.html).
 
 One hole is left here, and it matters: if the server crashes *after* the refund and *before* the result is written to the history, the loop refunds a second time after the restart. An idempotent tool closes it, and that is the subject of the [next chapter](agent_tools.md).
 
@@ -305,6 +305,8 @@ They have to be plain data: strings, numbers, dictionaries. You cannot put an `O
 </details>
 
 **Change one requirement.** Iryna allows refunds up to 100 UAH without approval. Where does this condition appear, and does the model learn about it?
+
+**What comes next.** The loop is ready, but it will carry out any request, even a stranger's and even a repeated one. Who may ask and what a repeat does is decided in the [tools](agent_tools.md).
 
 <!-- links -->
 
