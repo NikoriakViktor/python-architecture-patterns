@@ -87,6 +87,7 @@ You can copy and run every code example: the output shown under it comes from a 
 - [Classes and tables in Python: Active Record or Data Mapper](architecture/classes_and_tables.md)
 - [Database migrations in Python: changing a live schema](architecture/schema_evolution.md)
 - [Which database to choose: SQL, documents, graph, vectors](architecture/choose_database.md)
+- [Data for reports: Parquet, DuckDB and a data lake in Python](architecture/analytics_data.md)
 - [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
 - [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
 - [Agent tools in Python: login, permissions, idempotency](architecture/agent_tools.md)
