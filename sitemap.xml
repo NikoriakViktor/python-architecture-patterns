@@ -55,6 +55,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_framework/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/choose_frontend/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/choose_frontend/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_frontend/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/class_design/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/class_design/" />
