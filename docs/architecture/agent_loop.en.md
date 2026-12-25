@@ -232,7 +232,7 @@ refunds: [('A-17', 155)]
 
 The last sentence is the same as in the naive version, but now a record in the database stands behind it. The whole state of the agent is a list of events. You can put it into a database, read it in another process and continue: in the morning the model object was already a different one. If you recall the chapter on [events](domain_events.md), it is the same technique: the state is restored by replaying the recorded steps.
 
-One hole is left here, and it matters: if the server crashes *after* the refund and *before* the result is written to the history, the loop refunds a second time after the restart. An idempotent tool closes it, and that is the subject of the next chapter.
+One hole is left here, and it matters: if the server crashes *after* the refund and *before* the result is written to the history, the loop refunds a second time after the restart. An idempotent tool closes it, and that is the subject of the [next chapter](agent_tools.md).
 
 ## The real model: the same loop
 
@@ -310,6 +310,6 @@ They have to be plain data: strings, numbers, dictionaries. You cannot put an `O
 
 ## Related pages and links
 
-- **In this book:** [An LLM behind a port](llm_port.md) · [Domain events](domain_events.md) · [Command](../behavioral/command.md) · [State](../behavioral/state.md)
+- **In this book:** [An LLM behind a port](llm_port.md) · [Agent tools: login, permissions, idempotency](agent_tools.md) · [Domain events](domain_events.md) · [Command](../behavioral/command.md) · [State](../behavioral/state.md)
 - **Documentation:** [How tool use works (Claude API)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) · [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - **Read more:** [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents) · [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) · [Simon Willison: agents](https://simonwillison.net/2025/Sep/18/agents/)

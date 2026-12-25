@@ -232,7 +232,7 @@ print("повернень:", refunds)
 
 Останнє речення таке саме, як у наївній версії, але тепер за ним стоїть запис у базі. Увесь стан агента — це список подій. Його можна покласти в базу, прочитати в іншому процесі й продовжити: об'єкт моделі зранку був уже інший. Якщо пригадати розділ про [події](domain_events.md), це той самий прийом: стан відновлюють, програючи записані кроки.
 
-Тут лишилася діра, і вона важлива: якщо сервер упаде *після* повернення грошей, але *до* запису результату в історію, після перезапуску цикл поверне гроші вдруге. Закриває її ідемпотентний інструмент, і це тема наступного розділу.
+Тут лишилася діра, і вона важлива: якщо сервер упаде *після* повернення грошей, але *до* запису результату в історію, після перезапуску цикл поверне гроші вдруге. Закриває її ідемпотентний інструмент, і це тема [наступного розділу](agent_tools.md).
 
 ## Справжня модель: той самий цикл
 
@@ -310,6 +310,6 @@ for step in range(5):                                       # ліміт кро�
 
 ## Далі за темою
 
-- **У цій книзі:** [LLM за портом](llm_port.md) · [Події предметної області](domain_events.md) · [Команда (Command)](../behavioral/command.md) · [Стан (State)](../behavioral/state.md)
+- **У цій книзі:** [LLM за портом](llm_port.md) · [Інструменти агента: вхід, права, ідемпотентність](agent_tools.md) · [Події предметної області](domain_events.md) · [Команда (Command)](../behavioral/command.md) · [Стан (State)](../behavioral/state.md)
 - **Документація:** [How tool use works (Claude API)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) · [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - **Додатково:** [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents) · [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) · [Simon Willison: agents](https://simonwillison.net/2025/Sep/18/agents/)

@@ -84,6 +84,7 @@ description: "Відкрита книга про архітектуру й па�
 - [Composition Root і bootstrap.py на Python](architecture/composition_root.md)
 - [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
 - [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
+- [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
 - [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)
 
 ### Частина VI. Рефакторинг до патернів
