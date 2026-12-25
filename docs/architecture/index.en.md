@@ -82,6 +82,10 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | Why do the website and the bot behave differently? | [Service Layer in Python: one use case for every entrance](service_layer.md) |
 | Why did a payment fail because of an SMS? | [Domain events in Python: a message bus and an outbox](domain_events.md) |
 | Why does a page with a list make a hundred queries? | [CQRS in Python: writing apart from reading](cqrs_and_events.md) |
+| A customer has two phones in the database. How do I store each fact once? | [Database design in Python: from facts to tables](schema_design.md) |
+| The check is in one function and forgotten in another. Who owns the rule? | [Class design in Python: from a scenario to rules](class_design.md) |
+| Should classes mirror tables? | [Classes and tables in Python: Active Record or Data Mapper](classes_and_tables.md) |
+| How do I rename a column without stopping the application? | [Database migrations in Python: changing a live schema](schema_evolution.md) |
 | How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
 | Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
 | How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |

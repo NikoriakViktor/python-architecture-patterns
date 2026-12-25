@@ -147,6 +147,11 @@ plugins:
             "CQRS на Python: запис окремо від читання": "CQRS in Python: writing apart from reading"
             "Архітектурні патерни разом: повний приклад на Python": "Architecture patterns together: a complete Python example"
             "Composition Root і bootstrap.py на Python": "Composition Root and bootstrap.py in Python"
+            "Проєктування бази даних і класів": "Designing the database and the classes"
+            "Проєктування бази даних на Python: від фактів до таблиць": "Database design in Python: from facts to tables"
+            "Проєктування класів на Python: від сценарію до правил": "Class design in Python: from a scenario to rules"
+            "Класи і таблиці на Python: Active Record чи Data Mapper": "Classes and tables in Python: Active Record or Data Mapper"
+            "Міграції бази даних на Python: зміна схеми без простою": "Database migrations in Python: changing a live schema"
             "Застосунок і AI-агенти": "The application and AI agents"
             "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
             "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
@@ -225,6 +230,11 @@ nav:
     - "CQRS на Python: запис окремо від читання": architecture/cqrs_and_events.md
     - "Архітектурні патерни разом: повний приклад на Python": architecture/all_together.md
     - "Composition Root і bootstrap.py на Python": architecture/composition_root.md
+    - "Проєктування бази даних і класів":
+      - "Проєктування бази даних на Python: від фактів до таблиць": architecture/schema_design.md
+      - "Проєктування класів на Python: від сценарію до правил": architecture/class_design.md
+      - "Класи і таблиці на Python: Active Record чи Data Mapper": architecture/classes_and_tables.md
+      - "Міграції бази даних на Python: зміна схеми без простою": architecture/schema_evolution.md
     - "Застосунок і AI-агенти":
       - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
       - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md
