@@ -88,6 +88,7 @@ description: "Відкрита книга про архітектуру й па�
 - [Міграції бази даних на Python: зміна схеми без простою](architecture/schema_evolution.md)
 - [Яку базу даних обрати: SQL, документи, граф, вектори](architecture/choose_database.md)
 - [Дані для звітів: Parquet, DuckDB й озеро даних на Python](architecture/analytics_data.md)
+- [Django, FastAPI чи Flask: як обрати фреймворк](architecture/choose_framework.md)
 - [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
 - [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
 - [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
