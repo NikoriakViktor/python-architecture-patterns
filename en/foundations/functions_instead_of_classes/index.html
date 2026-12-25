@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Functions instead of classes in Python patterns">
 <meta property="og:description" content="When a class with one method is too much: functions, Callable, partial and closures as design patterns in Python.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/foundations/functions_instead_of_classes/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2741,7 +2742,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2749,6 +2749,7 @@
 
 
 <h1 id="functions-instead-of-classes-in-python-patterns">Functions instead of classes in Python patterns<a class="headerlink" href="#functions-instead-of-classes-in-python-patterns" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>In Java, a <strong>functional interface</strong> is an interface with one abstract method: <code>Runnable.run()</code>, <code>Comparator.compare()</code>, <code>Command.execute()</code>. To pass behavior there, you write a class that implements it.</p>
 <p>In Python, functions are first-class objects: you can store them in variables, pass them, return them and create them on the fly. So "an interface with one method" is simply <strong>something you can call</strong>. You can describe such a contract in three ways:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Protocol</span>

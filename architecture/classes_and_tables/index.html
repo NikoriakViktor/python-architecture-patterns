@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Класи і таблиці на Python: Active Record чи Data Mapper">
 <meta property="og:description" content="Чи мають класи повторювати таблиці: де об'єкти й рядки розходяться, Data Mapper власноруч на SQLite, втрачене оновлення й номер версії, Django і SQLAlchemy.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/classes_and_tables/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="класи-і-таблиці-на-python-active-record-чи-data-mapper">Класи і таблиці на Python: Active Record чи Data Mapper<a class="headerlink" href="#класи-і-таблиці-на-python-active-record-чи-data-mapper" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>У Анни тепер є <a href="../schema_design/">схема бази</a> з таблицями <code>payments</code> і <code>refunds</code> та <a href="../class_design/">клас <code>Payment</code></a>, який сам стежить за правилом повернень. Лишилося зберегти одне в інше. Вона пише <code>INSERT</code> і отримує помилку: база не знає, що таке <code>Money</code>. «Зроблю поля як у таблиці, і все збережеться», каже Анна. «Збережеться», погоджується Максим. «А правило, яке ми вчора сховали в клас, куди подінеться?»</p>
 <p><strong>Коротко.</strong> Об'єкти й рядки описують те саме по-різному, і між ними потрібен переклад. Є два способи. <strong>Active Record</strong>: клас і є рядком таблиці, як модель Django. <strong>Data Mapper</strong>: клас нічого не знає про базу, а перекладає окремий шар, як у SQLAlchemy чи в <a href="../repository/">репозиторії</a> з цієї книги. Перший простіший, другий лишає класу свободу. Вибір залежить від того, скільки в тебе правил.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Основні працюють на SQLite без сторонніх бібліотек; два блоки з Django і SQLAlchemy наприкінці потребують встановлення цих пакетів.</p>

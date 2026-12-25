@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Data for reports: Parquet, DuckDB and a data lake in Python">
 <meta property="og:description" content="Where to keep data for analytics: events instead of current state, files by day, Parquet and DuckDB, a table format, a data lake and the cloud. Python examples.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/analytics_data/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3151,7 +3152,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3159,6 +3159,7 @@
 
 
 <h1 id="data-for-reports-parquet-duckdb-and-a-data-lake-in-python">Data for reports: Parquet, DuckDB and a data lake in Python<a class="headerlink" href="#data-for-reports-parquet-duckdb-and-a-data-lake-in-python" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"</p>
 <p><strong>In short.</strong> An application asks "what is the state now", a report asks "what happened". A report needs <strong>events</strong> that are only appended, and a <strong>copy</strong> apart from the working database. The copy grows in steps: files by day, then the columnar format Parquet and DuckDB on one machine, then a table format over the files, and only then a cloud platform. Every step has a reason you can name.</p>
 <p>The examples on this page continue one another: run them from top to bottom. The main ones run on the standard library; two blocks with DuckDB need <code>pip install duckdb</code>.</p>

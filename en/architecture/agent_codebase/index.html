@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Architecture for AI agents in Python: rules as tests">
 <meta property="og:description" content="An agent wrote working code and broke the layers. Move architecture rules from the README into a structure test and import-linter; what to put in AGENTS.md.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/agent_codebase/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="architecture-for-ai-agents-in-python-rules-as-tests">Architecture for AI agents in Python: rules as tests<a class="headerlink" href="#architecture-for-ai-agents-in-python-rules-as-tests" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Anna gives an agent a task: "after the payment, send a message to Telegram". A minute later the code is ready and the tests are green. Maksym opens the change and sees an import of the Telegram adapter in the first line of <code>domain/order.py</code>. "But the README says the domain knows nothing about adapters," says Anna. "It does," Maksym agrees. "And who checks it?"</p>
 <p><strong>In short.</strong> An agent stops when the work <em>looks</em> done. A rule written only as text may go unnoticed, or the agent may decide that it does not apply here. So architecture rules move to where a machine enforces them: a structure test, an import linter, a check in CI. This is useful without agents too, but with them it becomes necessary, because more code gets written than a person can read.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They create a small project in a temporary folder and delete it at the end.</p>

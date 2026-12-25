@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Refactoring to patterns: the Titanic analysis">
 <meta property="og:description" content="A second refactoring example in Python: the classes for Titanic passengers and the patterns that simplify the analysis.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/refactoring/titanic/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2735,7 +2736,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2743,6 +2743,7 @@
 
 
 <h1 id="refactoring-to-patterns-the-titanic-analysis">Refactoring to patterns: the Titanic analysis<a class="headerlink" href="#refactoring-to-patterns-the-titanic-analysis" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>In the chapter <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/02_classes_titanic_lab/">OOP on real data: the Titanic passengers</a> the class <code>Passenger</code> was built from the rows of a table and used to analyze survival. A typical result of the first attempt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ROWS</span> <span class="o">=</span> <span class="s2">"""sex,age,pclass,fare,survived</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s2">male,22,3,7.25,0</span>

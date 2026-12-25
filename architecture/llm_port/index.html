@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="LLM за портом на Python: модель як зовнішня залежність">
 <meta property="og:description" content="Як підключити мовну модель до застосунку на Python: порт, перевірка відповіді на межі, підставна модель у тестах і перший eval без ключа API.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/llm_port/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="llm-за-портом-на-python-модель-як-зовнішня-залежність">LLM за портом на Python: модель як зовнішня залежність<a class="headerlink" href="#llm-за-портом-на-python-модель-як-зовнішня-залежність" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Клієнти пишуть у підтримку «Смачно» як заманеться: «де моє A-17?», «передумав, не треба». Ірина хоче, щоб програма сама розбирала, чого людина хоче. Анна за вечір підключає мовну модель, і демо працює. Наступного дня те саме повідомлення дає три різні результати. «Ти викликаєш щось, чого не контролюєш», каже Максим. «Що ти робиш з усім іншим, чого не контролюєш?»</p>
 <p><strong>Коротко.</strong> Мовна модель — така сама зовнішня залежність, як база чи Telegram, тільки ще й недетермінована. Її ховають за портом, її відповідь перевіряють на межі, а рішення лишають коду.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Вони працюють без ключа API й без мережі.</p>

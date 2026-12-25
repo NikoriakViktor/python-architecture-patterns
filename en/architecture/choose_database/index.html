@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Which database to choose: SQL, documents, graph, vectors">
 <meta property="og:description" content="How to choose a database for a Python application: relational, document, graph or vector. Every data shape is first tried on SQLite before adding a new system.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_database/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3185,7 +3186,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3193,6 +3193,7 @@
 
 
 <h1 id="which-database-to-choose-sql-documents-graph-vectors">Which database to choose: SQL, documents, graph, vectors<a class="headerlink" href="#which-database-to-choose-sql-documents-graph-vectors" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Iryna brings four wishes: store orders with arbitrary extras, see sales by dish, know which customer invited whom, and search dishes with words like "something warm and sweet". Anna draws a diagram with four databases: document, relational, graph, vector. "Each is the best at its own thing," she says. "And each has to be installed, updated, backed up and kept consistent with the others," answers Maksym. "Which of these questions can one database not handle? Have you checked?"</p>
 <p><strong>In short.</strong> You choose a database by the <strong>questions you ask of the data</strong>, not by fashion and not by future scale. Start with one relational database: it can do documents, simple graphs and search. Add a second system when you can name a specific question the first one failed at, and when you agree to pay for keeping two copies consistent.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They run on SQLite without third-party libraries; one block shows a query to the Neo4j graph database.</p>

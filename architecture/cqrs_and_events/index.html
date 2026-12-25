@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="CQRS на Python: запис окремо від читання">
 <meta property="og:description" content="CQRS на Python із SQLite: чому сторінка замовлень робить 101 запит, як прочитати її одним, і коли потрібна окрема таблиця для читання.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/cqrs_and_events/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2889,7 +2890,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2897,6 +2897,7 @@
 
 
 <h1 id="cqrs-на-python-запис-окремо-від-читання">CQRS на Python: запис окремо від читання<a class="headerlink" href="#cqrs-на-python-запис-окремо-від-читання" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Ірина відкриває сторінку «Замовлення за сьогодні» й чекає. Анна зробила все правильно: взяла замовлення з репозиторію, порахувала суми методом <code>total()</code>. «Скільки запитів робить ця сторінка?» питає Максим. Анна думає, що один.</p>
 <p><strong>CQS</strong> (Бертран Меєр): метод або <strong>змінює</strong> стан (команда), або <strong>повертає</strong> дані (запит), але не обидва. <strong>CQRS</strong> (Command-Query Responsibility Segregation, Грег Янг) переносить цю ідею на архітектуру. Шлях запису йде через агрегати, <a href="../unit_of_work/">Unit of Work</a> і правила. Шлях читання прямий: запит повертає рівно те, що показує сторінка, без об'єктів моделі.</p>
 <pre class="mermaid"><code>flowchart LR

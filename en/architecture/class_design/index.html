@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Class design in Python: from a scenario to rules">
 <meta property="og:description" content="How to design classes: start from a scenario, not from the tables. A class card, a value object, a rule inside the class, aggregate boundaries. Runnable code.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/class_design/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="class-design-in-python-from-a-scenario-to-rules">Class design in Python: from a scenario to rules<a class="headerlink" href="#class-design-in-python-from-a-scenario-to-rules" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>The database schema of "Smachno" is ready, and Anna writes the classes: one per table, with the same fields. She puts the rule "you cannot refund more than was paid" into the function for the site. In June a support bot appears with its own refund function, written in a hurry. In July Iryna finds a payment of 155 UAH with 180 refunded. "But there was a check," says Anna. "It was in one of the two places," Maksym answers. "And who is <em>responsible</em> for this rule?"</p>
 <p><strong>In short.</strong> Tables are designed from facts, and classes from behaviour. A class gets a different question: not "what does it store" but "what does it decide and which rule will it not let anyone break". A class that only holds fields leaves the rules without an owner, and they scatter across functions.</p>
 <p>The examples on this page continue one another: run them from top to bottom. It continues the <a href="../schema_design/">chapter on the database schema</a>: a rule about several rows was left there, one that the database cannot check.</p>

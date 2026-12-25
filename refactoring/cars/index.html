@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Рефакторинг до патернів: класи автомобілів">
 <meta property="og:description" content="Рефакторинг класів автомобілів на Python: крок за кроком від повторів у перевірках до дескрипторів і патернів проєктування.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/refactoring/cars/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2735,7 +2736,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2743,6 +2743,7 @@
 
 
 <h1 id="рефакторинг-до-патернів-класи-автомобілів">Рефакторинг до патернів: класи автомобілів<a class="headerlink" href="#рефакторинг-до-патернів-класи-автомобілів" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>У розділах <a href="https://nikoriak.dev/python-fundamentals/05_oop/06_cars_lab/">Автомобілі як об'єкти</a> і <a href="https://nikoriak.dev/python-fundamentals/05_oop/08_descriptors_lab/">Дескриптори</a> клас <code>Car</code> з датасету <code>mpg</code> пройшов шлях від <code>set_mpg()</code> до дескриптора <code>PositiveNumber</code>, а поліморфізм показували підкласами за типом двигуна. Скорочена версія:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">):</span>

@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Проєктування бази даних на Python: від фактів до таблиць">
 <meta property="og:description" content="Як спроєктувати схему бази даних: кожен факт один раз, нормалізація через три збої, ключі, обмеження, гроші цілими числами, індекс. Приклади на SQLite.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/schema_design/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3239,7 +3240,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3247,6 +3247,7 @@
 
 
 <h1 id="проєктування-бази-даних-на-python-від-фактів-до-таблиць">Проєктування бази даних на Python: від фактів до таблиць<a class="headerlink" href="#проєктування-бази-даних-на-python-від-фактів-до-таблиць" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Ірина роками вела замовлення «Смачно» в таблиці: рядок на замовлення, у рядку клієнт, телефон, перелік страв і сума. Анна переносить її в базу як є. Через тиждень Олена змінює номер телефону, і в базі в неї стає два телефони. «Який правильний?» питає Ірина. «Обидва записані однаково впевнено», каже Максим. «База не знає, що це один факт: ми їй цього не сказали.»</p>
 <p><strong>Коротко.</strong> Схему проєктують зі списку фактів про предметну область. Два питання до кожної таблиці: чи кожен факт записано <strong>один раз</strong> і чи кожне правило, обов'язкове для всіх, записано як <strong>обмеження в базі</strong>. Код можна обійти: є другий сервіс, скрипт, ручне виправлення. Обмеження бази обійти не можна.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Вони працюють на SQLite з модуля <a href="https://docs.python.org/3/library/sqlite3.html"><code>sqlite3</code></a>; відмінності PostgreSQL зібрано в таблиці наприкінці.</p>

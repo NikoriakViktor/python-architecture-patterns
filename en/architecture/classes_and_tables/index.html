@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Classes and tables in Python: Active Record or Data Mapper">
 <meta property="og:description" content="Should classes mirror tables: where objects and rows diverge, a hand-written Data Mapper on SQLite, the lost update and a version number, Django and SQLAlchemy.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/classes_and_tables/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="classes-and-tables-in-python-active-record-or-data-mapper">Classes and tables in Python: Active Record or Data Mapper<a class="headerlink" href="#classes-and-tables-in-python-active-record-or-data-mapper" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Anna now has a <a href="../schema_design/">database schema</a> with the tables <code>payments</code> and <code>refunds</code>, and a <a href="../class_design/">class <code>Payment</code></a> that guards the refund rule itself. What is left is to save one into the other. She writes an <code>INSERT</code> and gets an error: the database does not know what <code>Money</code> is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"</p>
 <p><strong>In short.</strong> Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. <strong>Active Record</strong>: the class is a table row, like a Django model. <strong>Data Mapper</strong>: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the <a href="../repository/">repository</a> of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.</p>
 <p>The examples on this page continue one another: run them from top to bottom. The main ones run on SQLite without third-party libraries; the two blocks with Django and SQLAlchemy at the end need those packages installed.</p>

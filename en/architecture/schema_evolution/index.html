@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Database migrations in Python: changing a live schema">
 <meta property="og:description" content="Changing a database schema under a running application: migrations as scripts, expand – migrate – contract, old and new code side by side. SQLite examples.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_evolution/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3105,7 +3106,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3113,6 +3113,7 @@
 
 
 <h1 id="database-migrations-in-python-changing-a-live-schema">Database migrations in Python: changing a live schema<a class="headerlink" href="#database-migrations-in-python-changing-a-live-schema" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>"Smachno" decided to tidy up the names: the column <code>phone</code> becomes <code>phone_number</code>. Anna writes one line of <code>ALTER TABLE</code>, updates the code and deploys. The site already runs the new version, and the till in the hall runs the old one for another minute. Three orders fail with an error during that minute. "But I changed both the database and the code," says Anna. "At the same moment?" asks Maksym. "There is one database, and there are always two versions of the code during a deployment."</p>
 <p><strong>In short.</strong> A schema changes together with the application, and every change is recorded as a <strong>migration</strong>: a small script in the repository, applied once and in order. A dangerous change (rename, split, delete) is broken into steps, each compatible with both the old and the new code: <strong>expand, migrate, contract</strong>.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They run on SQLite; a separate section covers what is specific to PostgreSQL.</p>

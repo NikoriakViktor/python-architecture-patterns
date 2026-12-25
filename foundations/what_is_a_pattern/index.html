@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Що таке патерн проєктування">
 <meta property="og:description" content="Що таке патерн у програмуванні, звідки взялися 23 патерни GoF, на які групи їх ділять і чому в Python багато з них стають однією функцією.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/foundations/what_is_a_pattern/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2785,7 +2786,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2793,6 +2793,7 @@
 
 
 <h1 id="що-таке-патерн-проєктування">Що таке патерн проєктування<a class="headerlink" href="#що-таке-патерн-проєктування" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>У диспетчерській «Смачно + Таксі» вартість доставки рахують трьома способами: за відстанню, фіксовано для партнерів і з нічною надбавкою. Перший розробник написав <code>if/elif</code> на 40 рядків. Другий виніс кожен спосіб в окремий об'єкт з однаковим методом <code>cost(order)</code>. Третій, прочитавши код другого, сказав: «А, це Strategy» — і одразу зрозумів, як додати четвертий спосіб.</p>
 <p><strong>Патерн</strong> — це назва для рішення, яке повторюється: «задача такого типу розв'язується такою формою коду». Не бібліотека й не готовий код, а <strong>схема ролей</strong>: хто що знає, хто кого викликає, що можна замінити.</p>
 <p>Назва дає дві речі:</p>

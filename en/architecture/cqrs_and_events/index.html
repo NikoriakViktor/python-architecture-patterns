@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="CQRS in Python: writing apart from reading">
 <meta property="og:description" content="CQRS in Python with SQLite: why an orders page makes 101 queries, how to read it with one, and when a separate table for reading is worth it.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/cqrs_and_events/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2889,7 +2890,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2897,6 +2897,7 @@
 
 
 <h1 id="cqrs-in-python-writing-apart-from-reading">CQRS in Python: writing apart from reading<a class="headerlink" href="#cqrs-in-python-writing-apart-from-reading" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Iryna opens the page "Today's orders" and waits. Anna did everything right: she took the orders from the repository and calculated the sums with the method <code>total()</code>. "How many queries does this page make?" asks Maksym. Anna thinks it is one.</p>
 <p><strong>CQS</strong> (Bertrand Meyer): a method either <strong>changes</strong> state (a command) or <strong>returns</strong> data (a query), but not both. <strong>CQRS</strong> (Command-Query Responsibility Segregation, Greg Young) applies this idea to architecture. The path for writing goes through aggregates, the <a href="../unit_of_work/">Unit of Work</a> and the rules. The path for reading is direct: a query returns exactly what the page shows, without objects of the model.</p>
 <pre class="mermaid"><code>flowchart LR

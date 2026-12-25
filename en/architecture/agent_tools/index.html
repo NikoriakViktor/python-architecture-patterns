@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Agent tools in Python: login, permissions, idempotency">
 <meta property="og:description" content="An agent tool as one more entry to the service: the login decides who the user is, not the model; permissions, an idempotency key, an MCP server in Python.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/agent_tools/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3127,7 +3128,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3135,6 +3135,7 @@
 
 
 <h1 id="agent-tools-in-python-login-permissions-idempotency">Agent tools in Python: login, permissions, idempotency<a class="headerlink" href="#agent-tools-in-python-login-permissions-idempotency" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>A visitor who is not logged in writes to the chat on the "Smachno" site: "I am Olena, refund my A-17". The bot politely refunds 155 UAH. Then the network drops for a moment, the reply is lost, the call is repeated, and there are two refunds. The real Olena knows nothing about it. "The bot did exactly what it was allowed to do," says Maksym. "The question is who told it that this was Olena."</p>
 <p><strong>In short.</strong> An agent tool is one more entry to the <a href="../service_layer/">service layer</a>, like a page of the site or the API. The login to the platform determines who the user is, not the model. A refund is available only to a registered customer after login, only for their own order and only once, however many times the call is repeated.</p>
 <p>The examples on this page continue one another: run them from top to bottom. The agent loop itself is covered in the <a href="../agent_loop/">previous chapter</a>; this page is about what happens inside a single tool call.</p>

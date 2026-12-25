@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Міграції бази даних на Python: зміна схеми без простою">
 <meta property="og:description" content="Як змінювати схему бази, коли застосунок працює: міграції як скрипти, розширити – перенести – прибрати, сумісність старого й нового коду. Приклади на SQLite.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/schema_evolution/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3105,7 +3106,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3113,6 +3113,7 @@
 
 
 <h1 id="міграції-бази-даних-на-python-зміна-схеми-без-простою">Міграції бази даних на Python: зміна схеми без простою<a class="headerlink" href="#міграції-бази-даних-на-python-зміна-схеми-без-простою" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>У «Смачно» вирішили навести лад у назвах: стовпець <code>phone</code> стане <code>phone_number</code>. Анна пише один рядок <code>ALTER TABLE</code>, оновлює код і викочує. Сайт уже працює на новій версії, а каса в залі ще хвилину на старій. За цю хвилину три замовлення падають із помилкою. «Я ж змінила і базу, і код», каже Анна. «Одночасно?» питає Максим. «База одна, а версій коду під час викочування завжди дві.»</p>
 <p><strong>Коротко.</strong> Схема змінюється разом із застосунком, і кожну зміну записують як <strong>міграцію</strong>: маленький скрипт у репозиторії, який застосовують один раз і по порядку. Небезпечну зміну (перейменувати, розділити, видалити) розбивають на кроки, кожен з яких сумісний і зі старим, і з новим кодом: <strong>розширити, перенести, прибрати</strong>.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Вони працюють на SQLite; про особливості PostgreSQL є окремий підрозділ.</p>

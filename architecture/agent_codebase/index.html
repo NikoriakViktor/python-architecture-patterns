@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Архітектура для AI-агентів на Python: правила в тестах">
 <meta property="og:description" content="Агент написав робочий код і зламав шари. Як перенести правила архітектури з README у тест структури та import-linter і що писати в AGENTS.md.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/agent_codebase/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="архітектура-для-ai-агентів-на-python-правила-в-тестах">Архітектура для AI-агентів на Python: правила в тестах<a class="headerlink" href="#архітектура-для-ai-агентів-на-python-правила-в-тестах" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Анна доручає агентові завдання: «після оплати надішли повідомлення в Telegram». За хвилину код готовий, тести зелені. Максим відкриває зміну і бачить у першому рядку <code>domain/order.py</code> імпорт адаптера Telegram. «У README ж написано, що домен не знає про адаптери», каже Анна. «Написано», погоджується Максим. «А хто це перевіряє?»</p>
 <p><strong>Коротко.</strong> Агент зупиняється, коли робота <em>виглядає</em> зробленою. Правило, записане лише текстом, він може не помітити або вирішити, що воно сюди не стосується. Тому правила архітектури переносять туди, де їх виконує машина: у тест структури, лінтер імпортів, перевірку в CI. Це корисно й без агентів, але з ними стає необхідним, бо коду пишеться більше, ніж людина встигає прочитати.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Вони створюють маленький проєкт у тимчасовій теці й наприкінці її видаляють.</p>

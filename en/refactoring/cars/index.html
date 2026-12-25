@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Refactoring to patterns: car classes">
 <meta property="og:description" content="Refactoring car classes in Python step by step: from repeated checks to descriptors and design patterns.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/refactoring/cars/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2735,7 +2736,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2743,6 +2743,7 @@
 
 
 <h1 id="refactoring-to-patterns-car-classes">Refactoring to patterns: car classes<a class="headerlink" href="#refactoring-to-patterns-car-classes" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>In the chapters <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/06_cars_lab/">Cars as objects</a> and <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/08_descriptors_lab/">Descriptors</a> the class <code>Car</code> from the <code>mpg</code> dataset went all the way from <code>set_mpg()</code> to the descriptor <code>PositiveNumber</code>, and polymorphism was shown with subclasses for each type of engine. A shortened version:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">):</span>

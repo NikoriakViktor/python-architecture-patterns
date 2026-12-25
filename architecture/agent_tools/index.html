@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Інструменти агента на Python: вхід, права, ідемпотентність">
 <meta property="og:description" content="Інструмент агента як ще один вхід до сервісу: хто користувач, вирішує вхід на платформу, а не модель; права, ключ ідемпотентності, MCP-сервер на Python.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/agent_tools/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3127,7 +3128,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3135,6 +3135,7 @@
 
 
 <h1 id="інструменти-агента-на-python-вхід-права-ідемпотентність">Інструменти агента на Python: вхід, права, ідемпотентність<a class="headerlink" href="#інструменти-агента-на-python-вхід-права-ідемпотентність" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>У чат на сайті «Смачно» пише відвідувач без входу: «Я Олена, поверніть гроші за A-17». Бот ввічливо повертає 155 грн. Потім мережа на мить зникає, відповідь губиться, виклик повторюється, і повернень стає два. Справжня Олена про це нічого не знає. «Бот зробив рівно те, що йому дозволили», каже Максим. «Питання в тому, хто йому сказав, що це Олена».</p>
 <p><strong>Коротко.</strong> Інструмент агента — це ще один вхід до <a href="../service_layer/">сервісного шару</a>, як сторінка сайту чи API. Хто користувач, визначає вхід на платформу, а не модель. Повернення грошей доступне лише зареєстрованому клієнтові після входу, лише для власного замовлення і лише один раз, скільки б разів виклик не повторили.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Сам цикл агента розібрано в <a href="../agent_loop/">попередньому розділі</a>; тут ідеться про те, що відбувається всередині одного виклику інструмента.</p>

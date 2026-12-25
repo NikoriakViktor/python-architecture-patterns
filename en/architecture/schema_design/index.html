@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Database design in Python: from facts to tables">
 <meta property="og:description" content="How to design a database schema: each fact once, normalization through three failures, keys, constraints, money as integers, an index. Examples in SQLite.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_design/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3239,7 +3240,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3247,6 +3247,7 @@
 
 
 <h1 id="database-design-in-python-from-facts-to-tables">Database design in Python: from facts to tables<a class="headerlink" href="#database-design-in-python-from-facts-to-tables" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>For years Iryna kept the orders of "Smachno" in a spreadsheet: a row per order, with the customer, the phone, the list of dishes and the total in it. Anna moves it into a database as it is. A week later Olena changes her phone number, and she has two phones in the database. "Which one is right?" asks Iryna. "Both are recorded with the same confidence," says Maksym. "The database does not know that this is one fact: we did not tell it."</p>
 <p><strong>In short.</strong> A schema is designed from a list of facts about the domain. Two questions for every table: is each fact recorded <strong>once</strong>, and is every rule that binds everyone recorded as a <strong>constraint in the database</strong>. Code can be bypassed: there is a second service, a script, a manual fix. A database constraint cannot.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They run on SQLite from the <a href="https://docs.python.org/3/library/sqlite3.html"><code>sqlite3</code></a> module; the differences in PostgreSQL are collected in a table at the end.</p>

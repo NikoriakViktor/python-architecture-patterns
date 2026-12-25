@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Clean architecture in Python: layers, ports and adapters">
 <meta property="og:description" content="Clean architecture with one Python example: four circles, the dependency rule, ports and adapters, and the same code before and after.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/foundations/clean_architecture/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2939,7 +2940,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2947,6 +2947,7 @@
 
 
 <h1 id="clean-architecture-in-python-layers-ports-and-adapters">Clean architecture in Python: layers, ports and adapters<a class="headerlink" href="#clean-architecture-in-python-layers-ports-and-adapters" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: <strong>where in the program does each class live, and what is it allowed to depend on?</strong> Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.</p>
 <p>In the book <em>Clean Architecture</em> (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: <strong>clean architecture</strong>.</p>
 <h2 id="the-problem-everything-in-one-function">The problem: everything in one function<a class="headerlink" href="#the-problem-everything-in-one-function" title="Permanent link">&para;</a></h2>

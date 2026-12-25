@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="LLM behind a port in Python: the model as a dependency">
 <meta property="og:description" content="Plug a language model into a Python application: a port, validation of the reply at the boundary, a scripted model in tests and a first eval without an API key.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/llm_port/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3083,7 +3084,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3091,6 +3091,7 @@
 
 
 <h1 id="llm-behind-a-port-in-python-the-model-as-a-dependency">LLM behind a port in Python: the model as a dependency<a class="headerlink" href="#llm-behind-a-port-in-python-the-model-as-a-dependency" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>Customers write to the support of "Smachno" any way they like: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"</p>
 <p><strong>In short.</strong> A language model is an external dependency like a database or Telegram, and a non-deterministic one. You hide it behind a port, validate its reply at the boundary, and leave the decisions to code.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They work without an API key and without a network.</p>

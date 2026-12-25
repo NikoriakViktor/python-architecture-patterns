@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Creational patterns and Simple Factory in Python">
 <meta property="og:description" content="Creational design patterns in Python: what they solve, where to start and how a Simple Factory with a dictionary works.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/creational/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2698,7 +2699,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2706,6 +2706,7 @@
 
 
 <h1 id="creational-patterns-and-simple-factory-in-python">Creational patterns and Simple Factory in Python<a class="headerlink" href="#creational-patterns-and-simple-factory-in-python" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p><strong>The shared idea:</strong> the code that <em>uses</em> an object should not have to know <em>how</em> the object is created or <em>which exact class</em> it belongs to. Then you add a new class in one place, not in every <code>if</code> across the project.</p>
 <p>Let's start with the problem that all five patterns solve. The dispatch office chooses a vehicle for a delivery:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>

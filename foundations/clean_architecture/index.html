@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Чиста архітектура на Python: шари, порти, адаптери">
 <meta property="og:description" content="Чиста архітектура на прикладі одного сервісу доставки: чотири кола, правило залежностей, порти й адаптери, той самий код до і після.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/foundations/clean_architecture/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2939,7 +2940,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2947,6 +2947,7 @@
 
 
 <h1 id="чиста-архітектура-на-python-шари-порти-адаптери">Чиста архітектура на Python: шари, порти, адаптери<a class="headerlink" href="#чиста-архітектура-на-python-шари-порти-адаптери" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Патерни GoF відповідають на питання «як влаштувати кілька класів». Але спершу треба відповісти на більше питання: <strong>де в програмі живе кожен клас і від кого йому дозволено залежати</strong>. Без цієї відповіді навіть ідеальна Strategy опиниться в обробнику HTTP-запиту поруч із SQL — і її не вдасться ні протестувати, ні перенести.</p>
 <p>Роберт Мартін («дядько Боб») у книзі <em>Clean Architecture</em> (2017) звів разом ідеї гексагональної архітектури (Алістер Кокберн, «порти й адаптери»), «цибулевої» архітектури (Джеффрі Палермо) та DDD в одну схему — <strong>чисту архітектуру</strong>.</p>
 <h2 id="проблема-усе-в-одній-функції">Проблема: усе в одній функції<a class="headerlink" href="#проблема-усе-в-одній-функції" title="Permanent link">&para;</a></h2>

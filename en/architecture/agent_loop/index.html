@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The agent loop in Python: a model, tools and limits">
 <meta property="og:description" content="An agent in Python without a framework: a forty-line loop, tools, a step limit, errors as data, a pause for a human and state that survives a restart.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/agent_loop/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3061,7 +3062,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3069,6 +3069,7 @@
 
 
 <h1 id="the-agent-loop-in-python-a-model-tools-and-limits">The agent loop in Python: a model, tools and limits<a class="headerlink" href="#the-agent-loop-in-python-a-model-tools-and-limits" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>The support bot of "Smachno" told a customer: "A refund of 155 UAH has been issued". Olena has been waiting for the money for three days. Anna looks into the database: there is no refund. "The bot did not lie on purpose," she says. "It could not do anything at all," answers Maksym. "It can only write text. Who was supposed to press the button?"</p>
 <p><strong>In short.</strong> An agent is a model that calls tools in a loop to reach a goal. In Simon Willison's definition: "An LLM agent runs tools in a loop to achieve a goal" (<a href="https://simonwillison.net/2025/Sep/18/agents/">source</a>). The model itself executes nothing: it returns a request, and your code carries it out. So the loop, the limits and the permissions are an ordinary program that you write.</p>
 <p>The examples on this page continue one another: run them from top to bottom. A scripted model stands in for the real one, so no API key is needed. The <a href="../llm_port/">previous chapter</a> explains how to hide a model behind a port.</p>

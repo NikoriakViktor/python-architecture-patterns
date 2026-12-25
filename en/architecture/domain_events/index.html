@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Domain events in Python: a message bus and an outbox">
 <meta property="og:description" content="Domain events in Python: keep a payment independent of the SMS, build a small message bus, add an outbox table and handle repeated delivery.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/domain_events/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -2933,7 +2934,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -2941,6 +2941,7 @@
 
 
 <h1 id="domain-events-in-python-a-message-bus-and-an-outbox">Domain events in Python: a message bus and an outbox<a class="headerlink" href="#domain-events-in-python-a-message-bus-and-an-outbox" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>On Friday evening the SMS service did not answer, and payments stopped working together with it. "Why does the money depend on messages?" asks Iryna. Anna looks at the code: after a payment it also had to text the customer, add points and wake up the kitchen, and all of it is in one function.</p>
 <table>
 <thead>

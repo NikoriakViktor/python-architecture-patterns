@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Django, FastAPI чи Flask: як обрати фреймворк">
 <meta property="og:description" content="Фреймворк як перелік рішень: що беруть на себе Django, Django Ninja, FastAPI і Flask, той самий сценарій за трьома входами, пастка async і запис рішення.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/choose_framework/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3195,7 +3196,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3203,6 +3203,7 @@
 
 
 <h1 id="django-fastapi-чи-flask-як-обрати-фреймворк">Django, FastAPI чи Flask: як обрати фреймворк<a class="headerlink" href="#django-fastapi-чи-flask-як-обрати-фреймворк" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>«Смачно» запускає замовлення з сайту. Анна прочитала три статті: одна каже, що FastAPI найшвидший, друга, що Django найнадійніший, третя, що Flask найпростіший. «Який кращий?» питає вона. «Для чого?» відповідає Максим. «Через місяць Ірина попросить сторінку, де можна виправити ціну. Потім вхід для працівників. Потім новий стовпець у базі. Хто з трьох це вже вміє, а де це писатимеш ти?»</p>
 <p><strong>Коротко.</strong> Фреймворк — це перелік рішень, які хтось уже ухвалив за тебе. Django вирішив майже все: базу, міграції, вхід, адмінку. FastAPI вирішив лише те, що відбувається на вході HTTP. Flask вирішив ще менше. Обирай за тим, <strong>які рішення ти не хочеш ухвалювати сам</strong>, а свої правила тримай у звичайних функціях, щоб помилка у виборі не коштувала переписування.</p>
 <p>Перший і останній приклади працюють на стандартній бібліотеці. Три блоки посередині потребують Flask, FastAPI і Django Ninja; їхній вивід узято зі справжнього запуску, версії вказано.</p>

@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Цикл агента на Python: модель, інструменти й ліміти">
 <meta property="og:description" content="Агент на Python без фреймворка: цикл на сорок рядків, інструменти, ліміт кроків, помилки як дані, пауза для людини і стан, що переживає перезапуск.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/agent_loop/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3061,7 +3062,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3069,6 +3069,7 @@
 
 
 <h1 id="цикл-агента-на-python-модель-інструменти-й-ліміти">Цикл агента на Python: модель, інструменти й ліміти<a class="headerlink" href="#цикл-агента-на-python-модель-інструменти-й-ліміти" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Бот підтримки «Смачно» відповів клієнтці: «Повернення 155 грн оформлено». Олена чекає на гроші третій день. Анна дивиться в базу: жодного повернення немає. «Бот не збрехав навмисно», каже вона. «Він і не міг нічого зробити», відповідає Максим. «Він уміє лише писати текст. Хто мав натиснути кнопку?»</p>
 <p><strong>Коротко.</strong> Агент — це модель, яка викликає інструменти в циклі заради мети. За визначенням Саймона Віллісона: «An LLM agent runs tools in a loop to achieve a goal» (<a href="https://simonwillison.net/2025/Sep/18/agents/">джерело</a>). Сама модель нічого не виконує: вона повертає прохання, а виконує його твій код. Тому цикл, ліміти й права — це звичайна програма, яку пишеш ти.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Замість справжньої моделі тут підставна, яка відповідає за сценарієм, тож ключ API не потрібен. Як сховати модель за портом, пояснює <a href="../llm_port/">попередній розділ</a>.</p>

@@ -80,6 +80,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Django templates, HTMX, Vue or React: choosing a frontend">
 <meta property="og:description" content="When Django templates are no longer enough: fragments with HTMX, an event stream, a Vue island, a separate React app, and Tailwind or Bootstrap. With examples.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_frontend/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3139,7 +3140,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3147,6 +3147,7 @@
 
 
 <h1 id="django-templates-htmx-vue-or-react-choosing-a-frontend">Django templates, HTMX, Vue or React: choosing a frontend<a class="headerlink" href="#django-templates-htmx-vue-or-react-choosing-a-frontend" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p>The "Smachno" site is built with Django templates. Iryna asks for three things: to change a price without reloading the page; to see an order move from "cooking" to "ready"; and a coffee builder where the total changes with every extra. "Templates are over, let us rewrite it in React," says Anna. "All of it?" asks Maksym. "Tell me for each of the three: what exactly does the server not know when it draws the page?"</p>
 <p><strong>In short.</strong> A frontend is a ladder, not an "either-or" choice. At the bottom are pages from the server, then updates of separate fragments, then one interactive widget on an ordinary page, and at the top a separate application in the browser. Climb a step when <strong>state that lives only in the browser</strong> appears, not when you want an update without a reload.</p>
 <p>The standard library examples continue one another: run them from top to bottom. The Django block and the page with Vue were run separately, and the versions are given.</p>

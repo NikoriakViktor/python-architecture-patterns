@@ -80,6 +80,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Дані для звітів: Parquet, DuckDB й озеро даних на Python">
 <meta property="og:description" content="Де тримати дані для аналітики: події замість поточного стану, файли за днями, Parquet і DuckDB, табличний формат, озеро даних і хмара. Приклади на Python.">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/architecture/analytics_data/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -3151,7 +3152,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -3159,6 +3159,7 @@
 
 
 <h1 id="дані-для-звітів-parquet-duckdb-й-озеро-даних-на-python">Дані для звітів: Parquet, DuckDB й озеро даних на Python<a class="headerlink" href="#дані-для-звітів-parquet-duckdb-й-озеро-даних-на-python" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Ірина просить звіт: виторг за тижнями й скільки оплачених замовлень скасували. Анна пише запит до робочої бази. Поки він рахує, каса не може прийняти замовлення. А на друге питання бази відповіді немає взагалі: у рядку стоїть «скасовано», і ніхто не знає, чи було перед цим «оплачено». «Треба озеро даних у хмарі», каже Анна. «Може, й треба», відповідає Максим. «А що ти туди покладеш, якщо історії в тебе немає?»</p>
 <p><strong>Коротко.</strong> Застосунок питає «який стан зараз», звіт питає «що відбувалося». Для звіту потрібні <strong>події</strong>, які лише додають, і <strong>копія</strong> окремо від робочої бази. Копія росте сходинками: файли за днями, потім колонковий формат Parquet і DuckDB на одній машині, потім табличний формат поверх файлів, і лише тоді хмарна платформа. Кожна сходинка має причину, яку можна назвати.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Основні працюють на стандартній бібліотеці; два блоки з DuckDB потребують <code>pip install duckdb</code>.</p>
