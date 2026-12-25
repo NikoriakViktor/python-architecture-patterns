@@ -1,6 +1,6 @@
 ---
 title: "Refactoring to patterns: car classes"
-description: "A third refactoring example in Python: car classes, descriptors and design patterns."
+description: "Refactoring car classes in Python step by step: from repeated checks to descriptors and design patterns."
 ---
 
 # Refactoring to patterns: car classes

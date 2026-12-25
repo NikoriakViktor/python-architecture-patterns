@@ -1,6 +1,6 @@
 ---
-title: "Creational patterns compared: which one to choose"
-description: "Factory Method, Abstract Factory, Builder, Prototype or Singleton: how to choose a creational pattern."
+title: "Factory Method vs Abstract Factory vs Builder in Python"
+description: "Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough."
 ---
 
 # Creational patterns compared: which one to choose
@@ -53,6 +53,135 @@ flowchart LR
 The patterns do not exclude each other: most often the methods of an abstract factory **are** factory methods in its subclasses (less often, they clone prototypes).
 
 In real projects the design often evolves like this: **simple factory → Factory Method** (when a shared algorithm appears) **→ Abstract Factory** (when there are several products and they must fit together). An Abstract Factory is often implemented with factory methods, and the factories themselves are often singletons.
+
+## One example that grows: from a function to Abstract Factory
+
+The tables are easier to understand on one problem. "Smachno" creates transport for deliveries, and the requirements arrive one at a time.
+
+**Requirement 1: create transport by name.** A dictionary is enough, and this is a simple factory.
+
+```python
+class Bike:
+    speed = 15
+
+
+class Car:
+    speed = 40
+
+
+TRANSPORT = {"bike": Bike, "car": Car}
+
+
+def create_transport(kind):
+    return TRANSPORT[kind]()
+
+
+print(create_transport("bike").speed)
+```
+
+```text
+15
+```
+
+**Requirement 2: the delivery plan is the same, the transport differs.** The algorithm lives in the base class, and a subclass overrides the creation. This is Factory Method.
+
+```python
+class Delivery:
+    def create_transport(self):
+        raise NotImplementedError
+
+    def plan(self, km):
+        return round(km / self.create_transport().speed * 60)       # the shared algorithm
+
+
+class BikeDelivery(Delivery):
+    def create_transport(self):
+        return Bike()
+
+
+class CarDelivery(Delivery):
+    def create_transport(self):
+        return Car()
+
+
+print(BikeDelivery().plan(5), CarDelivery().plan(5))
+```
+
+```text
+20 8
+```
+
+> 🤔 **Predict first:** now each kind of transport also needs a bag: a backpack for a bike, a box for a car. What breaks if two separate functions create them?
+
+**Requirement 3: the products must match each other.** Two separate functions allow a bike together with a box. One factory per family does not: this is Abstract Factory.
+
+```python
+class BikeKit:
+    def transport(self):
+        return Bike()
+
+    def bag(self):
+        return "backpack"
+
+
+class CarKit:
+    def transport(self):
+        return Car()
+
+    def bag(self):
+        return "box"
+
+
+def equip(kit):                                 # the client receives a ready factory
+    return type(kit.transport()).__name__, kit.bag()
+
+
+print(equip(BikeKit()), equip(CarKit()))
+```
+
+```text
+('Bike', 'backpack') ('Car', 'box')
+```
+
+## When Python does not need the pattern
+
+Classes in Python are objects themselves and can be passed as an argument. That is why Factory Method often shrinks to a parameter:
+
+```python
+def plan(km, transport):                        # pass the class itself
+    return round(km / transport().speed * 60)
+
+
+print(plan(5, Bike), plan(5, Car))
+```
+
+```text
+20 8
+```
+
+| Pattern | What often replaces it in Python | When the pattern is still needed |
+|---|---|---|
+| Factory Method | a class or a function as a parameter | a base class already exists and others extend it |
+| Abstract Factory | a dictionary or a module of functions | there are several families that must not be mixed |
+| Builder | a `dataclass` with keyword arguments | the object is assembled gradually and becomes complete only at the end |
+| Prototype | `copy.deepcopy`, `dataclasses.replace` | copying has rules of its own |
+| Singleton | a module, or one object created at startup | almost never |
+
+## Check your understanding
+
+<details markdown="1">
+<summary>How does Abstract Factory differ from several factory functions side by side?</summary>
+
+It guarantees that the products match. Having chosen a factory, the client gets the whole family and cannot take a bike with a box.
+
+</details>
+
+<details markdown="1">
+<summary>There is one product and no shared algorithm. Which pattern should you take?</summary>
+
+A simple factory: a dictionary or a function. Factory Method pays off when there is a shared algorithm into which the creation is inserted.
+
+</details>
 
 <!-- links -->
 

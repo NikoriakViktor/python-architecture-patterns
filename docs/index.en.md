@@ -1,6 +1,6 @@
 ---
 title: "Architecture and Patterns in Python"
-description: "An open book on architecture and design patterns in Python: clean architecture, SOLID, UML, the 23 GoF patterns, Repository, Unit of Work and refactoring."
+description: "An open book on architecture and design patterns in Python: clean architecture, SOLID, the 23 GoF patterns, choosing a database and framework, AI agents."
 ---
 
 # Architecture and Patterns in Python

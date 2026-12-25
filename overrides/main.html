@@ -1,11 +1,18 @@
 {#- Social previews (Open Graph, Twitter) on every page and, on the book's home page, a schema.org Book.
     Zensical and MkDocs both render this through theme.custom_dir. -#}
 {% extends "base.html" %}
+{#- The page's own title only: with the book's name added it was over 100 characters, and search engines cut it.
+    The name of the book is in og:site_name and in the breadcrumbs below. -#}
+{% block htmltitle %}
+{%- set own = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else "")) | striptags -%}
+<title>{{ config.site_name if not own or (page and page.canonical_url == config.site_url) else own }}</title>
+{% endblock %}
 {% block extrahead %}
 {%- set en = config.theme.language == "en" -%}
 {%- set home = page and page.canonical_url == config.site_url -%}
 {%- set desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) -%}
-{%- set ptitle = config.site_name if home or not (page and page.title) else page.title ~ " - " ~ config.site_name -%}
+{%- set own = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else "")) | striptags -%}
+{%- set ptitle = config.site_name if home or not own else own -%}
 {%- set img = config.site_url ~ "assets/og-card.png" -%}
 <meta property="og:type" content="{{ 'book' if home else 'article' }}">
 <meta property="og:site_name" content="{{ config.site_name }}">
@@ -50,6 +57,50 @@
     "alternateName": "{{ 'Віктор Нікоряк' if en else 'Viktor Nikoriak' }}",
     "url": "https://nikoriak.dev/about/"
   }
+}
+</script>
+{%- elif page and page.canonical_url and own %}
+{#- A chapter: what it is, which book it belongs to and where it stands in the menu. -#}
+{%- set crumbs = namespace(items=[{"@type": "ListItem", "position": 1, "name": ("Architecture and Patterns in Python" if en else "Архітектура і патерни на Python"), "item": config.site_url}]) -%}
+{%- for section in page.ancestors | reverse -%}
+  {%- set index = namespace(page=none) -%}
+  {%- for child in section.children or [] -%}
+    {%- if child.is_index and index.page is none -%}{%- set index.page = child -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if index.page and index.page.canonical_url and index.page.canonical_url != page.canonical_url -%}
+    {%- set crumbs.items = crumbs.items + [{"@type": "ListItem", "position": crumbs.items | length + 1, "name": section.title | striptags, "item": index.page.canonical_url}] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set crumbs.items = crumbs.items + [{"@type": "ListItem", "position": crumbs.items | length + 1, "name": own, "item": page.canonical_url}] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": {{ (page.canonical_url ~ "#chapter") | tojson }},
+      "headline": {{ own | tojson }},
+      "name": {{ own | tojson }},
+      "description": {{ desc | tojson }},
+      "url": {{ page.canonical_url | tojson }},
+      "mainEntityOfPage": {{ page.canonical_url | tojson }},
+      "image": {{ img | tojson }},
+      "inLanguage": "{{ 'en' if en else 'uk' }}",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": {{ (config.site_url ~ "#book") | tojson }} },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "{{ 'Viktor Nikoriak' if en else 'Віктор Нікоряк' }}",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": {{ crumbs.items | tojson }}
+    }
+  ]
 }
 </script>
 {%- endif %}

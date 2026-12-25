@@ -1,6 +1,6 @@
 ---
 title: "Design patterns in the Python standard library"
-description: "Where design patterns already live in the Python standard library: examples you use every day."
+description: "Design patterns already in the Python standard library: sorted, lru_cache, singledispatch, logging, partial. A table and examples you can run."
 ---
 
 # Design patterns in the Python standard library
@@ -24,12 +24,112 @@ You already use patterns every day:
 | `unittest.TestCase` (`setUp` → `test_*` → `tearDown`) | Template Method |
 | `ast.NodeVisitor` | Visitor, Interpreter |
 | `collections.abc.Mapping` (implement 3 methods and get the rest) | Template Method |
-| `threading.Lock` in `with` | Proxy for a resource |
 | Django signals (`post_save`) | Observer |
 | Django middleware, FastAPI middleware | Chain of Responsibility |
 | Django class-based views (`dispatch` → `get`/`post`) | Template Method |
 | FastAPI `Depends`, `dependency_overrides` | Dependency Injection, composition root |
 | SQLAlchemy `Session` | Unit of Work + Identity Map |
+
+## See for yourself: four patterns in four lines
+
+```python
+import copy
+import functools
+import logging
+
+menu = [("latte", 75), ("tea", 40), ("croissant", 80)]
+print("Strategy: ", sorted(menu, key=lambda dish: dish[1])[0])          # the comparison was passed in from outside
+print("Singleton:", logging.getLogger("cafe") is logging.getLogger("cafe"))
+print("Prototype:", copy.copy(menu) == menu, copy.copy(menu) is menu)
+print("Command:  ", functools.partial(print, "latte", 75).args)         # the call is stored but not yet made
+```
+
+```text
+Strategy:  ('tea', 40)
+Singleton: True
+Prototype: True False
+Command:   ('latte', 75)
+```
+
+## `lru_cache` is a Proxy
+
+> 🤔 **Predict first:** the function is called three times, twice with the same argument. How many times will its body run?
+
+```python
+calls = []
+
+
+@functools.lru_cache
+def distance(address):
+    calls.append(address)                       # this could be a request to a map service
+    return len(address)
+
+
+for address in ("Main 1", "Main 1", "Park 22"):
+    distance(address)
+print(calls, distance.cache_info().hits)
+```
+
+```text
+['Main 1', 'Park 22'] 1
+```
+
+Twice. It is written with `@`, but in meaning it is a proxy: it decides whether to let the call through to the real function. The [comparison of wrappers](../structural/comparison.md) explains how Proxy differs from Decorator.
+
+## `singledispatch` is a Visitor without classes
+
+```python
+class Dish:
+    price = 75
+
+
+class Discount:
+    percent = 10
+
+
+@functools.singledispatch
+def describe(item):
+    raise TypeError(type(item).__name__)
+
+
+@describe.register
+def _(item: Dish):
+    return f"+{item.price}"
+
+
+@describe.register
+def _(item: Discount):
+    return f"-{item.percent}%"
+
+
+print([describe(item) for item in (Dish(), Discount())])
+```
+
+```text
+['+75', '-10%']
+```
+
+A new operation was added, and the classes `Dish` and `Discount` know nothing about it. That is exactly what [Visitor](../behavioral/visitor.md) aims for.
+
+## What follows from this
+
+Before writing a class `SomethingStrategy` or `SomethingFactory`, check whether the language already has it. You need your own class when the pattern gets state, several methods, or a name that matters in the domain.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why is `sorted(key=...)` a Strategy although there is no strategy class?</summary>
+
+A pattern describes roles, not classes. The sorting algorithm is fixed, and the changing part is passed in from outside. In Python a function plays this role.
+
+</details>
+
+<details markdown="1">
+<summary>Why will a cache not help a function that reads the current status of an order?</summary>
+
+`lru_cache` will return the old result because the argument is the same. The proxy is appropriate when the answer depends only on the arguments.
+
+</details>
 
 <!-- links -->
 
