@@ -1,6 +1,6 @@
 ---
-title: "Behavioral patterns compared: Strategy vs State and others"
-description: "Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ."
+title: "Strategy vs State, Observer vs Mediator: patterns compared"
+description: "Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run."
 ---
 
 # Behavioral patterns compared: Strategy vs State and others
@@ -18,6 +18,145 @@ description: "Strategy or State, Command or Strategy, Mediator or Observer: how 
 | **Strategy** | an interchangeable algorithm | State, Template Method | composition instead of inheritance (Template) |
 | **Template Method** | the skeleton is in the parent, the steps are in the children | Strategy | inheritance; the steps change, not the whole algorithm |
 | **Visitor** | a new operation without changing the classes | — | adding an operation is easy, adding a new kind of element is hard |
+
+## Strategy or State: who changes the object inside
+
+Both patterns hold an object inside and hand the work to it, so their class diagrams are almost the same. The difference shows when you ask who replaces the inner object, and when.
+
+```python
+def by_distance(km):
+    return 40 + 8 * km
+
+
+def flat(km):
+    return 90
+
+
+class Delivery:
+    def __init__(self, tariff):
+        self.tariff = tariff                    # the strategy was chosen from outside
+
+
+class Cooking:
+    name = "cooking"
+
+    def next(self):
+        return OnTheWay()
+
+
+class OnTheWay:
+    name = "on the way"
+
+    def next(self):
+        return self                             # there is nowhere further to go
+
+
+class Order:
+    def __init__(self):
+        self.state = Cooking()
+
+    def advance(self):
+        self.state = self.state.next()          # the state itself names the next one
+
+
+print(Delivery(by_distance).tariff(5), Delivery(flat).tariff(5))
+order = Order()
+print(order.state.name, end=" → ")
+order.advance()
+print(order.state.name)
+```
+
+```text
+80 90
+cooking → on the way
+```
+
+The tariff was chosen once and knows nothing about other tariffs. The state "cooking" knows that "on the way" comes after it. So: **if the variants do not know about each other, it is Strategy; if they turn into one another, it is State**.
+
+## Command or Strategy: an action or a way
+
+> 🤔 **Predict first:** in Python both patterns can be an ordinary function. What has to be added when the dispatch office asks for an "Undo" button?
+
+```python
+class AddDish:
+    def __init__(self, cart, dish):
+        self.cart, self.dish = cart, dish       # the command remembers what to act on
+
+    def do(self):
+        self.cart.append(self.dish)
+
+    def undo(self):
+        self.cart.remove(self.dish)
+
+
+cart, history = [], []
+for command in (AddDish(cart, "latte"), AddDish(cart, "croissant")):
+    command.do()
+    history.append(command)
+print(cart)
+history.pop().undo()
+print(cart)
+```
+
+```text
+['latte', 'croissant']
+['latte']
+```
+
+A command stores both the action and its data, so it can go into a history or a queue, or be undone. A strategy needs none of this: it is called, it calculates and it forgets.
+
+## Observer or Mediator: to notify or to coordinate
+
+```python
+class Kitchen:
+    def __init__(self):
+        self.listeners = []
+
+    def ready(self, order):
+        return [listener(order) for listener in self.listeners]     # Observer: the kitchen does not know who listens
+
+
+class Dispatcher:
+    def __init__(self, couriers):
+        self.free = list(couriers)
+
+    def order_ready(self, order):               # Mediator: the mediator makes the decision
+        return f"{self.free.pop(0)} → {order}" if self.free else f"{order}: waiting"
+
+
+dispatcher = Dispatcher(["Taras"])
+kitchen = Kitchen()
+kitchen.listeners += [lambda order: f"SMS: {order}", dispatcher.order_ready]
+print(kitchen.ready("A-1"))
+print(kitchen.ready("A-2"))
+```
+
+```text
+['SMS: A-1', 'Taras → A-1']
+['SMS: A-2', 'A-2: waiting']
+```
+
+The kitchen only announced the news, and that is Observer. The dispatcher knows who is free and decides who delivers, and that is Mediator. They are not rivals: here the mediator subscribes to the event just as the SMS does.
+
+## Strategy or Template Method
+
+Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The class diagrams of Strategy and State are almost the same. Which single question tells them apart?</summary>
+
+Whether the variants know about each other. A state names the next state, while a strategy is chosen by whoever passed it in.
+
+</details>
+
+<details markdown="1">
+<summary>When is a plain function no longer enough, so that you need a command object?</summary>
+
+When the action has to be kept together with its data: to undo it, repeat it, queue it or write it to a log.
+
+</details>
 
 <!-- links -->
 

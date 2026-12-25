@@ -1,5 +1,5 @@
 site_name: Архітектура і патерни на Python · Viktor Nikoriak
-site_description: "Відкрита книга про архітектуру й патерни проєктування на Python: чиста архітектура, SOLID, UML, 23 патерни GoF, Repository, Unit of Work і рефакторинг."
+site_description: "Відкрита книга про архітектуру й патерни на Python: чиста архітектура, SOLID, 23 патерни GoF, вибір бази даних, фреймворку й фронтенду, AI-агенти."
 site_author: Viktor Nikoriak
 site_url: https://nikoriak.dev/python-architecture-patterns/
 repo_url: https://github.com/NikoriakViktor/python-architecture-patterns
@@ -95,7 +95,7 @@ plugins:
           build: true
           site_name: Architecture and Patterns in Python · Viktor Nikoriak
           copyright: '© 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT'
-          site_description: "An open book on architecture and design patterns in Python: clean architecture, SOLID, UML, the 23 GoF patterns, Repository, Unit of Work and refactoring."
+          site_description: "An open book on architecture and design patterns in Python: clean architecture, SOLID, the 23 GoF patterns, choosing a database and framework, AI agents."
           nav_translations:
             "Головна": "Home"
             "Частина I. Основа: шари, UML, принципи": "Part I. Foundations: layers, UML, principles"

@@ -1,6 +1,6 @@
 ---
 title: "Patterns of distributed systems, APIs and user interfaces"
-description: "A map of patterns for distributed systems, APIs and user interfaces."
+description: "A map of patterns for distributed systems, APIs and user interfaces: Retry, Circuit Breaker, Outbox and others, and when you need them."
 ---
 
 # Patterns of distributed systems, APIs and user interfaces

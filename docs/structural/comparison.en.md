@@ -1,6 +1,6 @@
 ---
-title: "Adapter vs Decorator vs Proxy vs Facade"
-description: "How wrappers that look alike differ: Adapter, Decorator, Proxy, Facade and Bridge, with a table for choosing."
+title: "Adapter vs Decorator vs Proxy vs Facade in Python"
+description: "Adapter, Decorator, Proxy or Facade: four wrappers around one Python object, a decision diagram and a rule that is easy to remember."
 ---
 
 # Adapter vs Decorator vs Proxy vs Facade
@@ -41,6 +41,117 @@ flowchart TD
     class Q1,Q2,Q3 decision
     class FA,AD,DE,PR success
 ```
+
+## Four wrappers around one kitchen
+
+Take one object and wrap it four times. Look not at the shape but at what the method `cook` does.
+
+```python
+class Kitchen:
+    def cook(self, dish):
+        return f"{dish}: ready"
+
+
+class OldOven:                                  # someone else's class with a different interface
+    def start(self, code, minutes):
+        return f"#{code}, {minutes} min"
+
+
+class OvenAdapter:
+    """Adapter: translates the call into another language."""
+    CODES = {"croissant": (7, 12)}
+
+    def __init__(self, oven):
+        self.oven = oven
+
+    def cook(self, dish):
+        return self.oven.start(*self.CODES[dish])
+
+
+class WithGift:
+    """Decorator: always calls the kitchen and adds its own part."""
+    def __init__(self, inner):
+        self.inner = inner
+
+    def cook(self, dish):
+        return self.inner.cook(dish) + " + cookie"
+
+
+class OpenHours:
+    """Proxy: decides whether the call reaches the kitchen."""
+    def __init__(self, inner, is_open):
+        self.inner, self.is_open = inner, is_open
+
+    def cook(self, dish):
+        return self.inner.cook(dish) if self.is_open else "closed"
+
+
+class Counter:
+    """Facade: one simple method instead of several objects."""
+    def __init__(self, kitchen, oven):
+        self.kitchen, self.oven = kitchen, oven
+
+    def breakfast(self):
+        return [self.kitchen.cook("latte"), self.oven.cook("croissant")]
+
+
+kitchen, oven = Kitchen(), OvenAdapter(OldOven())
+print("Adapter:  ", oven.cook("croissant"))
+print("Decorator:", WithGift(kitchen).cook("latte"))
+print("Proxy:    ", OpenHours(kitchen, is_open=False).cook("latte"))
+print("Facade:   ", Counter(kitchen, oven).breakfast())
+```
+
+```text
+Adapter:   #7, 12 min
+Decorator: latte: ready + cookie
+Proxy:     closed
+Facade:    ['latte: ready', '#7, 12 min']
+```
+
+## Decorator or Proxy: can the wrapper refuse
+
+This pair is confused most often, because both keep the same interface.
+
+> 🤔 **Predict first:** the two wrappers can be nested in each other. Will the customer get a cookie when the cafe is closed? Does it depend on the order?
+
+```python
+print(OpenHours(WithGift(kitchen), is_open=False).cook("latte"))
+print(WithGift(OpenHours(kitchen, is_open=False)).cook("latte"))
+```
+
+```text
+closed
+closed + cookie
+```
+
+It does. In the second line the decorator honestly added a cookie to a refusal. That is why a wrapper that decides whether to let the call through usually goes on the outside.
+
+A short rule: **a Decorator adds to the result, a Proxy controls access to the object**. A cache, a permission check and lazy creation are Proxy even when Python writes them with `@`. The `@decorator` syntax and the Decorator pattern are different things; see the [chapter on Decorator](decorator.md).
+
+## Adapter or Facade
+
+Both give a new interface. Adapter does so because the client **already expects** the method `cook`, and the oven has only `start`. Facade itself invents the convenient method `breakfast`, which nobody required. Ask where the interface came from: if the client requires it, it is Adapter; if it was invented for convenience, it is Facade.
+
+## Adapter or Bridge
+
+Adapter appears **afterwards**: two ready classes do not fit together. Bridge is planned **in advance**, when you can see two axes of change, for example the kind of message and the delivery channel. More in the chapter [Bridge](bridge.md).
+
+## Check your understanding
+
+<details markdown="1">
+<summary>A wrapper counts how many times the kitchen was called and always passes the call on. What is it?</summary>
+
+Decorator: the interface is the same, the call always goes through, and only a counter was added. If it refused after the tenth call, it would be a Proxy.
+
+</details>
+
+<details markdown="1">
+<summary>You wrap a payment library so that your code calls your own method `pay`. Adapter or Facade?</summary>
+
+If the interface `pay` is already defined in your application and other payment systems have it too, it is Adapter. If you only hid five library calls behind one, it is Facade.
+
+</details>
 
 <!-- links -->
 
