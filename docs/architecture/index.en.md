@@ -88,6 +88,7 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | How do I rename a column without stopping the application? | [Database migrations in Python: changing a live schema](schema_evolution.md) |
 | One database or four: document, graph, vector? | [Which database to choose: SQL, documents, graph, vectors](choose_database.md) |
 | Where do I keep history for reports, and do I need a data lake? | [Data for reports: Parquet, DuckDB and a data lake in Python](analytics_data.md) |
+| Which decisions does a framework make for me, and which does it leave? | [Django, FastAPI or Flask: how to choose a framework](choose_framework.md) |
 | How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
 | Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
 | How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |
