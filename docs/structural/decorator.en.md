@@ -117,15 +117,24 @@ class Pet(Extra):
         return self.ride.describe() + " + pet"
 
 
-ride = Pet(Night(BaseRide(10)))                 # wrappers in any order
+ride = Pet(Night(BaseRide(10)))                 # the order of wrappers affects the price
 print(ride.describe(), "=", ride.cost())
 print(ChildSeat(BaseRide(10)).cost())
 ```
+
+> 🤔 **Predict first:** `Pet(Night(BaseRide(10)))` costs 230. How much does `Night(Pet(BaseRide(10)))` cost?
 
 ```text
 ride 10 km + night + pet = 230
 150
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+255\. Now the night rate multiplies the pet fee too: (120 + 50) × 1.5. You can swap the wrappers, but the order changes the price.
+
+</details>
 
 **The Pythonic way:** a decorator function adds behavior to a **function**. Here it retries when an external API fails:
 
@@ -166,6 +175,29 @@ attempt 1: timeout
 attempt 2: timeout
 7 drivers nearby | free_drivers
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does <code>Night</code> hold a ride instead of inheriting from <code>BaseRide</code>?</summary>
+
+This way it wraps anything with `cost` and `describe`: a base ride or one that is already wrapped. Inheritance would need a class for every combination.
+
+</details>
+
+<details markdown="1">
+<summary>Can you read <code>ride.km</code> on a wrapped ride?</summary>
+
+No, you get `AttributeError`: `Extra` passes on only `cost` and `describe`. You can delegate the rest with `__getattr__`.
+
+</details>
+
+<details markdown="1">
+<summary>What about <code>Night(Night(BaseRide(10)))</code>?</summary>
+
+270: the surcharge is applied twice. The pattern itself does not protect you. Check such a rule where the wrappers are put together.
+
+</details>
 
 <!-- links -->
 

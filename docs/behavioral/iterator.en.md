@@ -77,12 +77,44 @@ for driver in LazyDriverPool():
     print(driver)
 ```
 
+> 🤔 **Predict first:** what happens if you loop over the same `DriverPool` twice?
+
 ```text
 ['Taras', 'Maria', 'Oleksii']
 Taras (Podil)
 Maria (Obolon)
 Oleksii (Obolon)
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+You get all the drivers both times: `__iter__` creates a new iterator each time. The `DriverIterator` itself would be empty the second time.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does <code>DriverIterator.__iter__</code> return <code>self</code>?</summary>
+
+So that `for` accepts the iterator itself and not only the collection.
+
+</details>
+
+<details markdown="1">
+<summary>Where does the generator keep its position if there is no <code>position</code> field?</summary>
+
+Inside itself: after `yield` it stops together with its loop variables and goes on from the same place.
+
+</details>
+
+<details markdown="1">
+<summary>A new district is added in the middle of the loop. What does each version do?</summary>
+
+`LazyDriverPool` fails with `RuntimeError`, because the dictionary changed during iteration. `DriverPool` finishes with the list it made at the start.
+
+</details>
 
 <!-- links -->
 

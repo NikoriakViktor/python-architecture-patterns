@@ -161,13 +161,45 @@ except ValueError as error:
     print("ValueError:", error)
 ```
 
+> 🤔 **Predict first:** the last call adds only borscht and asks for `build()` at once. What does the program print?
+
 ```text
 Pizza Podil 220
 155
 ValueError: missing: restaurant, address
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+`ValueError` with a list of what is missing: the restaurant and the address. The program did not create an incomplete order.
+
+</details>
+
 An incomplete order cannot exist: before `build()` there is only the builder, and after it there is a complete, immutable `Order`. `repeat_yesterday` plays the role of the **Director**: it knows the *order* of the steps but not how the builder carries them out. The `build()` method here is `get_result()` from the canonical diagram.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why does every step return <code>self</code>?</summary>
+
+So that you can call the next step at once: `.add(...).add(...).build()`. Without `return self` the second call would go to `None`.
+
+</details>
+
+<details markdown="1">
+<summary>Why does <code>build()</code> turn <code>_items</code> into a tuple?</summary>
+
+Otherwise the finished order would share a list with the builder, and the next `add` would change an order that is already placed.
+
+</details>
+
+<details markdown="1">
+<summary>The customer mistypes the promo code. What does this code do?</summary>
+
+It silently gives no discount: `PROMOS.get(self._promo, 0)` returns 0. It is kinder to report the mistake in `build()`.
+
+</details>
 
 <!-- links -->
 

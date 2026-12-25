@@ -102,12 +102,44 @@ print(RestaurantReport().run())
 print(DriverReport().run())
 ```
 
+> 🤔 **Predict first:** `RestaurantReport` has no method `header`. Which header does the report get?
+
 ```text
 === Daily report ===
 borscht: 14, varenyky: 9
 === Drivers ===
 most rides: Maria (15)
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The default one from the base class. `header` is a hook: you may change it, but you do not have to.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>You forget to write <code>summarize</code>. When does Python tell you?</summary>
+
+When the report is created: `TypeError`, because an abstract method is not implemented. It never gets to `run()`.
+
+</details>
+
+<details markdown="1">
+<summary>How do you decide between an abstract step and a hook?</summary>
+
+If there is no sensible default, the step is abstract. If there is one, it is a hook.
+
+</details>
+
+<details markdown="1">
+<summary>One report needs the steps in a different order. What do you do?</summary>
+
+Do not override `run`: then nothing is left of the template. Build that report from separate functions.
+
+</details>
 
 <!-- links -->
 

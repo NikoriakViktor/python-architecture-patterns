@@ -59,9 +59,18 @@ a.tariffs["km"] = 14
 print(a is b, b.tariffs["km"])
 ```
 
+> 🤔 **Predict first:** we change the tariff through `a`. Which tariff does `b` see?
+
 ```text
 True 14
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+14\. The second `Settings()` returned the same object, so `a` and `b` are two names for one set of settings.
+
+</details>
 
 !!! warning "Trap: `__init__` is called every time"
 
@@ -301,6 +310,29 @@ print(delivery_price(5, {"km": 20}))          # in a test, without any mocks
 60
 100
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why can a test fail although its code is correct?</summary>
+
+An earlier test changed the shared settings, and the change outlived it. Pass the settings as a parameter, or clear the cache between tests.
+
+</details>
+
+<details markdown="1">
+<summary>Why does <code>SafePool</code> check <code>_instance</code> twice?</summary>
+
+The first check is fast and needs no lock. While a thread was waiting for the lock, another one may have created the object, so the check is repeated inside.
+
+</details>
+
+<details markdown="1">
+<summary>Where do you start if the whole program really needs one value?</summary>
+
+With a module or a function with `@cache`. You need the classic `__new__` form mainly to recognize it in other people's code.
+
+</details>
 
 <!-- links -->
 

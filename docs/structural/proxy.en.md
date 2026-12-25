@@ -98,12 +98,44 @@ except PermissionError as error:
     print("PermissionError:", error)
 ```
 
+> 🤔 **Predict first:** the page asks for the menu 50 times. How many requests does the slow API receive?
+
 ```text
 requests to the API: 1
 PermissionError: Pizza Podil: no contract
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+One. The proxy gave the other 49 answers from its own dictionary.
+
+</details>
+
 Proxies can be stacked: `GuardedMenu(CachedMenu(PartnerMenuAPI()))` first checks permissions, then looks in the cache, and only then goes to the network.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The restaurant updates its menu. What does the customer see?</summary>
+
+The old menu: this cache never expires. It needs a time limit or a reset after changes.
+
+</details>
+
+<details markdown="1">
+<summary>Is there a difference between <code>GuardedMenu(CachedMenu(api))</code> and <code>CachedMenu(GuardedMenu(api))</code>?</summary>
+
+Yes. In the second version the rights are checked only the first time, and then the cache answers. If the contract ends, the menu is still served.
+
+</details>
+
+<details markdown="1">
+<summary>A proxy and a decorator keep the same interface. How do you tell them apart?</summary>
+
+By the purpose: a proxy controls access to an object, and a decorator adds behaviour to it.
+
+</details>
 
 <!-- links -->
 

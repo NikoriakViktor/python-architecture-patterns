@@ -87,6 +87,8 @@ print(min(drivers, key=lambda d: d[2])[0])      # стратегія «найб�
 print(max(drivers, key=lambda d: d[1])[0])      # стратегія «найкращий рейтинг»
 ```
 
+> 🤔 **Як думаєш:** 7,5 км за тарифом `PerKm` коштують 90 грн. Скільки покаже `Night(PerKm())`, а скільки було б з `Night(Partner())`?
+
 ```text
 PerKm 90
 Partner 40
@@ -95,6 +97,36 @@ weekend 75
 Марія
 Олексій
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+135 і 60. `Night` не знає формули всередині, він лише множить чужий результат на 1,5.
+
+</details>
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Хто має вирішувати, що зараз діє нічний тариф?</summary>
+
+Код, який створює `Delivery`: сценарій або фабрика. Якщо `Delivery` сам дивитиметься на годинник, `if/elif` повернеться.
+
+</details>
+
+<details markdown="1">
+<summary>Чи можна передати в <code>Delivery</code> функцію <code>weekend</code>?</summary>
+
+Не в цю версію: вона викликає `self.tariff.cost(...)`, і з функцією буде `AttributeError`. Для функцій `price` мав би викликати `self.tariff(self.km)`.
+
+</details>
+
+<details markdown="1">
+<summary>Де ти вже користувався стратегією, не називаючи її?</summary>
+
+У `sorted(..., key=...)`: сортування те саме, а правило порівняння передаєш ти.
+
+</details>
 
 <!-- links -->
 

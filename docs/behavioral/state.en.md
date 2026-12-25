@@ -123,10 +123,19 @@ except ValueError as error:
     print("ValueError:", error)
 ```
 
+> 🤔 **Predict first:** an order for 300 UAH is cancelled while the kitchen is cooking. What is the fee, and where is this rule written?
+
 ```text
 cooking | canceled, fee 150 UAH
 ValueError: cannot cancel in the state "on the way"
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+150 UAH. The rule lives in `Cooking.cancel`, and the class `Order` has no `if` about the status.
+
+</details>
 
 **Pythonic**: for simple rules, a table of transitions is enough:
 
@@ -154,6 +163,29 @@ except ValueError as error:
 cooking
 ValueError: cancel is forbidden in the state "on the way"
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary><code>Delivered</code> has no methods. Why can't it be cancelled?</summary>
+
+It inherits them from `State`, where both raise `ValueError`. Everything is forbidden unless a state allows it.
+
+</details>
+
+<details markdown="1">
+<summary>What can the table <code>TRANSITIONS</code> not do compared with the classes?</summary>
+
+It says where to go, but it does not calculate the fee. If the states have behaviour of their own, a table is not enough.
+
+</details>
+
+<details markdown="1">
+<summary>We add the state "waiting for a courier" between the kitchen and the road. What changes?</summary>
+
+A new class appears, and `Cooking.next` leads to it. `Order` stays the same.
+
+</details>
 
 <!-- links -->
 

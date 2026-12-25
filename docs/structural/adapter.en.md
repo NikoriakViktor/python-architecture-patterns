@@ -101,11 +101,43 @@ calc = PriceCalculator(GeoMapsAdapter(GeoMapsAPI()))
 print(calc.price("Podil", "Obolon"), calc.price("Podil", "Center"))
 ```
 
+> 🤔 **Predict first:** it is 7400 metres from Podil to Obolon, and a kilometre costs 12 UAH. What is the price, and who converts metres to kilometres?
+
 ```text
 89 25
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+89 UAH: 7.4 × 12 = 88.8, and `round` rounds it. The adapter converts the metres. The calculator knows nothing about them.
+
+</details>
+
 `PriceCalculator` knows nothing about meters and dictionaries. If the provider changes tomorrow, we write a new adapter, and the calculator stays the same.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>What happens if you give the calculator <code>GeoMapsAPI()</code> itself?</summary>
+
+`AttributeError`: the foreign class has no method `distance_km`.
+
+</details>
+
+<details markdown="1">
+<summary>A new provider returns miles. Where is the change?</summary>
+
+In a new adapter. `PriceCalculator` still receives kilometres.
+
+</details>
+
+<details markdown="1">
+<summary>How does an adapter differ from a facade?</summary>
+
+An adapter fits one object to an interface that is already expected. A facade invents a new simple entrance to several objects.
+
+</details>
 
 <!-- links -->
 

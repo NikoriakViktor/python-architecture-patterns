@@ -117,10 +117,19 @@ for service in (BikeDelivery(), CityDelivery()):
     print(service.plan(6))
 ```
 
+> 🤔 **Predict first:** the method `plan` mentions neither `Bike` nor `Car`. How does it learn which transport to use?
+
 ```text
 bicycle: 6 km in 24 min
 car: 6 km in 9 min
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Here `self` is an object of a subclass. `self.create_transport()` calls the method of `BikeDelivery` or `CityDelivery`, so the subclass chooses the transport.
+
+</details>
 
 `plan` does not know a single concrete vehicle class. To add a scooter, you write a new subclass `ScooterDelivery` and change nothing in `Delivery`.
 
@@ -146,6 +155,29 @@ print(Delivery(Bike).plan(6))
 ```text
 bicycle: 24 min
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The service has bought scooters. Which classes appear, and which one does not change?</summary>
+
+`Scooter` and `ScooterDelivery` appear. The base class `Delivery` with its time calculation stays as it was.
+
+</details>
+
+<details markdown="1">
+<summary>What happens if you write <code>Delivery()</code> in the first example?</summary>
+
+`TypeError`: the class still has the abstract method `create_transport`. Python does not let you create a service that does not know its transport.
+
+</details>
+
+<details markdown="1">
+<summary>When is it enough to pass a class as a parameter?</summary>
+
+When the services differ only in the transport. Separate subclasses pay off if each service also has behaviour of its own.
+
+</details>
 
 <!-- links -->
 

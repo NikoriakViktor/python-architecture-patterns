@@ -109,11 +109,43 @@ def _(item: Drink):
 print([label(i) for i in items])
 ```
 
+> 🤔 **Predict first:** the prices are 120, 35 and 80 UAH, and the last item is beer. The tax is 20%, and 50% on alcohol. What is the total?
+
 ```text
 tax: 71
 kitchen, min: 15
 ['🍲 borscht', '🥤 uzvar', '🍺 beer']
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+71: 24 + 7 + 40. The visitor chooses the rate. Dishes and drinks know nothing about the tax.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The analysts need calories. Which classes change?</summary>
+
+None of the existing ones. A `CaloriesVisitor` with two methods appears.
+
+</details>
+
+<details markdown="1">
+<summary>A new kind of item appears on the menu: a set. What now?</summary>
+
+Every visitor needs `visit_set`. That is why the pattern fits where the kinds are few and stable and the operations are many.
+
+</details>
+
+<details markdown="1">
+<summary>What does <code>label</code> do for a type that was not registered?</summary>
+
+It calls the base function, which raises `TypeError` with the name of the type. The error is loud, not silent.
+
+</details>
 
 <!-- links -->
 

@@ -85,10 +85,42 @@ print(len(points), "points,", len(kinds), "marker objects")
 print(marker("🚕", "yellow") is points[1].kind)
 ```
 
+> 🤔 **Predict first:** there are 100,000 points. How many `MarkerType` objects does the program create?
+
 ```text
 100000 points, 2 marker objects
 True
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Two, because the example has two kinds of markers. `@cache` returns the object that already exists for the same values.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why must <code>MarkerType</code> be immutable?</summary>
+
+Tens of thousands of points share one object. A new colour in one of them would repaint them all.
+
+</details>
+
+<details markdown="1">
+<summary>What changes if you remove <code>@cache</code>?</summary>
+
+The markers stay equal by value, but every point gets its own object. The saving is gone.
+
+</details>
+
+<details markdown="1">
+<summary>Why can't the coordinates go into the flyweight?</summary>
+
+Every point has its own, so there is nothing to share. Only what repeats goes into the shared part.
+
+</details>
 
 <!-- links -->
 

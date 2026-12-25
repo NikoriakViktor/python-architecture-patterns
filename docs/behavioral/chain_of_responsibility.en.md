@@ -95,11 +95,20 @@ print(chain.handle({"hour": 23, "km": 4, "paid": True}))
 print(chain.handle({"hour": 13, "km": 30, "paid": False}))
 ```
 
+> 🤔 **Predict first:** the third order has two problems: the address is outside the zone and the payment failed. How many reasons does the customer see?
+
 ```text
 accepted
 rejected: the restaurant is closed
 rejected: the address is outside the zone
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+One. `InZone` returns a refusal, and the request never reaches `Paid`.
+
+</details>
 
 **Pythonic**: a list of functions:
 
@@ -123,6 +132,29 @@ print(accept({"hour": 13, "km": 30}))
 ```text
 rejected: the address is outside the zone
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>How do you show all the reasons at once?</summary>
+
+Do not stop at the first one: go through the whole list of checks and collect the answers that are not `None`.
+
+</details>
+
+<details markdown="1">
+<summary>Why does <code>then</code> return <code>handler</code> and not <code>self</code>?</summary>
+
+So that the next `then` attaches to the last link. With `self` the third check would overwrite the second.
+
+</details>
+
+<details markdown="1">
+<summary>What is wrong with <code>chain = RestaurantOpen().then(InZone())</code>?</summary>
+
+`then` returns `InZone`, so `chain` holds the second link, and the check of the opening hours is lost. Keep the first handler separately.
+
+</details>
 
 <!-- links -->
 

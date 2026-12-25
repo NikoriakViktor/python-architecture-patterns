@@ -117,6 +117,8 @@ history.undo_last()
 print(order.items, order.address)
 ```
 
+> 🤔 **Predict first:** the dispatcher presses "Undo" twice. What does the order look like?
+
 ```text
 log: add uzvar
 log: address → 12 Obolonska St
@@ -125,6 +127,13 @@ undone: address → 12 Obolonska St
 undone: add uzvar
 ['borscht'] 5 Khoryva St
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+As it was at the start. First the address comes back, then the added drink disappears: the reverse order.
+
+</details>
 
 **Pythonic**: a command without undo is just an object you can call. A task queue stores "postponed actions":
 
@@ -146,6 +155,29 @@ for command in queue:                     # the runner does not know what is ins
 Olena: the courier has left
 Taras: new order
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why is the old address saved in <code>execute</code> and not in <code>__init__</code>?</summary>
+
+The address may change between creating the command and running it. You need the one that was there right before the action.
+
+</details>
+
+<details markdown="1">
+<summary>The order already has borscht and you add one more. Does <code>undo</code> always restore everything?</summary>
+
+Not always. `remove` deletes the first one, so the order of the dishes may change. It is safer to remember the position.
+
+</details>
+
+<details markdown="1">
+<summary>What happens if you press "Undo" with an empty history?</summary>
+
+`IndexError` from `pop`. Check whether there is anything to undo, or disable the button.
+
+</details>
 
 <!-- links -->
 

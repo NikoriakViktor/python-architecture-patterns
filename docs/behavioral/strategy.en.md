@@ -87,6 +87,8 @@ print(min(drivers, key=lambda d: d[2])[0])      # the "nearest" strategy
 print(max(drivers, key=lambda d: d[1])[0])      # the "best rating" strategy
 ```
 
+> 🤔 **Predict first:** 7.5 km cost 90 UAH with `PerKm`. What does `Night(PerKm())` show, and what would `Night(Partner())` give?
+
 ```text
 PerKm 90
 Partner 40
@@ -95,6 +97,36 @@ weekend 75
 Maria
 Oleksii
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+135 and 60. `Night` does not know the formula inside. It only multiplies someone else's result by 1.5.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Who should decide that the night tariff applies now?</summary>
+
+The code that creates `Delivery`: a use case or a factory. If `Delivery` looks at the clock itself, the `if/elif` comes back.
+
+</details>
+
+<details markdown="1">
+<summary>Can you pass the function <code>weekend</code> to <code>Delivery</code>?</summary>
+
+Not to this version: it calls `self.tariff.cost(...)`, and a function gives `AttributeError`. For functions, `price` would have to call `self.tariff(self.km)`.
+
+</details>
+
+<details markdown="1">
+<summary>Where have you already used a strategy without naming it?</summary>
+
+In `sorted(..., key=...)`: the sorting is the same, and you pass the rule of comparison.
+
+</details>
 
 <!-- links -->
 

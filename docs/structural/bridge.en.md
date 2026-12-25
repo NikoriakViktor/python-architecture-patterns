@@ -113,11 +113,43 @@ print(OrderReady(SMS()).send("Olena"))
 print(Promo(Telegram()).send("taras"))
 ```
 
+> 🤔 **Predict first:** there are 3 kinds of notifications and 4 channels. How many classes do you need with inheritance, and how many with a bridge?
+
 ```text
 telegram @olena: olena, your order is on its way to you!
 sms Olena: Olena, your order is…
 telegram @taras: −20% on pizza until Sunday
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+With inheritance 3 × 4 = 12. With a bridge 3 + 4 = 7, plus the shared `Notification`.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>We add e-mail. Which notification classes change?</summary>
+
+None. You need one class, `Email`, with a method `deliver`.
+
+</details>
+
+<details markdown="1">
+<summary>Why does <code>SMS</code> cut the text and not <code>OrderReady</code>?</summary>
+
+The length limit belongs to the channel. If the kind of notification knew it, every kind would repeat the check.
+
+</details>
+
+<details markdown="1">
+<summary>How does a bridge differ from a strategy if the code looks alike?</summary>
+
+In its purpose. A strategy replaces one algorithm, and a bridge separates two directions that grow on their own.
+
+</details>
 
 <!-- links -->
 

@@ -122,12 +122,21 @@ order.detach(sms)
 order.set_status("delivered")
 ```
 
+> 🤔 **Predict first:** the status changes to "cooking". What does `SmsAlert` print?
+
 ```text
 [app] Olena: cooking
 [app] Olena: on the way
 [sms] Olena, the courier is on the way!
 [app] Olena: delivered
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Nothing. It was notified too, but it decides itself which status to react to.
+
+</details>
 
 **The Pythonic form**: subscribers are plain functions, events have names, and the data is passed as arguments (the **push model**):
 
@@ -218,6 +227,29 @@ WeakSet holds: 0
 ```
 
 **3. Consistent state.** Call `notify()` **after** the state is fully updated (as in `set_status` above). If you notify in the middle of a change, a subscriber will read a half-updated object.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The first subscriber raises an exception. Do the others find out?</summary>
+
+No: the loop in `notify` stops. If the reactions are independent, catch the error of each subscriber separately and log it.
+
+</details>
+
+<details markdown="1">
+<summary>What if you subscribe the same function twice?</summary>
+
+`Subject.attach` ignores the second subscription. `Events.on` has no such check, so the function runs twice.
+
+</details>
+
+<details markdown="1">
+<summary>A subscriber unsubscribes during the notification. What is the trap?</summary>
+
+The list gets shorter in the middle of the loop, and the next subscriber is skipped. Loop over a copy: `for observer in list(self._observers)`.
+
+</details>
 
 <!-- links -->
 

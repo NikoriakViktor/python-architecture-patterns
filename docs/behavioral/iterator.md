@@ -77,12 +77,44 @@ for driver in LazyDriverPool():
     print(driver)
 ```
 
+> 🤔 **Як думаєш:** що буде, якщо пройти той самий `DriverPool` циклом двічі?
+
 ```text
 ['Тарас', 'Марія', 'Олексій']
 Тарас (Поділ)
 Марія (Оболонь)
 Олексій (Оболонь)
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+Обидва рази отримаєш усіх водіїв: `__iter__` щоразу створює новий ітератор. А сам `DriverIterator` другого разу був би вже порожній.
+
+</details>
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Навіщо <code>DriverIterator.__iter__</code> повертає <code>self</code>?</summary>
+
+Щоб у `for` можна було передати й сам ітератор, а не лише колекцію.
+
+</details>
+
+<details markdown="1">
+<summary>Де генератор зберігає позицію, якщо поля <code>position</code> немає?</summary>
+
+У собі: після `yield` він зупиняється разом зі змінними циклів і продовжує з того самого місця.
+
+</details>
+
+<details markdown="1">
+<summary>Посеред циклу додали новий район. Що зробить кожна версія?</summary>
+
+`LazyDriverPool` впаде з `RuntimeError`, бо словник змінився під час обходу. `DriverPool` дійде до кінця за списком, складеним на початку.
+
+</details>
 
 <!-- links -->
 

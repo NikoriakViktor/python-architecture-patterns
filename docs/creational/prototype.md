@@ -79,11 +79,20 @@ print("оригінал:", yesterday.items, yesterday.day)
 print("копія:   ", today.items, today.day)
 ```
 
+> 🤔 **Як думаєш:** ми додаємо пампушки лише в `shallow.items`. Що побачимо в `yesterday.items`?
+
 ```text
 оригінал після shallow: ['борщ', 'узвар', 'пампушки']
 оригінал: ['борщ', 'узвар', 'пампушки'] пн
 копія:    ['борщ', 'узвар', 'пампушки', 'вареники'] вт
 ```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+Пампушки з'являться й там. `copy.copy` скопіював замовлення, але список страв у них спільний.
+
+</details>
 
 ```mermaid
 flowchart TD
@@ -110,6 +119,29 @@ flowchart TD
     class Y2,T2,L2 step
     class L3 success
 ```
+
+## 🧭 Перевір розуміння
+
+<details markdown="1">
+<summary>Якби ми змінили <code>shallow.day</code>, чи змінився б день в оригіналі?</summary>
+
+Ні. Присвоєння дає копії нове значення поля. Спільним лишається лише те, що змінюють на місці, як список через `append`.
+
+</details>
+
+<details markdown="1">
+<summary>Чи робить <code>dataclasses.replace</code> глибоку копію?</summary>
+
+Ні. Поля, які ти не вказав, переходять у новий об'єкт як є, тож вкладений список буде спільним. Кортеж замість списку знімає проблему.
+
+</details>
+
+<details markdown="1">
+<summary>Замовлення тримає замок <code>threading.Lock</code>. Що зробить <code>deepcopy</code>?</summary>
+
+Впаде з `TypeError`: замок не можна скопіювати. Тоді пишуть власний `__deepcopy__` або не зберігають такі ресурси в об'єкті.
+
+</details>
 
 <!-- links -->
 

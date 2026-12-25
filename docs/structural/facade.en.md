@@ -87,12 +87,44 @@ class OrderFacade:
 print(OrderFacade().place_order("Olena", ["borscht", "uzvar"], 155))
 ```
 
+> 🤔 **Predict first:** the bank declines the payment and `charge` raises an exception. What has already happened by then?
+
 ```text
 stock: reserved borscht, uzvar
 payment: Olena −155 UAH
 kitchen: cooking 2 dishes
 order accepted, your driver is Taras
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The dishes are reserved in stock, and the kitchen has not started cooking. The reservation stays unless the facade releases it.
+
+</details>
+
+## Check your understanding
+
+<details markdown="1">
+<summary>After the payment you also have to send an SMS. How many places change if people order through the site, a bot and an API?</summary>
+
+One: `place_order`. All three clients call the facade.
+
+</details>
+
+<details markdown="1">
+<summary>Is it forbidden to call <code>Kitchen</code> directly?</summary>
+
+No. A facade gives a convenient entrance, but it does not lock the subsystem.
+
+</details>
+
+<details markdown="1">
+<summary>How do you notice that a facade has become a god object?</summary>
+
+People change it for different reasons: payments today, reports tomorrow, then the driver schedule. Split it by use case.
+
+</details>
 
 <!-- links -->
 
