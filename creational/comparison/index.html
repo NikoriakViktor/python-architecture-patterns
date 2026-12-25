@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Фабричний метод, абстрактна фабрика, будівельник, прототип чи одинак: як вибрати породжувальний патерн.">
+        <meta name="description" content="Factory Method, Abstract Factory, Builder, Prototype чи Singleton: один приклад на Python, що росте з вимогами, і коли патерн замінює звичайна функція.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,11 +35,8 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    
-      
-        <title>Порівняння породжувальних патернів - Архітектура і патерни на Python · Viktor Nikoriak</title>
-      
-    
+    <title>Factory Method чи Abstract Factory: порівняння на Python</title>
+
     
       
         
@@ -81,17 +78,48 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Порівняння породжувальних патернів - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta property="og:description" content="Фабричний метод, абстрактна фабрика, будівельник, прототип чи одинак: як вибрати породжувальний патерн.">
+<meta property="og:title" content="Factory Method чи Abstract Factory: порівняння на Python">
+<meta property="og:description" content="Factory Method, Abstract Factory, Builder, Prototype чи Singleton: один приклад на Python, що росте з вимогами, і коли патерн замінює звичайна функція.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/creational/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Порівняння породжувальних патернів - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Фабричний метод, абстрактна фабрика, будівельник, прототип чи одинак: як вибрати породжувальний патерн.">
+<meta name="twitter:title" content="Factory Method чи Abstract Factory: порівняння на Python">
+<meta name="twitter:description" content="Factory Method, Abstract Factory, Builder, Prototype чи Singleton: один приклад на Python, що росте з вимогами, і коли патерн замінює звичайна функція.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/#chapter",
+      "headline": "Factory Method чи Abstract Factory: порівняння на Python",
+      "name": "Factory Method чи Abstract Factory: порівняння на Python",
+      "description": "Factory Method, Abstract Factory, Builder, Prototype чи Singleton: один приклад на Python, що росте з вимогами, і коли патерн замінює звичайна функція.",
+      "url": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/",
+      "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/",
+      "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
+      "inLanguage": "uk",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": "https://nikoriak.dev/python-architecture-patterns/#book" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "Віктор Нікоряк",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/","name":"Частина II. Породжувальні патерни","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/comparison/","name":"Factory Method чи Abstract Factory: порівняння на Python","position":3}]
+    }
+  ]
+}
+</script>
 
   </head>
   
@@ -161,7 +189,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Порівняння породжувальних патернів
+              Factory Method чи Abstract Factory: порівняння на Python
             
           </span>
         </div>
@@ -850,6 +878,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Factory Method чи Abstract Factory?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Один приклад, що росте: від функції до Abstract Factory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-в-python-патерн-не-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли в Python патерн не потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2644,6 +2705,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Один приклад, що росте: від функції до Abstract Factory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-в-python-патерн-не-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли в Python патерн не потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2864,6 +2958,134 @@
     class BD,MF success</code></pre>
 <p>Патерни не виключають один одного: методи абстрактної фабрики найчастіше <strong>і є</strong> фабричними методами в її підкласах (рідше — клонують прототипи).</p>
 <p>Еволюція в реальних проєктах часто така: <strong>проста фабрика → Factory Method</strong> (коли з'являється спільний алгоритм) <strong>→ Abstract Factory</strong> (коли продуктів стає кілька й вони мусять пасувати один одному). Abstract Factory часто реалізують через фабричні методи, а самі фабрики — як одинаки.</p>
+<h2 id="один-приклад-що-росте-від-функції-до-abstract-factory">Один приклад, що росте: від функції до Abstract Factory<a class="headerlink" href="#один-приклад-що-росте-від-функції-до-abstract-factory" title="Permanent link">&para;</a></h2>
+<p>Таблиці легше зрозуміти на одній задачі. «Смачно» створює транспорт для доставки, і вимоги з'являються по одній.</p>
+<p><strong>Вимога 1: створити транспорт за назвою.</strong> Досить словника, це проста фабрика.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">TRANSPORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="n">TRANSPORT</span><span class="p">[</span><span class="n">kind</span><span class="p">]()</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">create_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">speed</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>15
+</code></pre></div>
+<p><strong>Вимога 2: план доставки однаковий, а транспорт різний.</strong> Алгоритм живе в базовому класі, створення перевизначає нащадок. Це Factory Method.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>       <span class="c1"># спільний алгоритм</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">BikeDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">CarDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>20 8
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> тепер до кожного транспорту потрібна ще й сумка: на велосипед рюкзак, у машину короб. Що зламається, якщо створювати їх двома окремими функціями?</p>
+</blockquote>
+<p><strong>Вимога 3: продукти мусять пасувати один одному.</strong> Дві окремі функції дозволять узяти велосипед і короб. Одна фабрика на родину цього не дозволить: це Abstract Factory.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeKit</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="s2">"рюкзак"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarKit</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="s2">"короб"</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">equip</span><span class="p">(</span><span class="n">kit</span><span class="p">):</span>                                 <span class="c1"># клієнт отримує готову фабрику</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">transport</span><span class="p">())</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">kit</span><span class="o">.</span><span class="n">bag</span><span class="p">()</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">equip</span><span class="p">(</span><span class="n">BikeKit</span><span class="p">()),</span> <span class="n">equip</span><span class="p">(</span><span class="n">CarKit</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>('Bike', 'рюкзак') ('Car', 'короб')
+</code></pre></div>
+<h2 id="коли-в-python-патерн-не-потрібен">Коли в Python патерн не потрібен<a class="headerlink" href="#коли-в-python-патерн-не-потрібен" title="Permanent link">&para;</a></h2>
+<p>Класи в Python самі є об'єктами, які можна передати як аргумент. Тому Factory Method часто стискається до параметра:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># передаємо сам клас</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Bike</span><span class="p">),</span> <span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Car</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>20 8
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Патерн</th>
+<th>Чим часто замінюють у Python</th>
+<th>Коли патерн усе ж потрібен</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factory Method</td>
+<td>клас або функція як параметр</td>
+<td>базовий клас уже є і його розширюють інші</td>
+</tr>
+<tr>
+<td>Abstract Factory</td>
+<td>словник або модуль із функціями</td>
+<td>родин кілька і змішувати їх не можна</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td><code>dataclass</code> з іменованими аргументами</td>
+<td>об'єкт складають поступово, а цілим він стає лише наприкінці</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td><code>copy.deepcopy</code>, <code>dataclasses.replace</code></td>
+<td>копіювання має власні правила</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>модуль або один об'єкт, створений на старті</td>
+<td>майже ніколи</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чим Abstract Factory відрізняється від кількох фабричних функцій поруч?</summary>
+<p>Вона гарантує сумісність. Обравши фабрику, клієнт отримує всю родину й не може взяти велосипед із коробом.</p>
+</details>
+<details>
+<summary>Продукт один, а спільного алгоритму немає. Який патерн узяти?</summary>
+<p>Проста фабрика: словник або функція. Factory Method окупається тоді, коли є спільний алгоритм, у який вставляють створення.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

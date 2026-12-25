@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Чим відрізняються схожі обгортки: Adapter, Decorator, Proxy, Facade і Bridge. Таблиця й запитання для вибору.">
+        <meta name="description" content="Чим відрізняються Adapter, Decorator, Proxy і Facade: чотири обгортки навколо одного об&#x27;єкта на Python, схема вибору й правило, яке легко запам&#x27;ятати.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,11 +35,8 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    
-      
-        <title>Adapter, Decorator, Proxy, Facade: у чому різниця - Архітектура і патерни на Python · Viktor Nikoriak</title>
-      
-    
+    <title>Adapter, Decorator, Proxy, Facade: у чому різниця</title>
+
     
       
         
@@ -81,17 +78,48 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Adapter, Decorator, Proxy, Facade: у чому різниця - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta property="og:description" content="Чим відрізняються схожі обгортки: Adapter, Decorator, Proxy, Facade і Bridge. Таблиця й запитання для вибору.">
+<meta property="og:title" content="Adapter, Decorator, Proxy, Facade: у чому різниця">
+<meta property="og:description" content="Чим відрізняються Adapter, Decorator, Proxy і Facade: чотири обгортки навколо одного об'єкта на Python, схема вибору й правило, яке легко запам'ятати.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/structural/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Adapter, Decorator, Proxy, Facade: у чому різниця - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Чим відрізняються схожі обгортки: Adapter, Decorator, Proxy, Facade і Bridge. Таблиця й запитання для вибору.">
+<meta name="twitter:title" content="Adapter, Decorator, Proxy, Facade: у чому різниця">
+<meta name="twitter:description" content="Чим відрізняються Adapter, Decorator, Proxy і Facade: чотири обгортки навколо одного об'єкта на Python, схема вибору й правило, яке легко запам'ятати.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": "https://nikoriak.dev/python-architecture-patterns/structural/comparison/#chapter",
+      "headline": "Adapter, Decorator, Proxy, Facade: у чому різниця",
+      "name": "Adapter, Decorator, Proxy, Facade: у чому різниця",
+      "description": "Чим відрізняються Adapter, Decorator, Proxy і Facade: чотири обгортки навколо одного об\u0027єкта на Python, схема вибору й правило, яке легко запам\u0027ятати.",
+      "url": "https://nikoriak.dev/python-architecture-patterns/structural/comparison/",
+      "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/structural/comparison/",
+      "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
+      "inLanguage": "uk",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": "https://nikoriak.dev/python-architecture-patterns/#book" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "Віктор Нікоряк",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/structural/","name":"Частина III. Структурні патерни","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/structural/comparison/","name":"Adapter, Decorator, Proxy, Facade: у чому різниця","position":3}]
+    }
+  ]
+}
+</script>
 
   </head>
   
@@ -1152,6 +1180,61 @@
       Зміст
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#чотири-обгортки-навколо-однієї-кухні" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чотири обгортки навколо однієї кухні
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decorator-чи-proxy-чи-може-обгортка-відмовити" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Decorator чи Proxy: чи може обгортка відмовити
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-чи-facade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter чи Facade
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-чи-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter чи Bridge
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
@@ -2622,6 +2705,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#чотири-обгортки-навколо-однієї-кухні" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чотири обгортки навколо однієї кухні
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decorator-чи-proxy-чи-може-обгортка-відмовити" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Decorator чи Proxy: чи може обгортка відмовити
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-чи-facade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter чи Facade
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-чи-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter чи Bridge
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2808,6 +2946,93 @@
 
     class Q1,Q2,Q3 decision
     class FA,AD,DE,PR success</code></pre>
+<h2 id="чотири-обгортки-навколо-однієї-кухні">Чотири обгортки навколо однієї кухні<a class="headerlink" href="#чотири-обгортки-навколо-однієї-кухні" title="Permanent link">&para;</a></h2>
+<p>Візьмімо один об'єкт і загорнімо його чотири рази. Зверни увагу не на форму, а на те, що робить метод <code>cook</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dish</span><span class="si">}</span><span class="s2">: готово"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">OldOven</span><span class="p">:</span>                                  <span class="c1"># чужий клас з іншим інтерфейсом</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">minutes</span><span class="si">}</span><span class="s2"> хв"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">OvenAdapter</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="sd">"""Adapter: перекладає виклик на чужу мову."""</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">CODES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"croissant"</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">)}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">oven</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">oven</span> <span class="o">=</span> <span class="n">oven</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">CODES</span><span class="p">[</span><span class="n">dish</span><span class="p">])</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">class</span><span class="w"> </span><span class="nc">WithGift</span><span class="p">:</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="sd">"""Decorator: завжди викликає кухню й додає своє."""</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">):</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span> <span class="o">=</span> <span class="n">inner</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" + печиво"</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="k">class</span><span class="w"> </span><span class="nc">OpenHours</span><span class="p">:</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="sd">"""Proxy: вирішує, чи дійде виклик до кухні."""</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">is_open</span><span class="p">):</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span> <span class="o">=</span> <span class="n">inner</span><span class="p">,</span> <span class="n">is_open</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span> <span class="k">else</span> <span class="s2">"зачинено"</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="p">:</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="sd">"""Facade: один простий метод замість кількох об'єктів."""</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span><span class="p">):</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span> <span class="o">=</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">breakfast</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"croissant"</span><span class="p">)]</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">(),</span> <span class="n">OvenAdapter</span><span class="p">(</span><span class="n">OldOven</span><span class="p">())</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Adapter:  "</span><span class="p">,</span> <span class="n">oven</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"croissant"</span><span class="p">))</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Decorator:"</span><span class="p">,</span> <span class="n">WithGift</span><span class="p">(</span><span class="n">kitchen</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Proxy:    "</span><span class="p">,</span> <span class="n">OpenHours</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Facade:   "</span><span class="p">,</span> <span class="n">Counter</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span><span class="p">)</span><span class="o">.</span><span class="n">breakfast</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Adapter:   #7, 12 хв
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Decorator: latte: готово + печиво
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Proxy:     зачинено
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Facade:    ['latte: готово', '#7, 12 хв']
+</code></pre></div>
+<h2 id="decorator-чи-proxy-чи-може-обгортка-відмовити">Decorator чи Proxy: чи може обгортка відмовити<a class="headerlink" href="#decorator-чи-proxy-чи-може-обгортка-відмовити" title="Permanent link">&para;</a></h2>
+<p>Цю пару плутають найчастіше, бо інтерфейс в обох той самий.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> обидві обгортки можна вкласти одна в одну. Чи отримає клієнт печиво, коли кафе зачинене? Чи залежить це від порядку?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">OpenHours</span><span class="p">(</span><span class="n">WithGift</span><span class="p">(</span><span class="n">kitchen</span><span class="p">),</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">WithGift</span><span class="p">(</span><span class="n">OpenHours</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>зачинено
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>зачинено + печиво
+</code></pre></div>
+<p>Залежить. У другому рядку декоратор чесно додав печиво до відмови. Тому обгортку, яка вирішує, чи пускати далі, зазвичай ставлять ззовні.</p>
+<p>Коротке правило: <strong>Decorator додає до результату, Proxy керує доступом до об'єкта</strong>. Кеш, перевірка прав і відкладене створення — це Proxy, навіть якщо в Python їх записано через <code>@</code>. Синтаксис <code>@decorator</code> і патерн Decorator — різні речі, докладніше в <a href="../decorator/">розділі про декоратор</a>.</p>
+<h2 id="adapter-чи-facade">Adapter чи Facade<a class="headerlink" href="#adapter-чи-facade" title="Permanent link">&para;</a></h2>
+<p>Обидва дають новий інтерфейс. Adapter робить це тому, що клієнт <strong>уже чекає</strong> на метод <code>cook</code>, а піч має лише <code>start</code>. Facade сам придумує зручний метод <code>breakfast</code>, якого ніхто не вимагав. Запитай, звідки взявся інтерфейс: його вимагає клієнт — Adapter, його вигадали для зручності — Facade.</p>
+<h2 id="adapter-чи-bridge">Adapter чи Bridge<a class="headerlink" href="#adapter-чи-bridge" title="Permanent link">&para;</a></h2>
+<p>Adapter з'являється <strong>після</strong>: два готові класи не пасують один до одного. Bridge закладають <strong>наперед</strong>, коли видно дві осі змін, наприклад вид повідомлення й канал доставки. Докладніше в розділі <a href="../bridge/">Міст (Bridge)</a>.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Обгортка рахує, скільки разів викликали кухню, і завжди передає виклик далі. Що це?</summary>
+<p>Decorator: інтерфейс той самий, виклик проходить завжди, додано лише лічильник. Якби після десятого виклику вона відмовляла, це вже був би Proxy.</p>
+</details>
+<details>
+<summary>Ти загортаєш платіжну бібліотеку, щоб код викликав твій метод `pay`. Adapter чи Facade?</summary>
+<p>Якщо інтерфейс <code>pay</code> уже описано у твоєму застосунку і його мають інші платіжні системи, це Adapter. Якщо ти просто сховав п'ять викликів бібліотеки за одним, це Facade.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

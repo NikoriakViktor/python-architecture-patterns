@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ.">
+        <meta name="description" content="Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,11 +35,8 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    
-      
-        <title>Behavioral patterns compared: Strategy vs State and others - Architecture and Patterns in Python · Viktor Nikoriak</title>
-      
-    
+    <title>Strategy vs State, Observer vs Mediator: patterns compared</title>
+
     
       
         
@@ -81,17 +78,48 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Behavioral patterns compared: Strategy vs State and others - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta property="og:description" content="Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ.">
+<meta property="og:title" content="Strategy vs State, Observer vs Mediator: patterns compared">
+<meta property="og:description" content="Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/behavioral/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Behavioral patterns compared: Strategy vs State and others - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ.">
+<meta name="twitter:title" content="Strategy vs State, Observer vs Mediator: patterns compared">
+<meta name="twitter:description" content="Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": "https://nikoriak.dev/python-architecture-patterns/en/behavioral/comparison/#chapter",
+      "headline": "Strategy vs State, Observer vs Mediator: patterns compared",
+      "name": "Strategy vs State, Observer vs Mediator: patterns compared",
+      "description": "Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run.",
+      "url": "https://nikoriak.dev/python-architecture-patterns/en/behavioral/comparison/",
+      "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/en/behavioral/comparison/",
+      "image": "https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": "https://nikoriak.dev/python-architecture-patterns/en/#book" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "Viktor Nikoriak",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/","name":"Architecture and Patterns in Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/behavioral/","name":"Part IV. Behavioral patterns","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/behavioral/comparison/","name":"Strategy vs State, Observer vs Mediator: patterns compared","position":3}]
+    }
+  ]
+}
+</script>
 
   </head>
   
@@ -161,7 +189,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Behavioral patterns compared: Strategy vs State and others
+              Strategy vs State, Observer vs Mediator: patterns compared
             
           </span>
         </div>
@@ -1578,6 +1606,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#strategy-or-state-who-changes-the-object-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strategy or State: who changes the object inside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-or-strategy-an-action-or-a-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Command or Strategy: an action or a way
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observer-or-mediator-to-notify-or-to-coordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Observer or Mediator: to notify or to coordinate
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategy-or-template-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strategy or Template Method
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2622,6 +2705,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#strategy-or-state-who-changes-the-object-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strategy or State: who changes the object inside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-or-strategy-an-action-or-a-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Command or Strategy: an action or a way
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observer-or-mediator-to-notify-or-to-coordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Observer or Mediator: to notify or to coordinate
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategy-or-template-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strategy or Template Method
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2815,6 +2953,118 @@
 </tr>
 </tbody>
 </table>
+<h2 id="strategy-or-state-who-changes-the-object-inside">Strategy or State: who changes the object inside<a class="headerlink" href="#strategy-or-state-who-changes-the-object-inside" title="Permanent link">&para;</a></h2>
+<p>Both patterns hold an object inside and hand the work to it, so their class diagrams are almost the same. The difference shows when you ask who replaces the inner object, and when.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="mi">40</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">km</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span> <span class="mi">90</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tariff</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tariff</span> <span class="o">=</span> <span class="n">tariff</span>                    <span class="c1"># the strategy was chosen from outside</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">Cooking</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"cooking"</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="k">return</span> <span class="n">OnTheWay</span><span class="p">()</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">OnTheWay</span><span class="p">:</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"on the way"</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        <span class="k">return</span> <span class="bp">self</span>                             <span class="c1"># there is nowhere further to go</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">Cooking</span><span class="p">()</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>          <span class="c1"># the state itself names the next one</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="nb">print</span><span class="p">(</span><span class="n">Delivery</span><span class="p">(</span><span class="n">by_distance</span><span class="p">)</span><span class="o">.</span><span class="n">tariff</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Delivery</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span><span class="o">.</span><span class="n">tariff</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="n">order</span> <span class="o">=</span> <span class="n">Order</span><span class="p">()</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" → "</span><span class="p">)</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="n">order</span><span class="o">.</span><span class="n">advance</span><span class="p">()</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>80 90
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cooking → on the way
+</code></pre></div>
+<p>The tariff was chosen once and knows nothing about other tariffs. The state "cooking" knows that "on the way" comes after it. So: <strong>if the variants do not know about each other, it is Strategy; if they turn into one another, it is State</strong>.</p>
+<h2 id="command-or-strategy-an-action-or-a-way">Command or Strategy: an action or a way<a class="headerlink" href="#command-or-strategy-an-action-or-a-way" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> in Python both patterns can be an ordinary function. What has to be added when the dispatch office asks for an "Undo" button?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">AddDish</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cart</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dish</span> <span class="o">=</span> <span class="n">cart</span><span class="p">,</span> <span class="n">dish</span>       <span class="c1"># the command remembers what to act on</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">do</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dish</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dish</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">cart</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="p">(</span><span class="n">AddDish</span><span class="p">(</span><span class="n">cart</span><span class="p">,</span> <span class="s2">"latte"</span><span class="p">),</span> <span class="n">AddDish</span><span class="p">(</span><span class="n">cart</span><span class="p">,</span> <span class="s2">"croissant"</span><span class="p">)):</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">command</span><span class="o">.</span><span class="n">do</span><span class="p">()</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">history</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>['latte', 'croissant']
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>['latte']
+</code></pre></div>
+<p>A command stores both the action and its data, so it can go into a history or a queue, or be undone. A strategy needs none of this: it is called, it calculates and it forgets.</p>
+<h2 id="observer-or-mediator-to-notify-or-to-coordinate">Observer or Mediator: to notify or to coordinate<a class="headerlink" href="#observer-or-mediator-to-notify-or-to-coordinate" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">listeners</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="p">[</span><span class="n">listener</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="k">for</span> <span class="n">listener</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">listeners</span><span class="p">]</span>     <span class="c1"># Observer: the kitchen does not know who listens</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dispatcher</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">couriers</span><span class="p">):</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">free</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">couriers</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">order_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>               <span class="c1"># Mediator: the mediator makes the decision</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">free</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">free</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2">: waiting"</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">dispatcher</span> <span class="o">=</span> <span class="n">Dispatcher</span><span class="p">([</span><span class="s2">"Taras"</span><span class="p">])</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">kitchen</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">()</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">kitchen</span><span class="o">.</span><span class="n">listeners</span> <span class="o">+=</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">order</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"SMS: </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">dispatcher</span><span class="o">.</span><span class="n">order_ready</span><span class="p">]</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">kitchen</span><span class="o">.</span><span class="n">ready</span><span class="p">(</span><span class="s2">"A-1"</span><span class="p">))</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">kitchen</span><span class="o">.</span><span class="n">ready</span><span class="p">(</span><span class="s2">"A-2"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>['SMS: A-1', 'Taras → A-1']
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>['SMS: A-2', 'A-2: waiting']
+</code></pre></div>
+<p>The kitchen only announced the news, and that is Observer. The dispatcher knows who is free and decides who delivers, and that is Mediator. They are not rivals: here the mediator subscribes to the event just as the SMS does.</p>
+<h2 id="strategy-or-template-method">Strategy or Template Method<a class="headerlink" href="#strategy-or-template-method" title="Permanent link">&para;</a></h2>
+<p>Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The class diagrams of Strategy and State are almost the same. Which single question tells them apart?</summary>
+<p>Whether the variants know about each other. A state names the next state, while a strategy is chosen by whoever passed it in.</p>
+</details>
+<details>
+<summary>When is a plain function no longer enough, so that you need a command object?</summary>
+<p>When the action has to be kept together with its data: to undo it, repeat it, queue it or write it to a log.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

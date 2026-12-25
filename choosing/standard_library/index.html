@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: приклади, якими ти користуєшся щодня.">
+        <meta name="description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади, які можна запустити.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,11 +35,8 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    
-      
-        <title>Патерни у стандартній бібліотеці Python - Архітектура і патерни на Python · Viktor Nikoriak</title>
-      
-    
+    <title>Патерни у стандартній бібліотеці Python</title>
+
     
       
         
@@ -81,17 +78,48 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Патерни у стандартній бібліотеці Python - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta property="og:description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: приклади, якими ти користуєшся щодня.">
+<meta property="og:title" content="Патерни у стандартній бібліотеці Python">
+<meta property="og:description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади, які можна запустити.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/choosing/standard_library/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Патерни у стандартній бібліотеці Python - Архітектура і патерни на Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: приклади, якими ти користуєшся щодня.">
+<meta name="twitter:title" content="Патерни у стандартній бібліотеці Python">
+<meta name="twitter:description" content="Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади, які можна запустити.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": "https://nikoriak.dev/python-architecture-patterns/choosing/standard_library/#chapter",
+      "headline": "Патерни у стандартній бібліотеці Python",
+      "name": "Патерни у стандартній бібліотеці Python",
+      "description": "Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади, які можна запустити.",
+      "url": "https://nikoriak.dev/python-architecture-patterns/choosing/standard_library/",
+      "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/choosing/standard_library/",
+      "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
+      "inLanguage": "uk",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": "https://nikoriak.dev/python-architecture-patterns/#book" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "Віктор Нікоряк",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/choosing/standard_library/","name":"Патерни у стандартній бібліотеці Python","position":2}]
+    }
+  ]
+}
+</script>
 
   </head>
   
@@ -2404,6 +2432,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#перевір-сам-чотири-патерни-в-чотирьох-рядках" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевір сам: чотири патерни в чотирьох рядках
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lru_cache--це-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>lru_cache</code> — це Proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#singledispatch--це-visitor-без-класів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>singledispatch</code> — це Visitor без класів
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#що-з-цього-випливає" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що з цього випливає
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2622,6 +2705,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#перевір-сам-чотири-патерни-в-чотирьох-рядках" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевір сам: чотири патерни в чотирьох рядках
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lru_cache--це-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>lru_cache</code> — це Proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#singledispatch--це-visitor-без-класів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>singledispatch</code> — це Visitor без класів
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#що-з-цього-випливає" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що з цього випливає
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2785,10 +2923,6 @@
 <td>Template Method</td>
 </tr>
 <tr>
-<td><code>threading.Lock</code> у <code>with</code></td>
-<td>Proxy для ресурсу</td>
-</tr>
-<tr>
 <td>Django signals (<code>post_save</code>)</td>
 <td>Observer</td>
 </tr>
@@ -2810,6 +2944,82 @@
 </tr>
 </tbody>
 </table>
+<h2 id="перевір-сам-чотири-патерни-в-чотирьох-рядках">Перевір сам: чотири патерни в чотирьох рядках<a class="headerlink" href="#перевір-сам-чотири-патерни-в-чотирьох-рядках" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">menu</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"latte"</span><span class="p">,</span> <span class="mi">75</span><span class="p">),</span> <span class="p">(</span><span class="s2">"tea"</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">(</span><span class="s2">"croissant"</span><span class="p">,</span> <span class="mi">80</span><span class="p">)]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Strategy: "</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">menu</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">dish</span><span class="p">:</span> <span class="n">dish</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>          <span class="c1"># алгоритм порівняння передано ззовні</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Singleton:"</span><span class="p">,</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"cafe"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"cafe"</span><span class="p">))</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Prototype:"</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">menu</span><span class="p">)</span> <span class="o">==</span> <span class="n">menu</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">menu</span><span class="p">)</span> <span class="ow">is</span> <span class="n">menu</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Command:  "</span><span class="p">,</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span><span class="nb">print</span><span class="p">,</span> <span class="s2">"latte"</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>         <span class="c1"># виклик збережено, але ще не виконано</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Strategy:  ('tea', 40)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Singleton: True
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Prototype: True False
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Command:   ('latte', 75)
+</code></pre></div>
+<h2 id="lru_cache--це-proxy"><code>lru_cache</code> — це Proxy<a class="headerlink" href="#lru_cache--це-proxy" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> функцію викликано тричі, двічі з тим самим аргументом. Скільки разів виконається її тіло?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">calls</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@functools</span><span class="o">.</span><span class="n">lru_cache</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="n">address</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">calls</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>                       <span class="c1"># тут міг бути запит до карт</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">for</span> <span class="n">address</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Main 1"</span><span class="p">,</span> <span class="s2">"Main 1"</span><span class="p">,</span> <span class="s2">"Park 22"</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">distance</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="n">distance</span><span class="o">.</span><span class="n">cache_info</span><span class="p">()</span><span class="o">.</span><span class="n">hits</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>['Main 1', 'Park 22'] 1
+</code></pre></div>
+<p>Двічі. Записано це через <code>@</code>, але за змістом це заступник: він вирішує, чи пускати виклик до справжньої функції. Чим Proxy відрізняється від Decorator, пояснює <a href="../../structural/comparison/">порівняння обгорток</a>.</p>
+<h2 id="singledispatch--це-visitor-без-класів"><code>singledispatch</code> — це Visitor без класів<a class="headerlink" href="#singledispatch--це-visitor-без-класів" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dish</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">price</span> <span class="o">=</span> <span class="mi">75</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">percent</span> <span class="o">=</span> <span class="mi">10</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nd">@functools</span><span class="o">.</span><span class="n">singledispatch</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">item</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">_</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Dish</span><span class="p">):</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"+</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">price</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="k">def</span><span class="w"> </span><span class="nf">_</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Discount</span><span class="p">):</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"-</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">percent</span><span class="si">}</span><span class="s2">%"</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="nb">print</span><span class="p">([</span><span class="n">describe</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Dish</span><span class="p">(),</span> <span class="n">Discount</span><span class="p">())])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>['+75', '-10%']
+</code></pre></div>
+<p>Нову операцію додано, а класи <code>Dish</code> і <code>Discount</code> про неї не знають. Саме цього добивається <a href="../../behavioral/visitor/">Visitor</a>.</p>
+<h2 id="що-з-цього-випливає">Що з цього випливає<a class="headerlink" href="#що-з-цього-випливає" title="Permanent link">&para;</a></h2>
+<p>Перш ніж писати клас <code>SomethingStrategy</code> чи <code>SomethingFactory</code>, перевір, чи немає готового в мові. Власний клас потрібен тоді, коли в патерна з'являється стан, кілька методів або назва, важлива для предметної області.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому `sorted(key=...)` — це Strategy, хоча класу стратегії немає?</summary>
+<p>Патерн описує ролі, а не класи. Алгоритм сортування сталий, а змінну частину передають ззовні. У Python цю роль грає функція.</p>
+</details>
+<details>
+<summary>Чому кеш не допоможе функції, яка читає поточний статус замовлення?</summary>
+<p><code>lru_cache</code> поверне старий результат, бо аргумент той самий. Заступник доречний, коли відповідь залежить лише від аргументів.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

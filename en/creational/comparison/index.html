@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: how to choose a creational pattern.">
+        <meta name="description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,11 +35,8 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    
-      
-        <title>Creational patterns compared: which one to choose - Architecture and Patterns in Python · Viktor Nikoriak</title>
-      
-    
+    <title>Factory Method vs Abstract Factory vs Builder in Python</title>
+
     
       
         
@@ -81,17 +78,48 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Creational patterns compared: which one to choose - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta property="og:description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: how to choose a creational pattern.">
+<meta property="og:title" content="Factory Method vs Abstract Factory vs Builder in Python">
+<meta property="og:description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough.">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/creational/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Creational patterns compared: which one to choose - Architecture and Patterns in Python · Viktor Nikoriak">
-<meta name="twitter:description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: how to choose a creational pattern.">
+<meta name="twitter:title" content="Factory Method vs Abstract Factory vs Builder in Python">
+<meta name="twitter:description" content="Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["TechArticle", "Chapter"],
+      "@id": "https://nikoriak.dev/python-architecture-patterns/en/creational/comparison/#chapter",
+      "headline": "Factory Method vs Abstract Factory vs Builder in Python",
+      "name": "Factory Method vs Abstract Factory vs Builder in Python",
+      "description": "Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough.",
+      "url": "https://nikoriak.dev/python-architecture-patterns/en/creational/comparison/",
+      "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/en/creational/comparison/",
+      "image": "https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isPartOf": { "@id": "https://nikoriak.dev/python-architecture-patterns/en/#book" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nikoriak.dev/about/#person",
+        "name": "Viktor Nikoriak",
+        "url": "https://nikoriak.dev/about/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/","name":"Architecture and Patterns in Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/creational/","name":"Part II. Creational patterns","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/en/creational/comparison/","name":"Factory Method vs Abstract Factory vs Builder in Python","position":3}]
+    }
+  ]
+}
+</script>
 
   </head>
   
@@ -161,7 +189,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Creational patterns compared: which one to choose
+              Factory Method vs Abstract Factory vs Builder in Python
             
           </span>
         </div>
@@ -850,6 +878,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Factory Method or Abstract Factory?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One example that grows: from a function to Abstract Factory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-python-does-not-need-the-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When Python does not need the pattern
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
       </span>
     </span>
   </a>
@@ -2644,6 +2705,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One example that grows: from a function to Abstract Factory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-python-does-not-need-the-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When Python does not need the pattern
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2864,6 +2958,134 @@
     class BD,MF success</code></pre>
 <p>The patterns do not exclude each other: most often the methods of an abstract factory <strong>are</strong> factory methods in its subclasses (less often, they clone prototypes).</p>
 <p>In real projects the design often evolves like this: <strong>simple factory → Factory Method</strong> (when a shared algorithm appears) <strong>→ Abstract Factory</strong> (when there are several products and they must fit together). An Abstract Factory is often implemented with factory methods, and the factories themselves are often singletons.</p>
+<h2 id="one-example-that-grows-from-a-function-to-abstract-factory">One example that grows: from a function to Abstract Factory<a class="headerlink" href="#one-example-that-grows-from-a-function-to-abstract-factory" title="Permanent link">&para;</a></h2>
+<p>The tables are easier to understand on one problem. "Smachno" creates transport for deliveries, and the requirements arrive one at a time.</p>
+<p><strong>Requirement 1: create transport by name.</strong> A dictionary is enough, and this is a simple factory.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">TRANSPORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="n">TRANSPORT</span><span class="p">[</span><span class="n">kind</span><span class="p">]()</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">create_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">speed</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>15
+</code></pre></div>
+<p><strong>Requirement 2: the delivery plan is the same, the transport differs.</strong> The algorithm lives in the base class, and a subclass overrides the creation. This is Factory Method.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>       <span class="c1"># the shared algorithm</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">BikeDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">CarDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>20 8
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> now each kind of transport also needs a bag: a backpack for a bike, a box for a car. What breaks if two separate functions create them?</p>
+</blockquote>
+<p><strong>Requirement 3: the products must match each other.</strong> Two separate functions allow a bike together with a box. One factory per family does not: this is Abstract Factory.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeKit</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="s2">"backpack"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarKit</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="s2">"box"</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">equip</span><span class="p">(</span><span class="n">kit</span><span class="p">):</span>                                 <span class="c1"># the client receives a ready factory</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">transport</span><span class="p">())</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">kit</span><span class="o">.</span><span class="n">bag</span><span class="p">()</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">equip</span><span class="p">(</span><span class="n">BikeKit</span><span class="p">()),</span> <span class="n">equip</span><span class="p">(</span><span class="n">CarKit</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>('Bike', 'backpack') ('Car', 'box')
+</code></pre></div>
+<h2 id="when-python-does-not-need-the-pattern">When Python does not need the pattern<a class="headerlink" href="#when-python-does-not-need-the-pattern" title="Permanent link">&para;</a></h2>
+<p>Classes in Python are objects themselves and can be passed as an argument. That is why Factory Method often shrinks to a parameter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># pass the class itself</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Bike</span><span class="p">),</span> <span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Car</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>20 8
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What often replaces it in Python</th>
+<th>When the pattern is still needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factory Method</td>
+<td>a class or a function as a parameter</td>
+<td>a base class already exists and others extend it</td>
+</tr>
+<tr>
+<td>Abstract Factory</td>
+<td>a dictionary or a module of functions</td>
+<td>there are several families that must not be mixed</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td>a <code>dataclass</code> with keyword arguments</td>
+<td>the object is assembled gradually and becomes complete only at the end</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td><code>copy.deepcopy</code>, <code>dataclasses.replace</code></td>
+<td>copying has rules of its own</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>a module, or one object created at startup</td>
+<td>almost never</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>How does Abstract Factory differ from several factory functions side by side?</summary>
+<p>It guarantees that the products match. Having chosen a factory, the client gets the whole family and cannot take a bike with a box.</p>
+</details>
+<details>
+<summary>There is one product and no shared algorithm. Which pattern should you take?</summary>
+<p>A simple factory: a dictionary or a function. Factory Method pays off when there is a shared algorithm into which the creation is inserted.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
