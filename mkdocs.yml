@@ -156,6 +156,7 @@ plugins:
             "Яку базу даних обрати: SQL, документи, граф, вектори": "Which database to choose: SQL, documents, graph, vectors"
             "Дані для звітів: Parquet, DuckDB й озеро даних на Python": "Data for reports: Parquet, DuckDB and a data lake in Python"
             "Django, FastAPI чи Flask: як обрати фреймворк": "Django, FastAPI or Flask: how to choose a framework"
+            "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": "Django templates, HTMX, Vue or React: choosing a frontend"
             "Застосунок і AI-агенти": "The application and AI agents"
             "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
             "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
@@ -243,6 +244,7 @@ nav:
       - "Яку базу даних обрати: SQL, документи, граф, вектори": architecture/choose_database.md
       - "Дані для звітів: Parquet, DuckDB й озеро даних на Python": architecture/analytics_data.md
       - "Django, FastAPI чи Flask: як обрати фреймворк": architecture/choose_framework.md
+      - "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": architecture/choose_frontend.md
     - "Застосунок і AI-агенти":
       - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
       - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md
