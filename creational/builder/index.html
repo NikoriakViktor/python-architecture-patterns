@@ -751,6 +751,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2603,11 +2625,31 @@
 <a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> останній виклик додає лише борщ і одразу просить <code>build()</code>. Що надрукує програма?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Піца Поділ 220
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>155
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ValueError: бракує: ресторан, адреса
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p><code>ValueError</code> з переліком того, чого бракує: ресторану й адреси. Неповного замовлення програма не створила.</p>
+</details>
 <p>Неповне замовлення не може існувати: до <code>build()</code> є лише будівельник, після — цілісний незмінний <code>Order</code>. <code>repeat_yesterday</code> — роль <strong>Director</strong>: він знає <em>порядок</em> кроків, але не знає, як будівельник їх виконує. Метод <code>build()</code> тут — це <code>get_result()</code> з канонічної схеми.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Навіщо кожен крок повертає <code>self</code>?</summary>
+<p>Щоб наступний крок можна було викликати одразу: <code>.add(...).add(...).build()</code>. Без <code>return self</code> другий виклик ішов би вже до <code>None</code>.</p>
+</details>
+<details>
+<summary>Чому <code>build()</code> робить з <code>_items</code> кортеж?</summary>
+<p>Інакше готове замовлення ділило б список із будівельником, і наступний <code>add</code> змінив би вже оформлене замовлення.</p>
+</details>
+<details>
+<summary>Клієнт помилився в промокоді. Що зробить цей код?</summary>
+<p>Мовчки порахує без знижки: <code>PROMOS.get(self._promo, 0)</code> поверне 0. Для клієнта краще сказати про помилку в <code>build()</code>.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

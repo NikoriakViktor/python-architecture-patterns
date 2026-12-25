@@ -778,6 +778,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2523,10 +2545,17 @@
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"original:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"copy:    "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> we add garlic bread only to <code>shallow.items</code>. What do we see in <code>yesterday.items</code>?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>original after shallow: ['borscht', 'uzvar', 'pampushky']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>original: ['borscht', 'uzvar', 'pampushky'] Mon
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>copy:     ['borscht', 'uzvar', 'pampushky', 'varenyky'] Tue
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>It appears there too. <code>copy.copy</code> copied the order, but the two orders share one list of dishes.</p>
+</details>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2550,6 +2579,19 @@
     class L1 error
     class Y2,T2,L2 step
     class L3 success</code></pre>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>If we changed <code>shallow.day</code>, would the day of the original change?</summary>
+<p>No. Assignment gives the copy a new value of the field. Only things that are changed in place stay shared, such as a list with <code>append</code>.</p>
+</details>
+<details>
+<summary>Does <code>dataclasses.replace</code> make a deep copy?</summary>
+<p>No. The fields you do not mention go into the new object as they are, so a nested list is shared. A tuple instead of a list removes the problem.</p>
+</details>
+<details>
+<summary>An order holds a <code>threading.Lock</code>. What does <code>deepcopy</code> do?</summary>
+<p>It fails with <code>TypeError</code>: a lock cannot be copied. Then you write your own <code>__deepcopy__</code> or keep such resources out of the object.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

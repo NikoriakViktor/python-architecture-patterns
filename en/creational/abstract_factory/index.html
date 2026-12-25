@@ -724,6 +724,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2568,9 +2590,29 @@
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="n">MonoFactory</span><span class="p">(),</span> <span class="mi">175</span><span class="p">))</span>
 <a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="n">PrivatFactory</span><span class="p">(),</span> <span class="mi">320</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> what stops <code>checkout</code> from taking a monobank payment and a PrivatBank receipt?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mono: charged 175 UAH | 🐈 monobank receipt for 175 UAH
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>privat24: charged 320 UAH | PrivatBank receipt for 320 UAH
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>The same <code>factory</code> creates both objects. To mix the banks you would have to pass two factories, and there is only one parameter.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>A third bank appears. Does <code>checkout</code> change?</summary>
+<p>No. You need two new products and one factory with the same methods.</p>
+</details>
+<details>
+<summary>Now every bank must also support refunds. What changes?</summary>
+<p>Every factory: each one needs <code>create_refund</code>. A new family is easy to add, and a new kind of product is expensive. This is the main price of the pattern.</p>
+</details>
+<details>
+<summary>How does it differ from Factory Method?</summary>
+<p>Factory Method creates one product and chooses it through inheritance. An abstract factory is a separate object that creates a whole set.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

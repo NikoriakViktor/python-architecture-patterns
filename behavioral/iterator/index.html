@@ -1348,6 +1348,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2542,11 +2564,31 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">for</span> <span class="n">driver</span> <span class="ow">in</span> <span class="n">LazyDriverPool</span><span class="p">():</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> що буде, якщо пройти той самий <code>DriverPool</code> циклом двічі?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['Тарас', 'Марія', 'Олексій']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Тарас (Поділ)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Марія (Оболонь)
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Олексій (Оболонь)
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Обидва рази отримаєш усіх водіїв: <code>__iter__</code> щоразу створює новий ітератор. А сам <code>DriverIterator</code> другого разу був би вже порожній.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Навіщо <code>DriverIterator.__iter__</code> повертає <code>self</code>?</summary>
+<p>Щоб у <code>for</code> можна було передати й сам ітератор, а не лише колекцію.</p>
+</details>
+<details>
+<summary>Де генератор зберігає позицію, якщо поля <code>position</code> немає?</summary>
+<p>У собі: після <code>yield</code> він зупиняється разом зі змінними циклів і продовжує з того самого місця.</p>
+</details>
+<details>
+<summary>Посеред циклу додали новий район. Що зробить кожна версія?</summary>
+<p><code>LazyDriverPool</code> впаде з <code>RuntimeError</code>, бо словник змінився під час обходу. <code>DriverPool</code> дійде до кінця за списком, складеним на початку.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

@@ -1348,6 +1348,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2542,11 +2564,31 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">for</span> <span class="n">driver</span> <span class="ow">in</span> <span class="n">LazyDriverPool</span><span class="p">():</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> what happens if you loop over the same <code>DriverPool</code> twice?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['Taras', 'Maria', 'Oleksii']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Taras (Podil)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Maria (Obolon)
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Oleksii (Obolon)
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>You get all the drivers both times: <code>__iter__</code> creates a new iterator each time. The <code>DriverIterator</code> itself would be empty the second time.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why does <code>DriverIterator.__iter__</code> return <code>self</code>?</summary>
+<p>So that <code>for</code> accepts the iterator itself and not only the collection.</p>
+</details>
+<details>
+<summary>Where does the generator keep its position if there is no <code>position</code> field?</summary>
+<p>Inside itself: after <code>yield</code> it stops together with its loop variables and goes on from the same place.</p>
+</details>
+<details>
+<summary>A new district is added in the middle of the loop. What does each version do?</summary>
+<p><code>LazyDriverPool</code> fails with <code>RuntimeError</code>, because the dictionary changed during iteration. <code>DriverPool</code> finishes with the list it made at the start.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

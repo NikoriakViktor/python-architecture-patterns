@@ -951,6 +951,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2547,9 +2569,29 @@
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">calc</span> <span class="o">=</span> <span class="n">PriceCalculator</span><span class="p">(</span><span class="n">GeoMapsAdapter</span><span class="p">(</span><span class="n">GeoMapsAPI</span><span class="p">()))</span>
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Поділ"</span><span class="p">,</span> <span class="s2">"Оболонь"</span><span class="p">),</span> <span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Поділ"</span><span class="p">,</span> <span class="s2">"Центр"</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> від Подолу до Оболоні 7400 метрів, кілометр коштує 12 грн. Яка буде ціна, і хто переведе метри в кілометри?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>89 25
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>89 грн: 7,4 × 12 = 88,8, а <code>round</code> округлює. Метри переводить адаптер, калькулятор про них не знає.</p>
+</details>
 <p><code>PriceCalculator</code> нічого не знає про метри й словники. Завтра постачальник зміниться — з'явиться новий адаптер, а калькулятор лишиться тим самим.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Що буде, якщо передати калькулятору сам <code>GeoMapsAPI()</code>?</summary>
+<p><code>AttributeError</code>: у чужого класу немає методу <code>distance_km</code>.</p>
+</details>
+<details>
+<summary>Новий постачальник повертає милі. Де буде зміна?</summary>
+<p>У новому адаптері. <code>PriceCalculator</code> і далі отримує кілометри.</p>
+</details>
+<details>
+<summary>Чим адаптер відрізняється від фасаду?</summary>
+<p>Адаптер підганяє один об'єкт під інтерфейс, якого вже чекають. Фасад придумує новий простий вхід до кількох об'єктів.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

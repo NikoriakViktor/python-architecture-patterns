@@ -1086,6 +1086,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2534,9 +2556,29 @@
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="s2">"points,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinds</span><span class="p">),</span> <span class="s2">"marker objects"</span><span class="p">)</span>
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> there are 100,000 points. How many <code>MarkerType</code> objects does the program create?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>100000 points, 2 marker objects
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>True
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>Two, because the example has two kinds of markers. <code>@cache</code> returns the object that already exists for the same values.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why must <code>MarkerType</code> be immutable?</summary>
+<p>Tens of thousands of points share one object. A new colour in one of them would repaint them all.</p>
+</details>
+<details>
+<summary>What changes if you remove <code>@cache</code>?</summary>
+<p>The markers stay equal by value, but every point gets its own object. The saving is gone.</p>
+</details>
+<details>
+<summary>Why can't the coordinates go into the flyweight?</summary>
+<p>Every point has its own, so there is nothing to share. Only what repeats goes into the shared part.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

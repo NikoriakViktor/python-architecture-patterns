@@ -1059,6 +1059,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2536,11 +2558,31 @@
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderFacade</span><span class="p">()</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">],</span> <span class="mi">155</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> банк відхилив оплату, і <code>charge</code> кинув виняток. Що на цей момент уже встигло статися?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>склад: зарезервовано борщ, узвар
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>оплата: Олена −155 грн
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>кухня: готуємо 2 страв
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>замовлення прийнято, везе Тарас
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Страви зарезервовано на складі, а кухня ще не почала готувати. Резерв так і залишиться, якщо фасад сам його не зніме.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Після оплати треба ще надіслати SMS. Скільки місць зміниться, якщо замовляють через сайт, бот і API?</summary>
+<p>Одне: <code>place_order</code>. Усі три клієнти викликають фасад.</p>
+</details>
+<details>
+<summary>Чи заборонено викликати <code>Kitchen</code> напряму?</summary>
+<p>Ні. Фасад дає зручний вхід, але не замикає підсистему.</p>
+</details>
+<details>
+<summary>Як помітити, що фасад став «божественним об'єктом»?</summary>
+<p>Його змінюють з різних причин: сьогодні оплата, завтра звіти, потім графік водіїв. Розділи його за сценаріями.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

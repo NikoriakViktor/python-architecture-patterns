@@ -751,6 +751,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2603,11 +2625,31 @@
 <a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the last call adds only borscht and asks for <code>build()</code> at once. What does the program print?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Pizza Podil 220
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>155
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ValueError: missing: restaurant, address
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p><code>ValueError</code> with a list of what is missing: the restaurant and the address. The program did not create an incomplete order.</p>
+</details>
 <p>An incomplete order cannot exist: before <code>build()</code> there is only the builder, and after it there is a complete, immutable <code>Order</code>. <code>repeat_yesterday</code> plays the role of the <strong>Director</strong>: it knows the <em>order</em> of the steps but not how the builder carries them out. The <code>build()</code> method here is <code>get_result()</code> from the canonical diagram.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why does every step return <code>self</code>?</summary>
+<p>So that you can call the next step at once: <code>.add(...).add(...).build()</code>. Without <code>return self</code> the second call would go to <code>None</code>.</p>
+</details>
+<details>
+<summary>Why does <code>build()</code> turn <code>_items</code> into a tuple?</summary>
+<p>Otherwise the finished order would share a list with the builder, and the next <code>add</code> would change an order that is already placed.</p>
+</details>
+<details>
+<summary>The customer mistypes the promo code. What does this code do?</summary>
+<p>It silently gives no discount: <code>PROMOS.get(self._promo, 0)</code> returns 0. It is kinder to report the mistake in <code>build()</code>.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

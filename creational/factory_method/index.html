@@ -697,6 +697,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2559,9 +2581,16 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">for</span> <span class="n">service</span> <span class="ow">in</span> <span class="p">(</span><span class="n">BikeDelivery</span><span class="p">(),</span> <span class="n">CityDelivery</span><span class="p">()):</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у методі <code>plan</code> немає ні <code>Bike</code>, ні <code>Car</code>. Звідки він дізнається, яким транспортом їхати?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>велосипед: 6 км за 24 хв
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>авто: 6 км за 9 хв
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p><code>self</code> тут — об'єкт підкласу. <code>self.create_transport()</code> викликає метод <code>BikeDelivery</code> або <code>CityDelivery</code>, і транспорт обирає саме підклас.</p>
+</details>
 <p><code>plan</code> не знає жодного конкретного класу транспорту. Додати самокат — новий підклас <code>ScooterDelivery</code>, без правок у <code>Delivery</code>.</p>
 <p><strong>Пітонічно</strong> — та сама гнучкість без ієрархії служб:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
@@ -2581,6 +2610,19 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>велосипед: 24 хв
 </code></pre></div>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Служба купила самокати. Які класи з'являться, а який не зміниться?</summary>
+<p>З'являться <code>Scooter</code> і <code>ScooterDelivery</code>. Базовий <code>Delivery</code> з його розрахунком часу лишається як був.</p>
+</details>
+<details>
+<summary>Що станеться, якщо написати <code>Delivery()</code> у першому прикладі?</summary>
+<p><code>TypeError</code>: у класу лишився абстрактний метод <code>create_transport</code>. Python не дає створити службу, яка не знає свого транспорту.</p>
+</details>
+<details>
+<summary>Коли вистачить передати клас параметром?</summary>
+<p>Коли служби різняться лише транспортом. Окремі підкласи виправдані, якщо в кожної служби є ще й своя поведінка.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

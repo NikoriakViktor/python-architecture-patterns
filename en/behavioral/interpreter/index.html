@@ -1321,6 +1321,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2579,10 +2601,30 @@
 <a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>            <span class="p">{</span><span class="s2">"night"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">:</span> <span class="mi">900</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}):</span>
 <a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the total is only 200, but the customer is a vip and it is night. Does the promo apply?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{'night': True, 'total': 620, 'vip': False} → True
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>{'night': True, 'total': 200, 'vip': True} → True
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>{'night': False, 'total': 900, 'vip': True} → False
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>Yes. Inside the brackets there is an "or", so vip is enough, and the night condition holds too.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>What would plain Python give for the third customer: <code>night and total &gt; 500 or vip</code>?</summary>
+<p><code>True</code>. In Python <code>and</code> binds more tightly, so vip would be enough even by day. Our language has other rules, and the marketing team must know it.</p>
+</details>
+<details>
+<summary>A marketer mistypes the name of a variable. When does it show?</summary>
+<p>Only during evaluation: <code>ctx[self.name]</code> raises <code>KeyError</code>. It is better to check the names in <code>parse</code>.</p>
+</details>
+<details>
+<summary>Why not just call <code>eval</code>?</summary>
+<p><code>eval</code> runs any Python code that someone writes into a rule. Our tree can only compare and combine with "and" and "or".</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

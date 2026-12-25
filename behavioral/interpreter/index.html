@@ -1321,6 +1321,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2578,10 +2600,30 @@
 <a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>            <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">900</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}):</span>
 <a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> сума лише 200, але клієнт має статус vip, і зараз ніч. Чи спрацює акція?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{'ніч': True, 'сума': 620, 'vip': False} → True
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>{'ніч': True, 'сума': 200, 'vip': True} → True
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>{'ніч': False, 'сума': 900, 'vip': True} → False
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Так. У дужках <code>або</code>, тож вистачає vip, а ніч теж справджується.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Що дав би для третього клієнта звичайний Python: <code>night and total &gt; 500 or vip</code>?</summary>
+<p><code>True</code>. У Python <code>and</code> зв'язує сильніше, тож vip вистачило б і вдень. Наша мова має інші правила, і про це треба сказати маркетологам.</p>
+</details>
+<details>
+<summary>Маркетолог помилився в назві змінної. Коли це стане видно?</summary>
+<p>Аж під час обчислення: <code>ctx[self.name]</code> кине <code>KeyError</code>. Краще перевіряти назви одразу в <code>parse</code>.</p>
+</details>
+<details>
+<summary>Чому б просто не викликати <code>eval</code>?</summary>
+<p><code>eval</code> виконає будь-який код Python, який хтось упише в правило. Наше дерево вміє лише порівняння, «і» та «або».</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

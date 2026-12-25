@@ -1537,6 +1537,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2571,10 +2593,30 @@
 <a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>
 <a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="nb">print</span><span class="p">([</span><span class="n">label</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">items</span><span class="p">])</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the prices are 120, 35 and 80 UAH, and the last item is beer. The tax is 20%, and 50% on alcohol. What is the total?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tax: 71
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kitchen, min: 15
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>['🍲 borscht', '🥤 uzvar', '🍺 beer']
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>71: 24 + 7 + 40. The visitor chooses the rate. Dishes and drinks know nothing about the tax.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The analysts need calories. Which classes change?</summary>
+<p>None of the existing ones. A <code>CaloriesVisitor</code> with two methods appears.</p>
+</details>
+<details>
+<summary>A new kind of item appears on the menu: a set. What now?</summary>
+<p>Every visitor needs <code>visit_set</code>. That is why the pattern fits where the kinds are few and stable and the operations are many.</p>
+</details>
+<details>
+<summary>What does <code>label</code> do for a type that was not registered?</summary>
+<p>It calls the base function, which raises <code>TypeError</code> with the name of the type. The error is loud, not silent.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

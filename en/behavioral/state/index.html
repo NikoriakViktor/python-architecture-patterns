@@ -1456,6 +1456,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2583,9 +2605,16 @@
 <a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> an order for 300 UAH is cancelled while the kitchen is cooking. What is the fee, and where is this rule written?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cooking | canceled, fee 150 UAH
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ValueError: cannot cancel in the state "on the way"
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>150 UAH. The rule lives in <code>Cooking.cancel</code>, and the class <code>Order</code> has no <code>if</code> about the status.</p>
+</details>
 <p><strong>Pythonic</strong>: for simple rules, a table of transitions is enough:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">TRANSITIONS</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"new"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"cooking"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"new"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"canceled"</span><span class="p">,</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>               <span class="p">(</span><span class="s2">"cooking"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"on the way"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"cooking"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"canceled"</span><span class="p">,</span>
@@ -2608,6 +2637,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cooking
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ValueError: cancel is forbidden in the state "on the way"
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary><code>Delivered</code> has no methods. Why can't it be cancelled?</summary>
+<p>It inherits them from <code>State</code>, where both raise <code>ValueError</code>. Everything is forbidden unless a state allows it.</p>
+</details>
+<details>
+<summary>What can the table <code>TRANSITIONS</code> not do compared with the classes?</summary>
+<p>It says where to go, but it does not calculate the fee. If the states have behaviour of their own, a table is not enough.</p>
+</details>
+<details>
+<summary>We add the state "waiting for a courier" between the kitchen and the road. What changes?</summary>
+<p>A new class appears, and <code>Cooking.next</code> leads to it. <code>Order</code> stays the same.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

@@ -724,6 +724,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2568,9 +2590,29 @@
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="n">MonoFactory</span><span class="p">(),</span> <span class="mi">175</span><span class="p">))</span>
 <a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="n">PrivatFactory</span><span class="p">(),</span> <span class="mi">320</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> що заважає функції <code>checkout</code> взяти платіж monobank, а чек ПриватБанку?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mono: списано 175 грн | 🐈 чек monobank на 175 грн
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>privat24: списано 320 грн | чек ПриватБанку на 320 грн
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Обидва об'єкти створює та сама <code>factory</code>. Щоб змішати банки, довелося б передати дві фабрики, а параметр лише один.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>З'явився третій банк. Чи зміниться <code>checkout</code>?</summary>
+<p>Ні. Потрібні два нові продукти й одна фабрика з тими самими методами.</p>
+</details>
+<details>
+<summary>Тепер кожен банк мусить уміти ще й повернення коштів. Що змінюється?</summary>
+<p>Усі фабрики: кожній потрібен <code>create_refund</code>. Додати нову родину легко, а новий вид продукту дорого. Це головна ціна патерну.</p>
+</details>
+<details>
+<summary>Чим це відрізняється від фабричного методу?</summary>
+<p>Фабричний метод створює один продукт і вибирає його наслідуванням. Абстрактна фабрика — окремий об'єкт, який створює цілий набір.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

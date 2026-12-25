@@ -1402,6 +1402,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2561,10 +2583,30 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> a snapshot was saved before each of the three dishes, and then "back" was pressed twice. What is in the cart?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['borscht', 'uzvar', 'pampushky']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>['borscht']
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>Only the first dish. The last snapshot was made before the third dish, and the one before it was made before the second.</p>
+</details>
 <p><strong>Command or Memento for undo?</strong> Command remembers the <em>action</em> and knows how to reverse it. This saves memory, but every command must know its own <code>undo</code>. Memento remembers the <em>whole state</em>. This is simple and reliable, but it takes more memory.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why does the snapshot keep a tuple although the class is <code>frozen</code>?</summary>
+<p><code>frozen</code> forbids replacing the field, but not changing a list inside it. With the same list the next <code>add</code> would spoil the old snapshot.</p>
+</details>
+<details>
+<summary>What happens if you press "back" two more times?</summary>
+<p>After the third time the cart is empty. The fourth changes nothing: there are no snapshots left, and <code>if self.stack</code> checks it.</p>
+</details>
+<details>
+<summary>What is missing for a "redo" button?</summary>
+<p>A second stack: before going back, you put the current state there.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

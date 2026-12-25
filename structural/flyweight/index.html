@@ -1086,6 +1086,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2534,9 +2556,29 @@
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="s2">"точок,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinds</span><span class="p">),</span> <span class="s2">"об'єкти маркерів"</span><span class="p">)</span>
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> точок 100 000. Скільки об'єктів <code>MarkerType</code> створить програма?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>100000 точок, 2 об'єкти маркерів
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>True
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Два, бо в прикладі два види маркерів. <code>@cache</code> віддає вже створений об'єкт для тих самих значень.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому <code>MarkerType</code> мусить бути незмінним?</summary>
+<p>Один об'єкт ділять десятки тисяч точок. Зміна кольору в одній перефарбувала б усі.</p>
+</details>
+<details>
+<summary>Що зміниться, якщо прибрати <code>@cache</code>?</summary>
+<p>Маркери лишаться рівними за значенням, але кожна точка отримає власний об'єкт. Економія зникне.</p>
+</details>
+<details>
+<summary>Чому координати не можна винести в легковаговик?</summary>
+<p>У кожної точки вони свої, ділити нічого. У спільну частину йде тільки те, що повторюється.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

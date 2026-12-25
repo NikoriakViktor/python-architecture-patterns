@@ -1113,6 +1113,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2550,10 +2572,30 @@
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="k">except</span> <span class="ne">PermissionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"PermissionError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the page asks for the menu 50 times. How many requests does the slow API receive?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>requests to the API: 1
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PermissionError: Pizza Podil: no contract
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>One. The proxy gave the other 49 answers from its own dictionary.</p>
+</details>
 <p>Proxies can be stacked: <code>GuardedMenu(CachedMenu(PartnerMenuAPI()))</code> first checks permissions, then looks in the cache, and only then goes to the network.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The restaurant updates its menu. What does the customer see?</summary>
+<p>The old menu: this cache never expires. It needs a time limit or a reset after changes.</p>
+</details>
+<details>
+<summary>Is there a difference between <code>GuardedMenu(CachedMenu(api))</code> and <code>CachedMenu(GuardedMenu(api))</code>?</summary>
+<p>Yes. In the second version the rights are checked only the first time, and then the cache answers. If the contract ends, the menu is still served.</p>
+</details>
+<details>
+<summary>A proxy and a decorator keep the same interface. How do you tell them apart?</summary>
+<p>By the purpose: a proxy controls access to an object, and a decorator adds behaviour to it.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

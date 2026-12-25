@@ -860,6 +860,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2442,6 +2453,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2613,8 +2635,15 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">a</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">])</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> we change the tariff through <code>a</code>. Which tariff does <code>b</code> see?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True 14
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>14. The second <code>Settings()</code> returned the same object, so <code>a</code> and <code>b</code> are two names for one set of settings.</p>
+</details>
 <div class="admonition warning">
 <p class="admonition-title">Trap: <code>__init__</code> is called every time</p>
 <p><code>__new__</code> returns the same object, but after it Python calls <code>__init__</code> <strong>every time</strong>. If the initialization is in <code>__init__</code>, the second call overwrites the state from the first one:</p>
@@ -2845,6 +2874,19 @@
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>60
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>100
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why can a test fail although its code is correct?</summary>
+<p>An earlier test changed the shared settings, and the change outlived it. Pass the settings as a parameter, or clear the cache between tests.</p>
+</details>
+<details>
+<summary>Why does <code>SafePool</code> check <code>_instance</code> twice?</summary>
+<p>The first check is fast and needs no lock. While a thread was waiting for the lock, another one may have created the object, so the check is repeated inside.</p>
+</details>
+<details>
+<summary>Where do you start if the whole program really needs one value?</summary>
+<p>With a module or a function with <code>@cache</code>. You need the classic <code>__new__</code> form mainly to recognize it in other people's code.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

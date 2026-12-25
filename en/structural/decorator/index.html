@@ -1032,6 +1032,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2564,13 +2586,20 @@
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + pet"</span>
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># wrappers in any order</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># the order of wrappers affects the price</span>
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">ChildSeat</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> <code>Pet(Night(BaseRide(10)))</code> costs 230. How much does <code>Night(Pet(BaseRide(10)))</code> cost?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ride 10 km + night + pet = 230
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>150
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>255. Now the night rate multiplies the pet fee too: (120 + 50) × 1.5. You can swap the wrappers, but the order changes the price.</p>
+</details>
 <p><strong>The Pythonic way:</strong> a decorator function adds behavior to a <strong>function</strong>. Here it retries when an external API fails:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -2606,6 +2635,19 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>attempt 2: timeout
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>7 drivers nearby | free_drivers
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why does <code>Night</code> hold a ride instead of inheriting from <code>BaseRide</code>?</summary>
+<p>This way it wraps anything with <code>cost</code> and <code>describe</code>: a base ride or one that is already wrapped. Inheritance would need a class for every combination.</p>
+</details>
+<details>
+<summary>Can you read <code>ride.km</code> on a wrapped ride?</summary>
+<p>No, you get <code>AttributeError</code>: <code>Extra</code> passes on only <code>cost</code> and <code>describe</code>. You can delegate the rest with <code>__getattr__</code>.</p>
+</details>
+<details>
+<summary>What about <code>Night(Night(BaseRide(10)))</code>?</summary>
+<p>270: the surcharge is applied twice. The pattern itself does not protect you. Check such a rule where the wrappers are put together.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

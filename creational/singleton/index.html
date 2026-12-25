@@ -860,6 +860,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2442,6 +2453,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2613,8 +2635,15 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">a</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">])</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> ми змінили тариф через <code>a</code>. Який тариф побачить <code>b</code>?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True 14
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>14. <code>Settings()</code> вдруге повернув той самий об'єкт, тож <code>a</code> і <code>b</code> — два імені одних налаштувань.</p>
+</details>
 <div class="admonition warning">
 <p class="admonition-title">Пастка: <code>__init__</code> викликається щоразу</p>
 <p><code>__new__</code> повертає той самий об'єкт, але Python після нього <strong>щоразу</strong> викликає <code>__init__</code>. Якщо ініціалізація стоїть в <code>__init__</code>, другий виклик перезапише стан першого:</p>
@@ -2845,6 +2874,19 @@
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>60
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>100
 </code></pre></div>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому тест може впасти, хоча його код правильний?</summary>
+<p>Попередній тест змінив спільні налаштування, і зміна пережила його. Передавай налаштування параметром або очищай кеш між тестами.</p>
+</details>
+<details>
+<summary>Навіщо <code>SafePool</code> перевіряє <code>_instance</code> двічі?</summary>
+<p>Перша перевірка швидка, без замка. Поки потік чекав на замок, інший міг уже створити об'єкт, тому перевірку повторюють усередині.</p>
+</details>
+<details>
+<summary>З чого почати, якщо одне значення справді потрібне всій програмі?</summary>
+<p>З модуля або функції з <code>@cache</code>. Класична форма через <code>__new__</code> потрібна передусім, щоб упізнати її в чужому коді.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

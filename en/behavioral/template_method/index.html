@@ -1510,6 +1510,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2563,11 +2585,31 @@
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nb">print</span><span class="p">(</span><span class="n">RestaurantReport</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">DriverReport</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> <code>RestaurantReport</code> has no method <code>header</code>. Which header does the report get?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=== Daily report ===
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>borscht: 14, varenyky: 9
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>=== Drivers ===
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>most rides: Maria (15)
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>The default one from the base class. <code>header</code> is a hook: you may change it, but you do not have to.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>You forget to write <code>summarize</code>. When does Python tell you?</summary>
+<p>When the report is created: <code>TypeError</code>, because an abstract method is not implemented. It never gets to <code>run()</code>.</p>
+</details>
+<details>
+<summary>How do you decide between an abstract step and a hook?</summary>
+<p>If there is no sensible default, the step is abstract. If there is one, it is a hook.</p>
+</details>
+<details>
+<summary>One report needs the steps in a different order. What do you do?</summary>
+<p>Do not override <code>run</code>: then nothing is left of the template. Build that report from separate functions.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

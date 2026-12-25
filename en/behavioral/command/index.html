@@ -1294,6 +1294,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2577,6 +2599,9 @@
 <a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">()</span>
 <a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the dispatcher presses "Undo" twice. What does the order look like?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>log: add uzvar
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>log: address → 12 Obolonska St
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>['borscht', 'uzvar'] 12 Obolonska St
@@ -2584,6 +2609,10 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>undone: add uzvar
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>['borscht'] 5 Khoryva St
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>As it was at the start. First the address comes back, then the added drink disappears: the reverse order.</p>
+</details>
 <p><strong>Pythonic</strong>: a command without undo is just an object you can call. A task queue stores "postponed actions":</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -2600,6 +2629,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Olena: the courier has left
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Taras: new order
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why is the old address saved in <code>execute</code> and not in <code>__init__</code>?</summary>
+<p>The address may change between creating the command and running it. You need the one that was there right before the action.</p>
+</details>
+<details>
+<summary>The order already has borscht and you add one more. Does <code>undo</code> always restore everything?</summary>
+<p>Not always. <code>remove</code> deletes the first one, so the order of the dishes may change. It is safer to remember the position.</p>
+</details>
+<details>
+<summary>What happens if you press "Undo" with an empty history?</summary>
+<p><code>IndexError</code> from <code>pop</code>. Check whether there is anything to undo, or disable the button.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

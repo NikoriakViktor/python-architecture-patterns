@@ -697,6 +697,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2559,9 +2581,16 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">for</span> <span class="n">service</span> <span class="ow">in</span> <span class="p">(</span><span class="n">BikeDelivery</span><span class="p">(),</span> <span class="n">CityDelivery</span><span class="p">()):</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the method <code>plan</code> mentions neither <code>Bike</code> nor <code>Car</code>. How does it learn which transport to use?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bicycle: 6 km in 24 min
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>car: 6 km in 9 min
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>Here <code>self</code> is an object of a subclass. <code>self.create_transport()</code> calls the method of <code>BikeDelivery</code> or <code>CityDelivery</code>, so the subclass chooses the transport.</p>
+</details>
 <p><code>plan</code> does not know a single concrete vehicle class. To add a scooter, you write a new subclass <code>ScooterDelivery</code> and change nothing in <code>Delivery</code>.</p>
 <p><strong>The Pythonic way</strong> gives the same flexibility without a hierarchy of services:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
@@ -2581,6 +2610,19 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bicycle: 24 min
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The service has bought scooters. Which classes appear, and which one does not change?</summary>
+<p><code>Scooter</code> and <code>ScooterDelivery</code> appear. The base class <code>Delivery</code> with its time calculation stays as it was.</p>
+</details>
+<details>
+<summary>What happens if you write <code>Delivery()</code> in the first example?</summary>
+<p><code>TypeError</code>: the class still has the abstract method <code>create_transport</code>. Python does not let you create a service that does not know its transport.</p>
+</details>
+<details>
+<summary>When is it enough to pass a class as a parameter?</summary>
+<p>When the services differ only in the transport. Separate subclasses pay off if each service also has behaviour of its own.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

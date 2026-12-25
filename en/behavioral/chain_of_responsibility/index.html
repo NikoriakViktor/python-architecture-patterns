@@ -1267,6 +1267,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2555,10 +2577,17 @@
 <a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
 <a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the third order has two problems: the address is outside the zone and the payment failed. How many reasons does the customer see?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>accepted
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>rejected: the restaurant is closed
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>rejected: the address is outside the zone
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>One. <code>InZone</code> returns a refusal, and the request never reaches <code>Paid</code>.</p>
+</details>
 <p><strong>Pythonic</strong>: a list of functions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">CHECKS</span> <span class="o">=</span> <span class="p">[</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">o</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span> <span class="k">else</span> <span class="s2">"the restaurant is closed"</span><span class="p">,</span>
@@ -2577,6 +2606,19 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>rejected: the address is outside the zone
 </code></pre></div>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>How do you show all the reasons at once?</summary>
+<p>Do not stop at the first one: go through the whole list of checks and collect the answers that are not <code>None</code>.</p>
+</details>
+<details>
+<summary>Why does <code>then</code> return <code>handler</code> and not <code>self</code>?</summary>
+<p>So that the next <code>then</code> attaches to the last link. With <code>self</code> the third check would overwrite the second.</p>
+</details>
+<details>
+<summary>What is wrong with <code>chain = RestaurantOpen().then(InZone())</code>?</summary>
+<p><code>then</code> returns <code>InZone</code>, so <code>chain</code> holds the second link, and the check of the opening hours is lost. Keep the first handler separately.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

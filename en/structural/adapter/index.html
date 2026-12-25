@@ -951,6 +951,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2547,9 +2569,29 @@
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">calc</span> <span class="o">=</span> <span class="n">PriceCalculator</span><span class="p">(</span><span class="n">GeoMapsAdapter</span><span class="p">(</span><span class="n">GeoMapsAPI</span><span class="p">()))</span>
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">),</span> <span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Center"</span><span class="p">))</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> it is 7400 metres from Podil to Obolon, and a kilometre costs 12 UAH. What is the price, and who converts metres to kilometres?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>89 25
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>89 UAH: 7.4 × 12 = 88.8, and <code>round</code> rounds it. The adapter converts the metres. The calculator knows nothing about them.</p>
+</details>
 <p><code>PriceCalculator</code> knows nothing about meters and dictionaries. If the provider changes tomorrow, we write a new adapter, and the calculator stays the same.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>What happens if you give the calculator <code>GeoMapsAPI()</code> itself?</summary>
+<p><code>AttributeError</code>: the foreign class has no method <code>distance_km</code>.</p>
+</details>
+<details>
+<summary>A new provider returns miles. Where is the change?</summary>
+<p>In a new adapter. <code>PriceCalculator</code> still receives kilometres.</p>
+</details>
+<details>
+<summary>How does an adapter differ from a facade?</summary>
+<p>An adapter fits one object to an interface that is already expected. A facade invents a new simple entrance to several objects.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

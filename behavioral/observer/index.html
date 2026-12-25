@@ -1440,6 +1440,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2354,6 +2365,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2603,11 +2625,18 @@
 <a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="n">order</span><span class="o">.</span><span class="n">detach</span><span class="p">(</span><span class="n">sms</span><span class="p">)</span>
 <a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="n">order</span><span class="o">.</span><span class="n">set_status</span><span class="p">(</span><span class="s2">"доставлено"</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> статус змінився на «готується». Що надрукує <code>SmsAlert</code>?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[застосунок] Олена: готується
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[застосунок] Олена: в дорозі
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[sms] Олена, кур'єр уже їде!
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[застосунок] Олена: доставлено
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Нічого. Його теж сповістили, але він сам вирішує, на який статус реагувати.</p>
+</details>
 <p><strong>Пітонічна форма</strong> — підписники є просто функціями, події мають назви, а дані передаються аргументами (<strong>push-модель</strong>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
@@ -2704,6 +2733,19 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>WeakSet тримає: 0
 </code></pre></div>
 <p><strong>3. Цілісність стану.</strong> Викликай <code>notify()</code> <strong>після</strong> того, як стан повністю оновлено (як у <code>set_status</code> вище). Якщо сповістити посередині зміни, підписник прочитає наполовину оновлений об'єкт.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Перший підписник кинув виняток. Чи дізнаються решта?</summary>
+<p>Ні: цикл <code>notify</code> обірветься. Якщо реакції незалежні, лови помилку кожного підписника окремо й записуй її в журнал.</p>
+</details>
+<details>
+<summary>Що буде, якщо підписати ту саму функцію двічі?</summary>
+<p><code>Subject.attach</code> другу підписку проігнорує. <code>Events.on</code> такої перевірки не має, тож функція спрацює двічі.</p>
+</details>
+<details>
+<summary>Підписник відписується просто під час сповіщення. Яка тут пастка?</summary>
+<p>Список коротшає посеред циклу, і наступного підписника пропустять. Проходь по копії: <code>for observer in list(self._observers)</code>.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

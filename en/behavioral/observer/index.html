@@ -1440,6 +1440,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2354,6 +2365,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2603,11 +2625,18 @@
 <a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="n">order</span><span class="o">.</span><span class="n">detach</span><span class="p">(</span><span class="n">sms</span><span class="p">)</span>
 <a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="n">order</span><span class="o">.</span><span class="n">set_status</span><span class="p">(</span><span class="s2">"delivered"</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the status changes to "cooking". What does <code>SmsAlert</code> print?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[app] Olena: cooking
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[app] Olena: on the way
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[sms] Olena, the courier is on the way!
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[app] Olena: delivered
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>Nothing. It was notified too, but it decides itself which status to react to.</p>
+</details>
 <p><strong>The Pythonic form</strong>: subscribers are plain functions, events have names, and the data is passed as arguments (the <strong>push model</strong>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
@@ -2704,6 +2733,19 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>WeakSet holds: 0
 </code></pre></div>
 <p><strong>3. Consistent state.</strong> Call <code>notify()</code> <strong>after</strong> the state is fully updated (as in <code>set_status</code> above). If you notify in the middle of a change, a subscriber will read a half-updated object.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The first subscriber raises an exception. Do the others find out?</summary>
+<p>No: the loop in <code>notify</code> stops. If the reactions are independent, catch the error of each subscriber separately and log it.</p>
+</details>
+<details>
+<summary>What if you subscribe the same function twice?</summary>
+<p><code>Subject.attach</code> ignores the second subscription. <code>Events.on</code> has no such check, so the function runs twice.</p>
+</details>
+<details>
+<summary>A subscriber unsubscribes during the notification. What is the trap?</summary>
+<p>The list gets shorter in the middle of the loop, and the next subscriber is skipped. Loop over a copy: <code>for observer in list(self._observers)</code>.</p>
+</details>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

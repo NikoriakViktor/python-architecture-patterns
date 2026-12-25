@@ -1510,6 +1510,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2563,11 +2585,31 @@
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nb">print</span><span class="p">(</span><span class="n">RestaurantReport</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">DriverReport</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у <code>RestaurantReport</code> немає методу <code>header</code>. Який заголовок отримає звіт?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=== Звіт за день ===
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>борщ: 14, вареники: 9
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>=== Водії ===
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>найбільше поїздок: Марія (15)
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>«=== Звіт за день ===» з базового класу. <code>header</code> — гачок: його можна змінити, але не обов'язково.</p>
+</details>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Ти забув написати <code>summarize</code>. Коли Python про це скаже?</summary>
+<p>Під час створення звіту: <code>TypeError</code>, бо абстрактний метод не реалізовано. До <code>run()</code> справа не дійде.</p>
+</details>
+<details>
+<summary>Як вирішити, крок має бути абстрактним чи гачком?</summary>
+<p>Якщо розумного значення за замовчуванням немає, крок абстрактний. Якщо є, це гачок.</p>
+</details>
+<details>
+<summary>Одному звіту потрібен інший порядок кроків. Що робити?</summary>
+<p>Не перевизначати <code>run</code>: тоді від шаблону нічого не лишиться. Склади такий звіт з окремих функцій.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

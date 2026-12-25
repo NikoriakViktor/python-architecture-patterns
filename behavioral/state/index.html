@@ -1456,6 +1456,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2583,9 +2605,16 @@
 <a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> замовлення на 300 грн скасували, коли кухня вже готує. Який штраф, і де написане це правило?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>готується | скасовано, штраф 150 грн
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ValueError: у стані «в дорозі» скасувати не можна
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>150 грн. Правило живе в <code>Cooking.cancel</code>, а в класі <code>Order</code> немає жодного <code>if</code> про статус.</p>
+</details>
 <p><strong>Пітонічно</strong> — для простих правил достатньо таблиці переходів:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">TRANSITIONS</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"готується"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>               <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"в дорозі"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
@@ -2608,6 +2637,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>готується
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ValueError: cancel у стані «в дорозі» заборонено
 </code></pre></div>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>У <code>Delivered</code> немає методів. Чому його не можна скасувати?</summary>
+<p>Методи успадковані від <code>State</code>, а там обидва кидають <code>ValueError</code>. Заборонено все, що стан не дозволив явно.</p>
+</details>
+<details>
+<summary>Чого не вміє таблиця <code>TRANSITIONS</code> порівняно з класами?</summary>
+<p>Вона каже, куди перейти, але не рахує штраф. Якщо в станів є своя поведінка, таблиці замало.</p>
+</details>
+<details>
+<summary>Додаємо стан «чекає на кур'єра» між кухнею і дорогою. Що зміниться?</summary>
+<p>З'явиться новий клас, а <code>Cooking.next</code> поведе до нього. <code>Order</code> лишиться без змін.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

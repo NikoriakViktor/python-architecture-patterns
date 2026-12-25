@@ -1375,6 +1375,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2567,6 +2589,9 @@
 <a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="n">restaurant</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"готово"</span><span class="p">)</span>
 <a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"доставлено"</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> ресторан каже «готово». Звідки він знає, якого водія покликати?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>клієнт → диспетчерська: замовлення
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>   диспетчерська → ресторан: готувати
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ресторан → диспетчерська: готово
@@ -2574,7 +2599,24 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>водій → диспетчерська: доставлено
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   диспетчерська → клієнт: оцініть поїздку
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Нізвідки. Він повідомляє диспетчерську, а кому передати, вирішує <code>Dispatch.notify</code>.</p>
+</details>
 <p>Учасники не знають один про одного — лише про диспетчерську. Новий учасник (служба підтримки) змінює тільки <code>Dispatch</code>.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Скільки напрямлених зв'язків матимуть 6 учасників, якщо кожен знає кожного? А з посередником?</summary>
+<p>6 × 5 = 30. З посередником кожен знає лише диспетчерську: 6 посилань.</p>
+</details>
+<details>
+<summary>Водія забули зареєструвати, а ресторан надіслав «готово». Що станеться?</summary>
+<p><code>KeyError</code> усередині <code>notify</code>: такої ролі немає в <code>parties</code>. Зате шукати помилку треба в одному місці.</p>
+</details>
+<details>
+<summary>Коли краще перейти на події?</summary>
+<p>Коли в <code>notify</code> розростається довгий <code>if/elif</code>, а реакції не залежать одна від одної. Тоді кожен підписується на потрібну подію сам.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

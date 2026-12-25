@@ -1402,6 +1402,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2561,10 +2583,30 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> перед кожною з трьох страв зберігали знімок, потім двічі натиснули «назад». Що в кошику?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['борщ', 'узвар', 'пампушки']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>['борщ']
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Лише борщ. Останній знімок зроблено перед пампушками, попередній перед узваром.</p>
+</details>
 <p><strong>Command чи Memento для undo?</strong> Command пам'ятає <em>дію</em> і вміє її відмінити — економно, але кожна команда мусить знати свій <code>undo</code>. Memento пам'ятає <em>весь стан</em> — просто й надійно, але дорожче за пам'яттю.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому знімок зберігає кортеж, хоча клас і так <code>frozen</code>?</summary>
+<p><code>frozen</code> забороняє замінити поле, але не змінити список усередині нього. Зі списком наступний <code>add</code> зіпсував би старий знімок.</p>
+</details>
+<details>
+<summary>Що буде, якщо натиснути «назад» ще двічі?</summary>
+<p>Після третього разу кошик порожній. Четвертий нічого не змінить: знімків більше немає, і <code>if self.stack</code> це перевіряє.</p>
+</details>
+<details>
+<summary>Чого бракує для кнопки «повторити»?</summary>
+<p>Другого стека: перед поверненням назад туди кладуть поточний стан.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

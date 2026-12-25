@@ -1113,6 +1113,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2550,10 +2572,30 @@
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="k">except</span> <span class="ne">PermissionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"PermissionError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> сторінка запитала меню 50 разів. Скільки запитів отримав повільний API?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>запитів до API: 1
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PermissionError: Піца Поділ: немає договору
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Один. Решту 49 відповідей проксі віддав зі свого словника.</p>
+</details>
 <p>Проксі можна складати: <code>GuardedMenu(CachedMenu(PartnerMenuAPI()))</code> — спершу перевірка прав, потім кеш, потім мережа.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Ресторан оновив меню. Що побачить клієнт?</summary>
+<p>Старе меню: цей кеш ніколи не застаріває. Потрібен строк життя або очищення після змін.</p>
+</details>
+<details>
+<summary>Чи є різниця між <code>GuardedMenu(CachedMenu(api))</code> і <code>CachedMenu(GuardedMenu(api))</code>?</summary>
+<p>Так. У другому варіанті права перевіряють лише за першим разом, далі відповідає кеш. Якщо договір розірвано, меню все одно віддадуть.</p>
+</details>
+<details>
+<summary>Проксі й декоратор мають той самий інтерфейс. Як їх розрізнити?</summary>
+<p>За наміром: проксі керує доступом до об'єкта, декоратор додає йому поведінку.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

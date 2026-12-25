@@ -1032,6 +1032,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2564,13 +2586,20 @@
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + тварина"</span>
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># обгортки в будь-якому порядку</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># порядок обгорток впливає на ціну</span>
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">ChildSeat</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> <code>Pet(Night(BaseRide(10)))</code> коштує 230. А скільки коштуватиме <code>Night(Pet(BaseRide(10)))</code>?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>поїздка 10 км + ніч + тварина = 230
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>150
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>255. Тепер нічний коефіцієнт множить і доплату за тварину: (120 + 50) × 1,5. Обгортки можна міняти місцями, але порядок змінює ціну.</p>
+</details>
 <p><strong>Пітонічно:</strong> декоратор-функція додає поведінку <strong>функції</strong> — тут повтори при збої зовнішнього API:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -2606,6 +2635,19 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>спроба 2: таймаут
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>7 водіїв поруч | free_drivers
 </code></pre></div>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому <code>Night</code> тримає поїздку в собі, а не наслідує <code>BaseRide</code>?</summary>
+<p>Так вона обгортає будь-що з методами <code>cost</code> і <code>describe</code>: базову поїздку чи вже загорнуту. Наслідування вимагало б класу на кожну комбінацію.</p>
+</details>
+<details>
+<summary>Чи можна прочитати <code>ride.km</code> у загорнутої поїздки?</summary>
+<p>Ні, буде <code>AttributeError</code>: <code>Extra</code> передає лише <code>cost</code> і <code>describe</code>. Решту можна делегувати через <code>__getattr__</code>.</p>
+</details>
+<details>
+<summary>Що буде з <code>Night(Night(BaseRide(10)))</code>?</summary>
+<p>270: надбавка порахується двічі. Сам патерн від цього не захищає, таке правило треба перевіряти там, де збирають обгортки.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

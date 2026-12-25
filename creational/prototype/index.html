@@ -778,6 +778,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2332,6 +2343,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2523,10 +2545,17 @@
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"оригінал:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"копія:   "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> ми додаємо пампушки лише в <code>shallow.items</code>. Що побачимо в <code>yesterday.items</code>?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>оригінал після shallow: ['борщ', 'узвар', 'пампушки']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>оригінал: ['борщ', 'узвар', 'пампушки'] пн
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>копія:    ['борщ', 'узвар', 'пампушки', 'вареники'] вт
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Пампушки з'являться й там. <code>copy.copy</code> скопіював замовлення, але список страв у них спільний.</p>
+</details>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2550,6 +2579,19 @@
     class L1 error
     class Y2,T2,L2 step
     class L3 success</code></pre>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Якби ми змінили <code>shallow.day</code>, чи змінився б день в оригіналі?</summary>
+<p>Ні. Присвоєння дає копії нове значення поля. Спільним лишається лише те, що змінюють на місці, як список через <code>append</code>.</p>
+</details>
+<details>
+<summary>Чи робить <code>dataclasses.replace</code> глибоку копію?</summary>
+<p>Ні. Поля, які ти не вказав, переходять у новий об'єкт як є, тож вкладений список буде спільним. Кортеж замість списку знімає проблему.</p>
+</details>
+<details>
+<summary>Замовлення тримає замок <code>threading.Lock</code>. Що зробить <code>deepcopy</code>?</summary>
+<p>Впаде з <code>TypeError</code>: замок не можна скопіювати. Тоді пишуть власний <code>__deepcopy__</code> або не зберігають такі ресурси в об'єкті.</p>
+</details>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
