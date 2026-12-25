@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/all_together/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/class_design/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/class_design/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/class_design/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/classes_and_tables/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/classes_and_tables/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/classes_and_tables/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/composition_root/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/composition_root/" />
@@ -77,6 +89,18 @@
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/repository/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/repository/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_design/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/schema_design/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_design/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_evolution/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/schema_evolution/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/schema_evolution/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/en/architecture/service_layer/</loc>
