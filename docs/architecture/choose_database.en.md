@@ -338,7 +338,7 @@ If it is a copy, it is unpleasant: the search does not work until it is rebuilt 
 
 ## Related pages and links
 
-- **In this book:** [Database design](schema_design.md) · [Classes and tables](classes_and_tables.md) · [Repository](repository.md) · [Events and the outbox](domain_events.md) · [CQRS](cqrs_and_events.md)
+- **In this book:** [Data for reports](analytics_data.md) · [Database design](schema_design.md) · [Classes and tables](classes_and_tables.md) · [Repository](repository.md) · [Events and the outbox](domain_events.md) · [CQRS](cqrs_and_events.md)
 - **Other books:** [data analysis and DuckDB](https://nikoriak.dev/data-science-visualization/) · [PostgreSQL in the Django book](https://nikoriak.dev/notes_chat_app/) · [databases in FastAPI](https://nikoriak.dev/news_hub/)
 - **Documentation:** [recursive queries in SQLite](https://www.sqlite.org/lang_with.html) · [and in PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html) · [JSON (PostgreSQL)](https://www.postgresql.org/docs/current/datatype-json.html) · [full-text search](https://www.postgresql.org/docs/current/textsearch.html) · [Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/) · [pgvector](https://github.com/pgvector/pgvector)
 - **Read more:** [AggregateOrientedDatabase (Fowler)](https://martinfowler.com/bliki/AggregateOrientedDatabase.html) · [PolyglotPersistence (Fowler)](https://martinfowler.com/bliki/PolyglotPersistence.html) · [Data modeling (MongoDB)](https://www.mongodb.com/docs/manual/data-modeling/)

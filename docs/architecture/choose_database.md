@@ -338,7 +338,7 @@ flowchart TD
 
 ## Далі за темою
 
-- **У цій книзі:** [Проєктування бази даних](schema_design.md) · [Класи і таблиці](classes_and_tables.md) · [Repository](repository.md) · [Події й outbox](domain_events.md) · [CQRS](cqrs_and_events.md)
+- **У цій книзі:** [Дані для звітів](analytics_data.md) · [Проєктування бази даних](schema_design.md) · [Класи і таблиці](classes_and_tables.md) · [Repository](repository.md) · [Події й outbox](domain_events.md) · [CQRS](cqrs_and_events.md)
 - **Інші книги:** [аналіз даних і DuckDB](https://nikoriak.dev/data-science-visualization/) · [PostgreSQL у книзі про Django](https://nikoriak.dev/notes_chat_app/) · [бази даних у FastAPI](https://nikoriak.dev/news_hub/)
 - **Документація:** [рекурсивні запити в SQLite](https://www.sqlite.org/lang_with.html) · [і в PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html) · [JSON (PostgreSQL)](https://www.postgresql.org/docs/current/datatype-json.html) · [повнотекстовий пошук](https://www.postgresql.org/docs/current/textsearch.html) · [Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/) · [pgvector](https://github.com/pgvector/pgvector)
 - **Додатково:** [AggregateOrientedDatabase (Fowler)](https://martinfowler.com/bliki/AggregateOrientedDatabase.html) · [PolyglotPersistence (Fowler)](https://martinfowler.com/bliki/PolyglotPersistence.html) · [Data modeling (MongoDB)](https://www.mongodb.com/docs/manual/data-modeling/)

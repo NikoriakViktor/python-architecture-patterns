@@ -87,6 +87,7 @@ description: "Відкрита книга про архітектуру й па�
 - [Класи і таблиці на Python: Active Record чи Data Mapper](architecture/classes_and_tables.md)
 - [Міграції бази даних на Python: зміна схеми без простою](architecture/schema_evolution.md)
 - [Яку базу даних обрати: SQL, документи, граф, вектори](architecture/choose_database.md)
+- [Дані для звітів: Parquet, DuckDB й озеро даних на Python](architecture/analytics_data.md)
 - [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
 - [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
 - [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
