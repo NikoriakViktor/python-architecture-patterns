@@ -1556,6 +1556,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1652,7 +1658,88 @@
   <span class="md-ellipsis">
     
   
-  Repository, Unit of Work and Service Layer in Python
+  Repository pattern in Python: the database behind a port
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/unit_of_work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Unit of Work in Python: all or nothing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/service_layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Service Layer in Python: one use case for every entrance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/domain_events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Domain events in Python: a message bus and an outbox
 
     
   </span>
@@ -1679,7 +1766,7 @@
   <span class="md-ellipsis">
     
   
-  CQRS, domain events and a message bus in Python
+  CQRS in Python: writing apart from reading
 
     
   </span>
@@ -2727,7 +2814,7 @@
 </code></pre></div>
 <p>Facade and Mediator are the Law of Demeter at the level of subsystems.</p>
 <h4 id="commandquery-separation-cqs">Command–Query Separation (CQS)<a class="headerlink" href="#commandquery-separation-cqs" title="Permanent link">&para;</a></h4>
-<p>A method either <strong>changes</strong> state (a command, returns <code>None</code>) or <strong>answers</strong> a question (a query, changes nothing). <code>list.sort()</code> is a command, <code>sorted()</code> is a query. A method <code>set_status("x")</code> that returns <code>True</code>/<code>False</code> makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section <a href="../../architecture/cqrs_and_events/">“CQRS, domain events and a message bus in Python”</a>).</p>
+<p>A method either <strong>changes</strong> state (a command, returns <code>None</code>) or <strong>answers</strong> a question (a query, changes nothing). <code>list.sort()</code> is a command, <code>sorted()</code> is a query. A method <code>set_status("x")</code> that returns <code>True</code>/<code>False</code> makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section <a href="../../architecture/cqrs_and_events/">“CQRS in Python: writing apart from reading”</a>).</p>
 <h4 id="temporal-coupling">Temporal Coupling<a class="headerlink" href="#temporal-coupling" title="Permanent link">&para;</a></h4>
 <p>Methods must be called in a certain order, but the code does not show it: <code>builder.reset(); builder.load(); builder.run()</code>. The cure is to make the order explicit: the result of one step becomes an argument of the next one, or a Template Method fixes the order in one method.</p>
 <h4 id="the-antisymmetry-of-data-and-objects">The antisymmetry of data and objects<a class="headerlink" href="#the-antisymmetry-of-data-and-objects" title="Permanent link">&para;</a></h4>

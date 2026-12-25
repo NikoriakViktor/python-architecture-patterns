@@ -1558,6 +1558,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1654,7 +1660,88 @@
   <span class="md-ellipsis">
     
   
-  Repository, Unit of Work і Service Layer на Python
+  Патерн Repository на Python: база даних за портом
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./unit_of_work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Unit of Work на Python: усе або нічого
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./service_layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Service Layer на Python: один сценарій для всіх входів
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./domain_events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Події предметної області на Python: шина й outbox
 
     
   </span>
@@ -1681,7 +1768,7 @@
   <span class="md-ellipsis">
     
   
-  CQRS, події предметної області і Message Bus
+  CQRS на Python: запис окремо від читання
 
     
   </span>
@@ -2285,6 +2372,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#з-якої-проблеми-почати" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        З якої проблеми почати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2341,6 +2439,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -2445,11 +2549,42 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    5;23 → 135 грн
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  12.5;9 → 180 грн
 </code></pre></div>
+<h2 id="з-якої-проблеми-почати">З якої проблеми почати<a class="headerlink" href="#з-якої-проблеми-почати" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Як перевірити правило без бази даних?</td>
+<td><a href="repository/">Патерн Repository на Python: база даних за портом</a></td>
+</tr>
+<tr>
+<td>Чому половина змін збереглася, а половина ні?</td>
+<td><a href="unit_of_work/">Unit of Work на Python: усе або нічого</a></td>
+</tr>
+<tr>
+<td>Чому сайт і бот поводяться по-різному?</td>
+<td><a href="service_layer/">Service Layer на Python: один сценарій для всіх входів</a></td>
+</tr>
+<tr>
+<td>Чому оплата впала через SMS?</td>
+<td><a href="domain_events/">Події предметної області на Python: шина й outbox</a></td>
+</tr>
+<tr>
+<td>Чому сторінка зі списком робить сто запитів?</td>
+<td><a href="cqrs_and_events/">CQRS на Python: запис окремо від читання</a></td>
+</tr>
+</tbody>
+</table>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>У цій книзі:</strong> <a href="../foundations/clean_architecture/">Чиста архітектура на Python: шари, порти, адаптери</a> · <a href="ddd_building_blocks/">DDD на Python: сутність, об'єкт-значення, агрегат</a> · <a href="repository/">Repository, Unit of Work і Service Layer на Python</a></li>
+<li><strong>У цій книзі:</strong> <a href="../foundations/clean_architecture/">Чиста архітектура на Python: шари, порти, адаптери</a> · <a href="ddd_building_blocks/">DDD на Python: сутність, об'єкт-значення, агрегат</a> · <a href="repository/">Патерн Repository на Python: база даних за портом</a> · <a href="unit_of_work/">Unit of Work на Python: усе або нічого</a> · <a href="service_layer/">Service Layer на Python: один сценарій для всіх входів</a></li>
 <li><strong>Notes Chat App (Django):</strong> <a href="https://nikoriak.dev/notes_chat_app/06_application_architecture/">Частина VI. Архітектура застосунку</a></li>
 <li><strong>News Hub (FastAPI):</strong> <a href="https://nikoriak.dev/news_hub/05_databases/repository_pattern/">Патерн Repository</a></li>
 <li><strong>Додатково:</strong> <a href="https://www.cosmicpython.com/book/preface.html">Architecture Patterns with Python</a></li>
