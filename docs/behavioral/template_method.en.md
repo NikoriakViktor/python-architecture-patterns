@@ -5,59 +5,38 @@ description: "The Template Method pattern in Python: a shared order of steps wit
 
 # Template Method pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | The base class sets the **skeleton of an algorithm**, and subclasses override separate steps without changing their order |
-| **Task in "Smachno + Taxi"** | Daily reports for restaurants and for drivers: both "load → calculate → format → send", and only the data and the format differ |
-| **Participants** | `AbstractClass` (the template method with the order of the steps; abstract steps; optional "hooks" with default behavior); `ConcreteClass` (implements the steps) |
-| **When to use** | several algorithms with the same sequence and different details; frameworks (Django `View.dispatch` → `get`/`post`, `unittest.TestCase` → `setUp`/`test_*`/`tearDown`) |
-| **When not to use** | the steps differ a lot: a composition of strategies is more flexible |
-| **Pythonic** | a skeleton function that takes the steps as functions; context managers (`with`) are the template "prepare → act → clean up" |
-| **Layer** | use cases, frameworks |
+Every evening the restaurant gets a report on dishes, and the dispatch office a report on drivers. Anna copied the second report from the first and changed the data. Then Iryna asked: "If there is no data, say so."
 
-The Hollywood principle: **"don't call us, we'll call you"**. The subclass does not call the base class; the base class calls the steps of the subclass.
+```python
+def restaurant_report(rows):
+    if not rows:                                # Iryna's request
+        return "=== Report ===\nno data"
+    return "=== Report ===\n" + ", ".join(f"{d}: {n}" for d, n in rows)
 
-```mermaid
-classDiagram
-    direction LR
-    class DailyReport {
-        <<abstract>>
-        +run() str
-        +load()* list
-        +summarize(rows)* str
-        +header() str
-    }
-    class RestaurantReport {
-        +load() list
-        +summarize(rows) str
-    }
-    class DriverReport {
-        +load() list
-        +summarize(rows) str
-        +header() str
-    }
-    DailyReport <|-- RestaurantReport
-    DailyReport <|-- DriverReport
+
+def driver_report(rows):
+    best = max(rows, key=lambda r: r[1])
+    return f"=== Drivers ===\nmost rides: {best[0]}"
+
+
+print(restaurant_report([]))
+try:
+    print(driver_report([]))
+except ValueError as error:
+    print("ValueError:", error)
 ```
 
-```mermaid
-flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    R["run()<br>the order never changes"] --> L["load()<br>subclass"]
-    L --> S["summarize()<br>subclass"]
-    S --> H["header()<br>hook"]
-    H --> OUT["report"]
-
-    class R warning
-    class L,S step
-    class H decision
-    class OUT success
+```text
+=== Report ===
+no data
+ValueError: max() iterable argument is empty
 ```
+
+> 🤔 **Predict first:** both reports do the same things in the same order: a header, a check, a summary. Which part is shared, and which must each report define for itself?
+
+The order is shared. It is worth writing down once, and each report can fill in the blanks with its own parts.
+
+## The order in the parent, the details in the children
 
 ```python
 from abc import ABC, abstractmethod
@@ -118,6 +97,83 @@ The default one from the base class. `header` is a hook: you may change it, but 
 
 </details>
 
+The method `run` is the **template method**. The check for empty data is now added there, and it works for every report.
+
+The Hollywood principle: **"don't call us, we'll call you"**. The subclass does not call the base class; the base class calls the steps of the subclass.
+
+## Shorter: a function that takes the steps
+
+If the steps share no data, you do not need a hierarchy. A function keeps the order, and the details are passed to it:
+
+```python
+def report(title, load, summarize):
+    rows = load()
+    body = summarize(rows) if rows else "no data"
+    return f"=== {title} ===\n{body}"
+
+
+print(report("Drivers", load=lambda: [], summarize=lambda rows: max(rows)))
+```
+
+```text
+=== Drivers ===
+no data
+```
+
+## Template Method: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | The base class sets the **skeleton of an algorithm**, and subclasses override separate steps without changing their order |
+| **Task in "Smachno + Taxi"** | Daily reports for restaurants and for drivers: both "load → calculate → format → send", and only the data and the format differ |
+| **Participants** | `AbstractClass` (the template method with the order of the steps; abstract steps; optional "hooks" with default behavior); `ConcreteClass` (implements the steps) |
+| **When to use** | several algorithms with the same sequence and different details; frameworks (Django `View.dispatch` → `get`/`post`, `unittest.TestCase` → `setUp`/`test_*`/`tearDown`) |
+| **When not to use** | the steps differ a lot: a composition of strategies is more flexible |
+| **Pythonic** | a skeleton function that takes the steps as functions; context managers (`with`) are the template "prepare → act → clean up" |
+| **Layer** | use cases, frameworks |
+
+```mermaid
+classDiagram
+    direction LR
+    class DailyReport {
+        <<abstract>>
+        +run() str
+        +load()* list
+        +summarize(rows)* str
+        +header() str
+    }
+    class RestaurantReport {
+        +load() list
+        +summarize(rows) str
+    }
+    class DriverReport {
+        +load() list
+        +summarize(rows) str
+        +header() str
+    }
+    DailyReport <|-- RestaurantReport
+    DailyReport <|-- DriverReport
+```
+
+```mermaid
+flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    R["run()<br>the order never changes"] --> L["load()<br>subclass"]
+    L --> S["summarize()<br>subclass"]
+    S --> H["header()<br>hook"]
+    H --> OUT["report"]
+
+    class R warning
+    class L,S step
+    class H decision
+    class OUT success
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -140,6 +196,10 @@ If there is no sensible default, the step is abstract. If there is one, it is a 
 Do not override `run`: then nothing is left of the template. Build that report from separate functions.
 
 </details>
+
+**Change one requirement.** The drivers' report must also be sent to Telegram, and the restaurant's must not. An abstract step or a hook?
+
+**What comes next.** Here new kinds are easy to add and new operations are not. When you need the opposite: [visitor](visitor.md).
 
 <!-- links -->
 

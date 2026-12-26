@@ -5,38 +5,31 @@ description: "Патерн Interpreter на Python: маленька мова п
 
 # Інтерпретатор (Interpreter) на Python
 
-| Картка | |
-|---|---|
-| **Намір** | Описати граматику маленької мови класами й обчислювати речення цієї мови, обходячи дерево |
-| **Задача в «Смачно + Таксі»** | Маркетологи пишуть умови промоакцій самі: `ніч і (сума > 500 або vip)`. Не хочемо міняти код на кожну акцію |
-| **Учасники** | `Expression` (інтерфейс `evaluate(context)`); `TerminalExpression` (лист: змінна чи число); `NonterminalExpression` (`And`, `Or`, `Greater` — містять інші вирази); `Context` (значення змінних) |
-| **Коли брати** | маленька стабільна мова: правила знижок, фільтри пошуку, формули в таблицях, запити |
-| **Коли не брати** | граматика велика — бери парсер-генератор (`lark`) чи готову мову (JSON-правила, SQL) |
-| **Пітонічно** | модуль `ast` уже робить це для Python; дерево виразів — це Composite з методом `evaluate` |
-| **Шар** | сутності (правила) |
+Щотижня Ірина вигадує нову акцію: «уночі, якщо сума понад 500», «уночі для vip». Щоразу Анна дописує функцію й викочує нову версію.
 
-**Канонічна структура GoF:**
+```python
+def promo_1(order):
+    return order["ніч"] and order["сума"] > 500
 
-```mermaid
-classDiagram
-    direction LR
-    class Expression {
-        <<interface>>
-        +evaluate(context)
-    }
-    class TerminalExpression {
-        +evaluate(context)
-    }
-    class NonterminalExpression {
-        -list~Expression~ parts
-        +evaluate(context)
-    }
-    Client ..> Context
-    Client --> Expression
-    Expression <|.. TerminalExpression
-    Expression <|.. NonterminalExpression
-    NonterminalExpression o-- Expression
+
+def promo_2(order):
+    return order["ніч"] and order["vip"]
+
+
+PROMOS = [promo_1, promo_2]                     # третю Ірина попросила в п'ятницю ввечері
+order = {"ніч": True, "сума": 620, "vip": False}
+print([promo(order) for promo in PROMOS])
 ```
+
+```text
+[True, False]
+```
+
+> 🤔 **Як думаєш:** функції працюють, але пише їх лише програміст. Ірина вже вміє сказати правило словами. З яких цеглинок складено всі її акції?
+
+Їх небагато: порівняння, «і», «або». Якщо дати кожній цеглинці свій клас, правило стане **даними**, які Ірина вводить у формі, а програма обчислює.
+
+## Правило як дерево
 
 Дерево виразу `ніч і (сума > 500 або vip)`:
 
@@ -133,6 +126,43 @@ for ctx in ({"ніч": True, "сума": 620, "vip": False},
 
 </details>
 
+Класи, що описують і обчислюють маленьку мову, звуться **інтерпретатором**. Це той самий [компонувальник](../structural/composite.md), лише замість ціни вузли повертають правду або неправду.
+
+## Інтерпретатор: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Описати граматику маленької мови класами й обчислювати речення цієї мови, обходячи дерево |
+| **Задача в «Смачно + Таксі»** | Маркетологи пишуть умови промоакцій самі: `ніч і (сума > 500 або vip)`. Не хочемо міняти код на кожну акцію |
+| **Учасники** | `Expression` (інтерфейс `evaluate(context)`); `TerminalExpression` (лист: змінна чи число); `NonterminalExpression` (`And`, `Or`, `Greater` — містять інші вирази); `Context` (значення змінних) |
+| **Коли брати** | маленька стабільна мова: правила знижок, фільтри пошуку, формули в таблицях, запити |
+| **Коли не брати** | граматика велика — бери парсер-генератор (`lark`) чи готову мову (JSON-правила, SQL) |
+| **Пітонічно** | модуль `ast` уже робить це для Python; дерево виразів — це Composite з методом `evaluate` |
+| **Шар** | сутності (правила) |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Expression {
+        <<interface>>
+        +evaluate(context)
+    }
+    class TerminalExpression {
+        +evaluate(context)
+    }
+    class NonterminalExpression {
+        -list~Expression~ parts
+        +evaluate(context)
+    }
+    Client ..> Context
+    Client --> Expression
+    Expression <|.. TerminalExpression
+    Expression <|.. NonterminalExpression
+    NonterminalExpression o-- Expression
+```
+
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -155,6 +185,10 @@ for ctx in ({"ніч": True, "сума": 620, "vip": False},
 `eval` виконає будь-який код Python, який хтось упише в правило. Наше дерево вміє лише порівняння, «і» та «або».
 
 </details>
+
+**Зміни одну вимогу.** Ірина хоче умову «не vip». Який один клас додати, і що змінити в `parse`?
+
+**Далі.** Дерево обходять рекурсією. А як обійти будь-яку колекцію, не знаючи її будови: [ітератор](iterator.md).
 
 <!-- links -->
 

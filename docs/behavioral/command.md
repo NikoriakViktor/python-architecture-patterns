@@ -5,59 +5,42 @@ description: "Патерн Command на Python: дія як об'єкт, ска�
 
 # Команда (Command) на Python: undo і журнал дій
 
-| Картка | |
-|---|---|
-| **Намір** | Перетворити дію на об'єкт: її можна зберегти, поставити в чергу, записати в журнал, скасувати |
-| **Задача в «Смачно + Таксі»** | Диспетчер змінює замовлення (додати страву, змінити адресу) і хоче кнопку «Скасувати останню дію»; всі дії мають потрапити в журнал |
-| **Учасники** | `Command` (`execute()`, `undo()`); `ConcreteCommand` (знає одержувача й параметри); `Receiver` (замовлення — той, хто справді змінюється); `Invoker` (історія: виконує й пам'ятає команди) |
-| **Коли брати** | undo/redo; черги задач (Celery-задача — це команда); журнал операцій; макроси; кнопки й пункти меню з однаковою дією |
-| **Коли не брати** | дію просто викликають одразу й ніде не зберігають |
-| **Пітонічно** | `functools.partial` чи замикання — це вже команда без `undo`; для undo — клас чи пара функцій |
-| **Шар** | сценарії (команда = «що хоче користувач»), черги в адаптерах |
+Диспетчер додав узвар не в те замовлення й просить кнопку «Скасувати». Анна зберігає в журналі, що сталося, звичайним текстом.
 
-**Канонічна структура GoF:**
+```python
+items = ["борщ"]
+log = []
 
-```mermaid
-classDiagram
-    direction LR
-    class Command {
-        <<interface>>
-        +execute()
-        +undo()
-    }
-    class ConcreteCommand {
-        -Receiver receiver
-        -params
-        +execute()
-        +undo()
-    }
-    class Invoker {
-        -list history
-        +run(command)
-        +undo_last()
-    }
-    Client ..> ConcreteCommand : створює
-    Invoker o-- Command
-    Command <|.. ConcreteCommand
-    ConcreteCommand --> Receiver
+
+def add_dish(dish):
+    items.append(dish)
+    log.append(f"додано {dish}")
+
+
+def undo_text():
+    last = log.pop()
+    if last.startswith("додано "):
+        items.remove(last.removeprefix("додано "))
+    else:
+        print("не вмію скасувати:", last)
+
+
+add_dish("узвар")
+log.append("адреса → Оболонська, 12")           # нова дія, вчора дописали
+undo_text()
+print(items)
 ```
 
-**У «Смачно + Таксі»:**
-
-```mermaid
-sequenceDiagram
-    actor Д as Диспетчер
-    participant H as History
-    participant C as AddDish
-    participant O as Order
-    Д->>H: run(AddDish(order, "узвар"))
-    H->>C: execute()
-    C->>O: items.append("узвар")
-    H->>H: history.append(command)
-    Д->>H: undo_last()
-    H->>C: undo()
-    C->>O: items.remove("узвар")
+```text
+не вмію скасувати: адреса → Оболонська, 12
+['борщ', 'узвар']
 ```
+
+> 🤔 **Як думаєш:** у журналі написано, яка адреса стала. Чого там бракує, щоб повернути попередню? І хто найкраще знає, як скасувати саме цю дію?
+
+Бракує старої адреси. А знає її той, хто змінював. Отже, у журнал треба класти не текст про дію, а **саму дію**: разом із даними й умінням себе відмінити.
+
+## Дія, яка вміє себе скасувати
 
 ```python
 class Order:                                       # Receiver
@@ -135,6 +118,10 @@ print(order.items, order.address)
 
 </details>
 
+Дія, перетворена на об'єкт, зветься **командою**. `History` не знає, що саме скасовує: він просить команду, і та робить усе сама.
+
+## Коли скасовувати не треба
+
 **Пітонічно** — команда без undo це просто об'єкт, який можна викликати. Черга задач зберігає «відкладені дії»:
 
 ```python
@@ -154,6 +141,62 @@ for command in queue:                     # виконавець не знає, 
 ```text
 Олена: кур'єр виїхав
 Тарас: нове замовлення
+```
+
+## Команда: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Перетворити дію на об'єкт: її можна зберегти, поставити в чергу, записати в журнал, скасувати |
+| **Задача в «Смачно + Таксі»** | Диспетчер змінює замовлення (додати страву, змінити адресу) і хоче кнопку «Скасувати останню дію»; всі дії мають потрапити в журнал |
+| **Учасники** | `Command` (`execute()`, `undo()`); `ConcreteCommand` (знає одержувача й параметри); `Receiver` (замовлення — той, хто справді змінюється); `Invoker` (історія: виконує й пам'ятає команди) |
+| **Коли брати** | undo/redo; черги задач (Celery-задача — це команда); журнал операцій; макроси; кнопки й пункти меню з однаковою дією |
+| **Коли не брати** | дію просто викликають одразу й ніде не зберігають |
+| **Пітонічно** | `functools.partial` чи замикання — це вже команда без `undo`; для undo — клас чи пара функцій |
+| **Шар** | сценарії (команда = «що хоче користувач»), черги в адаптерах |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Command {
+        <<interface>>
+        +execute()
+        +undo()
+    }
+    class ConcreteCommand {
+        -Receiver receiver
+        -params
+        +execute()
+        +undo()
+    }
+    class Invoker {
+        -list history
+        +run(command)
+        +undo_last()
+    }
+    Client ..> ConcreteCommand : створює
+    Invoker o-- Command
+    Command <|.. ConcreteCommand
+    ConcreteCommand --> Receiver
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+sequenceDiagram
+    actor Д as Диспетчер
+    participant H as History
+    participant C as AddDish
+    participant O as Order
+    Д->>H: run(AddDish(order, "узвар"))
+    H->>C: execute()
+    C->>O: items.append("узвар")
+    H->>H: history.append(command)
+    Д->>H: undo_last()
+    H->>C: undo()
+    C->>O: items.remove("узвар")
 ```
 
 ## 🧭 Перевір розуміння
@@ -178,6 +221,10 @@ for command in queue:                     # виконавець не знає, 
 `IndexError` від `pop`. Перевір, чи є що скасовувати, або вимкни кнопку.
 
 </details>
+
+**Зміни одну вимогу.** Диспетчер просить ще й «Повторити». Що робити зі скасованою командою замість того, щоб забути її?
+
+**Далі.** Команда виконує одну дію. А якщо користувач сам пише правила: [інтерпретатор](interpreter.md).
 
 <!-- links -->
 

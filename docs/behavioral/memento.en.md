@@ -5,50 +5,37 @@ description: "The Memento pattern in Python: save the state of an object and go 
 
 # Memento pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Save the state of an object so that you can restore it later, without exposing its internal fields |
-| **Task in "Smachno + Taxi"** | A customer fills a cart and then "goes back": the cart must return to how it looked before. The history code should not know how the cart is built |
-| **Participants** | `Originator` (the cart: creates a snapshot and restores itself from it); `Memento` (an immutable snapshot of the state); `Caretaker` (the history: keeps the snapshots but does not look inside) |
-| **When to use** | undo without commands; drafts; rollback after an error (a transaction in memory); save points |
-| **When not to use** | the state is huge: store the changes (Command), not full copies |
-| **Pythonic** | a snapshot is a `@dataclass(frozen=True)` or a tuple; `copy.deepcopy` for a complex state |
-| **Layer** | entities |
+Olena fills her basket, changes her mind and presses "Back". Before every change Anna remembers the list of dishes.
 
-```mermaid
-classDiagram
-    direction LR
-    class Cart {
-        -list _items
-        +add(dish)
-        +save() Snapshot
-        +restore(snapshot)
-    }
-    class Snapshot {
-        <<frozen>>
-        +tuple items
-    }
-    class CartHistory {
-        -list~Snapshot~ stack
-        +backup()
-        +undo()
-    }
-    Cart ..> Snapshot : creates
-    CartHistory o-- Snapshot : stores, does not read
-    CartHistory --> Cart
+```python
+basket = ["borscht"]
+history_list = []
+
+history_list.append(basket)                     # remember the state
+basket.append("uzvar")
+history_list.append(basket)
+basket.append("pampushky")
+
+basket = history_list.pop()                     # "Back"
+print(basket)
 ```
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    s0: [] empty
-    s1: [borscht]
-    s2: [borscht, uzvar]
-    s0 --> s1 : backup, add borscht
-    s1 --> s2 : backup, add uzvar
-    s2 --> s1 : undo
-    s1 --> s0 : undo
+```text
+['borscht', 'uzvar', 'pampushky']
 ```
+
+> 🤔 **Predict first:** the button worked, but the basket is the same. How many different lists are there in the history?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+One. A reference to the same list was put there twice, and the list went on changing.
+
+</details>
+
+The history needs an unchangeable copy. There is one more inconvenience: the history code now knows that a basket is a list. When the basket gets a promo code, the history has to change too. It is better if the basket makes its own snapshot.
+
+## The basket takes a picture of itself
 
 ```python
 from dataclasses import dataclass
@@ -113,7 +100,58 @@ Only the first dish. The last snapshot was made before the third dish, and the o
 
 </details>
 
+The history keeps such a **memento** without looking inside.
+
+## Remember the action or the whole state
+
 **Command or Memento for undo?** Command remembers the *action* and knows how to reverse it. This saves memory, but every command must know its own `undo`. Memento remembers the *whole state*. This is simple and reliable, but it takes more memory.
+
+## Memento: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Save the state of an object so that you can restore it later, without exposing its internal fields |
+| **Task in "Smachno + Taxi"** | A customer fills a cart and then "goes back": the cart must return to how it looked before. The history code should not know how the cart is built |
+| **Participants** | `Originator` (the cart: creates a snapshot and restores itself from it); `Memento` (an immutable snapshot of the state); `Caretaker` (the history: keeps the snapshots but does not look inside) |
+| **When to use** | undo without commands; drafts; rollback after an error (a transaction in memory); save points |
+| **When not to use** | the state is huge: store the changes (Command), not full copies |
+| **Pythonic** | a snapshot is a `@dataclass(frozen=True)` or a tuple; `copy.deepcopy` for a complex state |
+| **Layer** | entities |
+
+```mermaid
+classDiagram
+    direction LR
+    class Cart {
+        -list _items
+        +add(dish)
+        +save() Snapshot
+        +restore(snapshot)
+    }
+    class Snapshot {
+        <<frozen>>
+        +tuple items
+    }
+    class CartHistory {
+        -list~Snapshot~ stack
+        +backup()
+        +undo()
+    }
+    Cart ..> Snapshot : creates
+    CartHistory o-- Snapshot : stores, does not read
+    CartHistory --> Cart
+```
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    s0: [] empty
+    s1: [borscht]
+    s2: [borscht, uzvar]
+    s0 --> s1 : backup, add borscht
+    s1 --> s2 : backup, add uzvar
+    s2 --> s1 : undo
+    s1 --> s0 : undo
+```
 
 ## Check your understanding
 
@@ -137,6 +175,10 @@ After the third time the cart is empty. The fourth changes nothing: there are no
 A second stack: before going back, you put the current state there.
 
 </details>
+
+**Change one requirement.** The basket now has a promo code. Which classes change: `Cart`, `Snapshot` or `CartHistory`?
+
+**What comes next.** A memento stores a state. And who finds out that the state has changed: [observer](observer.md).
 
 <!-- links -->
 

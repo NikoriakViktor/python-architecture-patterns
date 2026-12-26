@@ -5,59 +5,41 @@ description: "The Observer pattern in Python: one event, many reactions. Subscri
 
 # Observer pattern in Python: events and subscribers
 
-| Card | |
-|---|---|
-| **Intent** | A "one to many" link: when one object (the publisher) changes, all its subscribers are notified automatically |
-| **Task in "Smachno + Taxi"** | The status of an order changed to "on the way". We need to show it to the customer in the app, send an SMS, update the restaurant's board and record it in analytics. The order should not know about any of them |
-| **Participants** | `Subject` / publisher (the list of subscribers, `attach`, `detach`, `notify`); `Observer` / subscriber (`update`); concrete publishers and subscribers |
-| **When to use** | one event, many independent reactions, and the list of reactions changes; a UI that updates when the model changes; domain events |
-| **When not to use** | there is one permanent reaction: just call it; chains of notifications where it is hard to see who changed what |
-| **Pythonic** | a list of callback functions; Django signals (`post_save`); Message Bus (section [“Architecture patterns in Python”](../architecture/index.md)) |
-| **Layer** | entities produce events, adapters subscribe |
+When an order leaves, the customer must get an SMS. Anna calls the sending right from the status change. Within a month the analytics and the restaurant's board were added to the same place.
 
-**The canonical GoF structure:**
+```python
+def send_sms(order):
+    raise ConnectionError("the SMS service does not answer")
 
-```mermaid
-classDiagram
-    direction LR
-    class Subject {
-        -list~Observer~ observers
-        +attach(observer)
-        +detach(observer)
-        +notify()
-    }
-    class Observer {
-        <<interface>>
-        +update(subject)
-    }
-    class ConcreteSubject {
-        -state
-        +get_state()
-    }
-    Subject <|-- ConcreteSubject
-    Subject o-- "0..*" Observer
-    Observer <|.. ConcreteObserverA
-    Observer <|.. ConcreteObserverB
-    ConcreteObserverA ..> ConcreteSubject : reads the state
+
+def update_board(order):
+    print("board:", order["status"])
+
+
+def ship(order):
+    order["status"] = "on the way"
+    send_sms(order)
+    update_board(order)                         # and three more lines below
+
+
+order = {"id": 7, "status": "preparing"}
+try:
+    ship(order)
+except ConnectionError as error:
+    print("ConnectionError:", error)
+print("status:", order["status"], "| the board is silent")
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-sequenceDiagram
-    participant O as Order
-    participant A as AppScreen
-    participant S as SmsAlert
-    participant B as Analytics
-    Note over O: status = "on the way"
-    O->>O: notify()
-    loop every subscriber
-        O->>A: update(order)
-        A->>O: order.status
-        O->>S: update(order)
-        O->>B: update(order)
-    end
+```text
+ConnectionError: the SMS service does not answer
+status: on the way | the board is silent
 ```
+
+> 🤔 **Predict first:** the order knows about the SMS, the board and the analytics. Does it have to? What do you change so that a new reaction is added without opening `ship`?
+
+The order should only announce: "my status has changed". Who hears it is not its business. Whoever wants to hear subscribes.
+
+## Announce instead of calling everyone
 
 **The classic OOP form**, with an interface and the **pull model** (a subscriber gets a reference to the publisher and reads what it needs):
 
@@ -138,6 +120,10 @@ Nothing. It was notified too, but it decides itself which status to react to.
 
 </details>
 
+A publisher and its subscribers together are called the **Observer** pattern. A failure of one subscriber can still cut off the others, and the questions below come back to this.
+
+## Shorter: functions instead of classes
+
 **The Pythonic form**: subscribers are plain functions, events have names, and the data is passed as arguments (the **push model**):
 
 ```python
@@ -189,7 +175,7 @@ events.emit("order_shipped", customer="Marko", driver="Maria")
 [app] Marko: Maria is bringing the order
 ```
 
-#### Three important details
+## Three important details
 
 **1. Push or pull.**
 
@@ -228,6 +214,62 @@ WeakSet holds: 0
 
 **3. Consistent state.** Call `notify()` **after** the state is fully updated (as in `set_status` above). If you notify in the middle of a change, a subscriber will read a half-updated object.
 
+## Observer: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | A "one to many" link: when one object (the publisher) changes, all its subscribers are notified automatically |
+| **Task in "Smachno + Taxi"** | The status of an order changed to "on the way". We need to show it to the customer in the app, send an SMS, update the restaurant's board and record it in analytics. The order should not know about any of them |
+| **Participants** | `Subject` / publisher (the list of subscribers, `attach`, `detach`, `notify`); `Observer` / subscriber (`update`); concrete publishers and subscribers |
+| **When to use** | one event, many independent reactions, and the list of reactions changes; a UI that updates when the model changes; domain events |
+| **When not to use** | there is one permanent reaction: just call it; chains of notifications where it is hard to see who changed what |
+| **Pythonic** | a list of callback functions; Django signals (`post_save`); Message Bus (section [“Architecture patterns in Python”](../architecture/index.md)) |
+| **Layer** | entities produce events, adapters subscribe |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Subject {
+        -list~Observer~ observers
+        +attach(observer)
+        +detach(observer)
+        +notify()
+    }
+    class Observer {
+        <<interface>>
+        +update(subject)
+    }
+    class ConcreteSubject {
+        -state
+        +get_state()
+    }
+    Subject <|-- ConcreteSubject
+    Subject o-- "0..*" Observer
+    Observer <|.. ConcreteObserverA
+    Observer <|.. ConcreteObserverB
+    ConcreteObserverA ..> ConcreteSubject : reads the state
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    participant O as Order
+    participant A as AppScreen
+    participant S as SmsAlert
+    participant B as Analytics
+    Note over O: status = "on the way"
+    O->>O: notify()
+    loop every subscriber
+        O->>A: update(order)
+        A->>O: order.status
+        O->>S: update(order)
+        O->>B: update(order)
+    end
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -250,6 +292,10 @@ No: the loop in `notify` stops. If the reactions are independent, catch the erro
 The list gets shorter in the middle of the loop, and the next subscriber is skipped. Loop over a copy: `for observer in list(self._observers)`.
 
 </details>
+
+**Change one requirement.** Iryna asks to send the SMS only after the order has been written to the database. Who should announce the event, and when? The full answer: [domain events](../architecture/domain_events.md).
+
+**What comes next.** Subscribers react to a status. And if the behaviour of the order itself depends on the status: [state](state.md).
 
 <!-- links -->
 

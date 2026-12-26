@@ -5,59 +5,41 @@ description: "Патерн Observer на Python: одна подія, багат
 
 # Спостерігач (Observer) на Python: події й підписки
 
-| Картка | |
-|---|---|
-| **Намір** | Зв'язок «один до багатьох»: коли змінюється один об'єкт (видавець), усі підписники отримують сповіщення автоматично |
-| **Задача в «Смачно + Таксі»** | Статус замовлення змінився на «в дорозі». Треба: показати клієнту в застосунку, надіслати SMS, оновити табло ресторану, записати в аналітику. Замовлення не має знати про жодного з них |
-| **Учасники** | `Subject` / видавець (список підписників, `attach`, `detach`, `notify`); `Observer` / підписник (`update`); конкретні видавці й підписники |
-| **Коли брати** | одна подія — багато незалежних реакцій, і список реакцій змінюється; UI, що оновлюється при зміні моделі; доменні події |
-| **Коли не брати** | реакція одна й постійна — просто виклич її; ланцюжки сповіщень, у яких важко зрозуміти, хто що змінив |
-| **Пітонічно** | список функцій зворотного виклику (callbacks); сигнали Django (`post_save`); Message Bus (розділ [«Архітектурні патерни на Python»](../architecture/index.md)) |
-| **Шар** | сутності генерують події, адаптери підписуються |
+Коли замовлення виїжджає, клієнт має отримати SMS. Анна викликає відправку просто зі зміни статусу. За місяць туди ж дописали аналітику й табло ресторану.
 
-**Канонічна структура GoF:**
+```python
+def send_sms(order):
+    raise ConnectionError("SMS-сервіс не відповідає")
 
-```mermaid
-classDiagram
-    direction LR
-    class Subject {
-        -list~Observer~ observers
-        +attach(observer)
-        +detach(observer)
-        +notify()
-    }
-    class Observer {
-        <<interface>>
-        +update(subject)
-    }
-    class ConcreteSubject {
-        -state
-        +get_state()
-    }
-    Subject <|-- ConcreteSubject
-    Subject o-- "0..*" Observer
-    Observer <|.. ConcreteObserverA
-    Observer <|.. ConcreteObserverB
-    ConcreteObserverA ..> ConcreteSubject : читає стан
+
+def update_board(order):
+    print("табло:", order["status"])
+
+
+def ship(order):
+    order["status"] = "в дорозі"
+    send_sms(order)
+    update_board(order)                         # і ще три рядки нижче
+
+
+order = {"id": 7, "status": "готується"}
+try:
+    ship(order)
+except ConnectionError as error:
+    print("ConnectionError:", error)
+print("статус:", order["status"], "| табло мовчить")
 ```
 
-**У «Смачно + Таксі»:**
-
-```mermaid
-sequenceDiagram
-    participant O as Order
-    participant A as AppScreen
-    participant S as SmsAlert
-    participant B as Analytics
-    Note over O: status = "в дорозі"
-    O->>O: notify()
-    loop кожен підписник
-        O->>A: update(order)
-        A->>O: order.status
-        O->>S: update(order)
-        O->>B: update(order)
-    end
+```text
+ConnectionError: SMS-сервіс не відповідає
+статус: в дорозі | табло мовчить
 ```
+
+> 🤔 **Як думаєш:** замовлення знає про SMS, табло й аналітику. Чи мусить воно знати? Що змінити, щоб нову реакцію додавали, не відкриваючи `ship`?
+
+Замовлення має лише оголосити: «мій статус змінився». Хто це почує, його не обходить. Хто хоче чути, підписується сам.
+
+## Оголосити, а не обдзвонювати
 
 **Класична ООП-форма** — з інтерфейсом і **pull-моделлю** (підписник отримує посилання на видавця й сам читає, що йому потрібно):
 
@@ -138,6 +120,10 @@ order.set_status("доставлено")
 
 </details>
 
+Видавець і підписники разом звуться патерном **спостерігач**. Збій одного підписника все ще може обірвати решту, і до цього повернемося в питаннях нижче.
+
+## Коротше: функції замість класів
+
 **Пітонічна форма** — підписники є просто функціями, події мають назви, а дані передаються аргументами (**push-модель**):
 
 ```python
@@ -189,7 +175,7 @@ events.emit("order_shipped", customer="Марко", driver="Марія")
 [застосунок] Марко: везе Марія
 ```
 
-#### Три важливі нюанси
+## Три важливі нюанси
 
 **1. Push чи pull.**
 
@@ -228,6 +214,62 @@ WeakSet тримає: 0
 
 **3. Цілісність стану.** Викликай `notify()` **після** того, як стан повністю оновлено (як у `set_status` вище). Якщо сповістити посередині зміни, підписник прочитає наполовину оновлений об'єкт.
 
+## Спостерігач: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Зв'язок «один до багатьох»: коли змінюється один об'єкт (видавець), усі підписники отримують сповіщення автоматично |
+| **Задача в «Смачно + Таксі»** | Статус замовлення змінився на «в дорозі». Треба: показати клієнту в застосунку, надіслати SMS, оновити табло ресторану, записати в аналітику. Замовлення не має знати про жодного з них |
+| **Учасники** | `Subject` / видавець (список підписників, `attach`, `detach`, `notify`); `Observer` / підписник (`update`); конкретні видавці й підписники |
+| **Коли брати** | одна подія — багато незалежних реакцій, і список реакцій змінюється; UI, що оновлюється при зміні моделі; доменні події |
+| **Коли не брати** | реакція одна й постійна — просто виклич її; ланцюжки сповіщень, у яких важко зрозуміти, хто що змінив |
+| **Пітонічно** | список функцій зворотного виклику (callbacks); сигнали Django (`post_save`); Message Bus (розділ [«Архітектурні патерни на Python»](../architecture/index.md)) |
+| **Шар** | сутності генерують події, адаптери підписуються |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Subject {
+        -list~Observer~ observers
+        +attach(observer)
+        +detach(observer)
+        +notify()
+    }
+    class Observer {
+        <<interface>>
+        +update(subject)
+    }
+    class ConcreteSubject {
+        -state
+        +get_state()
+    }
+    Subject <|-- ConcreteSubject
+    Subject o-- "0..*" Observer
+    Observer <|.. ConcreteObserverA
+    Observer <|.. ConcreteObserverB
+    ConcreteObserverA ..> ConcreteSubject : читає стан
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+sequenceDiagram
+    participant O as Order
+    participant A as AppScreen
+    participant S as SmsAlert
+    participant B as Analytics
+    Note over O: status = "в дорозі"
+    O->>O: notify()
+    loop кожен підписник
+        O->>A: update(order)
+        A->>O: order.status
+        O->>S: update(order)
+        O->>B: update(order)
+    end
+```
+
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -250,6 +292,10 @@ WeakSet тримає: 0
 Список коротшає посеред циклу, і наступного підписника пропустять. Проходь по копії: `for observer in list(self._observers)`.
 
 </details>
+
+**Зміни одну вимогу.** Ірина просить, щоб SMS надсилали лише після запису замовлення в базу. Хто має оголошувати подію і коли? Повна відповідь: [доменні події](../architecture/domain_events.md).
+
+**Далі.** Підписники реагують на статус. А якщо від статусу залежить поведінка самого замовлення: [стан](state.md).
 
 <!-- links -->
 
