@@ -3262,6 +3262,7 @@
 <p>It may, but watch the <code>commit</code>: if the inner one has saved its part and the outer one then fails, a half remains. It is better to move the shared steps into a function without <code>commit</code>, or to pass them on with an <a href="../domain_events/">event</a>.</p>
 </details>
 <p><strong>Change one requirement.</strong> Iryna, the manager, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?</p>
+<p><strong>What comes next.</strong> There is one scenario for every entry point. Yet after it an SMS must be sent and points added, and the service grows again: <a href="../domain_events/">events</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
