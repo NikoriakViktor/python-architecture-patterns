@@ -73,6 +73,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/classes_and_tables/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/cloud_cost/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/cloud_cost/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/cloud_cost/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/cloud_failures/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/cloud_failures/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/cloud_failures/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/composition_root/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/composition_root/" />
@@ -155,6 +167,12 @@
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/unit_of_work/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/unit_of_work/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/where_to_run/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/where_to_run/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/where_to_run/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/worker_failures/</loc>

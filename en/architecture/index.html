@@ -2025,6 +2025,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2862,7 +2868,7 @@
 <li><strong>Patterns:</strong> the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.</li>
 <li><strong><a href="schema_design/">Designing the database and the classes</a>:</strong> how to get from facts to tables, from a scenario to classes, and how to change the schema of a running application.</li>
 <li><strong><a href="choose_database/">Choosing technologies</a>:</strong> the database, data for reports, the framework and the frontend. We add each technology when a simpler one no longer answers the question.</li>
-<li><strong><a href="docker_image/">Cloud architecture</a>:</strong> one Docker image, a monolith with workers or microservices, queue failures, and a data lake with layers.</li>
+<li><strong><a href="docker_image/">Cloud architecture</a>:</strong> one Docker image, a monolith with workers or microservices, queue failures, a data lake with layers, where to run it, what to do in an outage and how much it costs.</li>
 <li><strong><a href="llm_port/">The application and AI agents</a>:</strong> a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.</li>
 </ol>
 <p>The patterns of the first block are divided into five groups:</p>
@@ -3028,6 +3034,18 @@
 <tr>
 <td>The report shows one number and the dashboard another. Where is the truth?</td>
 <td><a href="data_layers/">A data lake in Python: layers and the source of truth</a></td>
+</tr>
+<tr>
+<td>A server, a PaaS, functions or Kubernetes?</td>
+<td><a href="where_to_run/">Where to run a Python app: VPS, PaaS, functions, Kubernetes</a></td>
+</tr>
+<tr>
+<td>The cloud is down. What can we do ourselves?</td>
+<td><a href="cloud_failures/">When the cloud goes down: retries, health checks and backups</a></td>
+</tr>
+<tr>
+<td>How much will it cost, and why did we decide so?</td>
+<td><a href="cloud_cost/">How much the cloud costs and how to record the decision (ADR)</a></td>
 </tr>
 </tbody>
 </table>
