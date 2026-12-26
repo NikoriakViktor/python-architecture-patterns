@@ -5,22 +5,44 @@ description: "The eleven behavioral design patterns in Python, from Strategy and
 
 # Behavioral patterns in Python
 
+Every object in "Smachno" is created and connected. Now they have to agree: who checks the order, who tells the customer, who decides whether it can still be cancelled. While `if` conditions do all this, every new request from Iryna touches old code.
+
 **The shared idea:** divide the **responsibilities** between objects and organize their **communication** so that the participants know as little as possible about each other. This section has the most sequence and state diagrams: you see behavior over time, not in the structure.
 
-| Pattern | In one sentence |
+Find your pain in the table, and you will learn the name afterwards:
+
+| What hurts | Pattern |
 |---|---|
-| [Chain of Responsibility pattern in Python](chain_of_responsibility.md) | The Chain of Responsibility pattern in Python: independent checks in a row, stopping the chain, and a list of functions instead of classes. |
-| [Command pattern in Python: undo and history](command.md) | The Command pattern in Python: an action as an object, undo, history and a queue. Classic and functional versions. |
-| [Interpreter pattern in Python](interpreter.md) | The Interpreter pattern in Python: a small language of rules, an expression tree and evaluation. |
-| [Iterator pattern in Python](iterator.md) | The Iterator pattern in Python: walk through your own collection with __iter__ and a generator without exposing its structure. |
-| [Mediator pattern in Python](mediator.md) | The Mediator pattern in Python: objects talk through one centre instead of all to all. UML, code and limits. |
-| [Memento pattern in Python](memento.md) | The Memento pattern in Python: save the state of an object and go back to it, with a frozen dataclass as a snapshot. |
-| [Observer pattern in Python: events and subscribers](observer.md) | The Observer pattern in Python: one event, many reactions. Subscribing, unsubscribing, failing subscribers and a list of functions. |
-| [State pattern in Python: a finite state machine](state.md) | The State pattern in Python: order statuses without an if in every method, state classes and a transition table. |
-| [Strategy pattern in Python](strategy.md) | The Strategy pattern in Python: interchangeable algorithms instead of if/elif, as a class or as a function argument. |
-| [Template Method pattern in Python](template_method.md) | The Template Method pattern in Python: a shared order of steps with different details, abstract classes and a skeleton function. |
-| [Visitor pattern in Python and singledispatch](visitor.md) | The Visitor pattern in Python: new operations over a stable hierarchy, double dispatch, singledispatch and match. |
-| [Behavioral patterns compared: Strategy vs State and others](comparison.md) | Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ. |
+| Checks are nested one inside another, and you cannot reorder them | [Chain of Responsibility](chain_of_responsibility.md) |
+| People ask for an "Undo" button, a queue or a log of actions | [Command](command.md) |
+| A new rule every week, and every time it takes a programmer | [Interpreter](interpreter.md) |
+| The way of storing changed, and all the loops broke | [Iterator](iterator.md) |
+| Every object knows every other one | [Mediator](mediator.md) |
+| You need to put everything back as it was | [Memento](memento.md) |
+| One event, many reactions, and all of them are written into one method | [Observer](observer.md) |
+| `if status == ...` in every method | [State](state.md) |
+| A long `if/elif` chooses a formula | [Strategy](strategy.md) |
+| Copied functions with the same order of steps | [Template Method](template_method.md) |
+| Stable classes keep growing new methods | [Visitor](visitor.md) |
+| Two patterns look alike, and it is not clear which one is yours | [Behavioral patterns compared](comparison.md) |
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why is it easier to show behaviour with a sequence diagram than with a class diagram?</summary>
+
+A class diagram shows who knows whom. Who is called first and what happens after a failure is visible only in time.
+
+</details>
+
+<details markdown="1">
+<summary>Which of these patterns do you already use every day?</summary>
+
+Iterator: every <code>for</code> loop. And <code>sorted(..., key=...)</code> is a strategy.
+
+</details>
+
+**What comes next.** Let us start with checks that have grown into one tangle: [chain of responsibility](chain_of_responsibility.md).
 
 <!-- links -->
 

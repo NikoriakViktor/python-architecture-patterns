@@ -5,46 +5,44 @@ description: "Патерн Visitor на Python: нові операції над
 
 # Відвідувач (Visitor) на Python і singledispatch
 
-| Картка | |
-|---|---|
-| **Намір** | Додавати нові **операції** над структурою об'єктів, не змінюючи класів цих об'єктів |
-| **Задача в «Смачно + Таксі»** | Позиції замовлення бувають трьох видів: страва, напій, доставка. Бухгалтерії потрібен податок, кухні — час приготування, аналітиці — калорії. Кожна нова операція — новий метод у всіх трьох класах |
-| **Учасники** | `Visitor` (метод на кожен вид елемента: `visit_dish`, `visit_drink`…); `ConcreteVisitor` (одна операція); `Element` (`accept(visitor)` → викликає «свій» метод відвідувача — **подвійна диспетчеризація**) |
-| **Коли брати** | ієрархія елементів стабільна, а операцій над нею багато й вони додаються: компілятори (обхід AST), експорт у різні формати, звіти |
-| **Коли не брати** | нові види елементів з'являються часто — кожен змусить змінити всіх відвідувачів (це обернена сторона Visitor) |
-| **Пітонічно** | `functools.singledispatch` або `match`/`case` за типом — без `accept` у класах |
-| **Шар** | сутності, адаптери (експорт) |
+Страва й напій знають свою ціну. Бухгалтерія просить податок, і Анна дописує метод. Кухня просить час, аналітика калорії, ресторан етикетку. Класи меню ростуть щотижня.
 
-```mermaid
-classDiagram
-    direction LR
-    class Visitor {
-        <<interface>>
-        +visit_dish(dish)
-        +visit_drink(drink)
-    }
-    class Element {
-        <<interface>>
-        +accept(visitor)
-    }
-    Visitor <|.. TaxVisitor
-    Visitor <|.. CookTimeVisitor
-    Element <|.. Dish
-    Element <|.. Drink
-    Dish ..> Visitor : visitor.visit_dish(self)
-    Drink ..> Visitor : visitor.visit_drink(self)
+```python
+class PlainDish:
+    def __init__(self, price):
+        self.price = price
+
+    def tax(self): return round(self.price * 0.2)
+    def cook_minutes(self): return 15
+    def calories(self): return 300
+
+
+class PlainDrink:
+    def __init__(self, price):
+        self.price = price
+
+    def tax(self): return round(self.price * 0.2)
+    def cook_minutes(self): return 2
+
+
+order = [PlainDish(120), PlainDrink(35)]
+print("податок:", sum(item.tax() for item in order))
+try:
+    print("калорії:", sum(item.calories() for item in order))
+except AttributeError as error:
+    print("AttributeError:", error)
 ```
 
-```mermaid
-sequenceDiagram
-    participant C as Клієнт
-    participant D as Dish
-    participant V as TaxVisitor
-    C->>D: accept(tax)
-    D->>V: visit_dish(self)
-    V-->>D: 24
-    D-->>C: 24
+```text
+податок: 31
+AttributeError: 'PlainDrink' object has no attribute 'calories'
 ```
+
+> 🤔 **Як думаєш:** видів позицій лише два, і вони не міняються. Міняються дії. Що буде, якщо зібрати в одному класі все про податок, а не все про страву?
+
+Тоді податкові ставки лежатимуть поруч, і для калорій з'явиться новий клас, а страва лишиться просто стравою. Треба лише навчити страву сказати: «я страва, порахуй мене відповідно».
+
+## Дія окремо, меню окремо
 
 ```python
 from dataclasses import dataclass
@@ -124,6 +122,51 @@ print([label(i) for i in items])
 
 </details>
 
+Клас із однією дією для всіх видів зветься **відвідувачем**. У Python те саме робить `singledispatch`, і метод `accept` тоді не потрібен.
+
+## Відвідувач: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Додавати нові **операції** над структурою об'єктів, не змінюючи класів цих об'єктів |
+| **Задача в «Смачно + Таксі»** | Позиції замовлення бувають трьох видів: страва, напій, доставка. Бухгалтерії потрібен податок, кухні — час приготування, аналітиці — калорії. Кожна нова операція — новий метод у всіх трьох класах |
+| **Учасники** | `Visitor` (метод на кожен вид елемента: `visit_dish`, `visit_drink`…); `ConcreteVisitor` (одна операція); `Element` (`accept(visitor)` → викликає «свій» метод відвідувача — **подвійна диспетчеризація**) |
+| **Коли брати** | ієрархія елементів стабільна, а операцій над нею багато й вони додаються: компілятори (обхід AST), експорт у різні формати, звіти |
+| **Коли не брати** | нові види елементів з'являються часто — кожен змусить змінити всіх відвідувачів (це обернена сторона Visitor) |
+| **Пітонічно** | `functools.singledispatch` або `match`/`case` за типом — без `accept` у класах |
+| **Шар** | сутності, адаптери (експорт) |
+
+```mermaid
+classDiagram
+    direction LR
+    class Visitor {
+        <<interface>>
+        +visit_dish(dish)
+        +visit_drink(drink)
+    }
+    class Element {
+        <<interface>>
+        +accept(visitor)
+    }
+    Visitor <|.. TaxVisitor
+    Visitor <|.. CookTimeVisitor
+    Element <|.. Dish
+    Element <|.. Drink
+    Dish ..> Visitor : visitor.visit_dish(self)
+    Drink ..> Visitor : visitor.visit_drink(self)
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Клієнт
+    participant D as Dish
+    participant V as TaxVisitor
+    C->>D: accept(tax)
+    D->>V: visit_dish(self)
+    V-->>D: 24
+    D-->>C: 24
+```
+
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -146,6 +189,10 @@ print([label(i) for i in items])
 Викличе базову функцію, і вона кине `TypeError` з назвою типу. Помилка явна, а не мовчазна.
 
 </details>
+
+**Зміни одну вимогу.** Нові позиції в меню з'являються щомісяця, а дія лише одна, ціна. Чи досі потрібен відвідувач?
+
+**Далі.** Одинадцять патернів, і багато з них схожі. Як їх розрізнити: [порівняння](comparison.md).
 
 <!-- links -->
 

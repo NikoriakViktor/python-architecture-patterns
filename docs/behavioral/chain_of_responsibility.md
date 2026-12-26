@@ -5,56 +5,32 @@ description: "Патерн Chain of Responsibility на Python: незалежн
 
 # Ланцюжок обов'язків (Chain of Responsibility) на Python
 
-| Картка | |
-|---|---|
-| **Намір** | Передати запит по ланцюжку обробників; кожен сам вирішує — обробити, відхилити чи передати далі |
-| **Задача в «Смачно + Таксі»** | Перед прийняттям замовлення: ресторан відкритий? адреса в зоні доставки? оплата пройшла? Перевірки додаються й міняються місцями |
-| **Учасники** | `Handler` (інтерфейс `handle(request)` + посилання на наступного); `ConcreteHandler` (одна перевірка); клієнт (знає лише перший обробник) |
-| **Коли брати** | кілька незалежних кроків обробки, порядок і склад яких змінюється: валідація, middleware у Django/FastAPI, фільтри логування |
-| **Коли не брати** | кроків два і вони не змінюються — звичайні `if` |
-| **Пітонічно** | список функцій і цикл; перша, що повернула помилку, зупиняє ланцюжок |
-| **Шар** | адаптери (middleware) і сценарії (валідація) |
+Перш ніж прийняти замовлення, «Смачно» перевіряє, чи відчинено ресторан і чи недалеко адреса. Анна вклала перевірки одну в одну. Потім Ірина попросила додати оплату.
 
-**Канонічна структура GoF:**
+```python
+def accept_nested(order):
+    if 10 <= order["hour"] < 22:
+        if order["km"] <= 15:
+            if order["paid"]:
+                return "прийнято"
+            return "оплата не пройшла"
+        return "адреса поза зоною"
 
-```mermaid
-classDiagram
-    direction LR
-    class Handler {
-        <<abstract>>
-        -Handler next
-        +set_next(handler) Handler
-        +handle(request)
-    }
-    Client --> Handler
-    Handler --> Handler : next
-    Handler <|-- ConcreteHandlerA
-    Handler <|-- ConcreteHandlerB
+
+print(accept_nested({"hour": 13, "km": 4, "paid": False}))
+print(accept_nested({"hour": 23, "km": 4, "paid": True}))
 ```
 
-**У «Смачно + Таксі»:**
-
-```mermaid
-flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    R["замовлення"] --> H1{"ресторан<br>відкритий?"}
-    H1 -- так --> H2{"адреса<br>в зоні?"}
-    H2 -- так --> H3{"оплата<br>пройшла?"}
-    H3 -- так --> OK["прийнято"]
-    H1 -- ні --> X["відмова"]
-    H2 -- ні --> X
-    H3 -- ні --> X
-
-    class R step
-    class H1,H2,H3 decision
-    class OK success
-    class X error
+```text
+оплата не пройшла
+None
 ```
+
+> 🤔 **Як думаєш:** уночі клієнт замість відповіді отримав `None`. Що треба зробити, щоб переставити перевірку оплати на перше місце? Скільки рядків зміниться?
+
+Майже всі: у вкладених `if` порядок записано відступами. А перевірки між собою не пов'язані. Кожна могла б бути окремою ланкою: або зупиняє замовлення, або передає його далі.
+
+## Кожна перевірка окремо, порядок окремо
 
 ```python
 class Check:
@@ -110,6 +86,12 @@ print(chain.handle({"hour": 13, "km": 30, "paid": False}))
 
 </details>
 
+Це **ланцюжок обов'язків**. Порядок перевірок тепер видно в одному рядку, де ланки з'єднують.
+
+## Коротше: список функцій
+
+> 🤔 **Як думаєш:** кожна ланка зберігає лише посилання на наступну. Що в Python уже вміє тримати речі по порядку?
+
 **Пітонічно** — список функцій:
 
 ```python
@@ -131,6 +113,59 @@ print(accept({"hour": 13, "km": 30}))
 
 ```text
 відмова: адреса поза зоною
+```
+
+## Ланцюжок обов'язків: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Передати запит по ланцюжку обробників; кожен сам вирішує — обробити, відхилити чи передати далі |
+| **Задача в «Смачно + Таксі»** | Перед прийняттям замовлення: ресторан відкритий? адреса в зоні доставки? оплата пройшла? Перевірки додаються й міняються місцями |
+| **Учасники** | `Handler` (інтерфейс `handle(request)` + посилання на наступного); `ConcreteHandler` (одна перевірка); клієнт (знає лише перший обробник) |
+| **Коли брати** | кілька незалежних кроків обробки, порядок і склад яких змінюється: валідація, middleware у Django/FastAPI, фільтри логування |
+| **Коли не брати** | кроків два і вони не змінюються — звичайні `if` |
+| **Пітонічно** | список функцій і цикл; перша, що повернула помилку, зупиняє ланцюжок |
+| **Шар** | адаптери (middleware) і сценарії (валідація) |
+
+**Канонічна структура GoF:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Handler {
+        <<abstract>>
+        -Handler next
+        +set_next(handler) Handler
+        +handle(request)
+    }
+    Client --> Handler
+    Handler --> Handler : next
+    Handler <|-- ConcreteHandlerA
+    Handler <|-- ConcreteHandlerB
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    R["замовлення"] --> H1{"ресторан<br>відкритий?"}
+    H1 -- так --> H2{"адреса<br>в зоні?"}
+    H2 -- так --> H3{"оплата<br>пройшла?"}
+    H3 -- так --> OK["прийнято"]
+    H1 -- ні --> X["відмова"]
+    H2 -- ні --> X
+    H3 -- ні --> X
+
+    class R step
+    class H1,H2,H3 decision
+    class OK success
+    class X error
 ```
 
 ## 🧭 Перевір розуміння
@@ -155,6 +190,10 @@ print(accept({"hour": 13, "km": 30}))
 `then` повертає `InZone`, тож у `chain` опиниться друга ланка, а перевірка годин роботи загубиться. Перший обробник зберігають окремо.
 
 </details>
+
+**Зміни одну вимогу.** Постійним клієнтам дозволено платити після доставки. Нова ланка чи зміна в `Paid`?
+
+**Далі.** Тут запит іде від ланки до ланки. А якщо саму дію треба зберегти й потім скасувати: [команда](command.md).
 
 <!-- links -->
 

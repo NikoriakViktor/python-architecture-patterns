@@ -5,6 +5,115 @@ description: "Патерн Factory Method на Python: задача, UML, кла
 
 # Фабричний метод (Factory Method) на Python
 
+«Смачно» возить їжу велосипедом і машиною. Час рахують майже однаково, тож Анна написала дві схожі функції. Потім Ірина попросила: «Додавай п'ять хвилин, щоб кур'єр устиг віддати замовлення».
+
+```python
+def plan_bike(km):
+    return f"велосипед: {km} км за {round(km / 15 * 60)} хв"
+
+
+def plan_city(km):
+    return f"авто: {km} км за {round(km / 40 * 60) + 5} хв"
+
+
+print(plan_bike(6))
+print(plan_city(6))
+```
+
+```text
+велосипед: 6 км за 24 хв
+авто: 6 км за 14 хв
+```
+
+> 🤔 **Як думаєш:** п'ять хвилин потрібні всім, а додали їх лише для авто. Що в цих двох функціях однакове, а що справді різне?
+
+Однаковий розрахунок. Різний лише транспорт. Отже, розрахунок має жити в одному місці й **не знати**, який саме транспорт йому дадуть. Хтось інший мусить його створити.
+
+## Розрахунок один, а транспорт створює підклас
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Bike:
+    name, speed = "велосипед", 15
+
+
+class Car:
+    name, speed = "авто", 40
+
+
+class Delivery(ABC):
+    def plan(self, km):                       # загальний алгоритм — однаковий
+        transport = self.create_transport()   # фабричний метод
+        minutes = round(km / transport.speed * 60)
+        return f"{transport.name}: {km} км за {minutes} хв"
+
+    @abstractmethod
+    def create_transport(self): ...
+
+
+class BikeDelivery(Delivery):
+    def create_transport(self):
+        return Bike()
+
+
+class CityDelivery(Delivery):
+    def create_transport(self):
+        return Car()
+
+
+for service in (BikeDelivery(), CityDelivery()):
+    print(service.plan(6))
+```
+
+> 🤔 **Як думаєш:** у методі `plan` немає ні `Bike`, ні `Car`. Звідки він дізнається, яким транспортом їхати?
+
+```text
+велосипед: 6 км за 24 хв
+авто: 6 км за 9 хв
+```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+`self` тут — об'єкт підкласу. `self.create_transport()` викликає метод `BikeDelivery` або `CityDelivery`, і транспорт обирає саме підклас.
+
+</details>
+
+`plan` не знає жодного конкретного класу транспорту. Додати самокат — новий підклас `ScooterDelivery`, без правок у `Delivery`.
+
+Метод `create_transport`, який підклас визначає по-своєму, і зветься **фабричним методом**. П'ять хвилин Ірини тепер дописують один раз, у `plan`.
+
+## Чи потрібні тут підкласи
+
+> 🤔 **Як думаєш:** у кожному підкласі один метод, і той лише повертає клас. Чи не можна передати цей клас прямо?
+
+**Пітонічно** — та сама гнучкість без ієрархії служб:
+
+```python
+class Bike:
+    name, speed = "велосипед", 15
+
+
+class Delivery:
+    def __init__(self, transport_factory):    # клас — теж «фабрика»
+        self.transport_factory = transport_factory
+
+    def plan(self, km):
+        transport = self.transport_factory()
+        return f"{transport.name}: {round(km / transport.speed * 60)} хв"
+
+
+print(Delivery(Bike).plan(6))
+```
+
+```text
+велосипед: 24 хв
+```
+
+## Фабричний метод: ролі й схема
+
 | Картка | |
 |---|---|
 | **Намір** | Батьківський клас задає *коли* створити об'єкт, а підкласи вирішують *який* |
@@ -81,81 +190,6 @@ sequenceDiagram
     deactivate D
 ```
 
-```python
-from abc import ABC, abstractmethod
-
-
-class Bike:
-    name, speed = "велосипед", 15
-
-
-class Car:
-    name, speed = "авто", 40
-
-
-class Delivery(ABC):
-    def plan(self, km):                       # загальний алгоритм — однаковий
-        transport = self.create_transport()   # фабричний метод
-        minutes = round(km / transport.speed * 60)
-        return f"{transport.name}: {km} км за {minutes} хв"
-
-    @abstractmethod
-    def create_transport(self): ...
-
-
-class BikeDelivery(Delivery):
-    def create_transport(self):
-        return Bike()
-
-
-class CityDelivery(Delivery):
-    def create_transport(self):
-        return Car()
-
-
-for service in (BikeDelivery(), CityDelivery()):
-    print(service.plan(6))
-```
-
-> 🤔 **Як думаєш:** у методі `plan` немає ні `Bike`, ні `Car`. Звідки він дізнається, яким транспортом їхати?
-
-```text
-велосипед: 6 км за 24 хв
-авто: 6 км за 9 хв
-```
-
-<details markdown="1">
-<summary>Перевір себе</summary>
-
-`self` тут — об'єкт підкласу. `self.create_transport()` викликає метод `BikeDelivery` або `CityDelivery`, і транспорт обирає саме підклас.
-
-</details>
-
-`plan` не знає жодного конкретного класу транспорту. Додати самокат — новий підклас `ScooterDelivery`, без правок у `Delivery`.
-
-**Пітонічно** — та сама гнучкість без ієрархії служб:
-
-```python
-class Bike:
-    name, speed = "велосипед", 15
-
-
-class Delivery:
-    def __init__(self, transport_factory):    # клас — теж «фабрика»
-        self.transport_factory = transport_factory
-
-    def plan(self, km):
-        transport = self.transport_factory()
-        return f"{transport.name}: {round(km / transport.speed * 60)} хв"
-
-
-print(Delivery(Bike).plan(6))
-```
-
-```text
-велосипед: 24 хв
-```
-
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -178,6 +212,10 @@ print(Delivery(Bike).plan(6))
 Коли служби різняться лише транспортом. Окремі підкласи виправдані, якщо в кожної служби є ще й своя поведінка.
 
 </details>
+
+**Зміни одну вимогу.** Велосипеду потрібен ще й рюкзак, а машині короб, і плутати їх не можна. Скільки фабричних методів стане в службі?
+
+**Далі.** Коли речей, які мають пасувати одна одній, стає кілька, їх створює [абстрактна фабрика](abstract_factory.md).
 
 <!-- links -->
 

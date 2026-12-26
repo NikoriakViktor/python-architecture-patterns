@@ -5,40 +5,36 @@ description: "The Strategy pattern in Python: interchangeable algorithms instead
 
 # Strategy pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | A family of interchangeable algorithms behind one interface; the algorithm is chosen and replaced while the program runs |
-| **Task in "Smachno + Taxi"** | The same task as in section [“What is a design pattern?”](../foundations/what_is_a_pattern.md): the delivery price by distance, a fixed one for partners, one with a night surcharge. A new tariff should not touch the order code |
-| **Participants** | `Context` (the order: holds a strategy and delegates the calculation to it); `Strategy` (the interface `cost(km)`); `ConcreteStrategy` (a tariff) |
-| **When to use** | several versions of one algorithm, chosen by a setting or by data; an `if/elif` that chooses a formula |
-| **When not to use** | there is only one version: do not invent an interface in advance |
-| **Pythonic** | **a function as an argument**: `key=` in `sorted`, `min`, `max` is a Strategy |
-| **Layer** | entities (rules) |
+In the chapter ["What is a pattern"](../foundations/what_is_a_pattern.md) Anna moved the tariffs out of `if/elif` into separate functions. A month later Iryna brings something new: the night surcharge must work **on top of any** tariff. In the old version it would look like this:
 
-**State or Strategy?** The structure is the same: the context delegates to an object. But **the client chooses the strategy**, and a strategy does not know about the others, while **a state changes itself** (`order.state = Cooking()`) and knows where to go next.
+```python
+def cost(kind, km):
+    if kind == "per_km":
+        return round(km * 12)
+    elif kind == "partner":
+        return 40
+    elif kind == "per_km_night":
+        return round(km * 12 * 1.5)
+    elif kind == "partner_night":
+        return 60
+    raise ValueError(kind)
 
-**The canonical GoF structure:**
 
-```mermaid
-classDiagram
-    direction LR
-    class Context {
-        -Strategy strategy
-        +set_strategy(strategy)
-        +do_work()
-    }
-    class Strategy {
-        <<interface>>
-        +execute(data)
-    }
-    Client ..> Context
-    Client ..> ConcreteStrategyA : chooses
-    Context o-- Strategy
-    Strategy <|.. ConcreteStrategyA
-    Strategy <|.. ConcreteStrategyB
+print(cost("per_km_night", 7.5), cost("partner_night", 7.5))
+tariffs, surcharges = 4, 3
+print("branches for all the combinations:", tariffs * surcharges)
 ```
 
-**In "Smachno + Taxi"**, classes and functions side by side:
+```text
+135 60
+branches for all the combinations: 12
+```
+
+> 🤔 **Predict first:** why did somebody have to work out "partner at night" on paper and write it down as 60? What should the night tariff receive to work it out by itself?
+
+Another tariff. If every tariff is a thing with the same method `cost`, you can give it to an order, replace it and even wrap it in another one.
+
+## A tariff you can pass around
 
 ```python
 from typing import Protocol, Callable
@@ -105,6 +101,47 @@ Oleksii
 
 </details>
 
+Interchangeable ways to do the same thing are called **strategies**. The order does not ask which tariff it is. It asks it to calculate.
+
+## Strategy or State
+
+**State or Strategy?** The structure is the same: the context delegates to an object. But **the client chooses the strategy**, and a strategy does not know about the others, while **a state changes itself** (`order.state = Cooking()`) and knows where to go next.
+
+## Strategy: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | A family of interchangeable algorithms behind one interface; the algorithm is chosen and replaced while the program runs |
+| **Task in "Smachno + Taxi"** | The same task as in section [“What is a design pattern?”](../foundations/what_is_a_pattern.md): the delivery price by distance, a fixed one for partners, one with a night surcharge. A new tariff should not touch the order code |
+| **Participants** | `Context` (the order: holds a strategy and delegates the calculation to it); `Strategy` (the interface `cost(km)`); `ConcreteStrategy` (a tariff) |
+| **When to use** | several versions of one algorithm, chosen by a setting or by data; an `if/elif` that chooses a formula |
+| **When not to use** | there is only one version: do not invent an interface in advance |
+| **Pythonic** | **a function as an argument**: `key=` in `sorted`, `min`, `max` is a Strategy |
+| **Layer** | entities (rules) |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Context {
+        -Strategy strategy
+        +set_strategy(strategy)
+        +do_work()
+    }
+    class Strategy {
+        <<interface>>
+        +execute(data)
+    }
+    Client ..> Context
+    Client ..> ConcreteStrategyA : chooses
+    Context o-- Strategy
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+```
+
+**In "Smachno + Taxi"**, classes and functions side by side:
+
 ## Check your understanding
 
 <details markdown="1">
@@ -127,6 +164,10 @@ Not to this version: it calls `self.tariff.cost(...)`, and a function gives `Att
 In `sorted(..., key=...)`: the sorting is the same, and you pass the rule of comparison.
 
 </details>
+
+**Change one requirement.** The tariff must also depend on the weather, which an outside service knows. Do you pass the weather to `cost`, to the constructor, or ask the service inside?
+
+**What comes next.** A strategy replaces the whole way of doing something. And if the order of the steps is shared and only the details differ: [template method](template_method.md).
 
 <!-- links -->
 

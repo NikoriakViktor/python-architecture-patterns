@@ -5,6 +5,92 @@ description: "The Bridge pattern in Python: two independent directions of change
 
 # Bridge pattern in Python
 
+"Smachno" writes to customers in Telegram and sends SMS. There is a class for every combination, because that was the fastest way.
+
+```python
+class OrderReadyTelegram:
+    def send(self, customer):
+        return f"telegram @{customer}: your order is on its way"
+
+
+class OrderReadySMS:
+    def send(self, customer):
+        return f"sms {customer}: your order is ready"
+
+
+print(OrderReadyTelegram().send("olena"))
+print(OrderReadySMS().send("olena"))
+
+# ready, promo, driver has arrived
+kinds, channels = 3, 3
+print("classes:", kinds * channels, "| with Viber:", kinds * (channels + 1))
+```
+
+```text
+telegram @olena: your order is on its way
+sms olena: your order is ready
+classes: 9 | with Viber: 12
+```
+
+> 🤔 **Predict first:** Iryna changed the text in Telegram, and the SMS kept the old one. Viber is added, and that means three more classes. How many separate ideas are there in the name `OrderReadyTelegram`?
+
+Two: **what** to say and **how** to deliver it. They change independently, so let them live apart, and one reference will connect them.
+
+## Two axes, one link between them
+
+```python
+class Telegram:
+    def deliver(self, customer, text):
+        return f"telegram @{customer}: {text}"
+
+
+class SMS:
+    def deliver(self, customer, text):
+        return f"sms {customer}: {text[:20]}…"      # SMS messages are shorter
+
+
+class Notification:
+    def __init__(self, channel):
+        self.channel = channel                      # the bridge to the second hierarchy
+
+    def send(self, customer):
+        return self.channel.deliver(customer, self.text(customer))
+
+
+class OrderReady(Notification):
+    def text(self, customer):
+        return f"{customer}, your order is on its way to you!"
+
+
+class Promo(Notification):
+    def text(self, customer):
+        return "−20% on pizza until Sunday"
+
+
+print(OrderReady(Telegram()).send("olena"))
+print(OrderReady(SMS()).send("Olena"))
+print(Promo(Telegram()).send("taras"))
+```
+
+> 🤔 **Predict first:** there are 3 kinds of notifications and 4 channels. How many classes do you need with inheritance, and how many with a bridge?
+
+```text
+telegram @olena: olena, your order is on its way to you!
+sms Olena: Olena, your order is…
+telegram @taras: −20% on pizza until Sunday
+```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+With inheritance 3 × 4 = 12. With a bridge 3 + 4 = 7, plus the shared `Notification`.
+
+</details>
+
+The reference `self.channel` is the **bridge**. Instead of the multiplication `3 × 4` there is now the addition `3 + 4`.
+
+## Bridge: roles and diagram
+
 | Card | |
 |---|---|
 | **Intent** | Split two independent axes of change into two hierarchies and connect them by composition |
@@ -79,55 +165,6 @@ classDiagram
     Channel <|.. SMS
 ```
 
-```python
-class Telegram:
-    def deliver(self, customer, text):
-        return f"telegram @{customer}: {text}"
-
-
-class SMS:
-    def deliver(self, customer, text):
-        return f"sms {customer}: {text[:20]}…"      # SMS messages are shorter
-
-
-class Notification:
-    def __init__(self, channel):
-        self.channel = channel                      # the bridge to the second hierarchy
-
-    def send(self, customer):
-        return self.channel.deliver(customer, self.text(customer))
-
-
-class OrderReady(Notification):
-    def text(self, customer):
-        return f"{customer}, your order is on its way to you!"
-
-
-class Promo(Notification):
-    def text(self, customer):
-        return "−20% on pizza until Sunday"
-
-
-print(OrderReady(Telegram()).send("olena"))
-print(OrderReady(SMS()).send("Olena"))
-print(Promo(Telegram()).send("taras"))
-```
-
-> 🤔 **Predict first:** there are 3 kinds of notifications and 4 channels. How many classes do you need with inheritance, and how many with a bridge?
-
-```text
-telegram @olena: olena, your order is on its way to you!
-sms Olena: Olena, your order is…
-telegram @taras: −20% on pizza until Sunday
-```
-
-<details markdown="1">
-<summary>Check yourself</summary>
-
-With inheritance 3 × 4 = 12. With a bridge 3 + 4 = 7, plus the shared `Notification`.
-
-</details>
-
 ## Check your understanding
 
 <details markdown="1">
@@ -150,6 +187,10 @@ The length limit belongs to the channel. If the kind of notification knew it, ev
 In its purpose. A strategy replaces one algorithm, and a bridge separates two directions that grow on their own.
 
 </details>
+
+**Change one requirement.** Promo messages may be sent only in the daytime, and order messages at any time. On which axis does this rule live?
+
+**What comes next.** Here an object holds one other object. And when there is a whole tree inside: [composite](composite.md).
 
 <!-- links -->
 

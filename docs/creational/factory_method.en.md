@@ -5,6 +5,115 @@ description: "The Factory Method pattern in Python: the problem, a UML diagram, 
 
 # Factory Method pattern in Python
 
+"Smachno" delivers food by bicycle and by car. The time is counted almost the same way, so Anna wrote two similar functions. Then Iryna asked: "Add five minutes, so that the courier has time to hand the order over."
+
+```python
+def plan_bike(km):
+    return f"bicycle: {km} km in {round(km / 15 * 60)} min"
+
+
+def plan_city(km):
+    return f"car: {km} km in {round(km / 40 * 60) + 5} min"
+
+
+print(plan_bike(6))
+print(plan_city(6))
+```
+
+```text
+bicycle: 6 km in 24 min
+car: 6 km in 14 min
+```
+
+> 🤔 **Predict first:** everybody needs the five minutes, but only the car got them. What is the same in these two functions, and what is really different?
+
+The calculation is the same. Only the transport is different. So the calculation should live in one place and **not know** which transport it will get. Somebody else has to create it.
+
+## One calculation, and the subclass creates the transport
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Bike:
+    name, speed = "bicycle", 15
+
+
+class Car:
+    name, speed = "car", 40
+
+
+class Delivery(ABC):
+    def plan(self, km):                       # the shared algorithm, the same for all
+        transport = self.create_transport()   # factory method
+        minutes = round(km / transport.speed * 60)
+        return f"{transport.name}: {km} km in {minutes} min"
+
+    @abstractmethod
+    def create_transport(self): ...
+
+
+class BikeDelivery(Delivery):
+    def create_transport(self):
+        return Bike()
+
+
+class CityDelivery(Delivery):
+    def create_transport(self):
+        return Car()
+
+
+for service in (BikeDelivery(), CityDelivery()):
+    print(service.plan(6))
+```
+
+> 🤔 **Predict first:** the method `plan` mentions neither `Bike` nor `Car`. How does it learn which transport to use?
+
+```text
+bicycle: 6 km in 24 min
+car: 6 km in 9 min
+```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Here `self` is an object of a subclass. `self.create_transport()` calls the method of `BikeDelivery` or `CityDelivery`, so the subclass chooses the transport.
+
+</details>
+
+`plan` does not know a single concrete vehicle class. To add a scooter, you write a new subclass `ScooterDelivery` and change nothing in `Delivery`.
+
+The method `create_transport`, which every subclass defines in its own way, is called a **factory method**. Iryna's five minutes are now added once, in `plan`.
+
+## Do you need the subclasses
+
+> 🤔 **Predict first:** every subclass has one method, and all it does is return a class. Can you not pass that class directly?
+
+**The Pythonic way** gives the same flexibility without a hierarchy of services:
+
+```python
+class Bike:
+    name, speed = "bicycle", 15
+
+
+class Delivery:
+    def __init__(self, transport_factory):    # a class is a "factory" too
+        self.transport_factory = transport_factory
+
+    def plan(self, km):
+        transport = self.transport_factory()
+        return f"{transport.name}: {round(km / transport.speed * 60)} min"
+
+
+print(Delivery(Bike).plan(6))
+```
+
+```text
+bicycle: 24 min
+```
+
+## Factory Method: roles and diagram
+
 | Card | |
 |---|---|
 | **Intent** | The parent class decides *when* to create an object, and the subclasses decide *which one* |
@@ -81,81 +190,6 @@ sequenceDiagram
     deactivate D
 ```
 
-```python
-from abc import ABC, abstractmethod
-
-
-class Bike:
-    name, speed = "bicycle", 15
-
-
-class Car:
-    name, speed = "car", 40
-
-
-class Delivery(ABC):
-    def plan(self, km):                       # the shared algorithm, the same for all
-        transport = self.create_transport()   # factory method
-        minutes = round(km / transport.speed * 60)
-        return f"{transport.name}: {km} km in {minutes} min"
-
-    @abstractmethod
-    def create_transport(self): ...
-
-
-class BikeDelivery(Delivery):
-    def create_transport(self):
-        return Bike()
-
-
-class CityDelivery(Delivery):
-    def create_transport(self):
-        return Car()
-
-
-for service in (BikeDelivery(), CityDelivery()):
-    print(service.plan(6))
-```
-
-> 🤔 **Predict first:** the method `plan` mentions neither `Bike` nor `Car`. How does it learn which transport to use?
-
-```text
-bicycle: 6 km in 24 min
-car: 6 km in 9 min
-```
-
-<details markdown="1">
-<summary>Check yourself</summary>
-
-Here `self` is an object of a subclass. `self.create_transport()` calls the method of `BikeDelivery` or `CityDelivery`, so the subclass chooses the transport.
-
-</details>
-
-`plan` does not know a single concrete vehicle class. To add a scooter, you write a new subclass `ScooterDelivery` and change nothing in `Delivery`.
-
-**The Pythonic way** gives the same flexibility without a hierarchy of services:
-
-```python
-class Bike:
-    name, speed = "bicycle", 15
-
-
-class Delivery:
-    def __init__(self, transport_factory):    # a class is a "factory" too
-        self.transport_factory = transport_factory
-
-    def plan(self, km):
-        transport = self.transport_factory()
-        return f"{transport.name}: {round(km / transport.speed * 60)} min"
-
-
-print(Delivery(Bike).plan(6))
-```
-
-```text
-bicycle: 24 min
-```
-
 ## Check your understanding
 
 <details markdown="1">
@@ -178,6 +212,10 @@ bicycle: 24 min
 When the services differ only in the transport. Separate subclasses pay off if each service also has behaviour of its own.
 
 </details>
+
+**Change one requirement.** A bicycle also needs a backpack and a car needs a box, and they must not be mixed up. How many factory methods will the service have?
+
+**What comes next.** When there are several things that must fit together, an [abstract factory](abstract_factory.md) creates them.
 
 <!-- links -->
 

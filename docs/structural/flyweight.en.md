@@ -5,6 +5,106 @@ description: "The Flyweight pattern in Python: shared state for many objects, le
 
 # Flyweight pattern in Python
 
+Iryna wants to see all the rides of the day on a map. There are a hundred thousand of them, and every point has its icon and colour. The map opens, but it eats all the memory of the laptop.
+
+```python
+class PlainMarker:
+    def __init__(self, icon, color):
+        self.icon, self.color = icon, color
+
+
+markers = [PlainMarker("🚕", "yellow") for _ in range(100_000)]
+print("objects:", len({id(m) for m in markers}))
+print("different in content:", len({(m.icon, m.color) for m in markers}))
+```
+
+```text
+objects: 100000
+different in content: 1
+```
+
+> 🤔 **Predict first:** a hundred thousand objects, and all of them say the same thing. What in a point is really its own, and what can be one for all?
+
+Only the coordinates are its own. A yellow taxi is the same everywhere, so one object is enough, and all the points refer to it.
+
+## Shared things apart, own things apart
+
+```python
+from dataclasses import dataclass
+from functools import cache
+
+
+@dataclass(frozen=True)                       # immutable, so it can be shared
+class MarkerType:
+    icon: str
+    color: str
+
+
+@cache                                        # FlyweightFactory
+def marker(icon, color):
+    return MarkerType(icon, color)
+
+
+class Point:
+    __slots__ = ("lat", "lon", "kind")        # no __dict__, less memory
+
+    def __init__(self, lat, lon, kind):
+        self.lat, self.lon, self.kind = lat, lon, kind
+
+
+points = [Point(50 + i / 1e5, 30.5, marker("🚕", "yellow") if i % 3 else marker("🍲", "green"))
+          for i in range(100_000)]
+kinds = {id(p.kind) for p in points}
+print(len(points), "points,", len(kinds), "marker objects")
+print(marker("🚕", "yellow") is points[1].kind)
+```
+
+> 🤔 **Predict first:** there are 100,000 points. How many `MarkerType` objects does the program create?
+
+```text
+100000 points, 2 marker objects
+True
+```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Two, because the example has two kinds of markers. `@cache` returns the object that already exists for the same values.
+
+</details>
+
+A shared immutable object that thousands of others refer to is called a **flyweight**.
+
+## How much memory it saves
+
+Let us not take it on trust, but measure. `tracemalloc` counts how much memory the code took:
+
+```python
+import tracemalloc
+
+
+def memory(build):
+    tracemalloc.start()
+    # keep it while we measure
+    data = build()
+    size = tracemalloc.get_traced_memory()[0]
+    tracemalloc.stop()
+    return size
+
+
+own = memory(lambda: [PlainMarker("🚕", "yellow") for _ in range(100_000)])
+shared = memory(lambda: [marker("🚕", "yellow") for _ in range(100_000)])
+print("the shared marker is more than 5 times lighter:", own > 5 * shared)
+```
+
+```text
+the shared marker is more than 5 times lighter: True
+```
+
+In the second case each point costs only a reference in the list. For a hundred points this saving is invisible, so measure first and complicate later.
+
+## Flyweight: roles and diagram
+
 | Card | |
 |---|---|
 | **Intent** | Keep millions of small objects by sharing their **common immutable state** |
@@ -55,50 +155,6 @@ flowchart LR
     class T,F success
 ```
 
-```python
-from dataclasses import dataclass
-from functools import cache
-
-
-@dataclass(frozen=True)                       # immutable, so it can be shared
-class MarkerType:
-    icon: str
-    color: str
-
-
-@cache                                        # FlyweightFactory
-def marker(icon, color):
-    return MarkerType(icon, color)
-
-
-class Point:
-    __slots__ = ("lat", "lon", "kind")        # no __dict__, less memory
-
-    def __init__(self, lat, lon, kind):
-        self.lat, self.lon, self.kind = lat, lon, kind
-
-
-points = [Point(50 + i / 1e5, 30.5, marker("🚕", "yellow") if i % 3 else marker("🍲", "green"))
-          for i in range(100_000)]
-kinds = {id(p.kind) for p in points}
-print(len(points), "points,", len(kinds), "marker objects")
-print(marker("🚕", "yellow") is points[1].kind)
-```
-
-> 🤔 **Predict first:** there are 100,000 points. How many `MarkerType` objects does the program create?
-
-```text
-100000 points, 2 marker objects
-True
-```
-
-<details markdown="1">
-<summary>Check yourself</summary>
-
-Two, because the example has two kinds of markers. `@cache` returns the object that already exists for the same values.
-
-</details>
-
 ## Check your understanding
 
 <details markdown="1">
@@ -121,6 +177,10 @@ The markers stay equal by value, but every point gets its own object. The saving
 Every point has its own, so there is nothing to share. Only what repeats goes into the shared part.
 
 </details>
+
+**Change one requirement.** Every point must also show the time of the ride. Is it shared state or its own? And the name of the district?
+
+**What comes next.** Here the cache keeps objects. And if you need to remember the answers of a slow service: [proxy](proxy.md).
 
 <!-- links -->
 

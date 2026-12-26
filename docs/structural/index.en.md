@@ -5,18 +5,40 @@ description: "The seven structural design patterns in Python: Adapter, Bridge, C
 
 # Structural patterns in Python
 
+Every class in "Smachno" works. It becomes awkward when you have to connect them: the map returns metres and we expect kilometres; the bot and the site repeat the same steps; there are so many surcharges that every combination has its own class.
+
 **The shared idea:** how to combine classes and objects into a larger structure so that its parts can be replaced and recombined. Almost all structural patterns are a **wrapper** or a **composition**: one object holds another and forwards calls to it. The difference is *why* you wrap.
 
-| Pattern | In one sentence |
+Find your pain in the table, and you will learn the name afterwards:
+
+| What hurts | Pattern |
 |---|---|
-| [Adapter pattern in Python](adapter.md) | The Adapter pattern in Python: connect someone else's interface without changing your code. UML, an example and a wrapper function. |
-| [Bridge pattern in Python](bridge.md) | The Bridge pattern in Python: two independent directions of change without an explosion of subclasses. UML, code and composition. |
-| [Composite pattern in Python](composite.md) | The Composite pattern in Python: a part-whole tree in which one object and a group share the same interface. |
-| [Decorator pattern in Python](decorator.md) | The Decorator pattern in Python: add behaviour with wrappers, why their order matters and how it differs from the @decorator syntax. |
-| [Facade pattern in Python](facade.md) | The Facade pattern in Python: one simple entrance to a complex subsystem. UML, an example and the line between a facade and a god object. |
-| [Flyweight pattern in Python](flyweight.md) | The Flyweight pattern in Python: shared state for many objects, less memory, cache and __slots__. |
-| [Proxy pattern in Python](proxy.md) | The Proxy pattern in Python: caching, access rights and lazy creation in front of the real object. |
-| [Adapter vs Decorator vs Proxy vs Facade](comparison.md) | How wrappers that look alike differ: Adapter, Decorator, Proxy, Facade and Bridge, with a table for choosing. |
+| Somebody else's service has different method names and units, and `if`s have spread all over the code | [Adapter](adapter.md) |
+| Classes multiply: kinds of notifications × delivery channels | [Bridge](bridge.md) |
+| The data is nested, like a menu with sections, and the function breaks on a new level | [Composite](composite.md) |
+| There are many surcharges, they are combined in different ways, and the order affects the price | [Decorator](decorator.md) |
+| The site, the bot and the app repeat the same five steps, and somebody forgets one | [Facade](facade.md) |
+| A hundred thousand objects, and almost all of them are the same | [Flyweight](flyweight.md) |
+| The real object is slow, expensive or not open to everybody | [Proxy](proxy.md) |
+| The wrappers look alike, and it is not clear which one is yours | [Wrappers compared](comparison.md) |
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why do almost all of these patterns hold an object inside instead of inheriting from it?</summary>
+
+The object inside can be replaced at run time and wrapped again. Inheritance fixes the link for good and multiplies classes.
+
+</details>
+
+<details markdown="1">
+<summary>Does an extra wrapper do any harm?</summary>
+
+Yes. Every layer has to be read, and it adds another line to a traceback. Wrap when the pain is already there.
+
+</details>
+
+**What comes next.** Let us start with a foreign service that does not speak our language: [adapter](adapter.md).
 
 <!-- links -->
 
