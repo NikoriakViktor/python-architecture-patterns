@@ -1613,6 +1613,8 @@
       
         
       
+        
+      
     
     
     
@@ -1988,6 +1990,67 @@
     
   
   Архітектура – це ще й вибір технологій
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="./docker_image/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Хмарна архітектура
 
     
   </span>
@@ -2649,6 +2712,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#хмарна-архітектура" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Хмарна архітектура
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#мовна-модель-і-агенти" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2747,6 +2821,8 @@
       
         
       
+        
+      
     
     
     
@@ -2781,11 +2857,12 @@
 <h1 id="архітектурні-патерни-на-python">Архітектурні патерни на Python<a class="headerlink" href="#архітектурні-патерни-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 <p>Розділ <a href="../foundations/clean_architecture/">«Чиста архітектура на Python: шари, порти, адаптери»</a> намалював кола. Тут — патерни, якими ці кола заповнюють у Python. Головне джерело — книга Гаррі Персіваля та Боба Грегорі <em>Architecture Patterns with Python</em> (2020, відома як «Cosmic Python»), що переносить ідеї DDD і чистої архітектури в Python з Flask, SQLAlchemy і pytest.</p>
-<p>Але архітектура — це не лише патерни. Частина має чотири блоки, і читати їх можна підряд або з того, який потрібен зараз:</p>
+<p>Але архітектура — це не лише патерни. Частина має п'ять блоків, і читати їх можна підряд або з того, який потрібен зараз:</p>
 <ol>
 <li><strong>Патерни:</strong> модель предметної області, Repository, Unit of Work, Service Layer, події, CQRS і Composition Root на «Смачно + Таксі», у мінімальному коді, який можна запустити.</li>
 <li><strong><a href="schema_design/">Проєктування бази й класів</a>:</strong> як від фактів дійти до таблиць, від сценарію до класів і як змінювати схему, коли застосунок працює.</li>
 <li><strong><a href="choose_database/">Вибір технологій</a>:</strong> база, дані для звітів, фреймворк і фронтенд. Кожну технологію додаємо тоді, коли простіша вже не відповідає на питання.</li>
+<li><strong><a href="docker_image/">Хмарна архітектура</a>:</strong> один образ Docker, моноліт із воркерами чи мікросервіси, збої черги й озеро даних із шарами.</li>
 <li><strong><a href="llm_port/">Застосунок і AI-агенти</a>:</strong> мовна модель як залежність, цикл агента, права інструментів і правила для агента, який пише код.</li>
 </ol>
 <p>Патерни першого блоку поділено на п'ять груп:</p>
@@ -2924,6 +3001,33 @@
 <tr>
 <td>Коли шаблонів уже не досить і потрібен Vue чи React?</td>
 <td><a href="choose_frontend/">Шаблони Django, HTMX, Vue чи React: як обрати фронтенд</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="хмарна-архітектура">Хмарна архітектура<a class="headerlink" href="#хмарна-архітектура" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>У мене працює, а на сервері ні. Що саме треба доставити?</td>
+<td><a href="docker_image/">Docker для Python: один образ від ноутбука до сервера</a></td>
+</tr>
+<tr>
+<td>Звіт рахується хвилину. Це привід для мікросервісів?</td>
+<td><a href="monolith_workers/">Моноліт із воркерами чи мікросервіси</a></td>
+</tr>
+<tr>
+<td>Чому задача зникла або виконалася двічі?</td>
+<td><a href="worker_failures/">Celery і Redis: збої воркерів</a></td>
+</tr>
+<tr>
+<td>У звіті одне число, на дашборді інше. Де правда?</td>
+<td><a href="data_layers/">Озеро даних на Python: шари й джерело правди</a></td>
 </tr>
 </tbody>
 </table>

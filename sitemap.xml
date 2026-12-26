@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/" />
   </url>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/analytics_data/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/analytics_data/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/analytics_data/" />
   </url>
@@ -85,6 +85,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/cqrs_and_events/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/data_layers/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/data_layers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/data_layers/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/ddd_building_blocks/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/ddd_building_blocks/" />
@@ -92,9 +98,15 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/distributed_and_ui/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/distributed_and_ui/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/distributed_and_ui/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/docker_image/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/docker_image/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/docker_image/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/domain_events/</loc>
@@ -107,6 +119,12 @@
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/llm_port/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/llm_port/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/monolith_workers/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/monolith_workers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/monolith_workers/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/repository/</loc>
@@ -137,6 +155,12 @@
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/unit_of_work/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/unit_of_work/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/architecture/worker_failures/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/worker_failures/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/worker_failures/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/behavioral/</loc>
@@ -332,7 +356,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/reference/glossary/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/reference/glossary/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/reference/glossary/" />
   </url>

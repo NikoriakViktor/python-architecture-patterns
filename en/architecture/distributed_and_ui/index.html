@@ -1613,6 +1613,8 @@
       
         
       
+        
+      
     
     
     
@@ -1988,6 +1990,67 @@
     
   
   Architecture is also a choice of technologies
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../docker_image/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cloud architecture
 
     
   </span>
@@ -2755,6 +2818,8 @@
       
         
       
+        
+      
     
     
     
@@ -2816,7 +2881,7 @@
 <tr>
 <td><strong>Message queue</strong> (Celery + Redis, RabbitMQ, Kafka)</td>
 <td>heavy work blocks the HTTP response; services must live independently</td>
-<td>a producer puts in a message, consumers process it at their own pace (<a href="https://nikoriak.dev/python-fundamentals/en/07_concurrency/01_concurrency_intro/">Introduction to concurrency</a>)</td>
+<td>a producer puts in a message, consumers process it at their own pace (<a href="https://nikoriak.dev/python-fundamentals/en/07_concurrency/01_concurrency_intro/">Introduction to concurrency</a>); <a href="../monolith_workers/">an example with a worker</a></td>
 </tr>
 <tr>
 <td><strong>Transactional Outbox</strong></td>

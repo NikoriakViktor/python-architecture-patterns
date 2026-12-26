@@ -1611,6 +1611,8 @@
       
         
       
+        
+      
     
     
     
@@ -1986,6 +1988,67 @@
     
   
   Architecture is also a choice of technologies
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../architecture/docker_image/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cloud architecture
 
     
   </span>
@@ -2927,6 +2990,34 @@
 <tr>
 <td><strong>Prompt injection</strong></td>
 <td>text in the data that a model takes for an instruction; this is why <a href="../../architecture/agent_tools/">code checks permissions</a></td>
+</tr>
+<tr>
+<td><strong>Image and container</strong></td>
+<td>an image is an unchanging snapshot of the application with everything it needs; a container is its running process (<a href="../../architecture/docker_image/">Docker for Python</a>)</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>a separate process that takes tasks from a queue and <a href="../../architecture/monolith_workers/">runs them outside the web request</a></td>
+</tr>
+<tr>
+<td><strong>Monolith</strong></td>
+<td>an application that is <a href="../../architecture/monolith_workers/">released as a whole</a>, however many processes it has</td>
+</tr>
+<tr>
+<td><strong>Microservice</strong></td>
+<td>a part of a system with its own data that is <a href="../../architecture/monolith_workers/">released separately</a></td>
+</tr>
+<tr>
+<td><strong>Visibility timeout</strong></td>
+<td>how long a queue waits for an acknowledgement before it <a href="../../architecture/worker_failures/">hands the task out again</a></td>
+</tr>
+<tr>
+<td><strong>Source of truth</strong></td>
+<td>the only place where a fact may be changed; the rest are <a href="../../architecture/data_layers/">copies that can be rebuilt</a></td>
+</tr>
+<tr>
+<td><strong>Bronze, silver, gold</strong></td>
+<td>raw, clean and ready data: <a href="../../architecture/data_layers/">the layers of a data lake</a></td>
 </tr>
 <tr>
 <td><strong>YAGNI / KISS / DRY</strong></td>
