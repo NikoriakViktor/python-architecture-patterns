@@ -625,6 +625,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#where-classes-with-one-method-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where classes with one method come from
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-function-that-remembers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A function that remembers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-patterns-become-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which patterns become functions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-still-need-a-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When you still need a class
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2720,6 +2775,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#where-classes-with-one-method-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where classes with one method come from
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-function-that-remembers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A function that remembers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-patterns-become-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which patterns become functions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-still-need-a-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When you still need a class
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2819,66 +2929,110 @@
 
 <h1 id="functions-instead-of-classes-in-python-patterns">Functions instead of classes in Python patterns<a class="headerlink" href="#functions-instead-of-classes-in-python-patterns" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>"Smachno" has three discounts, and Anna writes them "as in the book about patterns": an interface and a class for each.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nd">@abstractmethod</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoDiscount</span><span class="p">(</span><span class="n">Discount</span><span class="p">):</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="k">return</span> <span class="mi">0</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">StudentDiscount</span><span class="p">(</span><span class="n">Discount</span><span class="p">):</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="k">return</span> <span class="mi">30</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">StudentDiscount</span><span class="p">()),</span> <span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">NoDiscount</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>470 500
+</code></pre></div>
+<blockquote>
+<p><strong>Predict first:</strong> <code>StudentDiscount</code> has no <code>__init__</code> and not a single field. What does it know that an ordinary function would not?</p>
+</blockquote>
+<details>
+<summary>Check yourself</summary>
+<p>Nothing. Only one line does the work, and the rest is there to carry it to <code>checkout</code>. In Python you can pass a function without a wrapper.</p>
+</details>
+<h2 id="where-classes-with-one-method-come-from">Where classes with one method come from<a class="headerlink" href="#where-classes-with-one-method-come-from" title="Permanent link">&para;</a></h2>
 <p>In Java, a <strong>functional interface</strong> is an interface with one abstract method: <code>Runnable.run()</code>, <code>Comparator.compare()</code>, <code>Command.execute()</code>. To pass behavior there, you write a class that implements it.</p>
 <p>In Python, functions are first-class objects: you can store them in variables, pass them, return them and create them on the fly. So "an interface with one method" is simply <strong>something you can call</strong>. You can describe such a contract in three ways:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Protocol</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">PriceRule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>                <span class="c1"># 1. Callable: "a function int → int"</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                       <span class="c1"># 2. a Protocol with __call__</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Percent</span><span class="p">:</span>                                  <span class="c1"># 3. a functor: an object with __call__</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent</span><span class="p">):</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">=</span> <span class="n">percent</span>                  <span class="c1"># has state, like an ordinary object</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">//</span> <span class="mi">100</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">discount</span><span class="p">:</span> <span class="n">Discount</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">student</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>                            <span class="c1"># an ordinary function</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="k">return</span> <span class="mi">30</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">student</span><span class="p">))</span>                   <span class="c1"># a function</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>               <span class="c1"># a functor object</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">0</span><span class="p">))</span>          <span class="c1"># an anonymous function</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="nb">print</span><span class="p">(</span><span class="nb">callable</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="nb">callable</span><span class="p">(</span><span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="nb">callable</span><span class="p">(</span><span class="mi">500</span><span class="p">))</span>
+<blockquote>
+<p><strong>Predict first:</strong> below, a function, an object and a <code>lambda</code> are passed to the same <code>checkout</code>. Does <code>checkout</code> have to change for each case?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Protocol</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">PriceRule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>                <span class="c1"># 1. Callable: "a function int → int"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                       <span class="c1"># 2. a Protocol with __call__</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Percent</span><span class="p">:</span>                                  <span class="c1"># 3. a functor: an object with __call__</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">=</span> <span class="n">percent</span>                  <span class="c1"># has state, like an ordinary object</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">//</span> <span class="mi">100</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">discount</span><span class="p">:</span> <span class="n">Discount</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">student</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>                            <span class="c1"># an ordinary function</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="mi">30</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">student</span><span class="p">))</span>                   <span class="c1"># a function</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>               <span class="c1"># a functor object</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">0</span><span class="p">))</span>          <span class="c1"># an anonymous function</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="nb">callable</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="nb">callable</span><span class="p">(</span><span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="nb">callable</span><span class="p">(</span><span class="mi">500</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>470
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>450
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>500
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>True True False
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>470
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>450
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>500
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>True True False
 </code></pre></div>
 <p><code>checkout</code> does not care <em>what</em> it was given: a function, a <code>lambda</code> or an object with <code>__call__</code>. All that matters is that it can be called with one argument. This is the same duck typing, and <code>Protocol</code> or <code>Callable</code> only writes the contract down for mypy and the IDE.</p>
+<h2 id="a-function-that-remembers">A function that remembers<a class="headerlink" href="#a-function-that-remembers" title="Permanent link">&para;</a></h2>
+<p>A "10 percent" discount knows the number 10, so above it became an object. Does memory always need a class?</p>
+<blockquote>
+<p><strong>Predict first:</strong> <code>send</code> takes only the text. How will it know the channel when <code>make_notifier</code> has already finished?</p>
+</blockquote>
 <p>Two tools "sew" data into a function: closures and <code>functools.partial</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_notifier</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>              <span class="c1"># a closure: channel is "remembered"</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">return</span> <span class="n">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">return</span> <span class="n">send</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">sms</span> <span class="o">=</span> <span class="n">make_notifier</span><span class="p">(</span><span class="s2">"sms"</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">telegram</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"telegram"</span><span class="p">)</span>  <span class="c1"># the same in one line</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">sms</span><span class="p">(</span><span class="s2">"the driver has arrived"</span><span class="p">))</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">telegram</span><span class="p">(</span><span class="s2">"your order is ready"</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_notifier</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>              <span class="c1"># a closure: channel is "remembered"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">return</span> <span class="n">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">return</span> <span class="n">send</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">sms</span> <span class="o">=</span> <span class="n">make_notifier</span><span class="p">(</span><span class="s2">"sms"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">telegram</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"telegram"</span><span class="p">)</span>  <span class="c1"># the same in one line</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">sms</span><span class="p">(</span><span class="s2">"the driver has arrived"</span><span class="p">))</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">telegram</span><span class="p">(</span><span class="s2">"your order is ready"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[sms] the driver has arrived
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[telegram] your order is ready
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[sms] the driver has arrived
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>[telegram] your order is ready
 </code></pre></div>
+<h2 id="which-patterns-become-functions">Which patterns become functions<a class="headerlink" href="#which-patterns-become-functions" title="Permanent link">&para;</a></h2>
 <p>This is why some patterns shrink to functions in Python:</p>
 <table>
 <thead>
@@ -2886,7 +3040,7 @@
 <th>Pattern</th>
 <th>Classic form (Java, C++)</th>
 <th>Functional equivalent in Python</th>
-<th>Where in this chapter</th>
+<th>Chapter</th>
 </tr>
 </thead>
 <tbody>
@@ -2894,47 +3048,66 @@
 <td><strong>Strategy</strong></td>
 <td>an interface + a class for each strategy</td>
 <td>a function as an argument: <code>Callable</code>, <code>key=</code> in <code>sorted</code></td>
-<td>6.9</td>
+<td><a href="../../behavioral/strategy/">open</a></td>
 </tr>
 <tr>
 <td><strong>Command</strong></td>
 <td>the interface <code>Command.execute()</code></td>
 <td>a closure, <code>functools.partial</code>, <code>lambda</code></td>
-<td>6.2</td>
+<td><a href="../../behavioral/command/">open</a></td>
 </tr>
 <tr>
 <td><strong>Decorator</strong></td>
 <td>a wrapper class with the same interface</td>
 <td>a higher-order function and the <code>@</code> syntax</td>
-<td>5.4</td>
+<td><a href="../../structural/decorator/">open</a></td>
 </tr>
 <tr>
 <td><strong>Observer</strong></td>
 <td>the interface <code>Observer.update()</code></td>
 <td>a list of callback functions (callbacks)</td>
-<td>6.7</td>
+<td><a href="../../behavioral/observer/">open</a></td>
 </tr>
 <tr>
 <td><strong>Factory Method</strong></td>
 <td>an abstract <code>Creator</code> and subclasses</td>
 <td>a class or a function passed as a factory</td>
-<td>4.1</td>
+<td><a href="../../creational/factory_method/">open</a></td>
 </tr>
 <tr>
 <td><strong>Template Method</strong></td>
 <td>an abstract class with steps</td>
 <td>a skeleton function that takes the steps as functions</td>
-<td>6.10</td>
+<td><a href="../../behavioral/template_method/">open</a></td>
 </tr>
 <tr>
 <td><strong>Dependency Injection</strong></td>
 <td>a dependency container</td>
 <td>a dependency function as a parameter, <code>partial</code> at startup</td>
-<td>4.5, 7</td>
+<td><a href="../../architecture/composition_root/">open</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="when-you-still-need-a-class">When you still need a class<a class="headerlink" href="#when-you-still-need-a-class" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Predict first:</strong> a payment can charge money and refund it, and both actions need to know the transaction number. Two functions or one class?</p>
+</blockquote>
 <p>You need classes when a "strategy" has <strong>state</strong> and <strong>several related methods</strong> (for example, <code>pay()</code> and <code>refund()</code> of one provider), or when it is important that the contract is checked at creation (ABC). For one action without state, use a function.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>How does <code>Percent(10)</code> differ from <code>partial(percent, 10)</code> for the function <code>checkout</code>?</summary>
+<p>For <code>checkout</code> there is no difference: both can be called with an amount. For a person there is: an object lets you read <code>percent</code>, add methods and check the type.</p>
+</details>
+<details>
+<summary>You passed <code>student()</code> instead of <code>student</code>. What happens?</summary>
+<p>The function is called at once, without its argument, and Python raises a <code>TypeError</code>. You have to pass the function itself, without brackets.</p>
+</details>
+<details>
+<summary>Why describe the contract with <code>Callable</code> if Python does not check it?</summary>
+<p>For the reader, the IDE and mypy: they see a function that does not fit before you run it. At run time nothing changes.</p>
+</details>
+<p><strong>Change one requirement.</strong> The discount must work only until 18:00. Is a function enough? And if you also have to explain to the cashier why the discount was refused?</p>
+<p><strong>What comes next.</strong> The foundations are in place. The first group of patterns answers the question of <a href="../../creational/">who creates objects and how</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

@@ -621,6 +621,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2874,6 +2885,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2973,6 +2995,11 @@
 
 <h1 id="uml-for-python-developers-class-sequence-and-state-diagrams">UML for Python developers: class, sequence and state diagrams<a class="headerlink" href="#uml-for-python-developers-class-sequence-and-state-diagrams" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Maksym explains the system to Anna: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.</p>
+<blockquote>
+<p><strong>Predict first:</strong> Maksym said "has" three times. What different things hide behind this word? Does a dish disappear without its menu? And a courier without a restaurant?</p>
+</blockquote>
+<p>The word "has" does not tell these cases apart, and a line on a diagram does. That is what a shared language is for.</p>
 <p><strong>UML</strong> (Unified Modeling Language) is a standard language of diagrams for software systems. The version <strong>UML 2</strong> (2005, the current one is 2.5.1) defines 14 types of diagrams. In everyday work a developer uses four or five of them, and all of those are in this chapter.</p>
 <p>We draw UML in <strong>Mermaid</strong>, a text format that GitHub and MkDocs show as a diagram. The diagram lives next to the code and changes together with it.</p>
 <h2 id="a-class-on-a-diagram">A class on a diagram<a class="headerlink" href="#a-class-on-a-diagram" title="Permanent link">&para;</a></h2>
@@ -3048,6 +3075,9 @@
 <li><code>: int</code> after an operation: the return type; in Python this is the annotation <code>-&gt; int</code>.</li>
 </ul>
 <h2 id="six-relationships-between-classes">Six relationships between classes<a class="headerlink" href="#six-relationships-between-classes" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Predict first:</strong> back to "has". Which of the two lines below, with an empty diamond or with a filled one, fits the couriers, and which fits the dishes?</p>
+</blockquote>
 <p>The most important things on a class diagram are the <strong>lines</strong>. Each line is one sentence about the code. There are six kinds, from the weakest to the strongest:</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
@@ -3128,6 +3158,9 @@
 <p class="admonition-title">In Mermaid the arrow symbol stands next to the &quot;main&quot; class</p>
 <p><code>Bike &lt;|-- Courier</code> reads "Courier inherits from Bike": the triangle is next to the parent. In <code>Menu *-- Dish</code> the diamond is next to the whole, that is, next to the menu.</p>
 </div>
+<blockquote>
+<p><strong>Predict first:</strong> the code below deletes the restaurant with the line <code>del cafe</code>. Will it still be possible to print the name of the courier?</p>
+</blockquote>
 <p>Here are the same six relationships in code, so that you can "read" each line in Python:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -3198,6 +3231,7 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>['borscht', 'varenyky']
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>mono: charged 175 UAH
 </code></pre></div>
+<p>The courier outlived the restaurant because he was created <strong>outside</strong> and only passed in. The menu created its dishes itself, so without it nobody can reach them. The difference between the diamonds is visible in one line of code: who called the constructor.</p>
 <p><strong>Multiplicity</strong> is written near the ends of a line: how many objects there are on each side.</p>
 <table>
 <thead>
@@ -3306,6 +3340,9 @@
 </ul>
 <p>In the pattern diagrams below, "interface" means either of these two ways.</p>
 <h2 id="the-sequence-diagram-who-calls-whom">The sequence diagram: who calls whom<a class="headerlink" href="#the-sequence-diagram-who-calls-whom" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Predict first:</strong> a class diagram shows <code>Payment</code> and <code>Dispatcher</code>. Can you see from it which one is called first?</p>
+</blockquote>
 <p>A class diagram shows the <strong>structure</strong>: what exists. A <strong>sequence diagram</strong> shows <strong>behavior over time</strong>: who calls whom during one operation. Time runs from top to bottom.</p>
 <pre class="mermaid"><code>sequenceDiagram
     actor C as Customer
@@ -3369,6 +3406,9 @@
 </tbody>
 </table>
 <h2 id="the-state-diagram-the-life-of-one-object">The state diagram: the life of one object<a class="headerlink" href="#the-state-diagram-the-life-of-one-object" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Predict first:</strong> the order is already on its way, and the customer presses "Cancel". Where in the code is it written whether this is allowed? How many places do you have to read to answer?</p>
+</blockquote>
 <p>An order goes through states: new → preparing → on the way → delivered, and it can be cancelled from the first two. A <strong>state machine diagram</strong> shows which transitions are allowed and what triggers them. You will need it for the State pattern.</p>
 <pre class="mermaid"><code>stateDiagram-v2
     [*] --&gt; New
@@ -3514,6 +3554,21 @@
 </tbody>
 </table>
 <p>The main rule of UML in practice: <strong>draw exactly as much as you need to explain the decision</strong>. A diagram that repeats every field of the code is out of date in a week. A diagram with five classes and three lines explains the architecture for years.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary><code>Order</code> creates its <code>OrderItem</code> objects in the constructor. Which diamond do you draw?</summary>
+<p>A filled one: the order itself creates the items, and without it they have no meaning. This is composition.</p>
+</details>
+<details>
+<summary>A method takes <code>tariff</code> as a parameter and does not store it anywhere. Is it an association?</summary>
+<p>No, it is a dependency: a dashed arrow. An association appears when the object is kept in an attribute.</p>
+</details>
+<details>
+<summary>The state diagram has no arrow "On the way → Cancelled". Was it forgotten, or is that right?</summary>
+<p>The diagram says there is no such transition, so the code must forbid it. If Iryna disagrees, the mistake is visible on the diagram, before any code is written.</p>
+</details>
+<p><strong>Change one requirement.</strong> A courier may carry up to three orders at once. Which multiplicity changes, and what happens to the attribute <code>current_order</code>?</p>
+<p><strong>What comes next.</strong> Now we can draw classes and relationships. It remains to understand which relationships to choose: <a href="../oop_principles/">OOP principles</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

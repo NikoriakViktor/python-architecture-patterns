@@ -571,6 +571,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#обєкт-який-себе-береже" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Об'єкт, який себе береже
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#чотири-стовпи-ооп" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -619,6 +630,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що в Python «з коробки»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2775,6 +2797,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#обєкт-який-себе-береже" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Об'єкт, який себе береже
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#чотири-стовпи-ооп" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2823,6 +2856,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Що в Python «з коробки»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2929,6 +2973,56 @@
 
 <h1 id="принципи-ооп-на-яких-стоять-патерни">Принципи ООП, на яких стоять патерни<a class="headerlink" href="#принципи-ооп-на-яких-стоять-патерни" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>У Олени на гаманці «Смачно» 100 грн. Анна зберігає його найпростішим способом, у словнику:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wallet</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"balance"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># обід</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">70</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># вечеря, в іншому файлі проєкту</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">70</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>-40
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> Python не помилився, а гаманець мав би відмовити ще на вечері. Де поставити перевірку: перед першим рядком, перед другим чи десь іще? Скільки таких місць буде за рік?</p>
+</blockquote>
+<p>Якщо перевіряти там, де віднімають, то кожен новий файл має про це пам'ятати. Надійніше, щоб пам'ятав сам гаманець. Це перша з ідей, з яких складено всі патерни.</p>
+<h2 id="обєкт-який-себе-береже">Об'єкт, який себе береже<a class="headerlink" href="#обєкт-який-себе-береже" title="Permanent link">&para;</a></h2>
+<p>Інкапсуляція — це не «геттер і сеттер на кожне поле». Її мета — <strong>інваріант</strong>: правило, яке завжди правдиве для об'єкта.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">balance</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="nd">@property</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                       <span class="c1"># читати можна</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>                   <span class="c1"># змінювати — лише через правило</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="p">:</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"недостатньо коштів: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">-=</span> <span class="n">amount</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">wallet</span> <span class="o">=</span> <span class="n">Wallet</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span>                   <span class="c1"># обійти правило не вийде</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError: баланс не можна присвоїти напряму"</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ValueError: недостатньо коштів: 30 &lt; 70
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>AttributeError: баланс не можна присвоїти напряму
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>30
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> другу оплату відхилено, і присвоїти баланс напряму теж не вийшло. Хто тепер відповідає за правило «баланс не від'ємний»?</p>
+</blockquote>
 <p>Патерни — не набір окремих фокусів. Майже кожен із них — застосування кількох принципів. Знаючи принципи, патерн можна «вивести» самому.</p>
 <h2 id="чотири-стовпи-ооп">Чотири стовпи ООП<a class="headerlink" href="#чотири-стовпи-ооп" title="Permanent link">&para;</a></h2>
 <p>Усі патерни побудовані з чотирьох базових ідей ООП (розділи про класи, наслідування, інкапсуляцію, <code>@property</code>). Кожну — одним прикладом зі «Смачно + Таксі».</p>
@@ -2968,70 +3062,68 @@
 </tr>
 </tbody>
 </table>
-<p>Інкапсуляція — це не «геттер і сеттер на кожне поле». Її мета — <strong>інваріант</strong>: правило, яке завжди правдиве для об'єкта.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">balance</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nd">@property</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                       <span class="c1"># читати можна</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>                   <span class="c1"># змінювати — лише через правило</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="p">:</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"недостатньо коштів: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">-=</span> <span class="n">amount</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">wallet</span> <span class="o">=</span> <span class="n">Wallet</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span>                   <span class="c1"># обійти правило не вийде</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError: баланс не можна присвоїти напряму"</span><span class="p">)</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ValueError: недостатньо коштів: 30 &lt; 70
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>AttributeError: баланс не можна присвоїти напряму
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>30
-</code></pre></div>
 <p>Наслідування — найсильніший зв'язок між класами: нащадок бачить усі деталі батька і ламається від їхніх змін. Тому наступні принципи частіше радять <strong>композицію</strong>, а поліморфізм отримують через спільний інтерфейс (ABC, <code>Protocol</code>, duck typing), а не через довгі ієрархії.</p>
 <h2 id="інкапсулюй-те-що-змінюється">Інкапсулюй те, що змінюється<a class="headerlink" href="#інкапсулюй-те-що-змінюється" title="Permanent link">&para;</a></h2>
 <p>Знайди в коді місце, яке змінюється найчастіше (тарифи, способи оплати, канали сповіщень), і відокрем його за стабільним інтерфейсом. Решта коду перестане змінюватися разом із ним. Це суть Strategy, State, Bridge, Factory.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у «Смачно» за рік тричі міняли тарифи, двічі канал сповіщень і жодного разу спосіб рахувати суму замовлення. Що з цього варто винести, а що чіпати не треба?</p>
+</blockquote>
+<details>
+<summary>Перевір себе</summary>
+<p>Тарифи й сповіщення. Суму замовлення лиши як є: шар навколо того, що не змінюється, лише додає читання.</p>
+</details>
 <h2 id="програмуй-на-рівні-інтерфейсу-а-не-реалізації">Програмуй на рівні інтерфейсу, а не реалізації<a class="headerlink" href="#програмуй-на-рівні-інтерфейсу-а-не-реалізації" title="Permanent link">&para;</a></h2>
 <p>Код диспетчерської має знати «є щось із методом <code>send(text)</code>», а не «є клас <code>TelegramBot</code>». Тоді Telegram можна замінити на SMS чи на фейк у тестах (<a href="https://nikoriak.dev/python-fundamentals/04_program/09_pytest/">Тестування з pytest</a>), не чіпаючи диспетчерську.</p>
-<h2 id="композиція-замість-наслідування">Композиція замість наслідування<a class="headerlink" href="#композиція-замість-наслідування" title="Permanent link">&para;</a></h2>
-<p>Наслідування — найміцніший зв'язок між класами: нащадок залежить від усіх деталей батька, і поведінку не можна змінити під час роботи. Композиція — «має» замість «є» — дає гнучкість.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="s2">"їде дорогою"</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="s2">"їде велодоріжкою"</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Courier</span><span class="p">:</span>                       <span class="c1"># має транспорт, а не є транспортом</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">transport</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">transport</span><span class="o">.</span><span class="n">move</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">maria</span> <span class="o">=</span> <span class="n">Courier</span><span class="p">(</span><span class="s2">"Марія"</span><span class="p">,</span> <span class="n">Bike</span><span class="p">())</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">maria</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">Car</span><span class="p">()</span>              <span class="c1"># пересіла на авто — без нового класу</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Telegram</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Fake</span><span class="p">:</span>                                     <span class="c1"># для тестів, без мережі</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"записано: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify_driver</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>           <span class="c1"># знає лише про метод send</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">return</span> <span class="n">channel</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="sa">f</span><span class="s2">"замовлення </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">notify_driver</span><span class="p">(</span><span class="n">Telegram</span><span class="p">(),</span> <span class="mi">7</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">notify_driver</span><span class="p">(</span><span class="n">Fake</span><span class="p">(),</span> <span class="mi">7</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Марія їде велодоріжкою
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Марія їде дорогою
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>telegram: замовлення 7 | записано: замовлення 7
+</code></pre></div>
+<h2 id="композиція-замість-наслідування">Композиція замість наслідування<a class="headerlink" href="#композиція-замість-наслідування" title="Permanent link">&para;</a></h2>
+<p>Марія працює кур'єркою на велосипеді. Перша думка: <code>class BikeCourier(Courier)</code>. Для авто <code>CarCourier</code>, для пішого <code>WalkingCourier</code>.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> пішов дощ, і Марія пересіла на авто посеред зміни. Як об'єкт <code>BikeCourier</code> стане <code>CarCourier</code>? А скільки класів буде, якщо кур'єри ще й бувають «свої» та «партнерські»?</p>
+</blockquote>
+<p>Наслідування — найміцніший зв'язок між класами: нащадок залежить від усіх деталей батька, і поведінку не можна змінити під час роботи. Композиція — «має» замість «є» — дає гнучкість.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="k">return</span> <span class="s2">"їде дорогою"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">return</span> <span class="s2">"їде велодоріжкою"</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Courier</span><span class="p">:</span>                       <span class="c1"># має транспорт, а не є транспортом</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">transport</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">transport</span><span class="o">.</span><span class="n">move</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="n">maria</span> <span class="o">=</span> <span class="n">Courier</span><span class="p">(</span><span class="s2">"Марія"</span><span class="p">,</span> <span class="n">Bike</span><span class="p">())</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="n">maria</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">Car</span><span class="p">()</span>              <span class="c1"># пересіла на авто — без нового класу</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Марія їде велодоріжкою
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Марія їде дорогою
 </code></pre></div>
 <p>З наслідуванням знадобилися б класи <code>BikeCourier</code>, <code>CarCourier</code>, а пересісти з одного на інший об'єкт не зміг би.</p>
 <pre class="mermaid"><code>classDiagram
@@ -3047,6 +3139,7 @@
     Courier o-- Transport
     Transport &lt;|.. Car
     Transport &lt;|.. Bike</code></pre>
+<p>Другу частину питання теж видно: три види транспорту на два види кур'єрів дали б шість класів-нащадків. З композицією їх п'ять незалежних, і новий транспорт додає один, а не два.</p>
 <h2 id="що-в-python-з-коробки">Що в Python «з коробки»<a class="headerlink" href="#що-в-python-з-коробки" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3104,6 +3197,21 @@
 </tr>
 </tbody>
 </table>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Клас має <code>get_balance()</code> і <code>set_balance()</code> без жодної перевірки. Чи є тут інкапсуляція?</summary>
+<p>Лише на вигляд. Правила ніхто не береже: <code>set_balance(-40)</code> спрацює. Інкапсуляція починається з інваріанта, а не з методів доступу.</p>
+</details>
+<details>
+<summary>Коли наслідування все ж доречне?</summary>
+<p>Коли нащадок справді є батьком у кожній ситуації й виконує всі його обіцянки. Точну перевірку дає принцип Лісков у <a href="../solid/">розділі про SOLID</a>.</p>
+</details>
+<details>
+<summary>Чому <code>Fake</code> працює без спільного батьківського класу з <code>Telegram</code>?</summary>
+<p>Функції потрібен лише метод <code>send</code>. У Python цього досить: важливо, що об'єкт уміє, а не від кого походить.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Гаманець може піти в мінус до 50 грн, але лише для постійних клієнтів. Куди записати це правило, щоб жоден інший файл про нього не знав?</p>
+<p><strong>Далі.</strong> Ці ідеї Роберт Мартін зібрав у п'ять перевірок. Подивимося, як код <a href="../solid/">ламається без кожної з них</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

@@ -572,7 +572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#layers-as-packages-the-uml-package-diagram" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Layers as packages (the UML package diagram)
@@ -609,6 +609,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         When clean architecture is too much
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
       </span>
     </span>
   </a>
@@ -2874,7 +2885,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#layers-as-packages-the-uml-package-diagram" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Layers as packages (the UML package diagram)
@@ -2911,6 +2922,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         When clean architecture is too much
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
       </span>
     </span>
   </a>
@@ -3017,8 +3039,7 @@
 
 <h1 id="clean-architecture-in-python-layers-ports-and-adapters">Clean architecture in Python: layers, ports and adapters<a class="headerlink" href="#clean-architecture-in-python-layers-ports-and-adapters" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p>GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: <strong>where in the program does each class live, and what is it allowed to depend on?</strong> Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.</p>
-<p>In the book <em>Clean Architecture</em> (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: <strong>clean architecture</strong>.</p>
+<p>Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.</p>
 <h2 id="the-problem-everything-in-one-function">The problem: everything in one function<a class="headerlink" href="#the-problem-everything-in-one-function" title="Permanent link">&para;</a></h2>
 <p>This is what the first version of placing an order in "Smachno + Taxi" often looks like:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
@@ -3045,14 +3066,26 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SMS Olena: accepted, 120 UAH
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>{'status': 201, 'total': 120}
 </code></pre></div>
-<p>It works. But:</p>
+<p>It works. Now try three ordinary requests on this code.</p>
+<blockquote>
+<p><strong>Predict first:</strong> what do you have to start in order to check only the rule "at least 100 UAH"? What happens to this rule when a Telegram bot starts taking orders too?</p>
+</blockquote>
 <ul>
 <li>to check the rule "at least 100 UAH", a test has to create a database and catch an SMS;</li>
 <li>a Telegram bot that also places orders will copy these rules, and in a month the two copies will differ;</li>
 <li>moving from SQLite to PostgreSQL will touch the function that holds the rules about money.</li>
 </ul>
 <p>There is one cause: <strong>the business rules are mixed with the details</strong>, that is, the web, the database and SMS.</p>
+<blockquote>
+<p><strong>Predict first:</strong> look at the lines of the function again. Who asks to change each of them: Iryna, or the person who changes the database? Which lines would make sense even if there were no program and orders were written in a notebook?</p>
+</blockquote>
+<details>
+<summary>Check yourself</summary>
+<p>The minimum sum and the night surcharge would work in a notebook too. SQL, JSON and SMS disappear without a program. So the function holds two different kinds of code, and they change for different reasons.</p>
+</details>
 <h2 id="four-circles">Four circles<a class="headerlink" href="#four-circles" title="Permanent link">&para;</a></h2>
+<p>GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: <strong>where in the program does each class live, and what is it allowed to depend on?</strong> Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.</p>
+<p>In the book <em>Clean Architecture</em> (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: <strong>clean architecture</strong>.</p>
 <p>Clean architecture splits the code into concentric layers. The closer to the center, the more stable and valuable the code is, and the less it knows about the outside world.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3107,6 +3140,9 @@
 </tbody>
 </table>
 <h2 id="the-dependency-rule">The dependency rule<a class="headerlink" href="#the-dependency-rule" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Predict first:</strong> the circles are drawn. Which of them may know about the others: may <code>Order</code> call the database? And may the database know about <code>Order</code>?</p>
+</blockquote>
 <p>Everything rests on one rule:</p>
 <blockquote>
 <p><strong>Dependencies in the code point only inward.</strong> An inner circle knows nothing about an outer one: it does not import its modules and does not mention its classes, functions or data formats.</p>
@@ -3130,6 +3166,9 @@
 <p><code>domain/order.py</code> does not do <code>import sqlite3</code> and does not do <code>from fastapi import ...</code>. You can check this literally, by searching for imports (large projects automate it with a tool called <code>import-linter</code>).</p>
 <h2 id="how-a-use-case-calls-the-database-if-it-cannot-import-it">How a use case calls the database if it cannot import it<a class="headerlink" href="#how-a-use-case-calls-the-database-if-it-cannot-import-it" title="Permanent link">&para;</a></h2>
 <p>The use case <code>PlaceOrder</code> has to save the order. The database is in the outer circle. How do you call something outside without depending on it?</p>
+<blockquote>
+<p><strong>Predict first:</strong> you may not import the repository, and the order has to be saved. Then who should describe <strong>what</strong> a repository can do: the one that saves, or the one that needs the saving?</p>
+</blockquote>
 <p>The answer is <strong>dependency inversion</strong> (the letter D in SOLID). The inner circle <strong>itself declares the interface</strong> it needs: a <strong>port</strong>. The outer circle <strong>implements</strong> it: an <strong>adapter</strong>. The call goes outward, but the dependency in the code points inward.</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
@@ -3174,7 +3213,7 @@
     U--&gt;&gt;C: 432
     C--&gt;&gt;K: 201 {"total": 432}</code></pre>
 <h2 id="the-same-code-split-into-layers">The same code, split into layers<a class="headerlink" href="#the-same-code-split-into-layers" title="Permanent link">&para;</a></h2>
-<p>Below is the same scenario, split into circles. In a project these would be separate packages (see 1.6). Here it is one file, so that you can run it.</p>
+<p>Below is the same scenario, split into circles. In a project these would be separate packages (we show them <a href="#packages">below</a>). Here it is one file, so that you can run it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ───────── 1. Entities: domain/ ─────────────────────────────────────</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
@@ -3270,6 +3309,9 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>{'status': 201, 'total': 432}
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>{'status': 400, 'error': 'the minimum order is 100 UAH'}
 </code></pre></div>
+<blockquote>
+<p><strong>Predict first:</strong> in the first version checking a rule needed a database and an SMS. What do you now have to put in their place to test the night surcharge?</p>
+</blockquote>
 <p>Now you can check the business rules <strong>without a database, without HTTP and without SMS</strong>: put simple fakes into the ports (<a href="https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/">Testing with pytest</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
@@ -3341,7 +3383,7 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>the use case tests passed, with no database and no network
 </code></pre></div>
-<h2 id="layers-as-packages-the-uml-package-diagram">Layers as packages (the UML package diagram)<a class="headerlink" href="#layers-as-packages-the-uml-package-diagram" title="Permanent link">&para;</a></h2>
+<h2 id="packages">Layers as packages (the UML package diagram)<a class="headerlink" href="#packages" title="Permanent link">&para;</a></h2>
 <p>In a real project the circles are packages. The arrows on a package diagram are the allowed <code>import</code>s:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3446,6 +3488,21 @@
 <blockquote>
 <p><strong>More detail:</strong> the layers Layers → Service Layer → Repository → Unit of Work are explained in section <a href="../../architecture/">“Architecture patterns in Python”</a>.</p>
 </blockquote>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>The port <code>OrderRepository</code> is next to the use case, not next to SQLite. Why?</summary>
+<p>It is defined by the one who needs the saving. If the port were next to the adapter, the use case would import the outer circle, and the dependency rule would be broken.</p>
+</details>
+<details>
+<summary>The use case does not import FastAPI, but it takes <code>request</code> and reads <code>request.json()</code>. Is the rule kept?</summary>
+<p>No. There is no import, but the use case knows the shape of somebody else's object. A Telegram bot has no <code>request</code>, so it cannot call this use case.</p>
+</details>
+<details>
+<summary>Where in "Smachno" should the rule "no more than five orders per driver" go?</summary>
+<p>Into the entities: it would work with a notebook too. Where to get the number of the driver's orders is decided by the use case, through a port.</p>
+</details>
+<p><strong>Change one requirement.</strong> A Telegram bot now takes orders too. Which files appear, and which do not change at all?</p>
+<p><strong>What comes next.</strong> The arrows in these diagrams have an exact meaning. Let us learn to read them: <a href="../uml/">UML for developers</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

@@ -572,7 +572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#шари-як-пакети-діаграма-пакетів-uml" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Шари як пакети (діаграма пакетів UML)
@@ -609,6 +609,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Коли чиста архітектура — зайва
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2874,7 +2885,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#шари-як-пакети-діаграма-пакетів-uml" class="md-nav__link">
+  <a href="#packages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Шари як пакети (діаграма пакетів UML)
@@ -2911,6 +2922,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Коли чиста архітектура — зайва
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -3017,8 +3039,7 @@
 
 <h1 id="чиста-архітектура-на-python-шари-порти-адаптери">Чиста архітектура на Python: шари, порти, адаптери<a class="headerlink" href="#чиста-архітектура-на-python-шари-порти-адаптери" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p>Патерни GoF відповідають на питання «як влаштувати кілька класів». Але спершу треба відповісти на більше питання: <strong>де в програмі живе кожен клас і від кого йому дозволено залежати</strong>. Без цієї відповіді навіть ідеальна Strategy опиниться в обробнику HTTP-запиту поруч із SQL — і її не вдасться ні протестувати, ні перенести.</p>
-<p>Роберт Мартін («дядько Боб») у книзі <em>Clean Architecture</em> (2017) звів разом ідеї гексагональної архітектури (Алістер Кокберн, «порти й адаптери»), «цибулевої» архітектури (Джеффрі Палермо) та DDD в одну схему — <strong>чисту архітектуру</strong>.</p>
+<p>Ірина просить дрібницю: «Підніми мінімальне замовлення до 150 грн». Анна міняє одне число й хоче його перевірити. Для цього їй потрібні база даних і телефон, на який прийде SMS. Щось тут не так: правило про гроші не має нічого спільного з телефоном.</p>
 <h2 id="проблема-усе-в-одній-функції">Проблема: усе в одній функції<a class="headerlink" href="#проблема-усе-в-одній-функції" title="Permanent link">&para;</a></h2>
 <p>Ось як часто виглядає перша версія оформлення замовлення в «Смачно + Таксі»:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
@@ -3045,14 +3066,26 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SMS Олена: прийнято, 120 грн
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>{'status': 201, 'total': 120}
 </code></pre></div>
-<p>Працює. Але:</p>
+<p>Працює. Тепер спробуй на цьому коді три звичайні прохання.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> що доведеться запустити, щоб перевірити лише правило «мінімум 100 грн»? Що станеться з цим правилом, коли замовлення почне приймати ще й Telegram-бот?</p>
+</blockquote>
 <ul>
 <li>щоб перевірити правило «мінімум 100 грн», тест мусить створювати базу й ловити SMS;</li>
 <li>Telegram-бот, який теж оформлює замовлення, скопіює ці правила — і за місяць вони розійдуться;</li>
 <li>перехід з SQLite на PostgreSQL зачепить функцію, в якій живуть правила про гроші.</li>
 </ul>
 <p>Причина одна: <strong>бізнес-правила змішані з деталями</strong> — веб, база, SMS.</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> подивися ще раз на рядки функції. Хто просить змінити кожен із них: Ірина чи той, хто міняє базу? Які рядки мали б сенс, навіть якби програми не було, а замовлення писали в зошит?</p>
+</blockquote>
+<details>
+<summary>Перевір себе</summary>
+<p>Мінімальна сума й нічна надбавка діяли б і в зошиті. SQL, JSON і SMS без програми зникають. Отже, у функції два різні види коду, і міняються вони з різних причин.</p>
+</details>
 <h2 id="чотири-кола">Чотири кола<a class="headerlink" href="#чотири-кола" title="Permanent link">&para;</a></h2>
+<p>Патерни GoF відповідають на питання «як влаштувати кілька класів». Але спершу треба відповісти на більше питання: <strong>де в програмі живе кожен клас і від кого йому дозволено залежати</strong>. Без цієї відповіді навіть ідеальна Strategy опиниться в обробнику HTTP-запиту поруч із SQL — і її не вдасться ні протестувати, ні перенести.</p>
+<p>Роберт Мартін («дядько Боб») у книзі <em>Clean Architecture</em> (2017) звів разом ідеї гексагональної архітектури (Алістер Кокберн, «порти й адаптери»), «цибулевої» архітектури (Джеффрі Палермо) та DDD в одну схему — <strong>чисту архітектуру</strong>.</p>
 <p>Чиста архітектура розкладає код на концентричні шари. Чим ближче до центру — тим стабільніший і цінніший код, тим менше він знає про зовнішній світ.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3107,6 +3140,9 @@
 </tbody>
 </table>
 <h2 id="правило-залежностей">Правило залежностей<a class="headerlink" href="#правило-залежностей" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> кола намальовано. Кому з них дозволити знати про інших: чи може <code>Order</code> викликати базу? А база знати про <code>Order</code>?</p>
+</blockquote>
 <p>Усе тримається на одному правилі:</p>
 <blockquote>
 <p><strong>Залежності в коді спрямовані лише всередину.</strong> Внутрішнє коло нічого не знає про зовнішнє: не імпортує його модулі, не згадує його класи, функції чи формати даних.</p>
@@ -3130,6 +3166,9 @@
 <p><code>domain/order.py</code> не робить <code>import sqlite3</code> і не робить <code>from fastapi import ...</code>. Перевірити це можна буквально — пошуком імпортів (у великих проєктах це автоматизують інструментом <code>import-linter</code>).</p>
 <h2 id="як-сценарій-кличе-базу-якщо-не-може-її-імпортувати">Як сценарій кличе базу, якщо не може її імпортувати<a class="headerlink" href="#як-сценарій-кличе-базу-якщо-не-може-її-імпортувати" title="Permanent link">&para;</a></h2>
 <p>Сценарій <code>PlaceOrder</code> мусить зберегти замовлення. База — у зовнішньому колі. Як викликати зовнішнє, не залежачи від нього?</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> імпортувати репозиторій не можна, а зберегти замовлення треба. Хто тоді має описати, <strong>що</strong> вміє репозиторій: той, хто зберігає, чи той, кому потрібне збереження?</p>
+</blockquote>
 <p><strong>Інверсія залежностей</strong> (буква D в SOLID): внутрішнє коло <strong>саме оголошує інтерфейс</strong>, який йому потрібен, — <strong>порт</strong>. Зовнішнє коло його <strong>реалізує</strong> — <strong>адаптер</strong>. Стрілка виклику йде назовні, а стрілка залежності в коді — всередину.</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
@@ -3174,7 +3213,7 @@
     U--&gt;&gt;C: 432
     C--&gt;&gt;К: 201 {"total": 432}</code></pre>
 <h2 id="той-самий-код--по-шарах">Той самий код — по шарах<a class="headerlink" href="#той-самий-код--по-шарах" title="Permanent link">&para;</a></h2>
-<p>Нижче той самий сценарій, розкладений по колах. У проєкті це були б окремі пакети (див. 1.6); тут — один файл, щоб його можна було запустити.</p>
+<p>Нижче той самий сценарій, розкладений по колах. У проєкті це були б окремі пакети (їх покажемо <a href="#packages">нижче</a>); тут — один файл, щоб його можна було запустити.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ───────── 1. Сутності: domain/ ─────────────────────────────────────</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
@@ -3270,6 +3309,9 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>{'status': 201, 'total': 432}
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>{'status': 400, 'error': 'мінімальне замовлення 100 грн'}
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у першій версії перевірка правила вимагала бази й SMS. Що тепер треба підставити замість них, щоб протестувати нічну надбавку?</p>
+</blockquote>
 <p>Тепер бізнес-правила перевіряються <strong>без бази, без HTTP і без SMS</strong> — підставляємо в порти прості фейки (<a href="https://nikoriak.dev/python-fundamentals/04_program/09_pytest/">Тестування з pytest</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
@@ -3341,7 +3383,7 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>тести сценарію пройшли — без бази й без мережі
 </code></pre></div>
-<h2 id="шари-як-пакети-діаграма-пакетів-uml">Шари як пакети (діаграма пакетів UML)<a class="headerlink" href="#шари-як-пакети-діаграма-пакетів-uml" title="Permanent link">&para;</a></h2>
+<h2 id="packages">Шари як пакети (діаграма пакетів UML)<a class="headerlink" href="#packages" title="Permanent link">&para;</a></h2>
 <p>У реальному проєкті кола — це пакети. Стрілки на діаграмі пакетів — дозволені <code>import</code>:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3446,6 +3488,21 @@
 <blockquote>
 <p><strong>Детальніше:</strong> шари Layers → Service Layer → Repository → Unit of Work розібрано в розділі <a href="../../architecture/">«Архітектурні патерни на Python»</a>.</p>
 </blockquote>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Порт <code>OrderRepository</code> лежить поруч зі сценарієм, а не з SQLite. Чому?</summary>
+<p>Його визначає той, кому потрібне збереження. Якби порт лежав поруч з адаптером, сценарій імпортував би зовнішнє коло, і правило залежностей було б порушено.</p>
+</details>
+<details>
+<summary>Сценарій не імпортує FastAPI, але приймає <code>request</code> і читає <code>request.json()</code>. Чи дотримано правила?</summary>
+<p>Ні. Імпорту немає, але сценарій знає форму чужого об'єкта. Telegram-бот не має <code>request</code>, тож викликати цей сценарій не зможе.</p>
+</details>
+<details>
+<summary>Куди в «Смачно» поставити правило «не більше п'яти замовлень на водія»?</summary>
+<p>У сутності: воно діяло б і з зошитом. А звідки взяти кількість замовлень водія, вирішує сценарій через порт.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Замовлення тепер приймає ще й Telegram-бот. Які файли з'являться, а які не зміняться зовсім?</p>
+<p><strong>Далі.</strong> Стрілки на цих схемах мають точний зміст. Навчімося їх читати: <a href="../uml/">UML для програміста</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

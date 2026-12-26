@@ -571,6 +571,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#an-object-that-protects-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An object that protects itself
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-four-pillars-of-oop" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -619,6 +630,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         What Python gives you out of the box
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
       </span>
     </span>
   </a>
@@ -2775,6 +2797,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#an-object-that-protects-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An object that protects itself
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-four-pillars-of-oop" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2823,6 +2856,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         What Python gives you out of the box
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
       </span>
     </span>
   </a>
@@ -2929,6 +2973,56 @@
 
 <h1 id="oop-principles-behind-design-patterns">OOP principles behind design patterns<a class="headerlink" href="#oop-principles-behind-design-patterns" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Olena has 100 UAH in her "Smachno" wallet. Anna stores it in the simplest way, in a dictionary:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wallet</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"balance"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># lunch</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">70</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># dinner, in another file of the project</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">70</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="p">[</span><span class="s2">"balance"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>-40
+</code></pre></div>
+<blockquote>
+<p><strong>Predict first:</strong> Python made no mistake, but the wallet should have refused the dinner. Where do you put the check: before the first line, before the second, or somewhere else? How many such places will there be in a year?</p>
+</blockquote>
+<p>If you check where the money is subtracted, every new file has to remember about it. It is safer when the wallet itself remembers. This is the first of the ideas that all patterns are made of.</p>
+<h2 id="an-object-that-protects-itself">An object that protects itself<a class="headerlink" href="#an-object-that-protects-itself" title="Permanent link">&para;</a></h2>
+<p>Encapsulation is not "a getter and a setter for every field". Its goal is an <strong>invariant</strong>: a rule that is always true for the object.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">balance</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="nd">@property</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                       <span class="c1"># reading is allowed</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>                   <span class="c1"># changing: only through the rule</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="p">:</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not enough money: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">-=</span> <span class="n">amount</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">wallet</span> <span class="o">=</span> <span class="n">Wallet</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span>                   <span class="c1"># you cannot get around the rule</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError: the balance cannot be assigned directly"</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ValueError: not enough money: 30 &lt; 70
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>AttributeError: the balance cannot be assigned directly
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>30
+</code></pre></div>
+<blockquote>
+<p><strong>Predict first:</strong> the second payment was rejected, and assigning the balance directly did not work either. Who is now responsible for the rule "the balance is not negative"?</p>
+</blockquote>
 <p>Patterns are not a set of separate tricks. Almost every one of them applies several principles. If you know the principles, you can "derive" a pattern yourself.</p>
 <h2 id="the-four-pillars-of-oop">The four pillars of OOP<a class="headerlink" href="#the-four-pillars-of-oop" title="Permanent link">&para;</a></h2>
 <p>All patterns are built from four basic ideas of OOP (the chapters on classes, inheritance, encapsulation and <code>@property</code>). Here is each of them with one example from "Smachno + Taxi".</p>
@@ -2968,70 +3062,68 @@
 </tr>
 </tbody>
 </table>
-<p>Encapsulation is not "a getter and a setter for every field". Its goal is an <strong>invariant</strong>: a rule that is always true for the object.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">balance</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nd">@property</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                       <span class="c1"># reading is allowed</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>                   <span class="c1"># changing: only through the rule</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="p">:</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not enough money: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_balance</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">-=</span> <span class="n">amount</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">wallet</span> <span class="o">=</span> <span class="n">Wallet</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">wallet</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span>                   <span class="c1"># you cannot get around the rule</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError: the balance cannot be assigned directly"</span><span class="p">)</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">wallet</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ValueError: not enough money: 30 &lt; 70
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>AttributeError: the balance cannot be assigned directly
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>30
-</code></pre></div>
 <p>Inheritance is the strongest relationship between classes: a subclass sees all the details of its parent and breaks when they change. That is why the principles below more often recommend <strong>composition</strong>, and polymorphism is achieved through a shared interface (ABC, <code>Protocol</code>, duck typing) and not through deep hierarchies.</p>
 <h2 id="encapsulate-what-changes">Encapsulate what changes<a class="headerlink" href="#encapsulate-what-changes" title="Permanent link">&para;</a></h2>
 <p>Find the place in the code that changes most often (tariffs, payment methods, notification channels) and put it behind a stable interface. The rest of the code will stop changing together with it. This is the idea of Strategy, State, Bridge and Factory.</p>
+<blockquote>
+<p><strong>Predict first:</strong> in a year "Smachno" changed its tariffs three times, the notification channel twice and the way of adding up an order not once. Which of these is worth moving out, and which should be left alone?</p>
+</blockquote>
+<details>
+<summary>Check yourself</summary>
+<p>The tariffs and the notifications. Leave the order sum as it is: a layer around something that does not change only adds reading.</p>
+</details>
 <h2 id="program-to-an-interface-not-to-an-implementation">Program to an interface, not to an implementation<a class="headerlink" href="#program-to-an-interface-not-to-an-implementation" title="Permanent link">&para;</a></h2>
 <p>The code of the dispatch office should know "there is something with a <code>send(text)</code> method", not "there is a class <code>TelegramBot</code>". Then you can replace Telegram with SMS, or with a fake in tests (<a href="https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/">Testing with pytest</a>), without touching the dispatch office.</p>
-<h2 id="composition-over-inheritance">Composition over inheritance<a class="headerlink" href="#composition-over-inheritance" title="Permanent link">&para;</a></h2>
-<p>Inheritance is the tightest relationship between classes: a subclass depends on all the details of its parent, and you cannot change the behavior while the program is running. Composition ("has a" instead of "is a") gives you flexibility.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="s2">"goes by road"</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="s2">"goes by the bike lane"</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Courier</span><span class="p">:</span>                       <span class="c1"># has a vehicle, is not a vehicle</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">transport</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">transport</span><span class="o">.</span><span class="n">move</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">maria</span> <span class="o">=</span> <span class="n">Courier</span><span class="p">(</span><span class="s2">"Maria"</span><span class="p">,</span> <span class="n">Bike</span><span class="p">())</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">maria</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">Car</span><span class="p">()</span>              <span class="c1"># switched to a car, with no new class</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Telegram</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Fake</span><span class="p">:</span>                                     <span class="c1"># for tests, without a network</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"recorded: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify_driver</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>           <span class="c1"># knows only about the method send</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">return</span> <span class="n">channel</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="sa">f</span><span class="s2">"order </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">notify_driver</span><span class="p">(</span><span class="n">Telegram</span><span class="p">(),</span> <span class="mi">7</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">notify_driver</span><span class="p">(</span><span class="n">Fake</span><span class="p">(),</span> <span class="mi">7</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Maria goes by the bike lane
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Maria goes by road
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>telegram: order 7 | recorded: order 7
+</code></pre></div>
+<h2 id="composition-over-inheritance">Composition over inheritance<a class="headerlink" href="#composition-over-inheritance" title="Permanent link">&para;</a></h2>
+<p>Maria works as a courier on a bicycle. The first thought is <code>class BikeCourier(Courier)</code>. For a car, <code>CarCourier</code>; on foot, <code>WalkingCourier</code>.</p>
+<blockquote>
+<p><strong>Predict first:</strong> it started to rain, and Maria moved to a car in the middle of her shift. How does a <code>BikeCourier</code> object become a <code>CarCourier</code>? And how many classes will there be if couriers can also be "ours" and "partner"?</p>
+</blockquote>
+<p>Inheritance is the tightest relationship between classes: a subclass depends on all the details of its parent, and you cannot change the behavior while the program is running. Composition ("has a" instead of "is a") gives you flexibility.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="k">return</span> <span class="s2">"goes by road"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">return</span> <span class="s2">"goes by the bike lane"</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Courier</span><span class="p">:</span>                       <span class="c1"># has a vehicle, is not a vehicle</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">transport</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">transport</span><span class="o">.</span><span class="n">move</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="n">maria</span> <span class="o">=</span> <span class="n">Courier</span><span class="p">(</span><span class="s2">"Maria"</span><span class="p">,</span> <span class="n">Bike</span><span class="p">())</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="n">maria</span><span class="o">.</span><span class="n">transport</span> <span class="o">=</span> <span class="n">Car</span><span class="p">()</span>              <span class="c1"># switched to a car, with no new class</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">maria</span><span class="o">.</span><span class="n">deliver</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Maria goes by the bike lane
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Maria goes by road
 </code></pre></div>
 <p>With inheritance you would need the classes <code>BikeCourier</code> and <code>CarCourier</code>, and an object could not switch from one to the other.</p>
 <pre class="mermaid"><code>classDiagram
@@ -3047,6 +3139,7 @@
     Courier o-- Transport
     Transport &lt;|.. Car
     Transport &lt;|.. Bike</code></pre>
+<p>The second part of the question is visible too: three kinds of transport times two kinds of couriers would give six subclasses. With composition there are five independent pieces, and a new transport adds one, not two.</p>
 <h2 id="what-python-gives-you-out-of-the-box">What Python gives you out of the box<a class="headerlink" href="#what-python-gives-you-out-of-the-box" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3104,6 +3197,21 @@
 </tr>
 </tbody>
 </table>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>A class has <code>get_balance()</code> and <code>set_balance()</code> with no check at all. Is this encapsulation?</summary>
+<p>Only on the surface. Nobody protects the rule: <code>set_balance(-40)</code> works. Encapsulation begins with an invariant, not with access methods.</p>
+</details>
+<details>
+<summary>When is inheritance still a good choice?</summary>
+<p>When the subclass really is its parent in every situation and keeps all its promises. The Liskov principle in the <a href="../solid/">chapter on SOLID</a> gives an exact check.</p>
+</details>
+<details>
+<summary>Why does <code>Fake</code> work without a common parent class with <code>Telegram</code>?</summary>
+<p>The function needs only the method <code>send</code>. In Python that is enough: what matters is what an object can do, not where it comes from.</p>
+</details>
+<p><strong>Change one requirement.</strong> A wallet may go down to minus 50 UAH, but only for regular customers. Where do you write this rule so that no other file knows about it?</p>
+<p><strong>What comes next.</strong> Robert Martin gathered these ideas into five checks. Let us see how code <a href="../solid/">breaks without each of them</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

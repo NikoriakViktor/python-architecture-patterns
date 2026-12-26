@@ -625,6 +625,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#звідки-взялися-класи-з-одним-методом" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Звідки взялися класи з одним методом
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#функція-яка-памятає" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Функція, яка пам'ятає
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#які-патерни-стають-функціями" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Які патерни стають функціями
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-клас-усе-таки-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли клас усе-таки потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2720,6 +2775,61 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#звідки-взялися-класи-з-одним-методом" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Звідки взялися класи з одним методом
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#функція-яка-памятає" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Функція, яка пам'ятає
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#які-патерни-стають-функціями" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Які патерни стають функціями
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-клас-усе-таки-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли клас усе-таки потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2819,66 +2929,110 @@
 
 <h1 id="функція-замість-класу-функціональні-інтерфейси-в-python">Функція замість класу: функціональні інтерфейси в Python<a class="headerlink" href="#функція-замість-класу-функціональні-інтерфейси-в-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Знижок у «Смачно» три, і Анна пише їх «як у книжці про патерни»: інтерфейс і клас на кожну.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nd">@abstractmethod</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoDiscount</span><span class="p">(</span><span class="n">Discount</span><span class="p">):</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="k">return</span> <span class="mi">0</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">StudentDiscount</span><span class="p">(</span><span class="n">Discount</span><span class="p">):</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="k">return</span> <span class="mi">30</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">StudentDiscount</span><span class="p">()),</span> <span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">NoDiscount</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>470 500
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у <code>StudentDiscount</code> немає <code>__init__</code> і жодного поля. Що він знає такого, чого не знала б звичайна функція?</p>
+</blockquote>
+<details>
+<summary>Перевір себе</summary>
+<p>Нічого. Тут працює лише один рядок, решта потрібна, щоб його донести до <code>checkout</code>. У Python функцію можна передати й без обгортки.</p>
+</details>
+<h2 id="звідки-взялися-класи-з-одним-методом">Звідки взялися класи з одним методом<a class="headerlink" href="#звідки-взялися-класи-з-одним-методом" title="Permanent link">&para;</a></h2>
 <p>У Java <strong>функціональний інтерфейс</strong> — інтерфейс з одним абстрактним методом: <code>Runnable.run()</code>, <code>Comparator.compare()</code>, <code>Command.execute()</code>. Щоб передати поведінку, там пишуть клас, який його реалізує.</p>
 <p>У Python функції — об'єкти першого класу: їх кладуть у змінні, передають, повертають і створюють на льоту. Тому «інтерфейс з одним методом» — це просто <strong>щось, що можна викликати</strong>. Описати такий контракт можна трьома способами:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Protocol</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">PriceRule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>                <span class="c1"># 1. Callable: «функція int → int»</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                       <span class="c1"># 2. Protocol з __call__</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Percent</span><span class="p">:</span>                                  <span class="c1"># 3. функтор: об'єкт з __call__</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent</span><span class="p">):</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">=</span> <span class="n">percent</span>                  <span class="c1"># має стан, як звичайний об'єкт</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">//</span> <span class="mi">100</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">discount</span><span class="p">:</span> <span class="n">Discount</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">student</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>                            <span class="c1"># звичайна функція</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="k">return</span> <span class="mi">30</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">student</span><span class="p">))</span>                   <span class="c1"># функція</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>               <span class="c1"># об'єкт-функтор</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">0</span><span class="p">))</span>          <span class="c1"># анонімна функція</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="nb">print</span><span class="p">(</span><span class="nb">callable</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="nb">callable</span><span class="p">(</span><span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="nb">callable</span><span class="p">(</span><span class="mi">500</span><span class="p">))</span>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> нижче в той самий <code>checkout</code> передають функцію, об'єкт і <code>lambda</code>. Чи доведеться міняти <code>checkout</code> під кожен випадок?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Protocol</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">PriceRule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>                <span class="c1"># 1. Callable: «функція int → int»</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Discount</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>                       <span class="c1"># 2. Protocol з __call__</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Percent</span><span class="p">:</span>                                  <span class="c1"># 3. функтор: об'єкт з __call__</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">=</span> <span class="n">percent</span>                  <span class="c1"># має стан, як звичайний об'єкт</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">percent</span> <span class="o">//</span> <span class="mi">100</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">discount</span><span class="p">:</span> <span class="n">Discount</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">return</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">discount</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">student</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>                            <span class="c1"># звичайна функція</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="mi">30</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">student</span><span class="p">))</span>                   <span class="c1"># функція</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>               <span class="c1"># об'єкт-функтор</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">0</span><span class="p">))</span>          <span class="c1"># анонімна функція</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="nb">callable</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="nb">callable</span><span class="p">(</span><span class="n">Percent</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="nb">callable</span><span class="p">(</span><span class="mi">500</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>470
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>450
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>500
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>True True False
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>470
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>450
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>500
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>True True False
 </code></pre></div>
 <p><code>checkout</code> не цікавить, <em>що</em> їй передали — функцію, <code>lambda</code> чи об'єкт з <code>__call__</code>. Важливо лише, що його можна викликати з одним аргументом. Це той самий duck typing, а <code>Protocol</code> чи <code>Callable</code> лише записують контракт для mypy й IDE.</p>
+<h2 id="функція-яка-памятає">Функція, яка пам'ятає<a class="headerlink" href="#функція-яка-памятає" title="Permanent link">&para;</a></h2>
+<p>Знижка «10 відсотків» знає число 10, тому вище вона стала об'єктом. Чи завжди для пам'яті потрібен клас?</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> <code>send</code> приймає лише текст. Звідки вона знатиме канал, коли <code>make_notifier</code> уже завершився?</p>
+</blockquote>
 <p>Два інструменти, що «вшивають» дані у функцію, — замикання і <code>functools.partial</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_notifier</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>              <span class="c1"># замикання: channel «запам'ятовується»</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">return</span> <span class="n">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">return</span> <span class="n">send</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">sms</span> <span class="o">=</span> <span class="n">make_notifier</span><span class="p">(</span><span class="s2">"sms"</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">telegram</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"telegram"</span><span class="p">)</span>  <span class="c1"># те саме одним рядком</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">sms</span><span class="p">(</span><span class="s2">"водій прибув"</span><span class="p">))</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">telegram</span><span class="p">(</span><span class="s2">"замовлення готове"</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_notifier</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>              <span class="c1"># замикання: channel «запам'ятовується»</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">return</span> <span class="n">notify</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">return</span> <span class="n">send</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">sms</span> <span class="o">=</span> <span class="n">make_notifier</span><span class="p">(</span><span class="s2">"sms"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">telegram</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"telegram"</span><span class="p">)</span>  <span class="c1"># те саме одним рядком</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">sms</span><span class="p">(</span><span class="s2">"водій прибув"</span><span class="p">))</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">telegram</span><span class="p">(</span><span class="s2">"замовлення готове"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[sms] водій прибув
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[telegram] замовлення готове
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[sms] водій прибув
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>[telegram] замовлення готове
 </code></pre></div>
+<h2 id="які-патерни-стають-функціями">Які патерни стають функціями<a class="headerlink" href="#які-патерни-стають-функціями" title="Permanent link">&para;</a></h2>
 <p>Саме тому частина патернів у Python стискається до функцій:</p>
 <table>
 <thead>
@@ -2886,7 +3040,7 @@
 <th>Патерн</th>
 <th>Класична форма (Java, C++)</th>
 <th>Функціональний еквівалент у Python</th>
-<th>Де в розділі</th>
+<th>Розділ</th>
 </tr>
 </thead>
 <tbody>
@@ -2894,47 +3048,66 @@
 <td><strong>Strategy</strong></td>
 <td>інтерфейс + клас на кожну стратегію</td>
 <td>функція як аргумент: <code>Callable</code>, <code>key=</code> у <code>sorted</code></td>
-<td>6.9</td>
+<td><a href="../../behavioral/strategy/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Command</strong></td>
 <td>інтерфейс <code>Command.execute()</code></td>
 <td>замикання, <code>functools.partial</code>, <code>lambda</code></td>
-<td>6.2</td>
+<td><a href="../../behavioral/command/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Decorator</strong></td>
 <td>клас-обгортка з тим самим інтерфейсом</td>
 <td>функція вищого порядку і синтаксис <code>@</code></td>
-<td>5.4</td>
+<td><a href="../../structural/decorator/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Observer</strong></td>
 <td>інтерфейс <code>Observer.update()</code></td>
 <td>список функцій зворотного виклику (callbacks)</td>
-<td>6.7</td>
+<td><a href="../../behavioral/observer/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Factory Method</strong></td>
 <td>абстрактний <code>Creator</code> і підкласи</td>
 <td>клас чи функція, передані як фабрика</td>
-<td>4.1</td>
+<td><a href="../../creational/factory_method/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Template Method</strong></td>
 <td>абстрактний клас з кроками</td>
 <td>функція-каркас, що приймає кроки-функції</td>
-<td>6.10</td>
+<td><a href="../../behavioral/template_method/">відкрити</a></td>
 </tr>
 <tr>
 <td><strong>Dependency Injection</strong></td>
 <td>контейнер залежностей</td>
 <td>функція-залежність як параметр, <code>partial</code> під час старту</td>
-<td>4.5, 7</td>
+<td><a href="../../architecture/composition_root/">відкрити</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="коли-клас-усе-таки-потрібен">Коли клас усе-таки потрібен<a class="headerlink" href="#коли-клас-усе-таки-потрібен" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> оплата вміє списати гроші й повернути їх, і обидві дії мають знати номер транзакції. Дві функції чи один клас?</p>
+</blockquote>
 <p>Класи потрібні, коли в «стратегії» є <strong>стан</strong> і <strong>кілька пов'язаних методів</strong> (наприклад, <code>pay()</code> і <code>refund()</code> одного провайдера) або коли важливо, щоб контракт перевірявся під час створення (ABC). Одна дія без стану — функція.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чим <code>Percent(10)</code> відрізняється від <code>partial(percent, 10)</code> для функції <code>checkout</code>?</summary>
+<p>Для <code>checkout</code> нічим: обидва можна викликати з сумою. Для людини різниця є: в об'єкта можна прочитати <code>percent</code>, додати методи й перевірити тип.</p>
+</details>
+<details>
+<summary>Передали <code>student()</code> замість <code>student</code>. Що станеться?</summary>
+<p>Функцію викличуть одразу, без аргументу, і Python скаже <code>TypeError</code>. Передавати треба саму функцію, без дужок.</p>
+</details>
+<details>
+<summary>Навіщо описувати контракт через <code>Callable</code>, якщо Python його не перевіряє?</summary>
+<p>Для читача, IDE і mypy: вони побачать невідповідну функцію до запуску. Під час роботи нічого не змінюється.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Знижка має діяти лише до 18:00. Чи вистачить функції? А якщо треба ще й пояснити касирові, чому знижку відхилено?</p>
+<p><strong>Далі.</strong> Основи зібрано. Перша група патернів відповідає на питання, <a href="../../creational/">хто й як створює об'єкти</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

@@ -490,6 +490,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#рішення-яке-має-імя" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Рішення, яке має ім'я
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#двадцять-три-патерни-gof" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Двадцять три патерни GoF
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#коротка-історія-патернів" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -505,6 +527,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Як описаний кожен патерн у цій книзі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-патерн-не-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли патерн не потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2742,6 +2786,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#рішення-яке-має-імя" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Рішення, яке має ім'я
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#двадцять-три-патерни-gof" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Двадцять три патерни GoF
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#коротка-історія-патернів" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2757,6 +2823,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Як описаний кожен патерн у цій книзі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-патерн-не-потрібен" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли патерн не потрібен
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2863,13 +2951,67 @@
 
 <h1 id="що-таке-патерн-проєктування">Що таке патерн проєктування<a class="headerlink" href="#що-таке-патерн-проєктування" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p>У диспетчерській «Смачно + Таксі» вартість доставки рахують трьома способами: за відстанню, фіксовано для партнерів і з нічною надбавкою. Перший розробник написав <code>if/elif</code> на 40 рядків. Другий виніс кожен спосіб в окремий об'єкт з однаковим методом <code>cost(order)</code>. Третій, прочитавши код другого, сказав: «А, це Strategy» — і одразу зрозумів, як додати четвертий спосіб.</p>
+<p>У диспетчерській «Смачно + Таксі» вартість доставки рахують трьома способами. Максим написав це так, як напише кожен:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"distance"</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"partner"</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="k">return</span> <span class="mi">60</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"night"</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">([</span><span class="n">cost</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"distance"</span><span class="p">,</span> <span class="s2">"partner"</span><span class="p">,</span> <span class="s2">"night"</span><span class="p">)])</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Ірина вчора додала в меню тариф «дощ»</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="p">(</span><span class="s2">"rain"</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[60, 60, 72]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>None
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> четвертий спосіб ще не написаний, і ціна вийшла <code>None</code>. Що в цьому коді <strong>змінюється</strong> з кожним новим тарифом, а що лишається однаковим?</p>
+</blockquote>
+<p>Однакове питання: «скільки коштує доставка?» Змінюється лише відповідь. Анна залишила питання на місці, а кожну відповідь винесла окремо:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">for_partner</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">return</span> <span class="mi">60</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">at_night</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">in_rain</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>                                <span class="c1"># новий тариф, решту не чіпали</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">return</span> <span class="n">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">)</span> <span class="o">+</span> <span class="mi">30</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">receipt</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">tariff</span><span class="p">):</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"доставка: </span><span class="si">{</span><span class="n">tariff</span><span class="p">(</span><span class="n">km</span><span class="p">)</span><span class="si">}</span><span class="s2"> грн"</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">receipt</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">at_night</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">receipt</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">in_rain</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>доставка: 72 грн | доставка: 90 грн
+</code></pre></div>
+<p>Тарас глянув і сказав: «А, це Strategy». Він не читав код рядок за рядком, але вже знав, як додати п'ятий тариф. Анна цього слова не знала, вона просто відокремила те, що змінюється.</p>
+<h2 id="рішення-яке-має-імя">Рішення, яке має ім'я<a class="headerlink" href="#рішення-яке-має-імя" title="Permanent link">&para;</a></h2>
 <p><strong>Патерн</strong> — це назва для рішення, яке повторюється: «задача такого типу розв'язується такою формою коду». Не бібліотека й не готовий код, а <strong>схема ролей</strong>: хто що знає, хто кого викликає, що можна замінити.</p>
 <p>Назва дає дві речі:</p>
 <ol>
 <li><strong>Словник.</strong> «Тут Observer» замінює абзац пояснень на код-рев'ю.</li>
 <li><strong>Відомі наслідки.</strong> Разом із формою приходить знання, що вона дає і чим за це платиш.</li>
 </ol>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> патерн дає назву й відомі наслідки. Чи дає він готовий код, який можна вставити у свій проєкт?</p>
+</blockquote>
+<details>
+<summary>Перевір себе</summary>
+<p>Ні. Він дає ролі й зв'язки між ними. <code>by_distance</code> у нас функція, а в іншому проєкті тариф може бути класом із трьома методами, і це досі Strategy.</p>
+</details>
+<h2 id="двадцять-три-патерни-gof">Двадцять три патерни GoF<a class="headerlink" href="#двадцять-три-патерни-gof" title="Permanent link">&para;</a></h2>
 <p>У 1994 році Еріх Гамма, Річард Гелм, Ральф Джонсон і Джон Вліссідес — «Банда чотирьох», <strong>GoF</strong> — описали 23 патерни об'єктно-орієнтованого проєктування. Вони поділені за метою:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3025,6 +3167,23 @@
 <p class="admonition-title">Python — не Java</p>
 <p>Більшість патернів GoF описано для мов, де функцію не можна передати як значення, а клас не можна створити «на льоту». У Python функції — об'єкти першого класу (<a href="https://nikoriak.dev/python-fundamentals/03_functions/04_function_objects/">Функції як об'єкти першого класу</a>), є duck typing, генератори, декоратори, модулі. Тому частина патернів у Python стискається до кількох рядків або вбудована в мову. Для кожного патерну розділ «Пітонічно» показує цю коротшу форму. Знати класичну форму все одно треба: її впізнаєш у Django, FastAPI, бібліотеках і на співбесіді.</p>
 </div>
+<h2 id="коли-патерн-не-потрібен">Коли патерн не потрібен<a class="headerlink" href="#коли-патерн-не-потрібен" title="Permanent link">&para;</a></h2>
+<p>Якби тариф був один і не мінявся роками, перша функція Максима була б кращою: її коротше читати. Патерн окупається, коли зміна <strong>повторюється</strong>. Тому порядок у книзі завжди такий: спершу біль, потім форма, і лише тоді назва.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому Тарас зрозумів код Анни швидше, ніж код Максима?</summary>
+<p>Він упізнав ролі: є контекст (<code>receipt</code>) і взаємозамінні способи (<code>by_distance</code>, <code>in_rain</code>). Назва стисла пояснення до одного слова.</p>
+</details>
+<details>
+<summary>У проєкті немає жодного патерна з назвою. Чи погана це архітектура?</summary>
+<p>Не обов'язково. Код може добре відокремлювати змінне й без слова Strategy. Погано, коли та сама зміна щоразу зачіпає багато місць.</p>
+</details>
+<details>
+<summary>Чому перша версія повернула <code>None</code>, а не помилку?</summary>
+<p>Жодна гілка не спрацювала, і функція дійшла до кінця без <code>return</code>. У версії Анни такого тарифу просто немає: назвати його не вийде, буде <code>NameError</code>.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Ірина хоче, щоб уночі під дощем діяли обидві надбавки. Чи вистачить ще однієї функції? А якщо надбавок стане п'ять? До цього повернеться <a href="../../structural/decorator/">Декоратор</a>.</p>
+<p><strong>Далі.</strong> Перш ніж розкладати кілька класів, вирішимо, де в програмі живе кожен із них: <a href="../clean_architecture/">чиста архітектура</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
