@@ -5,6 +5,119 @@ description: "The Abstract Factory pattern in Python: create matching sets of ob
 
 # Abstract Factory pattern in Python
 
+Payment goes through monobank, and the receipt comes from monobank too. When PrivatBank was added, Anna added a parameter with the name of the bank. She kept the old behaviour with a default value.
+
+```python
+def charge(amount, bank="mono"):
+    return f"{bank}: charged {amount} UAH"
+
+
+def receipt(amount, bank="mono"):
+    return f"{bank} receipt for {amount} UAH"
+
+
+print(charge(320, "privat"), "|", receipt(320))
+```
+
+```text
+privat: charged 320 UAH | mono receipt for 320 UAH
+```
+
+> 🤔 **Predict first:** one bank charged the money and another one issued the receipt, and Python did not object. How many times in the code must you remember the name of the bank? How do you make people choose it **once**?
+
+A payment and a receipt make a pair. If you choose them separately, sooner or later the pair falls apart. So let us choose at once the one who creates **the whole pair**.
+
+## One object creates the whole family
+
+```python
+class MonoPayment:
+    def charge(self, amount):
+        return f"mono: charged {amount} UAH"
+
+
+class MonoReceipt:
+    def render(self, amount):
+        return f"🐈 monobank receipt for {amount} UAH"
+
+
+class PrivatPayment:
+    def charge(self, amount):
+        return f"privat24: charged {amount} UAH"
+
+
+class PrivatReceipt:
+    def render(self, amount):
+        return f"PrivatBank receipt for {amount} UAH"
+
+
+class MonoFactory:
+    def create_payment(self):
+        return MonoPayment()
+
+    def create_receipt(self):
+        return MonoReceipt()
+
+
+class PrivatFactory:
+    def create_payment(self):
+        return PrivatPayment()
+
+    def create_receipt(self):
+        return PrivatReceipt()
+
+
+def checkout(factory, amount):            # knows nothing about any bank
+    payment = factory.create_payment()
+    receipt = factory.create_receipt()    # guaranteed to be from the same family
+    return f"{payment.charge(amount)} | {receipt.render(amount)}"
+
+
+print(checkout(MonoFactory(), 175))
+print(checkout(PrivatFactory(), 320))
+```
+
+> 🤔 **Predict first:** what stops `checkout` from taking a monobank payment and a PrivatBank receipt?
+
+```text
+mono: charged 175 UAH | 🐈 monobank receipt for 175 UAH
+privat24: charged 320 UAH | PrivatBank receipt for 320 UAH
+```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The same `factory` creates both objects. To mix the banks you would have to pass two factories, and there is only one parameter.
+
+</details>
+
+An object that creates a set of things that fit together is called an **abstract factory**. The bank is now chosen in one line, and after that there is nowhere to make a mistake.
+
+## Shorter, when the family is simple
+
+Classes with one method are often unnecessary in Python. A dictionary in which every bank has a ready pair of functions gives the same guarantee:
+
+```python
+BANKS = {
+    "mono": {"charge": lambda a: f"mono: charged {a} UAH",
+             "receipt": lambda a: f"monobank receipt for {a} UAH"},
+    "privat": {"charge": lambda a: f"privat24: charged {a} UAH",
+               "receipt": lambda a: f"PrivatBank receipt for {a} UAH"},
+}
+
+
+def pay(bank, amount):                     # the bank is chosen once
+    return f"{bank['charge'](amount)} | {bank['receipt'](amount)}"
+
+
+print(pay(BANKS["privat"], 320))
+```
+
+```text
+privat24: charged 320 UAH | PrivatBank receipt for 320 UAH
+```
+
+## Abstract Factory: roles and diagram
+
 | Card | |
 |---|---|
 | **Intent** | Create **families** of related objects that must fit together |
@@ -76,67 +189,6 @@ classDiagram
     PrivatFactory ..> PrivatReceipt
 ```
 
-```python
-class MonoPayment:
-    def charge(self, amount):
-        return f"mono: charged {amount} UAH"
-
-
-class MonoReceipt:
-    def render(self, amount):
-        return f"🐈 monobank receipt for {amount} UAH"
-
-
-class PrivatPayment:
-    def charge(self, amount):
-        return f"privat24: charged {amount} UAH"
-
-
-class PrivatReceipt:
-    def render(self, amount):
-        return f"PrivatBank receipt for {amount} UAH"
-
-
-class MonoFactory:
-    def create_payment(self):
-        return MonoPayment()
-
-    def create_receipt(self):
-        return MonoReceipt()
-
-
-class PrivatFactory:
-    def create_payment(self):
-        return PrivatPayment()
-
-    def create_receipt(self):
-        return PrivatReceipt()
-
-
-def checkout(factory, amount):            # knows nothing about any bank
-    payment = factory.create_payment()
-    receipt = factory.create_receipt()    # guaranteed to be from the same family
-    return f"{payment.charge(amount)} | {receipt.render(amount)}"
-
-
-print(checkout(MonoFactory(), 175))
-print(checkout(PrivatFactory(), 320))
-```
-
-> 🤔 **Predict first:** what stops `checkout` from taking a monobank payment and a PrivatBank receipt?
-
-```text
-mono: charged 175 UAH | 🐈 monobank receipt for 175 UAH
-privat24: charged 320 UAH | PrivatBank receipt for 320 UAH
-```
-
-<details markdown="1">
-<summary>Check yourself</summary>
-
-The same `factory` creates both objects. To mix the banks you would have to pass two factories, and there is only one parameter.
-
-</details>
-
 ## Check your understanding
 
 <details markdown="1">
@@ -159,6 +211,10 @@ Every factory: each one needs `create_refund`. A new family is easy to add, and 
 Factory Method creates one product and chooses it through inheritance. An abstract factory is a separate object that creates a whole set.
 
 </details>
+
+**Change one requirement.** Olena wants to pay through monobank and get the receipt by e-mail from "Smachno" itself. Is this a new family, or a reason to split the pair?
+
+**What comes next.** A factory returns the object at once. And if it is put together piece by piece while the customer chooses dishes: [builder](builder.md).
 
 <!-- links -->
 

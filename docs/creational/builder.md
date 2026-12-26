@@ -5,88 +5,39 @@ description: "Патерн Builder на Python: складний об'єкт к�
 
 # Будівельник (Builder) на Python
 
-| Картка | |
-|---|---|
-| **Намір** | Будувати складний об'єкт **покроково** і отримати його лише в кінці, коли він цілісний |
-| **Задача в «Смачно + Таксі»** | Замовлення: ресторан, страви (від однієї до багатьох), адреса, необов'язкові промокод, коментар, «без контакту». Конструктор з 9 параметрами нечитабельний, а замовлення без адреси не має з'явитися взагалі |
-| **Учасники** | `Builder` (методи-кроки, що повертають `self`, і `build()`); `Product` (готове незмінне замовлення); `Director` (необов'язково: готовий рецепт кроків, наприклад «повторити вчорашнє») |
-| **Коли брати** | багато необов'язкових частин; правила цілісності, які можна перевірити лише в кінці; кілька представлень з одного процесу (замовлення → JSON, → чек) |
-| **Коли не брати** | 3–5 полів без складних правил: `@dataclass` з аргументами за замовчуванням і keyword-аргументами вже читабельний |
-| **Пітонічно** | `@dataclass(frozen=True)` + `__post_init__` для перевірок; Builder — коли кроки справді покрокові |
+Замовлення обростає полями: ресторан, страви, адреса, промокод, коментар, «без контакту». Анна додає їх у конструктор одне за одним.
 
-**Канонічна структура GoF** — ролі, як їх називають у книгах:
+```python
+class SimpleOrder:
+    def __init__(self, restaurant, items, address=None, promo=None, comment=None):
+        self.restaurant, self.items = restaurant, items
+        self.address, self.promo, self.comment = address, promo, comment
 
-```mermaid
-classDiagram
-    direction LR
-    class Director {
-        -Builder builder
-        +construct()
-    }
-    class Builder {
-        <<interface>>
-        +reset()
-        +build_part_a()
-        +build_part_b()
-    }
-    class ConcreteBuilder {
-        +build_part_a()
-        +build_part_b()
-        +get_result() Product
-    }
-    Director o-- Builder : керує кроками
-    Builder <|.. ConcreteBuilder
-    ConcreteBuilder ..> Product : конструює
-    Client ..> Director
-    Client ..> ConcreteBuilder : get_result()
+
+order = SimpleOrder("Піца Поділ", [("Маргарита", 210)], "SMACHNO50", "Хорива, 5")
+print("кур'єр їде за адресою:", order.address)
 ```
 
-**У «Смачно + Таксі»:**
-
-```mermaid
-classDiagram
-    direction LR
-    class OrderBuilder {
-        -str _restaurant
-        -list _items
-        -str _address
-        -str _promo
-        +from_restaurant(name) OrderBuilder
-        +add(dish, price) OrderBuilder
-        +deliver_to(address) OrderBuilder
-        +with_promo(code) OrderBuilder
-        +build() Order
-    }
-    class Order {
-        <<dataclass frozen>>
-        +str restaurant
-        +tuple items
-        +str address
-        +int discount
-        +total() int
-    }
-    OrderBuilder ..> Order : build()
+```text
+кур'єр їде за адресою: SMACHNO50
 ```
 
-```mermaid
-sequenceDiagram
-    participant C as Клієнт
-    participant B as OrderBuilder
-    participant O as Order
-    C->>B: from_restaurant("Піца Поділ")
-    B-->>C: self
-    C->>B: add("Маргарита", 210)
-    B-->>C: self
-    C->>B: deliver_to("Хорива, 5")
-    B-->>C: self
-    C->>B: build()
-    activate B
-    B->>B: перевірити цілісність
-    B->>O: Order(...)
-    O-->>B: замовлення
-    B-->>C: готове замовлення
-    deactivate B
+Два рядки переплутано місцями, і кур'єр шукає вулицю SMACHNO50. Перша думка: називати аргументи. Це справді лікує плутанину:
+
+```python
+order = SimpleOrder("Піца Поділ", items=[], promo="SMACHNO50")
+print("страв:", len(order.items), "| адреса:", order.address)
 ```
+
+```text
+страв: 0 | адреса: None
+```
+
+> 🤔 **Як думаєш:** імена аргументів тепер правильні, а замовлення без страв і без адреси все одно існує. Клієнт справді обирає страви поступово. Коли саме можна перевірити, що замовлення повне?
+
+Не на початку, бо тоді ще нічого немає, і не після кожного кроку. Лише тоді, коли клієнт каже «оформити». Тож потрібні дві речі: чернетка, яку можна наповнювати, і готове замовлення, яке вже не змінюється.
+
+## Чернетка окремо, замовлення окремо
 
 ```python
 from dataclasses import dataclass
@@ -178,6 +129,122 @@ ValueError: бракує: ресторан, адреса
 
 Неповне замовлення не може існувати: до `build()` є лише будівельник, після — цілісний незмінний `Order`. `repeat_yesterday` — роль **Director**: він знає *порядок* кроків, але не знає, як будівельник їх виконує. Метод `build()` тут — це `get_result()` з канонічної схеми.
 
+Об'єкт, що збирає інший об'єкт крок за кроком і віддає його лише готовим, зветься **будівельником**.
+
+## Коли досить dataclass
+
+Якщо всі частини відомі одразу, чернетка не потрібна. Перевірку можна поставити в `__post_init__`, а поля назвати під час виклику:
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, kw_only=True)             # лише іменовані аргументи
+class QuickOrder:
+    restaurant: str
+    items: tuple
+    address: str
+
+    def __post_init__(self):
+        if not self.items:
+            raise ValueError("бракує: страви")
+
+
+try:
+    QuickOrder(restaurant="Піца Поділ", items=(), address="Хорива, 5")
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+ValueError: бракує: страви
+```
+
+## Будівельник: ролі й схема
+
+| Картка | |
+|---|---|
+| **Намір** | Будувати складний об'єкт **покроково** і отримати його лише в кінці, коли він цілісний |
+| **Задача в «Смачно + Таксі»** | Замовлення: ресторан, страви (від однієї до багатьох), адреса, необов'язкові промокод, коментар, «без контакту». Конструктор з 9 параметрами нечитабельний, а замовлення без адреси не має з'явитися взагалі |
+| **Учасники** | `Builder` (методи-кроки, що повертають `self`, і `build()`); `Product` (готове незмінне замовлення); `Director` (необов'язково: готовий рецепт кроків, наприклад «повторити вчорашнє») |
+| **Коли брати** | багато необов'язкових частин; правила цілісності, які можна перевірити лише в кінці; кілька представлень з одного процесу (замовлення → JSON, → чек) |
+| **Коли не брати** | 3–5 полів без складних правил: `@dataclass` з аргументами за замовчуванням і keyword-аргументами вже читабельний |
+| **Пітонічно** | `@dataclass(frozen=True)` + `__post_init__` для перевірок; Builder — коли кроки справді покрокові |
+
+**Канонічна структура GoF** — ролі, як їх називають у книгах:
+
+```mermaid
+classDiagram
+    direction LR
+    class Director {
+        -Builder builder
+        +construct()
+    }
+    class Builder {
+        <<interface>>
+        +reset()
+        +build_part_a()
+        +build_part_b()
+    }
+    class ConcreteBuilder {
+        +build_part_a()
+        +build_part_b()
+        +get_result() Product
+    }
+    Director o-- Builder : керує кроками
+    Builder <|.. ConcreteBuilder
+    ConcreteBuilder ..> Product : конструює
+    Client ..> Director
+    Client ..> ConcreteBuilder : get_result()
+```
+
+**У «Смачно + Таксі»:**
+
+```mermaid
+classDiagram
+    direction LR
+    class OrderBuilder {
+        -str _restaurant
+        -list _items
+        -str _address
+        -str _promo
+        +from_restaurant(name) OrderBuilder
+        +add(dish, price) OrderBuilder
+        +deliver_to(address) OrderBuilder
+        +with_promo(code) OrderBuilder
+        +build() Order
+    }
+    class Order {
+        <<dataclass frozen>>
+        +str restaurant
+        +tuple items
+        +str address
+        +int discount
+        +total() int
+    }
+    OrderBuilder ..> Order : build()
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Клієнт
+    participant B as OrderBuilder
+    participant O as Order
+    C->>B: from_restaurant("Піца Поділ")
+    B-->>C: self
+    C->>B: add("Маргарита", 210)
+    B-->>C: self
+    C->>B: deliver_to("Хорива, 5")
+    B-->>C: self
+    C->>B: build()
+    activate B
+    B->>B: перевірити цілісність
+    B->>O: Order(...)
+    O-->>B: замовлення
+    B-->>C: готове замовлення
+    deactivate B
+```
+
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -200,6 +267,10 @@ ValueError: бракує: ресторан, адреса
 Мовчки порахує без знижки: `PROMOS.get(self._promo, 0)` поверне 0. Для клієнта краще сказати про помилку в `build()`.
 
 </details>
+
+**Зміни одну вимогу.** Мінімальна сума замовлення тепер 150 грн. У який метод поставити перевірку, щоб клієнт не бачив помилки після першої ж страви?
+
+**Далі.** Олена щовівторка замовляє те саме. Навіщо збирати замовлення знову, якщо вчорашнє вже є: [прототип](prototype.md).
 
 <!-- links -->
 

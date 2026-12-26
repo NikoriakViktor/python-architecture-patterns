@@ -5,40 +5,32 @@ description: "Singleton in Python in five ways: a module, __new__, a decorator, 
 
 # Singleton in Python: five ways and their problems
 
-| Card | |
-|---|---|
-| **Intent** | A class has exactly **one** instance and a global point of access to it |
-| **Task in "Smachno + Taxi"** | The service settings (tariffs, API keys) are read from a file once, and all parts of the program must see the same values |
-| **Participants** | `Singleton` (stores the only instance and returns it instead of creating a new one) |
-| **When to use it** | there really is one such resource per process: settings, a connection pool, a logger |
-| **When not to use it** | almost every time you just want "to reach it easily from anywhere": this is a global variable that hides dependencies and breaks tests (the state survives between tests) |
-| **The Pythonic way** | a **module** is already a singleton: Python imports it once and caches it in `sys.modules`. Or put `functools.cache` on a factory function |
+The tariffs are in a file. Each part of "Smachno" reads them by itself when it needs them. Iryna raises the price of a kilometre to 14 UAH, and Olena calls at once: the basket shows one sum and the receipt shows another.
 
-**The canonical GoF structure**, with the roles named as in the books:
+```python
+class PlainSettings:
+    def __init__(self):
+        print("reading the file…")
+        self.tariffs = {"km": 12}
 
-```mermaid
-classDiagram
-    class Singleton {
-        -Singleton unique_instance$
-        -singleton_data
-        -Singleton()
-        +get_instance()$ Singleton
-        +singleton_operation()
-    }
-    Singleton --> Singleton : unique_instance
+
+basket = PlainSettings()
+receipt = PlainSettings()
+basket.tariffs["km"] = 14                 # the new price
+print("basket:", 5 * basket.tariffs["km"], "| receipt:", 5 * receipt.tariffs["km"])
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-classDiagram
-    class Settings {
-        -Settings _instance$
-        +dict tariffs
-        +__new__(cls) Settings
-    }
-    Settings --> Settings : _instance
+```text
+reading the file…
+reading the file…
+basket: 70 | receipt: 60
 ```
+
+> 🤔 **Predict first:** the file was read twice, and now there are two sets of tariffs. Where do you make sure that there is one object: in the basket, in the receipt, or in the class itself?
+
+The basket and the receipt know nothing about each other, so the first answer is usually this: let the class itself see to it that it has one instance. This is a **singleton**. Below we will see that it works, and why you have to pay for it.
+
+## A class that does not create a second object
 
 The classic form uses `__new__`. Learn it so that you can recognize it in other people's code:
 
@@ -124,7 +116,9 @@ reading settings from the file…
 14 True
 ```
 
-#### The inheritance trap
+> 🤔 **Predict first:** the class got a subclass for tests. Whose instance will it get, if the parent has already been created?
+
+## The inheritance trap
 
 `_instance` is an attribute of the **parent** class. A subclass inherits it, so it may get the parent's instance:
 
@@ -153,9 +147,9 @@ Settings True
 
 Python found `TestSettings._instance` in the parent, so the subclass returned an object that is not its own. The cure is to store the instances separately for each class, as in the metaclass below.
 
-#### A singleton through a metaclass
+## A singleton through a metaclass
 
-A class is an object too: it is an instance of its metaclass, `type` (see section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) of the chapter [on classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/)). The expression `Settings()` is a call to `type.__call__`, which in turn calls `__new__` and `__init__`. If we intercept `__call__`, we control creation from outside the class, and the class itself stays ordinary:
+A class is an object too: it is an instance of its metaclass, `type` (see [Classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/)). The expression `Settings()` is a call to `type.__call__`, which in turn calls `__new__` and `__init__`. If we intercept `__call__`, we control creation from outside the class, and the class itself stays ordinary:
 
 ```python
 class SingletonMeta(type):
@@ -190,7 +184,7 @@ True Kyiv TestSettings False
 
 Both traps are gone: `__init__` does not run again, and the subclass has its own instance. The "only one instance" logic lives in the metaclass, separate from the business logic of the class.
 
-#### Borg (Monostate): different objects, shared state
+## Borg (Monostate): different objects, shared state
 
 This is an alternative from Alex Martelli: let there be as many objects as you like, but all of them share **one attribute dictionary**, `__dict__`. What matters is not that there is one object (`is`), but that there is one state.
 
@@ -217,9 +211,11 @@ print(b2.shift, b1 is b2)
 night False
 ```
 
-#### A thread-safe singleton
+## A thread-safe singleton
 
 The check `if cls._instance is None` followed by the creation is **check-then-act**. It is the same kind of race condition as the one with the last ticket in the chapter [on threads](https://nikoriak.dev/python-fundamentals/en/07_concurrency/02_threading/). Two threads can see `None` at the same time, and each will create its own "only" instance:
+
+> 🤔 **Predict first:** five threads ask at the same moment: "Is there an instance yet?" How many of them hear "no"?
 
 ```python
 import threading
@@ -267,7 +263,7 @@ SafePool: one instance
 
 The second check under the lock (**double-checked locking**) is needed because, while a thread was waiting for the lock, another one may have already created the instance. A module and `@cache` are simpler here: Python itself protects a module import with its own lock. For `@cache` this is not guaranteed: in a race the function may run twice, so heavy initialization from several threads also goes under a `Lock`.
 
-#### The ways to do it in Python: which one to choose
+## The ways to do it in Python: which one to choose
 
 | Way | How | Advantages | Disadvantages |
 |---|---|---|---|
@@ -311,6 +307,43 @@ print(delivery_price(5, {"km": 20}))          # in a test, without any mocks
 100
 ```
 
+## Singleton: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | A class has exactly **one** instance and a global point of access to it |
+| **Task in "Smachno + Taxi"** | The service settings (tariffs, API keys) are read from a file once, and all parts of the program must see the same values |
+| **Participants** | `Singleton` (stores the only instance and returns it instead of creating a new one) |
+| **When to use it** | there really is one such resource per process: settings, a connection pool, a logger |
+| **When not to use it** | almost every time you just want "to reach it easily from anywhere": this is a global variable that hides dependencies and breaks tests (the state survives between tests) |
+| **The Pythonic way** | a **module** is already a singleton: Python imports it once and caches it in `sys.modules`. Or put `functools.cache` on a factory function |
+
+**The canonical GoF structure**, with the roles named as in the books:
+
+```mermaid
+classDiagram
+    class Singleton {
+        -Singleton unique_instance$
+        -singleton_data
+        -Singleton()
+        +get_instance()$ Singleton
+        +singleton_operation()
+    }
+    Singleton --> Singleton : unique_instance
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    class Settings {
+        -Settings _instance$
+        +dict tariffs
+        +__new__(cls) Settings
+    }
+    Settings --> Settings : _instance
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -333,6 +366,10 @@ The first check is fast and needs no lock. While a thread was waiting for the lo
 With a module or a function with `@cache`. You need the classic `__new__` form mainly to recognize it in other people's code.
 
 </details>
+
+**Change one requirement.** "Smachno" opens in Lviv with its own tariffs, and one process serves both cities. What happens to the singleton, and what happens to the `settings` parameter?
+
+**What comes next.** Five patterns, and all of them "create something". How not to mix them up: [a comparison on one example](comparison.md).
 
 <!-- links -->
 
