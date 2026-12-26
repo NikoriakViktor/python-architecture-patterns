@@ -162,6 +162,9 @@ plugins:
             "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": "A monolith with workers or microservices: FastAPI, Celery, Redis"
             "Celery і Redis: чому задача зникла або виконалася двічі": "Celery and Redis: why a task vanished or ran twice"
             "Озеро даних на Python: шари й джерело правди": "A data lake in Python: layers and the source of truth"
+            "Де запускати Python-застосунок: VPS, PaaS, функції, Kubernetes": "Where to run a Python app: VPS, PaaS, functions, Kubernetes"
+            "Коли падає хмара: повтори, перевірки стану й резервні копії": "When the cloud goes down: retries, health checks and backups"
+            "Скільки коштує хмара і як записати рішення: розрахунок та ADR": "How much the cloud costs and how to record the decision (ADR)"
             "Застосунок і AI-агенти": "The application and AI agents"
             "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
             "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
@@ -255,6 +258,9 @@ nav:
       - "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": architecture/monolith_workers.md
       - "Celery і Redis: чому задача зникла або виконалася двічі": architecture/worker_failures.md
       - "Озеро даних на Python: шари й джерело правди": architecture/data_layers.md
+      - "Де запускати Python-застосунок: VPS, PaaS, функції, Kubernetes": architecture/where_to_run.md
+      - "Коли падає хмара: повтори, перевірки стану й резервні копії": architecture/cloud_failures.md
+      - "Скільки коштує хмара і як записати рішення: розрахунок та ADR": architecture/cloud_cost.md
     - "Застосунок і AI-агенти":
       - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
       - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md

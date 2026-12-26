@@ -12,7 +12,7 @@ But architecture is more than patterns. This part has five blocks; read them in 
 1. **Patterns:** the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.
 2. **[Designing the database and the classes](schema_design.md):** how to get from facts to tables, from a scenario to classes, and how to change the schema of a running application.
 3. **[Choosing technologies](choose_database.md):** the database, data for reports, the framework and the frontend. We add each technology when a simpler one no longer answers the question.
-4. **[Cloud architecture](docker_image.md):** one Docker image, a monolith with workers or microservices, queue failures, and a data lake with layers.
+4. **[Cloud architecture](docker_image.md):** one Docker image, a monolith with workers or microservices, queue failures, a data lake with layers, where to run it, what to do in an outage and how much it costs.
 5. **[The application and AI agents](llm_port.md):** a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.
 
 The patterns of the first block are divided into five groups:
@@ -117,6 +117,9 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | A report takes a minute. Is that a reason for microservices? | [Monolith with workers or microservices](monolith_workers.md) |
 | Why was a task lost, or why did it run twice? | [Celery and Redis: worker failures](worker_failures.md) |
 | The report shows one number and the dashboard another. Where is the truth? | [A data lake in Python: layers and the source of truth](data_layers.md) |
+| A server, a PaaS, functions or Kubernetes? | [Where to run a Python app: VPS, PaaS, functions, Kubernetes](where_to_run.md) |
+| The cloud is down. What can we do ourselves? | [When the cloud goes down: retries, health checks and backups](cloud_failures.md) |
+| How much will it cost, and why did we decide so? | [How much the cloud costs and how to record the decision (ADR)](cloud_cost.md) |
 
 ### A language model and agents
 
