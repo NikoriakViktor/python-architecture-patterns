@@ -362,7 +362,7 @@ A copy of `orders` has no history, and the report becomes tied to the internal s
 
 **Change one requirement.** An order was placed on 1 December at 23:58, and the event about it arrived on 2 December. Which day's file should it go into, and which job has to be run again?
 
-**What comes next.** Where the data lives is decided. Now to what stands between the data and a person: first the [framework](choose_framework.md), then the [frontend](choose_frontend.md).
+**What comes next.** Where the data lives is decided; how to arrange it in layers, and which layer is the source of truth, is shown in ["A data lake in Python: layers and the source of truth"](data_layers.md). Now to what stands between the data and a person: first the [framework](choose_framework.md), then the [frontend](choose_frontend.md).
 
 <!-- links -->
 

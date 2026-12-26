@@ -7,12 +7,13 @@ description: "Application architecture in Python: ports and adapters, Repository
 
 Section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
 
-But architecture is more than patterns. This part has four blocks; read them in order or start with the one you need now:
+But architecture is more than patterns. This part has five blocks; read them in order or start with the one you need now:
 
 1. **Patterns:** the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.
 2. **[Designing the database and the classes](schema_design.md):** how to get from facts to tables, from a scenario to classes, and how to change the schema of a running application.
 3. **[Choosing technologies](choose_database.md):** the database, data for reports, the framework and the frontend. We add each technology when a simpler one no longer answers the question.
-4. **[The application and AI agents](llm_port.md):** a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.
+4. **[Cloud architecture](docker_image.md):** one Docker image, a monolith with workers or microservices, queue failures, and a data lake with layers.
+5. **[The application and AI agents](llm_port.md):** a language model as a dependency, the agent loop, permissions of tools, and rules for an agent that writes code.
 
 The patterns of the first block are divided into five groups:
 
@@ -107,6 +108,15 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | Where do I keep history for reports, and do I need a data lake? | [Data for reports: Parquet, DuckDB and a data lake in Python](analytics_data.md) |
 | Which decisions does a framework make for me, and which does it leave? | [Django, FastAPI or Flask: how to choose a framework](choose_framework.md) |
 | When are templates not enough, and when do I need Vue or React? | [Django templates, HTMX, Vue or React: choosing a frontend](choose_frontend.md) |
+
+### Cloud architecture
+
+| Question | Chapter |
+|---|---|
+| It works for me but not on the server. What exactly has to be delivered? | [Docker for Python: one image from laptop to server](docker_image.md) |
+| A report takes a minute. Is that a reason for microservices? | [Monolith with workers or microservices](monolith_workers.md) |
+| Why was a task lost, or why did it run twice? | [Celery and Redis: worker failures](worker_failures.md) |
+| The report shows one number and the dashboard another. Where is the truth? | [A data lake in Python: layers and the source of truth](data_layers.md) |
 
 ### A language model and agents
 
