@@ -5,6 +5,8 @@ description: "Clean code in Python: smells that patterns cure, antipatterns, the
 
 # Clean code in Python: smells, antipatterns and needless patterns
 
+Maksym is looking through Anna's code. He has not read a single line to the end yet, but he is already pointing at the screen: "Something is wrong here." "How do you know?" "It smells." This chapter is about what such a sense of smell is made of.
+
 Patterns answer the question "how do I arrange this?". **Clean code** (Robert Martin, *Clean Code*, 2008) answers the question "how do I see that something is arranged badly?". Its list of **code smells** (marked G1–G36 in chapter 17 of the book) is the best detector of places that need a pattern.
 
 ## What clean code is
@@ -22,11 +24,17 @@ The fourth rule directly forbids "patterns for the sake of patterns".
 
 ## Smells that patterns cure
 
-#### G23: "one switch per type"
+Each smell below starts with a question. Try to answer before you read on.
+
+### G23: "one switch per type"
+
+> 🤔 **Predict first:** the same `if kind == "taxi"` stands in the price calculation, in the report and in the SMS. A drone appears. How many places will you remember?
 
 For each kind of choice in a program there should be **no more than one** `switch`/`if-elif`, and it should create polymorphic objects that do everything else themselves. This is exactly step 2 of the refactoring (section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md)): `if kind == …` was replaced by one choice, inside the factory.
 
-#### G14: Feature Envy
+### G14: Feature Envy
+
+> 🤔 **Predict first:** the class `ReceiptBad` below has no field of its own. What does it say about the method `total`?
 
 A method uses the data of **another** object more often than its own: it "envies" that object. The cure is to move the method to where the data is.
 
@@ -59,7 +67,9 @@ print(ReceiptBad().total(Order(items, 10)), OrderGood(items, 10).total())
 140 140
 ```
 
-#### The Law of Demeter: "talk only to your friends"
+### The Law of Demeter: "talk only to your friends"
+
+> 🤔 **Predict first:** the driver got a second phone, and `Driver` now holds a list. Which of the two `print` lines below will break?
 
 A method may call the methods of its own object, of its parameters, of objects that it created itself, and of its own attributes. But it may **not** call the methods of objects that these "friends" returned. The chain `a.b().c().d()` is a "train wreck": the code knows the inner structure of three classes that are not its own.
 
@@ -92,17 +102,59 @@ print(d.driver.contact())                      # ✅ we know only the interface 
 +380671112233
 ```
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The first one: it knows that there is one phone and that it is in the field `_phone`. The second does not care, because the driver answers.
+
+</details>
+
 Facade and Mediator are the Law of Demeter at the level of subsystems.
 
-#### Command–Query Separation (CQS)
+### Command–Query Separation (CQS)
 
 A method either **changes** state (a command, returns `None`) or **answers** a question (a query, changes nothing). `list.sort()` is a command, `sorted()` is a query. A method `set_status("x")` that returns `True`/`False` makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section [“CQRS in Python: writing apart from reading”](../architecture/cqrs_and_events.md)).
 
-#### Temporal Coupling
+### Temporal Coupling
 
 Methods must be called in a certain order, but the code does not show it: `builder.reset(); builder.load(); builder.run()`. The cure is to make the order explicit: the result of one step becomes an argument of the next one, or a Template Method fixes the order in one method.
 
-#### The antisymmetry of data and objects
+This is how it breaks:
+
+```python
+class DayReport:
+    def load(self):
+        self.rows = [120, 35]
+
+    def total(self):
+        return sum(self.rows)
+
+
+try:
+    print(DayReport().total())
+except AttributeError as error:
+    print("AttributeError:", error)
+
+
+def load():
+    return [120, 35]
+
+
+def total(rows):
+    return sum(rows)
+
+
+print(total(load()))
+```
+
+```text
+AttributeError: 'DayReport' object has no attribute 'rows'
+155
+```
+
+In the second version you cannot mix up the order: without `load()` there is nothing to pass to `total`.
+
+### The antisymmetry of data and objects
 
 | | Objects (classes with behavior) | Data structures (dict, dataclass without methods) |
 |---|---|---|
@@ -114,6 +166,8 @@ Neither of them is the "right" one: choose by what will change more often. Visit
 
 ## Antipatterns
 
+> 🤔 **Predict first:** you have learned 23 patterns. Which of the antipatterns below now threatens you the most?
+
 | Antipattern | Sign | Cure |
 |---|---|---|
 | **God Object** | a class of 2000 lines that knows everything: `DeliveryService` from section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) before the refactoring, if it keeps growing | SRP, Facade + services, Repository |
@@ -124,6 +178,13 @@ Neither of them is the "right" one: choose by what will change more often. Visit
 | **Lasagna** | more layers than content: controller → service → manager → repository → DAO for one `SELECT` | clean architecture "as needed" (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)) |
 | **Poltergeist** | a class that lives for a moment and only passes a call on | delete it, call directly |
 | **Copy-paste** | identical blocks with small differences | Template Method, Strategy, a function |
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The "golden hammer" and "speculative generality": when you know many shapes, you want to try them on. The question "what hurts?" stops you.
+
+</details>
 
 Three short rules that hold back excess:
 
@@ -142,6 +203,33 @@ Patterns make code **testable** (ports, fakes, DI). The tests themselves must be
 | **R**: Repeatable | the same result anywhere | time, network, randomness go through ports |
 | **S**: Self-validating | a "yes/no" result, without reading logs | `assert`, not `print` |
 | **T**: Timely | written together with the code | TDD: test → code → refactoring |
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Two methods have the same three lines. Is it duplication?</summary>
+
+Only if they change for the same reason. If the tax and the tip happen to be calculated in the same way today, a shared function will tie together things that will part tomorrow.
+
+</details>
+
+<details markdown="1">
+<summary>Does a smell always mean a mistake?</summary>
+
+No. It is a reason to look. A single `if/elif` in a factory smells the same, but that is where it belongs.
+
+</details>
+
+<details markdown="1">
+<summary>Why does the rule "as few classes as possible" come last?</summary>
+
+First the code must work, not repeat itself and be clear. It is not worth removing classes at the price of clarity.
+
+</details>
+
+**Change one requirement.** Take your longest function and find one smell from this chapter in it. What is the smallest change that removes it?
+
+**What comes next.** You have noticed the smell. Which shape helps against it: [how to choose a pattern](how_to_choose.md).
 
 <!-- links -->
 

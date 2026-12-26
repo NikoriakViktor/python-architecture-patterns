@@ -56,12 +56,42 @@ nissan leaf 75.0
 most efficient: nissan leaf
 ```
 
+The code works. Then the car fleet of "Smachno + Taxi" arrives.
+
 New requirements from the "Smachno + Taxi" car fleet:
 
 1. a hybrid (×1.7), and a car can **change its engine** after a refit (gasoline → gas);
 2. Europe counts **liters per 100 km**, but the dataset gives miles per gallon;
 3. the fleet must be sorted by efficiency, by weight or by origin;
 4. go through the fleet with `for` and filter it without copying lists.
+
+Anna starts with the first requirement: a new engine, so a new subclass. `ford torino` was refitted as a hybrid, and she creates it again.
+
+```python
+class HybridCar(Car):
+    def efficiency(self):
+        return round(self._mpg * 1.7, 2)
+
+
+torino = fleet.cars[0]
+# collected over a year
+torino.trips = 120
+refitted = HybridCar(torino.name, torino._mpg, torino.weight, torino.origin)
+
+print("the same car:", refitted is torino)
+print("the trips are kept:", hasattr(refitted, "trips"))
+print("still in the fleet:", type(fleet.cars[0]).__name__)
+```
+
+```text
+the same car: False
+the trips are kept: False
+still in the fleet: GasolineCar
+```
+
+> 🤔 **Predict first:** the workshop replaced one part, and the program made us buy a new car. What in the class `GasolineCar` is really a separate thing?
+
+The engine. A car **has** an engine, it **is not** an engine. The other requirements also point at places where things have grown together. Try to name each one yourself, and then compare with the table:
 
 | Pain | Pattern | What we do |
 |---|---|---|
@@ -70,6 +100,8 @@ New requirements from the "Smachno + Taxi" car fleet:
 | `most_efficient()`, `heaviest()`, `lightest()`…: a method for each question | **Strategy** through `key=` | `fleet.best(key=...)` |
 | `fleet.cars` is exposed; loops over the inner list | **Iterator** | `__iter__` + a generator filter |
 | the check `mpg > 0` in every class | a descriptor: a reusable validation **policy** | `mpg = PositiveNumber()` once |
+
+## The engine as a part, not as a class of car
 
 ```python
 from dataclasses import dataclass
@@ -153,6 +185,8 @@ except ValueError as error:
     print("ValueError:", error)
 ```
 
+> 🤔 **Predict first:** the consumption of a hybrid is calculated through `efficiency()`. Do you have to change `EuroConsumption` when the car gets another engine?
+
 ```text
 ford torino 17.0
 vw rabbit 34.8
@@ -163,6 +197,13 @@ L/100 km: 8.1
 heaviest: ford torino
 ValueError: mpg must be > 0, got -5
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+No. The adapter asks the car, and the car asks its engine. That is why 8.1 l came out by itself.
+
+</details>
 
 The first four lines match the starting code. The hybrid appeared as one line, `HYBRID = Engine("hybrid", 1.7)`, without a separate class `HybridCar`. Compare: in the starting code `ford torino` is a `GasolineCar` for as long as it exists, because replacing the class of a living object is not something you do in normal code, but an engine strategy is easy to replace.
 
@@ -203,7 +244,32 @@ classDiagram
     Car ..> PositiveNumber : validation
 ```
 
+## Check your understanding
+
+<details markdown="1">
+<summary>Why is <code>Engine</code> immutable (<code>frozen</code>)?</summary>
+
+All the hybrids of the fleet share one object, `HYBRID`. If it could be changed, editing one car would change them all.
+
+</details>
+
+<details markdown="1">
+<summary>Why have <code>best(key=...)</code> if there is <code>max(fleet, key=...)</code>?</summary>
+
+There is almost no reason: thanks to `__iter__` the built-in `max` works too. The method pays off when it gets a rule of the fleet, for example "without the written-off cars".
+
+</details>
+
+<details markdown="1">
+<summary>Was the starting code bad?</summary>
+
+No. While nobody changes an engine, the subclasses are easy to read. They became a flaw together with the new requirement.
+
+</details>
+
 Try it yourself: the state of a car (in service → at maintenance → under repair → written off) as State; notifications to the dispatch office and the accounting department when a car goes to maintenance as Observer; a fleet report in CSV and in PDF as Strategy exporters.
+
+**What comes next.** Here the refactoring fitted into one step. And when there are five requirements and the service is bigger: [the delivery service, step by step](smachno_taxi.md).
 
 <!-- links -->
 

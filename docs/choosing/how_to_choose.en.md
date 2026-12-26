@@ -5,6 +5,40 @@ description: "Choose a design pattern from the problem in your code: a table of 
 
 # How to choose a design pattern
 
+Anna shows Maksym three functions. Each has a long `if/elif`. "It is the same problem, isn't it? Which pattern do I take?"
+
+```python
+def price(kind, km):
+    if kind == "taxi": return km * 12
+    elif kind == "courier": return 40
+
+
+def cancel(status):
+    if status == "new": return "no fee"
+    elif status == "preparing": return "half the price"
+
+
+def make(kind):
+    if kind == "taxi": return {"kind": "taxi", "seats": 4}
+    elif kind == "drone": return {"kind": "drone", "seats": 0}
+
+
+print(price("taxi", 5), "|", cancel("new"), "|", make("drone")["seats"])
+```
+
+```text
+60 | no fee | 0
+```
+
+> 🤔 **Predict first:** the shape is the same. But what does each `if` choose: a way to calculate, behaviour that depends on a status, or a class to create?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+In turn: a formula, behaviour by status, an object. These are three different rows of the table below: Strategy, State and Factory. Code that looks the same does not mean the same pain.
+
+</details>
+
 You choose a pattern **from the pain**, not from its name. First describe the problem in one sentence, and then look for it in the left column.
 
 | Pain in the code | Pattern | Pythonic form |
@@ -34,6 +68,8 @@ You choose a pattern **from the pain**, not from its name. First describe the pr
 | many operations on a stable hierarchy | Visitor | `singledispatch`, `match` |
 | business logic mixed with SQL and HTTP | clean architecture | ports and adapters |
 
+## The way from the pain to the shape
+
 ```mermaid
 flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -46,9 +82,9 @@ flowchart TD
     NO["do not use a pattern<br>YAGNI"]
     Q1{"is the problem<br>in creation?"}
     Q2{"is the problem in<br>combining objects?"}
-    C["creational<br>section 4"]
-    S["structural<br>section 5"]
-    B["behavioral<br>section 6"]
+    C["creational<br>Part II"]
+    S["structural<br>Part III"]
+    B["behavioral<br>Part IV"]
     F{"is a function<br>enough?"}
     PY["Pythonic form"]
     CL["classic form"]
@@ -70,7 +106,9 @@ flowchart TD
     class PY,CL success
 ```
 
-**An example: start at the receipt.** "What changes when Iryna adds a bicycle courier?" asks Maksym. Anna lists the delivery price, the checkout screen and the member discount. Only the delivery price needs a new rule.
+## An example: start at the receipt
+
+"What changes when Iryna adds a bicycle courier?" asks Maksym. Anna lists the delivery price, the checkout screen and the member discount. Only the delivery price needs a new rule.
 
 A member buys goods worth 200 UAH and pays 30 UAH for delivery. A 10% discount on the goods gives 210 UAH. The same discount on everything gives 207 UAH. Decide which receipt is correct before you name a pattern.
 
@@ -83,6 +121,33 @@ A member buys goods worth 200 UAH and pays 30 UAH for delivery. A 10% discount o
 | How can a test avoid an external provider? | [Dependency injection](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/) | Record one outgoing request |
 
 **Decide when to stop.** For a single fixed fee, write a function and a test. Add another abstraction when you can name the second behavior or the rule it protects. Now add bicycle delivery to your own code. Which existing files did you have to edit? More small examples to compare with are in [Patterns by problem](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/).
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Two rows of the table fit at the same time. Which one do you choose?</summary>
+
+The one that describes the <strong>reason for change</strong>. Ask what exactly you will be asked to change next time.
+
+</details>
+
+<details markdown="1">
+<summary>Nothing in the table fits. Is it bad?</summary>
+
+No, it is the usual state. Most code does not need a pattern: a function, a module and a clear name are enough.
+
+</details>
+
+<details markdown="1">
+<summary>What is the column "Pythonic form" for?</summary>
+
+Many patterns were invented for languages where a function cannot be passed as a value. In Python half of them are shorter.
+
+</details>
+
+**Change one requirement.** Iryna's new requirement: the discount works only at five in the evening on Tuesdays. Find the row of the table. And if there are twenty such rules?
+
+**What comes next.** Check yourself on the whole book: [questions with answers](../reference/self_check.md).
 
 <!-- links -->
 

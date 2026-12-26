@@ -156,6 +156,8 @@ For a chapter on inheritance this is good code: it showed inheritance, `super()`
 
 ## Diagnosis: code smells
 
+> 🤔 **Predict first:** before you read the table, go through the five requirements and mark the lines you will have to open for each. Which class is touched most often?
+
 | Smell (Clean Code / Fowler) | Where | The pain with a new requirement | Pattern as a cure |
 |---|---|---|---|
 | **Class explosion** from combinations of features | `NightMixin` + `NightTaxi` | "a night courier with a promo code" = 3 more classes | **Strategy** for the price + **Decorator** for the extra charges |
@@ -166,7 +168,42 @@ For a chapter on inheritance this is good code: it showed inheritance, `super()`
 | **SRP violation** | `DeliveryService` creates, stores, validates and sends SMS | Telegram = an edit in the service | **Repository**, **Observer** / events, **Service Layer** |
 | **Dependency on concrete details** (DIP) | `self.deliveries = {}` and `print` right in the service | a test without a database is impossible | ports + adapters (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)) |
 
+<details markdown="1">
+<summary>Check yourself</summary>
+
+`DeliveryService`: the drone, the notifications, the database and the tests all lead to it. This is a hint that several different jobs live in it.
+
+</details>
+
 ## Step 1: Strategy + Decorator instead of mixins
+
+The first requirement: "a promo code on any delivery, and the night tariff for the courier". Let us try it the same way as before, with mixins:
+
+```python
+class PromoMixin:
+    def fare(self):
+        return round(super().fare() * 0.8)
+
+
+class NightCourier(NightMixin, CourierDelivery):
+    pass
+
+
+class NightPromoCourier(PromoMixin, NightMixin, CourierDelivery):
+    pass
+
+
+print(NightCourier(6, "Podil").fare(), NightPromoCourier(6, "Podil").fare())
+ways, surcharges = 3, 2
+print("classes for all the combinations:", ways * 2 ** surcharges)
+```
+
+```text
+52 42
+classes for all the combinations: 12
+```
+
+> 🤔 **Predict first:** the prices are right, but there are already twelve classes, and a drone will add four more. What does "night" really change: the delivery or only its price?
 
 The price is the thing that **varies** (section [“OOP principles behind design patterns”](../foundations/oop_principles.md)). We move it out of the hierarchy into a **strategy function**, and turn the extra charges into **decorators** of strategies. Now a delivery **has** a tariff; it **is** not a night taxi.
 
@@ -258,6 +295,21 @@ classDiagram
 
 ## Step 2: a Factory with a registry instead of `if kind == …`
 
+The second requirement: a drone. The current service does not know about it:
+
+```python
+try:
+    DeliveryService().add_delivery("drone", 9, "Podil")
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+ValueError: drone
+```
+
+> 🤔 **Predict first:** to teach it, you have to open a method that also checks the numbers, stores and sends SMS. Why should a new way of delivery touch this method at all?
+
 We move the creation of deliveries by name into a **factory**. Each way to deliver **registers itself** with a decorator. A new way (the drone) is added as a new function, and the service does not change (the O in SOLID).
 
 ```python
@@ -327,6 +379,24 @@ ValueError: unknown kind: bike; available: ['drone', 'pickup', 'taxi']
 
 ## Step 3: State for the delivery statuses
 
+The third requirement: statuses. The simplest way is to store a string:
+
+```python
+def cancel(trip):
+    trip["status"] = "cancelled"
+
+
+trip = {"id": 1, "status": "on the way"}
+cancel(trip)
+print(trip["status"])
+```
+
+```text
+cancelled
+```
+
+> 🤔 **Predict first:** the courier is already on the way, and the delivery is cancelled. The program made no mistake: nobody told it the rule. Where should this rule be written so that nobody can get around it?
+
 The new requirement: statuses and the rule "a delivery can be cancelled only before departure". Instead of `if self.status == …` in every method, we use a transition table (the Pythonic form of State from section [“State pattern in Python: a finite state machine”](../behavioral/state.md)), and we draw it as a state diagram **before** the code:
 
 ```mermaid
@@ -389,6 +459,30 @@ The allowed transitions are now in **one** place, and they match the diagram lin
 
 ## Step 4: splitting `DeliveryService` into Repository, Observer, Service Layer
 
+The fourth and fifth requirements: Telegram, a database, and tests without them. Anna writes the first test of the old service:
+
+```python
+def test_pickup_is_free():
+    service = DeliveryService()
+    assert service.add_delivery("pickup", 1, "cafe").fare() == 0
+
+
+test_pickup_is_free()
+```
+
+```text
+SMS: delivery #1 created
+```
+
+> 🤔 **Predict first:** the test passed, but what else happened? If this were a real SMS service, who would get the message?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Olena would, about a delivery that does not exist. The test cannot check the price without sending an SMS, because both jobs are in one method.
+
+</details>
+
 `DeliveryService` did four things. We put them into the circles of clean architecture (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)):
 
 | It was in `DeliveryService` | It becomes | Circle | Pattern |
@@ -431,6 +525,8 @@ classDiagram
 ```
 
 ## The result: all together
+
+> 🤔 **Predict first:** the first seven lines of the output must match the original ones. Why does a refactoring need such a check?
 
 ```python
 from dataclasses import dataclass, field
@@ -610,6 +706,33 @@ def test_assign_emits_event():
 !!! warning "Do not do everything at once"
 
     In a real project these steps are spread over time: each one is done **when the matching requirement arrives**. If there will never be a drone or promo codes, `NightTaxi` from the chapter on inheritance is perfectly normal code. Refactoring for imaginary requirements is already an antipattern (section [“Clean code in Python: smells, antipatterns and needless patterns”](../choosing/clean_code.md), YAGNI).
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why do the steps go in this order: price, creation, statuses, service?</summary>
+
+Each one is simpler after the previous one. A factory is easier when the delivery is already one class. The service is easy to split when creation has already been moved out of it.
+
+</details>
+
+<details markdown="1">
+<summary>What do you do if the output changed after a step?</summary>
+
+Take the step back. Refactoring does not change behaviour, so a difference means a mistake. That is why the steps are small and each has its own commit.
+
+</details>
+
+<details markdown="1">
+<summary>Only one requirement of the five has come: Telegram. Which steps do you take?</summary>
+
+Only a part of the fourth: the event and the subscribers. The rest waits for its own requirement.
+
+</details>
+
+**Change one requirement.** If the courier has not left within an hour, the delivery is cancelled by itself. Which of the four steps help, and what do you have to add?
+
+**What comes next.** The same way of thinking on data instead of a service: [the Titanic analysis](titanic.md).
 
 <!-- links -->
 
