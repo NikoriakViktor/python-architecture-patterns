@@ -288,7 +288,7 @@ No. It holds only what the till sent for the reports, and with a delay. You cann
 
 **Change one requirement.** Olena asks to delete all the data about her. In which layers should you look for it, and what will happen after the next rebuild if the raw layer is forgotten?
 
-**What comes next.** The layers are laid out. Let us see what happens [when a worker crashes in the middle of its work](worker_failures.md).
+**What comes next.** The application, the workers and the data are laid out. Now let us decide [where to run it all](where_to_run.md).
 
 <!-- links -->
 
