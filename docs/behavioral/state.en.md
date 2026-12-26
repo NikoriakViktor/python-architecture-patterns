@@ -5,50 +5,44 @@ description: "The State pattern in Python: order statuses without an if in every
 
 # State pattern in Python: a finite state machine
 
-| Card | |
-|---|---|
-| **Intent** | An object changes its behavior together with its state, as if its class changed |
-| **Task in "Smachno + Taxi"** | An order (the state diagram from section [“UML for Python developers: class, sequence and state diagrams”](../foundations/uml.md)): `cancel()` is free in the state "new", has a fee in "cooking" and is forbidden in "on the way". Every method has an `if status == ...` with five branches |
-| **Participants** | `Context` (the order: holds the current state and delegates to it); `State` (the interface of the actions); `ConcreteState` (the behavior in one state + the decision where to go next) |
-| **When to use** | many methods with the same `if/elif` on the status; a life cycle with clear transitions |
-| **When not to use** | there are 2–3 states and the behavior is almost the same: a dictionary of allowed transitions is simpler |
-| **Pythonic** | a dictionary `{(state, event): new_state}` or an `Enum`; the `transitions` library |
-| **Layer** | entities |
+A new order can be cancelled for free, and one that is already being cooked for half the price. Anna checks the status in every method. Then the status "on the way" appeared.
 
-**The canonical GoF structure:**
+```python
+class PlainOrder:
+    def __init__(self, total):
+        self.total, self.status = total, "new"
 
-```mermaid
-classDiagram
-    direction LR
-    class Context {
-        -State state
-        +request()
-        +transition_to(state)
-    }
-    class State {
-        <<interface>>
-        +handle(context)
-    }
-    Context o-- State
-    State <|.. ConcreteStateA
-    State <|.. ConcreteStateB
-    ConcreteStateA ..> ConcreteStateB : transition
+    def next(self):
+        if self.status == "new":
+            self.status = "preparing"
+        elif self.status == "preparing":
+            # the new status was added here
+            self.status = "on the way"
+
+    def cancel(self):
+        fee = 0
+        # and forgotten here
+        if self.status == "preparing":
+            fee = self.total // 2
+        self.status = "cancelled"
+        return f"cancelled, fee {fee} UAH"
+
+
+order = PlainOrder(300)
+order.next()
+order.next()
+print(order.status, "→", order.cancel())
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-stateDiagram-v2
-    [*] --> New
-    New --> Cooking : next()
-    New --> Cancelled : cancel() free
-    Cooking --> OnTheWay : next()
-    Cooking --> Cancelled : cancel() 50% fee
-    OnTheWay --> Delivered : next()
-    OnTheWay --> OnTheWay : cancel() forbidden
-    Delivered --> [*]
-    Cancelled --> [*]
+```text
+on the way → cancelled, fee 0 UAH
 ```
+
+> 🤔 **Predict first:** the food is already on its way, and it was cancelled for free. How many methods do you have to read to answer what is allowed "on the way"?
+
+All of them. The rules of one status are scattered over all the methods. Let us turn it around: gather everything about one status in one place, and let everything it did not allow be forbidden.
+
+## Every status knows its own rules
 
 ```python
 class State:
@@ -137,6 +131,10 @@ ValueError: cannot cancel in the state "on the way"
 
 </details>
 
+This is the **State** pattern. You can no longer forget the rule for "on the way": if `cancel` is not written, the ban from the base class applies.
+
+## Shorter: a table of transitions
+
 **Pythonic**: for simple rules, a table of transitions is enough:
 
 ```python
@@ -164,6 +162,53 @@ cooking
 ValueError: cancel is forbidden in the state "on the way"
 ```
 
+## State: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | An object changes its behavior together with its state, as if its class changed |
+| **Task in "Smachno + Taxi"** | An order (the state diagram from section [“UML for Python developers: class, sequence and state diagrams”](../foundations/uml.md)): `cancel()` is free in the state "new", has a fee in "cooking" and is forbidden in "on the way". Every method has an `if status == ...` with five branches |
+| **Participants** | `Context` (the order: holds the current state and delegates to it); `State` (the interface of the actions); `ConcreteState` (the behavior in one state + the decision where to go next) |
+| **When to use** | many methods with the same `if/elif` on the status; a life cycle with clear transitions |
+| **When not to use** | there are 2–3 states and the behavior is almost the same: a dictionary of allowed transitions is simpler |
+| **Pythonic** | a dictionary `{(state, event): new_state}` or an `Enum`; the `transitions` library |
+| **Layer** | entities |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Context {
+        -State state
+        +request()
+        +transition_to(state)
+    }
+    class State {
+        <<interface>>
+        +handle(context)
+    }
+    Context o-- State
+    State <|.. ConcreteStateA
+    State <|.. ConcreteStateB
+    ConcreteStateA ..> ConcreteStateB : transition
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+stateDiagram-v2
+    [*] --> New
+    New --> Cooking : next()
+    New --> Cancelled : cancel() free
+    Cooking --> OnTheWay : next()
+    Cooking --> Cancelled : cancel() 50% fee
+    OnTheWay --> Delivered : next()
+    OnTheWay --> OnTheWay : cancel() forbidden
+    Delivered --> [*]
+    Cancelled --> [*]
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -186,6 +231,10 @@ It says where to go, but it does not calculate the fee. If the states have behav
 A new class appears, and `Cooking.next` leads to it. `Order` stays the same.
 
 </details>
+
+**Change one requirement.** A delivered order can be returned within 14 days. A new state, a new method, or both?
+
+**What comes next.** A state changes itself. And when somebody outside chooses the way: [strategy](strategy.md).
 
 <!-- links -->
 

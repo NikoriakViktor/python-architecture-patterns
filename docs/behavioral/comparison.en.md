@@ -5,19 +5,7 @@ description: "Strategy vs State, Command vs Strategy, Observer vs Mediator: one 
 
 # Behavioral patterns compared: Strategy vs State and others
 
-| Pattern | In one sentence | Similar to | Difference |
-|---|---|---|---|
-| **Chain of Responsibility** | pass it on if it is not yours | Decorator | a chain can stop; a decorator always passes the call on |
-| **Command** | an action as an object | Strategy | a command is *what* to do (and undo); a strategy is *how* to calculate |
-| **Interpreter** | a grammar as a tree of classes | Composite | the same Composite, but its goal is to evaluate a language |
-| **Iterator** | going through items without knowing the structure | — | built into Python |
-| **Mediator** | everyone talks through one object | Observer, Facade | a mediator *coordinates* in both directions; a facade only simplifies the entrance |
-| **Memento** | a snapshot of the state for a rollback | Command | stores the state, not the action |
-| **Observer** | notify all the subscribers | Mediator | the publisher does not know who will do what |
-| **State** | the behavior depends on the state | Strategy | a state changes itself |
-| **Strategy** | an interchangeable algorithm | State, Template Method | composition instead of inheritance (Template) |
-| **Template Method** | the skeleton is in the parent, the steps are in the children | Strategy | inheritance; the steps change, not the whole algorithm |
-| **Visitor** | a new operation without changing the classes | — | adding an operation is easy, adding a new kind of element is hard |
+Anna draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."
 
 ## Strategy or State: who changes the object inside
 
@@ -142,6 +130,22 @@ The kitchen only announced the news, and that is Observer. The dispatcher knows 
 
 Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.
 
+## All eleven in one table
+
+| Pattern | In one sentence | Similar to | Difference |
+|---|---|---|---|
+| **Chain of Responsibility** | pass it on if it is not yours | Decorator | a chain can stop; a decorator always passes the call on |
+| **Command** | an action as an object | Strategy | a command is *what* to do (and undo); a strategy is *how* to calculate |
+| **Interpreter** | a grammar as a tree of classes | Composite | the same Composite, but its goal is to evaluate a language |
+| **Iterator** | going through items without knowing the structure | — | built into Python |
+| **Mediator** | everyone talks through one object | Observer, Facade | a mediator *coordinates* in both directions; a facade only simplifies the entrance |
+| **Memento** | a snapshot of the state for a rollback | Command | stores the state, not the action |
+| **Observer** | notify all the subscribers | Mediator | the publisher does not know who will do what |
+| **State** | the behavior depends on the state | Strategy | a state changes itself |
+| **Strategy** | an interchangeable algorithm | State, Template Method | composition instead of inheritance (Template) |
+| **Template Method** | the skeleton is in the parent, the steps are in the children | Strategy | inheritance; the steps change, not the whole algorithm |
+| **Visitor** | a new operation without changing the classes | — | adding an operation is easy, adding a new kind of element is hard |
+
 ## Check your understanding
 
 <details markdown="1">
@@ -157,6 +161,17 @@ Whether the variants know about each other. A state names the next state, while 
 When the action has to be kept together with its data: to undo it, repeat it, queue it or write it to a log.
 
 </details>
+
+<details markdown="1">
+<summary>The SMS and the analytics do not depend on each other. Observer or Mediator?</summary>
+
+Observer: each one listens to the event by itself. You need a mediator when the reactions must be coordinated, for example to choose one free driver.
+
+</details>
+
+**Change one requirement.** The tariff now switches to the night one by itself at 23:00. Is it still Strategy, or already State?
+
+**What comes next.** You know the patterns. Now let us apply them to real code that hurts: [refactoring](../refactoring/smachno_taxi.md).
 
 <!-- links -->
 

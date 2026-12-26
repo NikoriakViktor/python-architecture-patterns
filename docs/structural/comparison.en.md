@@ -5,42 +5,9 @@ description: "Adapter, Decorator, Proxy or Facade: four wrappers around one Pyth
 
 # Adapter vs Decorator vs Proxy vs Facade
 
-Adapter, Decorator, Proxy and Facade have the same shape: an object holds another one and forwards calls. What makes them different is their **purpose**:
+In a code review Anna writes: "This is a decorator." Maksym answers: "No, it is a proxy." Both are looking at the same class: it holds another object and calls its method. Who is right?
 
-| Pattern | Interface of the wrapper | Why wrap | How many objects inside | Who creates the inner object |
-|---|---|---|---|---|
-| **Adapter** | **different** from the wrapped object's | to make incompatible interfaces work together | one | usually passed in from outside |
-| **Decorator** | **the same** | to **add** behavior; wrappers form a chain | one (in a chain, one in each) | the client, at run time |
-| **Proxy** | **the same** | to **control access**: cache, permissions, laziness | one | often the proxy itself |
-| **Facade** | **new and simpler** | to hide complexity | **many** (a subsystem) | the facade itself |
-| **Bridge** | — | to separate two axes of change | one (the implementation) | passed in from outside |
-| **Composite** | the same as the children's | to work with a tree in a uniform way | many (the children) | the client builds the tree |
-
-```mermaid
-flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    Q1{"wrapping<br>several classes?"}
-    Q2{"does the interface<br>change?"}
-    Q3{"adding behavior<br>or controlling access?"}
-    FA["Facade"]
-    AD["Adapter"]
-    DE["Decorator"]
-    PR["Proxy"]
-    Q1 -- yes --> FA
-    Q1 -- no --> Q2
-    Q2 -- yes --> AD
-    Q2 -- no --> Q3
-    Q3 -- adding --> DE
-    Q3 -- controlling --> PR
-
-    class Q1,Q2,Q3 decision
-    class FA,AD,DE,PR success
-```
+> 🤔 **Predict first:** the shape really is the same. What do you have to look at to tell them apart?
 
 ## Four wrappers around one kitchen
 
@@ -109,6 +76,45 @@ Proxy:     closed
 Facade:    ['latte: ready', '#7, 12 min']
 ```
 
+## The whole difference in one table
+
+Adapter, Decorator, Proxy and Facade have the same shape: an object holds another one and forwards calls. What makes them different is their **purpose**:
+
+| Pattern | Interface of the wrapper | Why wrap | How many objects inside | Who creates the inner object |
+|---|---|---|---|---|
+| **Adapter** | **different** from the wrapped object's | to make incompatible interfaces work together | one | usually passed in from outside |
+| **Decorator** | **the same** | to **add** behavior; wrappers form a chain | one (in a chain, one in each) | the client, at run time |
+| **Proxy** | **the same** | to **control access**: cache, permissions, laziness | one | often the proxy itself |
+| **Facade** | **new and simpler** | to hide complexity | **many** (a subsystem) | the facade itself |
+| **Bridge** | — | to separate two axes of change | one (the implementation) | passed in from outside |
+| **Composite** | the same as the children's | to work with a tree in a uniform way | many (the children) | the client builds the tree |
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    Q1{"wrapping<br>several classes?"}
+    Q2{"does the interface<br>change?"}
+    Q3{"adding behavior<br>or controlling access?"}
+    FA["Facade"]
+    AD["Adapter"]
+    DE["Decorator"]
+    PR["Proxy"]
+    Q1 -- yes --> FA
+    Q1 -- no --> Q2
+    Q2 -- yes --> AD
+    Q2 -- no --> Q3
+    Q3 -- adding --> DE
+    Q3 -- controlling --> PR
+
+    class Q1,Q2,Q3 decision
+    class FA,AD,DE,PR success
+```
+
 ## Decorator or Proxy: can the wrapper refuse
 
 This pair is confused most often, because both keep the same interface.
@@ -147,11 +153,22 @@ Decorator: the interface is the same, the call always goes through, and only a c
 </details>
 
 <details markdown="1">
-<summary>You wrap a payment library so that your code calls your own method `pay`. Adapter or Facade?</summary>
+<summary>You wrap a payment library so that your code calls your own method <code>pay</code>. Adapter or Facade?</summary>
 
 If the interface `pay` is already defined in your application and other payment systems have it too, it is Adapter. If you only hid five library calls behind one, it is Facade.
 
 </details>
+
+<details markdown="1">
+<summary>Anna and Maksym were arguing about a class that repeats a request when the network does not answer. Who was right?</summary>
+
+Anna. The call always reaches the real object, and the wrapper only adds behaviour. If the class could decide not to call it at all, Maksym would be right.
+
+</details>
+
+**Change one requirement.** The wrapper `WithGift` must give a cookie only before 11:00. Is it still a decorator, or already a proxy?
+
+**What comes next.** The objects are created and put together. It remains to agree who does what and who tells whom: [behavioral patterns](../behavioral/index.md).
 
 <!-- links -->
 

@@ -5,55 +5,48 @@ description: "The Proxy pattern in Python: caching, access rights and lazy creat
 
 # Proxy pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Put a substitute with the same interface in front of an object in order to **control access** to it |
-| **Task in "Smachno + Taxi"** | Restaurant menus come from a slow partner API (one second per request). The page asks for the same menu dozens of times a minute |
-| **Participants** | `Subject` (the shared interface); `RealSubject` (the real, slow service); `Proxy` (the same interface; decides whether and when to call the real one) |
-| **Kinds** | **caching** (remember the answer); **virtual** (lazy initialization: create a heavy object on first use); **protection** (check permissions); **remote** (a local object that goes over the network); **logging** |
-| **When to use it** | access to an object has to be limited, delayed, cached or counted, and the client should not know about it |
-| **When not to use it** | `functools.cache` on a function already does the same |
-| **The Pythonic way** | `@cache` / `@lru_cache`, a lazily computed property (`functools.cached_property`), `__getattr__` to delegate the whole interface |
+The menu of a restaurant comes from a partner, and each request takes a second. Anna remembered the answer right on the menu page. The partner still complains about the load.
 
-**The canonical GoF structure:**
+```python
+class SlowMenu:
+    requests = 0
 
-```mermaid
-classDiagram
-    direction LR
-    class Subject {
-        <<interface>>
-        +request()
-    }
-    class RealSubject {
-        +request()
-    }
-    class Proxy {
-        -RealSubject real
-        +request()
-    }
-    Client --> Subject
-    Subject <|.. RealSubject
-    Subject <|.. Proxy
-    Proxy --> RealSubject : controls access
+    def menu(self, restaurant):
+        # imagine a second of network time
+        self.requests += 1
+        return ["Margherita", "Pepperoni"]
+
+
+slow = SlowMenu()
+page_cache = {}
+
+
+def menu_page(restaurant):
+    if restaurant not in page_cache:
+        page_cache[restaurant] = slow.menu(restaurant)
+    return page_cache[restaurant]
+
+
+# the bot was written later
+def bot_menu(restaurant):
+    return slow.menu(restaurant)
+
+
+for _ in range(50):
+    menu_page("Pizza Podil")
+    bot_menu("Pizza Podil")
+print("requests to the partner:", slow.requests)
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-sequenceDiagram
-    participant C as Page
-    participant P as CachedMenu
-    participant R as PartnerMenuAPI
-    C->>P: menu("Pizza Podil")
-    alt not in the cache
-        P->>R: menu("Pizza Podil")
-        R-->>P: ["Margherita", ...]
-        P->>P: save to the cache
-    else in the cache
-        P->>P: take from the cache
-    end
-    P-->>C: ["Margherita", ...]
+```text
+requests to the partner: 51
 ```
+
+> 🤔 **Predict first:** the page made one request and the bot made fifty. Where should the cache live, so that neither the page nor the bot has to remember about it?
+
+Between them and the partner. Let us put there an object with the same method `menu`. Nobody will notice the substitution, and it will decide whether to disturb the real service.
+
+## A substitute with the same interface
 
 ```python
 class PartnerMenuAPI:                            # RealSubject: slow
@@ -114,6 +107,60 @@ One. The proxy gave the other 49 answers from its own dictionary.
 
 Proxies can be stacked: `GuardedMenu(CachedMenu(PartnerMenuAPI()))` first checks permissions, then looks in the cache, and only then goes to the network.
 
+An object that stands in front of the real one and decides whether to let the call through is called a **proxy**.
+
+## Proxy: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Put a substitute with the same interface in front of an object in order to **control access** to it |
+| **Task in "Smachno + Taxi"** | Restaurant menus come from a slow partner API (one second per request). The page asks for the same menu dozens of times a minute |
+| **Participants** | `Subject` (the shared interface); `RealSubject` (the real, slow service); `Proxy` (the same interface; decides whether and when to call the real one) |
+| **Kinds** | **caching** (remember the answer); **virtual** (lazy initialization: create a heavy object on first use); **protection** (check permissions); **remote** (a local object that goes over the network); **logging** |
+| **When to use it** | access to an object has to be limited, delayed, cached or counted, and the client should not know about it |
+| **When not to use it** | `functools.cache` on a function already does the same |
+| **The Pythonic way** | `@cache` / `@lru_cache`, a lazily computed property (`functools.cached_property`), `__getattr__` to delegate the whole interface |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Subject {
+        <<interface>>
+        +request()
+    }
+    class RealSubject {
+        +request()
+    }
+    class Proxy {
+        -RealSubject real
+        +request()
+    }
+    Client --> Subject
+    Subject <|.. RealSubject
+    Subject <|.. Proxy
+    Proxy --> RealSubject : controls access
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    participant C as Page
+    participant P as CachedMenu
+    participant R as PartnerMenuAPI
+    C->>P: menu("Pizza Podil")
+    alt not in the cache
+        P->>R: menu("Pizza Podil")
+        R-->>P: ["Margherita", ...]
+        P->>P: save to the cache
+    else in the cache
+        P->>P: take from the cache
+    end
+    P-->>C: ["Margherita", ...]
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -136,6 +183,10 @@ Yes. In the second version the rights are checked only the first time, and then 
 By the purpose: a proxy controls access to an object, and a decorator adds behaviour to it.
 
 </details>
+
+**Change one requirement.** The menu must be refreshed at least once an hour. Which single class changes? Will the page and the bot find out about it?
+
+**What comes next.** An adapter, a decorator, a proxy and a facade look almost the same in code. How to tell them apart: [wrappers compared](comparison.md).
 
 <!-- links -->
 

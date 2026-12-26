@@ -5,7 +5,7 @@ description: "What a design pattern is, where the 23 Gang of Four patterns came 
 
 # What is a design pattern?
 
-The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways. Maksym wrote it the way everyone would:
+The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways. Anna wrote it the way everyone would:
 
 ```python
 def cost(kind, km):
@@ -59,7 +59,7 @@ print(receipt(5, at_night), "|", receipt(5, in_rain))
 delivery: 72 UAH | delivery: 90 UAH
 ```
 
-Taras took one look and said: "Ah, that is a Strategy." He had not read the code line by line, but he already knew how to add a fifth tariff. Anna did not know the word, she had simply separated the part that changes.
+Maksym took one look and said: "Ah, that is a Strategy." He had not read the code line by line, but he already knew how to add a fifth tariff. Anna did not know the word, she had simply separated the part that changes.
 
 ## A solution with a name
 
@@ -158,7 +158,7 @@ If there were one tariff that did not change for years, a single function would 
 ## Check your understanding
 
 <details markdown="1">
-<summary>Why did Taras understand Anna's code faster than Maksym's?</summary>
+<summary>Why did Maksym understand the second version faster than the first?</summary>
 
 He recognised the roles: there is a context (`receipt`) and interchangeable ways (`by_distance`, `in_rain`). The name squeezed the explanation into one word.
 
@@ -174,7 +174,7 @@ Not necessarily. Code can separate what changes well without the word Strategy. 
 <details markdown="1">
 <summary>Why did the first version return <code>None</code> and not an error?</summary>
 
-No branch matched, and the function reached its end without a `return`. In Anna's version there simply is no such tariff: you cannot even name it, you get a `NameError`.
+No branch matched, and the function reached its end without a `return`. In the second version there simply is no such tariff: you cannot even name it, you get a `NameError`.
 
 </details>
 

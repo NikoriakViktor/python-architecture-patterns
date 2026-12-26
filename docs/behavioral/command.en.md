@@ -5,59 +5,43 @@ description: "The Command pattern in Python: an action as an object, undo, histo
 
 # Command pattern in Python: undo and history
 
-| Card | |
-|---|---|
-| **Intent** | Turn an action into an object: you can store it, put it in a queue, write it to a log, undo it |
-| **Task in "Smachno + Taxi"** | A dispatcher changes an order (adds a dish, changes the address) and wants an "Undo the last action" button; every action must get into the log |
-| **Participants** | `Command` (`execute()`, `undo()`); `ConcreteCommand` (knows the receiver and the parameters); `Receiver` (the order: the object that really changes); `Invoker` (the history: runs commands and remembers them) |
-| **When to use** | undo/redo; task queues (a Celery task is a command); a log of operations; macros; buttons and menu items with the same action |
-| **When not to use** | the action is simply called right away and is not stored anywhere |
-| **Pythonic** | `functools.partial` or a closure is already a command without `undo`; for undo, use a class or a pair of functions |
-| **Layer** | use cases (a command = "what the user wants"), queues in the adapters |
+The dispatcher added uzvar to the wrong order and asks for an "Undo" button. Anna writes down in a log what happened, as ordinary text.
 
-**The canonical GoF structure:**
+```python
+items = ["borscht"]
+log = []
 
-```mermaid
-classDiagram
-    direction LR
-    class Command {
-        <<interface>>
-        +execute()
-        +undo()
-    }
-    class ConcreteCommand {
-        -Receiver receiver
-        -params
-        +execute()
-        +undo()
-    }
-    class Invoker {
-        -list history
-        +run(command)
-        +undo_last()
-    }
-    Client ..> ConcreteCommand : creates
-    Invoker o-- Command
-    Command <|.. ConcreteCommand
-    ConcreteCommand --> Receiver
+
+def add_dish(dish):
+    items.append(dish)
+    log.append(f"added {dish}")
+
+
+def undo_text():
+    last = log.pop()
+    if last.startswith("added "):
+        items.remove(last.removeprefix("added "))
+    else:
+        print("cannot undo:", last)
+
+
+add_dish("uzvar")
+# a new action, added yesterday
+log.append("address → 12 Obolonska St")
+undo_text()
+print(items)
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-sequenceDiagram
-    actor D as Dispatcher
-    participant H as History
-    participant C as AddDish
-    participant O as Order
-    D->>H: run(AddDish(order, "uzvar"))
-    H->>C: execute()
-    C->>O: items.append("uzvar")
-    H->>H: history.append(command)
-    D->>H: undo_last()
-    H->>C: undo()
-    C->>O: items.remove("uzvar")
+```text
+cannot undo: address → 12 Obolonska St
+['borscht', 'uzvar']
 ```
+
+> 🤔 **Predict first:** the log says what the address became. What is missing there to bring the previous one back? And who knows best how to undo this particular action?
+
+The old address is missing. And the one who changed it knows it. So the log should hold not a text about the action but **the action itself**, together with its data and the ability to undo itself.
+
+## An action that can undo itself
 
 ```python
 class Order:                                       # Receiver
@@ -135,6 +119,10 @@ As it was at the start. First the address comes back, then the added drink disap
 
 </details>
 
+An action turned into an object is called a **command**. `History` does not know what exactly it undoes: it asks the command, and the command does everything itself.
+
+## When there is nothing to undo
+
 **Pythonic**: a command without undo is just an object you can call. A task queue stores "postponed actions":
 
 ```python
@@ -154,6 +142,62 @@ for command in queue:                     # the runner does not know what is ins
 ```text
 Olena: the courier has left
 Taras: new order
+```
+
+## Command: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Turn an action into an object: you can store it, put it in a queue, write it to a log, undo it |
+| **Task in "Smachno + Taxi"** | A dispatcher changes an order (adds a dish, changes the address) and wants an "Undo the last action" button; every action must get into the log |
+| **Participants** | `Command` (`execute()`, `undo()`); `ConcreteCommand` (knows the receiver and the parameters); `Receiver` (the order: the object that really changes); `Invoker` (the history: runs commands and remembers them) |
+| **When to use** | undo/redo; task queues (a Celery task is a command); a log of operations; macros; buttons and menu items with the same action |
+| **When not to use** | the action is simply called right away and is not stored anywhere |
+| **Pythonic** | `functools.partial` or a closure is already a command without `undo`; for undo, use a class or a pair of functions |
+| **Layer** | use cases (a command = "what the user wants"), queues in the adapters |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Command {
+        <<interface>>
+        +execute()
+        +undo()
+    }
+    class ConcreteCommand {
+        -Receiver receiver
+        -params
+        +execute()
+        +undo()
+    }
+    class Invoker {
+        -list history
+        +run(command)
+        +undo_last()
+    }
+    Client ..> ConcreteCommand : creates
+    Invoker o-- Command
+    Command <|.. ConcreteCommand
+    ConcreteCommand --> Receiver
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    actor D as Dispatcher
+    participant H as History
+    participant C as AddDish
+    participant O as Order
+    D->>H: run(AddDish(order, "uzvar"))
+    H->>C: execute()
+    C->>O: items.append("uzvar")
+    H->>H: history.append(command)
+    D->>H: undo_last()
+    H->>C: undo()
+    C->>O: items.remove("uzvar")
 ```
 
 ## Check your understanding
@@ -178,6 +222,10 @@ Not always. `remove` deletes the first one, so the order of the dishes may chang
 `IndexError` from `pop`. Check whether there is anything to undo, or disable the button.
 
 </details>
+
+**Change one requirement.** The dispatcher also asks for "Redo". What do you do with an undone command instead of forgetting it?
+
+**What comes next.** A command performs one action. And if users write the rules themselves: [interpreter](interpreter.md).
 
 <!-- links -->
 

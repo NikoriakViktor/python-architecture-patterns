@@ -5,7 +5,7 @@ description: "A cloud bill in Python: a server, a PaaS, containers and functions
 
 # How much the cloud costs and how to record the decision (ADR)
 
-"Functions are the cheapest, you pay only for requests," says Taras. "A server is the cheapest, its price does not grow," says Maksym. Iryna listens to both and asks: "So how much a month?" Both are silent.
+"Functions are the cheapest, you pay only for requests," says Anna. "A server is the cheapest, its price does not grow," says Maksym. Iryna listens to both and asks: "So how much a month?" Both are silent.
 
 **In short.** A bill is made of **meters**: some things cost money even when nobody visits, some for every request, some for every gigabyte going out. Count them for three loads: zero, today and ten times more. Add your own hours. And write the decision on one page, together with the number after which it must be reviewed. Such a record is called an **ADR**.
 

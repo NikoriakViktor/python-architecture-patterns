@@ -5,88 +5,39 @@ description: "The Builder pattern in Python: assemble a complex object step by s
 
 # Builder pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Build a complex object **step by step** and get it only at the end, when it is complete and valid |
-| **Task in "Smachno + Taxi"** | An order: the restaurant, the dishes (one or many), the address, and an optional promo code, comment and "contactless" flag. A constructor with 9 parameters is unreadable, and an order without an address must never appear at all |
-| **Participants** | `Builder` (step methods that return `self`, and `build()`); `Product` (the finished immutable order); `Director` (optional: a ready recipe of steps, for example "repeat yesterday's order") |
-| **When to use it** | many optional parts; integrity rules that can be checked only at the end; several representations from one process (an order → JSON, → a receipt) |
-| **When not to use it** | 3–5 fields without complex rules: a `@dataclass` with default values and keyword arguments is already readable |
-| **The Pythonic way** | `@dataclass(frozen=True)` + `__post_init__` for the checks; a Builder when the steps really happen one by one |
+An order grows new fields: restaurant, dishes, address, promo code, comment, "contactless". Anna adds them to the constructor one by one.
 
-**The canonical GoF structure**, with the roles named as in the books:
+```python
+class SimpleOrder:
+    def __init__(self, restaurant, items, address=None, promo=None, comment=None):
+        self.restaurant, self.items = restaurant, items
+        self.address, self.promo, self.comment = address, promo, comment
 
-```mermaid
-classDiagram
-    direction LR
-    class Director {
-        -Builder builder
-        +construct()
-    }
-    class Builder {
-        <<interface>>
-        +reset()
-        +build_part_a()
-        +build_part_b()
-    }
-    class ConcreteBuilder {
-        +build_part_a()
-        +build_part_b()
-        +get_result() Product
-    }
-    Director o-- Builder : directs the steps
-    Builder <|.. ConcreteBuilder
-    ConcreteBuilder ..> Product : constructs
-    Client ..> Director
-    Client ..> ConcreteBuilder : get_result()
+
+order = SimpleOrder("Pizza Podil", [("Margherita", 210)], "SMACHNO50", "5 Khoryva St")
+print("the courier goes to:", order.address)
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-classDiagram
-    direction LR
-    class OrderBuilder {
-        -str _restaurant
-        -list _items
-        -str _address
-        -str _promo
-        +from_restaurant(name) OrderBuilder
-        +add(dish, price) OrderBuilder
-        +deliver_to(address) OrderBuilder
-        +with_promo(code) OrderBuilder
-        +build() Order
-    }
-    class Order {
-        <<dataclass frozen>>
-        +str restaurant
-        +tuple items
-        +str address
-        +int discount
-        +total() int
-    }
-    OrderBuilder ..> Order : build()
+```text
+the courier goes to: SMACHNO50
 ```
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant B as OrderBuilder
-    participant O as Order
-    C->>B: from_restaurant("Pizza Podil")
-    B-->>C: self
-    C->>B: add("Margherita", 210)
-    B-->>C: self
-    C->>B: deliver_to("5 Khoryva St")
-    B-->>C: self
-    C->>B: build()
-    activate B
-    B->>B: check integrity
-    B->>O: Order(...)
-    O-->>B: order
-    B-->>C: finished order
-    deactivate B
+Two strings are swapped, and the courier is looking for a street called SMACHNO50. The first thought is to name the arguments. That really cures the confusion:
+
+```python
+order = SimpleOrder("Pizza Podil", items=[], promo="SMACHNO50")
+print("dishes:", len(order.items), "| address:", order.address)
 ```
+
+```text
+dishes: 0 | address: None
+```
+
+> 🤔 **Predict first:** the argument names are right now, but an order with no dishes and no address still exists. A customer really does choose dishes gradually. When exactly can you check that the order is complete?
+
+Not at the beginning, because there is nothing yet, and not after every step. Only when the customer says "place the order". So you need two things: a draft that can be filled in, and a finished order that no longer changes.
+
+## The draft is one thing, the order is another
 
 ```python
 from dataclasses import dataclass
@@ -178,6 +129,123 @@ ValueError: missing: restaurant, address
 
 An incomplete order cannot exist: before `build()` there is only the builder, and after it there is a complete, immutable `Order`. `repeat_yesterday` plays the role of the **Director**: it knows the *order* of the steps but not how the builder carries them out. The `build()` method here is `get_result()` from the canonical diagram.
 
+An object that assembles another object step by step and hands it over only when it is ready is called a **builder**.
+
+## When a dataclass is enough
+
+If all the parts are known at once, you do not need a draft. The check can go into `__post_init__`, and the fields are named in the call:
+
+```python
+from dataclasses import dataclass
+
+
+# named arguments only
+@dataclass(frozen=True, kw_only=True)
+class QuickOrder:
+    restaurant: str
+    items: tuple
+    address: str
+
+    def __post_init__(self):
+        if not self.items:
+            raise ValueError("missing: dishes")
+
+
+try:
+    QuickOrder(restaurant="Pizza Podil", items=(), address="5 Khoryva St")
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+ValueError: missing: dishes
+```
+
+## Builder: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Build a complex object **step by step** and get it only at the end, when it is complete and valid |
+| **Task in "Smachno + Taxi"** | An order: the restaurant, the dishes (one or many), the address, and an optional promo code, comment and "contactless" flag. A constructor with 9 parameters is unreadable, and an order without an address must never appear at all |
+| **Participants** | `Builder` (step methods that return `self`, and `build()`); `Product` (the finished immutable order); `Director` (optional: a ready recipe of steps, for example "repeat yesterday's order") |
+| **When to use it** | many optional parts; integrity rules that can be checked only at the end; several representations from one process (an order → JSON, → a receipt) |
+| **When not to use it** | 3–5 fields without complex rules: a `@dataclass` with default values and keyword arguments is already readable |
+| **The Pythonic way** | `@dataclass(frozen=True)` + `__post_init__` for the checks; a Builder when the steps really happen one by one |
+
+**The canonical GoF structure**, with the roles named as in the books:
+
+```mermaid
+classDiagram
+    direction LR
+    class Director {
+        -Builder builder
+        +construct()
+    }
+    class Builder {
+        <<interface>>
+        +reset()
+        +build_part_a()
+        +build_part_b()
+    }
+    class ConcreteBuilder {
+        +build_part_a()
+        +build_part_b()
+        +get_result() Product
+    }
+    Director o-- Builder : directs the steps
+    Builder <|.. ConcreteBuilder
+    ConcreteBuilder ..> Product : constructs
+    Client ..> Director
+    Client ..> ConcreteBuilder : get_result()
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    direction LR
+    class OrderBuilder {
+        -str _restaurant
+        -list _items
+        -str _address
+        -str _promo
+        +from_restaurant(name) OrderBuilder
+        +add(dish, price) OrderBuilder
+        +deliver_to(address) OrderBuilder
+        +with_promo(code) OrderBuilder
+        +build() Order
+    }
+    class Order {
+        <<dataclass frozen>>
+        +str restaurant
+        +tuple items
+        +str address
+        +int discount
+        +total() int
+    }
+    OrderBuilder ..> Order : build()
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant B as OrderBuilder
+    participant O as Order
+    C->>B: from_restaurant("Pizza Podil")
+    B-->>C: self
+    C->>B: add("Margherita", 210)
+    B-->>C: self
+    C->>B: deliver_to("5 Khoryva St")
+    B-->>C: self
+    C->>B: build()
+    activate B
+    B->>B: check integrity
+    B->>O: Order(...)
+    O-->>B: order
+    B-->>C: finished order
+    deactivate B
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -200,6 +268,10 @@ Otherwise the finished order would share a list with the builder, and the next `
 It silently gives no discount: `PROMOS.get(self._promo, 0)` returns 0. It is kinder to report the mistake in `build()`.
 
 </details>
+
+**Change one requirement.** The minimum order is now 150 UAH. Into which method do you put the check, so that the customer does not see an error after the very first dish?
+
+**What comes next.** Every Tuesday Olena orders the same thing. Why assemble the order again if last week's one already exists: [prototype](prototype.md).
 
 <!-- links -->
 

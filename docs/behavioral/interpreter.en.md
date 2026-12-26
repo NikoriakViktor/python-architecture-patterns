@@ -5,38 +5,32 @@ description: "The Interpreter pattern in Python: a small language of rules, an e
 
 # Interpreter pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Describe the grammar of a small language with classes, and evaluate sentences of this language by walking a tree |
-| **Task in "Smachno + Taxi"** | The marketing team writes the conditions of promotions itself: `night and (total > 500 or vip)`. We do not want to change the code for every promotion |
-| **Participants** | `Expression` (the interface `evaluate(context)`); `TerminalExpression` (a leaf: a variable or a number); `NonterminalExpression` (`And`, `Or`, `Greater`: they contain other expressions); `Context` (the values of the variables) |
-| **When to use** | a small, stable language: discount rules, search filters, spreadsheet formulas, queries |
-| **When not to use** | the grammar is large: take a parser generator (`lark`) or a ready language (JSON rules, SQL) |
-| **Pythonic** | the `ast` module already does this for Python; an expression tree is a Composite with an `evaluate` method |
-| **Layer** | entities (rules) |
+Every week Iryna invents a new promotion: "at night, if the sum is over 500", "at night for vip customers". Every time Anna adds a function and deploys a new version.
 
-**The canonical GoF structure:**
+```python
+def promo_1(order):
+    return order["night"] and order["total"] > 500
 
-```mermaid
-classDiagram
-    direction LR
-    class Expression {
-        <<interface>>
-        +evaluate(context)
-    }
-    class TerminalExpression {
-        +evaluate(context)
-    }
-    class NonterminalExpression {
-        -list~Expression~ parts
-        +evaluate(context)
-    }
-    Client ..> Context
-    Client --> Expression
-    Expression <|.. TerminalExpression
-    Expression <|.. NonterminalExpression
-    NonterminalExpression o-- Expression
+
+def promo_2(order):
+    return order["night"] and order["vip"]
+
+
+# Iryna asked for the third on Friday evening
+PROMOS = [promo_1, promo_2]
+order = {"night": True, "total": 620, "vip": False}
+print([promo(order) for promo in PROMOS])
 ```
+
+```text
+[True, False]
+```
+
+> 🤔 **Predict first:** the functions work, but only a programmer can write them. Iryna can already say the rule in words. What bricks are all her promotions made of?
+
+There are few of them: a comparison, "and", "or". If every brick gets its own class, a rule becomes **data** that Iryna types into a form and the program evaluates.
+
+## A rule as a tree
 
 The tree of the expression `night and (total > 500 or vip)`:
 
@@ -134,6 +128,43 @@ Yes. Inside the brackets there is an "or", so vip is enough, and the night condi
 
 </details>
 
+Classes that describe and evaluate a small language are called an **interpreter**. It is the same [composite](../structural/composite.md), only the nodes return true or false instead of a price.
+
+## Interpreter: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Describe the grammar of a small language with classes, and evaluate sentences of this language by walking a tree |
+| **Task in "Smachno + Taxi"** | The marketing team writes the conditions of promotions itself: `night and (total > 500 or vip)`. We do not want to change the code for every promotion |
+| **Participants** | `Expression` (the interface `evaluate(context)`); `TerminalExpression` (a leaf: a variable or a number); `NonterminalExpression` (`And`, `Or`, `Greater`: they contain other expressions); `Context` (the values of the variables) |
+| **When to use** | a small, stable language: discount rules, search filters, spreadsheet formulas, queries |
+| **When not to use** | the grammar is large: take a parser generator (`lark`) or a ready language (JSON rules, SQL) |
+| **Pythonic** | the `ast` module already does this for Python; an expression tree is a Composite with an `evaluate` method |
+| **Layer** | entities (rules) |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Expression {
+        <<interface>>
+        +evaluate(context)
+    }
+    class TerminalExpression {
+        +evaluate(context)
+    }
+    class NonterminalExpression {
+        -list~Expression~ parts
+        +evaluate(context)
+    }
+    Client ..> Context
+    Client --> Expression
+    Expression <|.. TerminalExpression
+    Expression <|.. NonterminalExpression
+    NonterminalExpression o-- Expression
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -156,6 +187,10 @@ Only during evaluation: `ctx[self.name]` raises `KeyError`. It is better to chec
 `eval` runs any Python code that someone writes into a rule. Our tree can only compare and combine with "and" and "or".
 
 </details>
+
+**Change one requirement.** Iryna wants the condition "not vip". Which single class do you add, and what do you change in `parse`?
+
+**What comes next.** A tree is walked with recursion. And how do you walk any collection without knowing how it is built: [iterator](iterator.md).
 
 <!-- links -->
 
