@@ -314,7 +314,7 @@ For two builds, an API contract, double checks of forms, a separate decision abo
 
 **Change one requirement.** A waiter takes orders on a tablet, and there is no network in the basement. Which of Iryna's three wishes now lives in the browser, and to which step does it move only the waiter's screen rather than the whole site?
 
-**What comes next.** A database, a framework and a frontend do what they are told. The next dependency answers differently every time: it is a [language model](llm_port.md).
+**What comes next.** The database, the framework and the frontend are chosen, but so far they run on one laptop. How to pack them so that the server starts the same thing: [one Docker image](docker_image.md).
 
 <!-- links -->
 

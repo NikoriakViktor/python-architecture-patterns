@@ -269,6 +269,8 @@ Yes, the contract test. The fake knows nothing about a mistake in the SQL or a c
 
 **Change one requirement.** Iryna wants to see all unpaid orders. Which method do you add to the port, and what do you add to the contract test?
 
+**What comes next.** One repository saves one aggregate. And if two must change and the program crashes between them: [Unit of Work](unit_of_work.md).
+
 <!-- links -->
 
 ## Related pages and links

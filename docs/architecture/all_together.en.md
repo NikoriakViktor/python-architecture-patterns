@@ -320,6 +320,8 @@ No, it is the price of a separate read model: eventual consistency. If the numbe
 
 **Change one requirement.** After a payment the kitchen must get the order. How many of the four parts of the program do you change, and which lines do you add?
 
+**What comes next.** The parts work, but someone has to create and connect them, and differently for the server and for the tests: [the Composition Root](composition_root.md).
+
 <!-- links -->
 
 ## Related pages and links
