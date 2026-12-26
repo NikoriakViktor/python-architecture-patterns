@@ -40,6 +40,24 @@ women: 1.0
 class 1: 0.5
 ```
 
+There are two numbers. A colleague asks for a third: "And the children?" Anna copies the block and changes the condition.
+
+```python
+try:
+    kids = [p for p in passengers if p.age < 12]
+    print("children:", sum(p.survived for p in kids) / len(kids))
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+```text
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
+```
+
+> 🤔 **Predict first:** one passenger has no age. It is easy to add a check here. And in the next copied block, where the age appears again?
+
+The knowledge "the age may be unknown" should live once, in the condition "a child" itself. Then all the questions will use it in the same way.
+
 The pain: the parsing of a row lives outside the class; each new question ("children under 12 in class 3") is one more copied block "filter → compute the share". Together, these patterns remove both pains:
 
 | Pain | Pattern | What we do |
@@ -48,6 +66,8 @@ The pain: the parsing of a row lives outside the class; each new question ("chil
 | the file is read into memory as a whole | **Iterator** (a generator) | `read_passengers(lines)` gives passengers one by one |
 | copied filters | **Specification** (a small **Interpreter** / Composite) | condition objects that combine through `&`, `\|`, `~` |
 | different metrics | **Strategy** | a metric function as a parameter of the report |
+
+## A condition you can combine
 
 ```python
 import csv
@@ -123,12 +143,21 @@ print(report(people, woman | child))
 print(report(people, ~woman & ~first, avg_fare))
 ```
 
+> 🤔 **Predict first:** `woman | child` joins two conditions. How many people are in this group if there are three women and the only child is also a girl?
+
 ```text
 women: survival = 1.0 (n=3)
 class 1: survival = 0.5 (n=2)
 women or children: survival = 1.0 (n=3)
 not women and not class 1: avg_fare = 7.65 (n=2)
 ```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Three. `or` does not count a person twice: the condition is checked once for each passenger.
+
+</details>
 
 The first two numbers match the starting code. A new question is now **one expression** made of specifications, not a copied block.
 
@@ -159,6 +188,33 @@ classDiagram
     report ..> metric : Strategy
     Spec o-- Spec : combined from
 ```
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why <code>&amp;</code>, <code>|</code> and <code>~</code> here, and not <code>and</code>, <code>or</code> and <code>not</code>?</summary>
+
+The operators `and`, `or`, `not` cannot be redefined. A class can describe only `__and__`, `__or__` and `__invert__`. Pandas does the same.
+
+</details>
+
+<details markdown="1">
+<summary>What happens in <code>survival</code> if the group is empty?</summary>
+
+A `ZeroDivisionError`. The metric has to decide what to return for zero people, for example `None`.
+
+</details>
+
+<details markdown="1">
+<summary>When is this flexibility too much?</summary>
+
+When there are two questions and no new ones will come. Then the first version is shorter and easier to read.
+
+</details>
+
+**Change one requirement.** Now we are interested in passengers over 60, or those whose age is unknown. Build the condition from ready parts. Which part is missing?
+
+**What comes next.** Both examples started from pain. How to notice it before the code breaks: [clean code](../choosing/clean_code.md).
 
 <!-- links -->
 
