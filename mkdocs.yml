@@ -157,6 +157,11 @@ plugins:
             "Дані для звітів: Parquet, DuckDB й озеро даних на Python": "Data for reports: Parquet, DuckDB and a data lake in Python"
             "Django, FastAPI чи Flask: як обрати фреймворк": "Django, FastAPI or Flask: how to choose a framework"
             "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": "Django templates, HTMX, Vue or React: choosing a frontend"
+            "Хмарна архітектура": "Cloud architecture"
+            "Docker для Python: один образ від ноутбука до сервера": "Docker for Python: one image from laptop to server"
+            "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": "A monolith with workers or microservices: FastAPI, Celery, Redis"
+            "Celery і Redis: чому задача зникла або виконалася двічі": "Celery and Redis: why a task vanished or ran twice"
+            "Озеро даних на Python: шари й джерело правди": "A data lake in Python: layers and the source of truth"
             "Застосунок і AI-агенти": "The application and AI agents"
             "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
             "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
@@ -245,6 +250,11 @@ nav:
       - "Дані для звітів: Parquet, DuckDB й озеро даних на Python": architecture/analytics_data.md
       - "Django, FastAPI чи Flask: як обрати фреймворк": architecture/choose_framework.md
       - "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": architecture/choose_frontend.md
+    - "Хмарна архітектура":
+      - "Docker для Python: один образ від ноутбука до сервера": architecture/docker_image.md
+      - "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": architecture/monolith_workers.md
+      - "Celery і Redis: чому задача зникла або виконалася двічі": architecture/worker_failures.md
+      - "Озеро даних на Python: шари й джерело правди": architecture/data_layers.md
     - "Застосунок і AI-агенти":
       - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
       - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md

@@ -12,7 +12,7 @@ When "Smachno + Taxi" grows from one application into several services, patterns
 | **API Gateway** | the client would have to know the addresses of ten services | one entrance: routing, authentication, rate limiting |
 | **Backend for Frontend (BFF)** | the mobile app and the admin panel need different data | a separate thin backend for each type of client |
 | **Strangler Fig** | an old monolith cannot be rewritten at once | new features go into a new service; requests are switched over step by step, and the old system "withers" |
-| **Message queue** (Celery + Redis, RabbitMQ, Kafka) | heavy work blocks the HTTP response; services must live independently | a producer puts in a message, consumers process it at their own pace ([Introduction to concurrency](https://nikoriak.dev/python-fundamentals/en/07_concurrency/01_concurrency_intro/)) |
+| **Message queue** (Celery + Redis, RabbitMQ, Kafka) | heavy work blocks the HTTP response; services must live independently | a producer puts in a message, consumers process it at their own pace ([Introduction to concurrency](https://nikoriak.dev/python-fundamentals/en/07_concurrency/01_concurrency_intro/)); [an example with a worker](monolith_workers.md) |
 | **Transactional Outbox** | the data was written to the database, but the event did not reach the queue | the event is written to an `outbox` table in the same transaction, and a separate process sends it |
 | **Saga** | a transaction covers several services | a sequence of local transactions with compensating actions if something fails |
 | **Circuit Breaker** | a partner service is down, but we keep sending requests and waiting for timeouts | after N errors we "open the circuit" and stop the calls for a while, and answer at once |

@@ -51,6 +51,13 @@ description: "Short definitions of architecture and pattern terms: aggregate, po
 | **Agent** (AI) | a language model that [calls tools in a loop](../architecture/agent_loop.md) to reach a goal |
 | **Eval** | a set of examples with correct answers used to [measure the quality of a model](../architecture/llm_port.md) |
 | **Prompt injection** | text in the data that a model takes for an instruction; this is why [code checks permissions](../architecture/agent_tools.md) |
+| **Image and container** | an image is an unchanging snapshot of the application with everything it needs; a container is its running process ([Docker for Python](../architecture/docker_image.md)) |
+| **Worker** | a separate process that takes tasks from a queue and [runs them outside the web request](../architecture/monolith_workers.md) |
+| **Monolith** | an application that is [released as a whole](../architecture/monolith_workers.md), however many processes it has |
+| **Microservice** | a part of a system with its own data that is [released separately](../architecture/monolith_workers.md) |
+| **Visibility timeout** | how long a queue waits for an acknowledgement before it [hands the task out again](../architecture/worker_failures.md) |
+| **Source of truth** | the only place where a fact may be changed; the rest are [copies that can be rebuilt](../architecture/data_layers.md) |
+| **Bronze, silver, gold** | raw, clean and ready data: [the layers of a data lake](../architecture/data_layers.md) |
 | **YAGNI / KISS / DRY** | do not do what is not needed / keep it simple / one piece of knowledge in one place |
 
 <!-- links -->
