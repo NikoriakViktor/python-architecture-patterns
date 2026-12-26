@@ -5,6 +5,12 @@ description: "Read and draw UML with Python code: classes, six relationships, mu
 
 # UML for Python developers: class, sequence and state diagrams
 
+Maksym explains the system to Anna: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.
+
+> **Predict first:** Maksym said "has" three times. What different things hide behind this word? Does a dish disappear without its menu? And a courier without a restaurant?
+
+The word "has" does not tell these cases apart, and a line on a diagram does. That is what a shared language is for.
+
 **UML** (Unified Modeling Language) is a standard language of diagrams for software systems. The version **UML 2** (2005, the current one is 2.5.1) defines 14 types of diagrams. In everyday work a developer uses four or five of them, and all of those are in this chapter.
 
 We draw UML in **Mermaid**, a text format that GitHub and MkDocs show as a diagram. The diagram lives next to the code and changes together with it.
@@ -69,6 +75,8 @@ Other notation:
 
 ## Six relationships between classes
 
+> **Predict first:** back to "has". Which of the two lines below, with an empty diamond or with a filled one, fits the couriers, and which fits the dishes?
+
 The most important things on a class diagram are the **lines**. Each line is one sentence about the code. There are six kinds, from the weakest to the strongest:
 
 ```mermaid
@@ -106,6 +114,8 @@ classDiagram
 !!! warning "In Mermaid the arrow symbol stands next to the &quot;main&quot; class"
 
     `Bike <|-- Courier` reads "Courier inherits from Bike": the triangle is next to the parent. In `Menu *-- Dish` the diamond is next to the whole, that is, next to the menu.
+
+> **Predict first:** the code below deletes the restaurant with the line `del cafe`. Will it still be possible to print the name of the courier?
 
 Here are the same six relationships in code, so that you can "read" each line in Python:
 
@@ -181,6 +191,8 @@ Taras 2 60
 ['borscht', 'varenyky']
 mono: charged 175 UAH
 ```
+
+The courier outlived the restaurant because he was created **outside** and only passed in. The menu created its dishes itself, so without it nobody can reach them. The difference between the diamonds is visible in one line of code: who called the constructor.
 
 **Multiplicity** is written near the ends of a line: how many objects there are on each side.
 
@@ -286,6 +298,8 @@ In the pattern diagrams below, "interface" means either of these two ways.
 
 ## The sequence diagram: who calls whom
 
+> **Predict first:** a class diagram shows `Payment` and `Dispatcher`. Can you see from it which one is called first?
+
 A class diagram shows the **structure**: what exists. A **sequence diagram** shows **behavior over time**: who calls whom during one operation. Time runs from top to bottom.
 
 ```mermaid
@@ -317,6 +331,8 @@ sequenceDiagram
 | **Fragments** | `alt` / `opt` / `loop` / `par` frames | `if/else`, `if`, a loop, in parallel |
 
 ## The state diagram: the life of one object
+
+> **Predict first:** the order is already on its way, and the customer presses "Cancel". Where in the code is it written whether this is allowed? How many places do you have to read to answer?
 
 An order goes through states: new → preparing → on the way → delivered, and it can be cancelled from the first two. A **state machine diagram** shows which transitions are allowed and what triggers them. You will need it for the State pattern.
 
@@ -380,6 +396,33 @@ flowchart TD
 | Behavioral | Timing | state changes on a time scale | — | — |
 
 The main rule of UML in practice: **draw exactly as much as you need to explain the decision**. A diagram that repeats every field of the code is out of date in a week. A diagram with five classes and three lines explains the architecture for years.
+
+## Check your understanding
+
+<details markdown="1">
+<summary><code>Order</code> creates its <code>OrderItem</code> objects in the constructor. Which diamond do you draw?</summary>
+
+A filled one: the order itself creates the items, and without it they have no meaning. This is composition.
+
+</details>
+
+<details markdown="1">
+<summary>A method takes <code>tariff</code> as a parameter and does not store it anywhere. Is it an association?</summary>
+
+No, it is a dependency: a dashed arrow. An association appears when the object is kept in an attribute.
+
+</details>
+
+<details markdown="1">
+<summary>The state diagram has no arrow "On the way → Cancelled". Was it forgotten, or is that right?</summary>
+
+The diagram says there is no such transition, so the code must forbid it. If Iryna disagrees, the mistake is visible on the diagram, before any code is written.
+
+</details>
+
+**Change one requirement.** A courier may carry up to three orders at once. Which multiplicity changes, and what happens to the attribute `current_order`?
+
+**What comes next.** Now we can draw classes and relationships. It remains to understand which relationships to choose: [OOP principles](oop_principles.md).
 
 <!-- links -->
 

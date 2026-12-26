@@ -5,7 +5,63 @@ description: "What a design pattern is, where the 23 Gang of Four patterns came 
 
 # What is a design pattern?
 
-The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways: by distance, at a fixed price for partners, and with a night surcharge. The first developer wrote 40 lines of `if/elif`. The second moved each way into a separate object with the same method, `cost(order)`. The third read the second one's code, said "Ah, this is Strategy", and knew at once how to add a fourth way.
+The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways. Maksym wrote it the way everyone would:
+
+```python
+def cost(kind, km):
+    if kind == "distance":
+        return km * 12
+    elif kind == "partner":
+        return 60
+    elif kind == "night":
+        return round(km * 12 * 1.2)
+
+
+print([cost(kind, 5) for kind in ("distance", "partner", "night")])
+# yesterday Iryna added a "rain" tariff
+print(cost("rain", 5))
+```
+
+```text
+[60, 60, 72]
+None
+```
+
+> **Predict first:** the fourth way is not written yet, and the price came out as `None`. What in this code **changes** with every new tariff, and what stays the same?
+
+The question is always the same: "how much does the delivery cost?" Only the answer changes. Anna left the question where it was and moved each answer out:
+
+```python
+def by_distance(km):
+    return km * 12
+
+
+def for_partner(km):
+    return 60
+
+
+def at_night(km):
+    return round(by_distance(km) * 1.2)
+
+
+def in_rain(km):                                # a new tariff, nothing else was touched
+    return by_distance(km) + 30
+
+
+def receipt(km, tariff):
+    return f"delivery: {tariff(km)} UAH"
+
+
+print(receipt(5, at_night), "|", receipt(5, in_rain))
+```
+
+```text
+delivery: 72 UAH | delivery: 90 UAH
+```
+
+Taras took one look and said: "Ah, that is a Strategy." He had not read the code line by line, but he already knew how to add a fifth tariff. Anna did not know the word, she had simply separated the part that changes.
+
+## A solution with a name
 
 A **pattern** is a name for a solution that keeps coming back: "a problem of this type is solved by code of this shape". It is not a library and not ready-made code. It is a **scheme of roles**: who knows what, who calls whom, and what can be replaced.
 
@@ -13,6 +69,17 @@ The name gives you two things:
 
 1. **A vocabulary.** "This is an Observer" replaces a paragraph of explanation in a code review.
 2. **Known consequences.** Together with the shape you get the knowledge of what it gives and what you pay for it.
+
+> **Predict first:** a pattern gives you a name and known consequences. Does it give you ready code to paste into your project?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+No. It gives you roles and the links between them. Our `by_distance` is a function, while in another project a tariff may be a class with three methods, and it is still a Strategy.
+
+</details>
+
+## The twenty-three GoF patterns
 
 In 1994 Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, the "Gang of Four" (**GoF**), described 23 patterns of object-oriented design. They are grouped by purpose:
 
@@ -83,6 +150,37 @@ After that come a **UML class diagram** (the structure), an **interaction diagra
 !!! note "Python is not Java"
 
     Most GoF patterns were described for languages where you cannot pass a function as a value or create a class "on the fly". In Python, functions are first-class objects ([Functions as first-class objects](https://nikoriak.dev/python-fundamentals/en/03_functions/04_function_objects/)), and there are duck typing, generators, decorators and modules. That is why some patterns shrink to a few lines in Python or are built into the language. For each pattern, the part "The Pythonic way" shows this shorter form. You still need to know the classic form: you will meet it in Django, in FastAPI, in libraries and at job interviews.
+
+## When you do not need a pattern
+
+If there were one tariff that did not change for years, a single function would be better: it is shorter to read. A pattern pays off when a change **repeats**. That is why the order in this book is always the same: first the pain, then the shape, and only then the name.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>Why did Taras understand Anna's code faster than Maksym's?</summary>
+
+He recognised the roles: there is a context (`receipt`) and interchangeable ways (`by_distance`, `in_rain`). The name squeezed the explanation into one word.
+
+</details>
+
+<details markdown="1">
+<summary>A project has no named pattern at all. Is that bad architecture?</summary>
+
+Not necessarily. Code can separate what changes well without the word Strategy. It is bad when the same change touches many places every time.
+
+</details>
+
+<details markdown="1">
+<summary>Why did the first version return <code>None</code> and not an error?</summary>
+
+No branch matched, and the function reached its end without a `return`. In Anna's version there simply is no such tariff: you cannot even name it, you get a `NameError`.
+
+</details>
+
+**Change one requirement.** Iryna wants both surcharges to apply on a rainy night. Is one more function enough? And if there are five surcharges? [Decorator](../structural/decorator.md) comes back to this.
+
+**What comes next.** Before arranging a few classes, let us decide where in the program each of them lives: [clean architecture](clean_architecture.md).
 
 <!-- links -->
 

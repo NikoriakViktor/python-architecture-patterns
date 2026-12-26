@@ -5,9 +5,7 @@ description: "Clean architecture with one Python example: four circles, the depe
 
 # Clean architecture in Python: layers, ports and adapters
 
-GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: **where in the program does each class live, and what is it allowed to depend on?** Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.
-
-In the book *Clean Architecture* (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: **clean architecture**.
+Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.
 
 ## The problem: everything in one function
 
@@ -41,7 +39,9 @@ SMS Olena: accepted, 120 UAH
 {'status': 201, 'total': 120}
 ```
 
-It works. But:
+It works. Now try three ordinary requests on this code.
+
+> **Predict first:** what do you have to start in order to check only the rule "at least 100 UAH"? What happens to this rule when a Telegram bot starts taking orders too?
 
 - to check the rule "at least 100 UAH", a test has to create a database and catch an SMS;
 - a Telegram bot that also places orders will copy these rules, and in a month the two copies will differ;
@@ -49,7 +49,20 @@ It works. But:
 
 There is one cause: **the business rules are mixed with the details**, that is, the web, the database and SMS.
 
+> **Predict first:** look at the lines of the function again. Who asks to change each of them: Iryna, or the person who changes the database? Which lines would make sense even if there were no program and orders were written in a notebook?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The minimum sum and the night surcharge would work in a notebook too. SQL, JSON and SMS disappear without a program. So the function holds two different kinds of code, and they change for different reasons.
+
+</details>
+
 ## Four circles
+
+GoF patterns answer the question "how do I arrange a few classes?". But there is a bigger question to answer first: **where in the program does each class live, and what is it allowed to depend on?** Without this answer even a perfect Strategy ends up in an HTTP request handler next to SQL, and you can neither test it nor move it.
+
+In the book *Clean Architecture* (2017), Robert Martin ("Uncle Bob") brought together the ideas of hexagonal architecture (Alistair Cockburn, "ports and adapters"), "onion" architecture (Jeffrey Palermo) and DDD in one scheme: **clean architecture**.
 
 Clean architecture splits the code into concentric layers. The closer to the center, the more stable and valuable the code is, and the less it knows about the outside world.
 
@@ -81,6 +94,8 @@ flowchart TD
 
 ## The dependency rule
 
+> **Predict first:** the circles are drawn. Which of them may know about the others: may `Order` call the database? And may the database know about `Order`?
+
 Everything rests on one rule:
 
 > **Dependencies in the code point only inward.** An inner circle knows nothing about an outer one: it does not import its modules and does not mention its classes, functions or data formats.
@@ -109,6 +124,8 @@ flowchart LR
 ## How a use case calls the database if it cannot import it
 
 The use case `PlaceOrder` has to save the order. The database is in the outer circle. How do you call something outside without depending on it?
+
+> **Predict first:** you may not import the repository, and the order has to be saved. Then who should describe **what** a repository can do: the one that saves, or the one that needs the saving?
 
 The answer is **dependency inversion** (the letter D in SOLID). The inner circle **itself declares the interface** it needs: a **port**. The outer circle **implements** it: an **adapter**. The call goes outward, but the dependency in the code points inward.
 
@@ -164,7 +181,7 @@ sequenceDiagram
 
 ## The same code, split into layers
 
-Below is the same scenario, split into circles. In a project these would be separate packages (see 1.6). Here it is one file, so that you can run it.
+Below is the same scenario, split into circles. In a project these would be separate packages (we show them [below](#packages)). Here it is one file, so that you can run it.
 
 ```python
 # ───────── 1. Entities: domain/ ─────────────────────────────────────
@@ -265,6 +282,8 @@ SMS Olena: accepted, 432 UAH
 {'status': 400, 'error': 'the minimum order is 100 UAH'}
 ```
 
+> **Predict first:** in the first version checking a rule needed a database and an SMS. What do you now have to put in their place to test the night surcharge?
+
 Now you can check the business rules **without a database, without HTTP and without SMS**: put simple fakes into the ports ([Testing with pytest](https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/)):
 
 ```python
@@ -341,7 +360,7 @@ print("the use case tests passed, with no database and no network")
 the use case tests passed, with no database and no network
 ```
 
-## Layers as packages (the UML package diagram)
+## Layers as packages (the UML package diagram) { #packages }
 
 In a real project the circles are packages. The arrows on a package diagram are the allowed `import`s:
 
@@ -419,6 +438,33 @@ Four circles have a price: more files, more interfaces and more "translation" of
 The minimal version, which almost always pays off: **move the business rules out of the handlers into ordinary functions or classes that import no framework**. That is already half of clean architecture.
 
 > **More detail:** the layers Layers → Service Layer → Repository → Unit of Work are explained in section [“Architecture patterns in Python”](../architecture/index.md).
+
+## Check your understanding
+
+<details markdown="1">
+<summary>The port <code>OrderRepository</code> is next to the use case, not next to SQLite. Why?</summary>
+
+It is defined by the one who needs the saving. If the port were next to the adapter, the use case would import the outer circle, and the dependency rule would be broken.
+
+</details>
+
+<details markdown="1">
+<summary>The use case does not import FastAPI, but it takes <code>request</code> and reads <code>request.json()</code>. Is the rule kept?</summary>
+
+No. There is no import, but the use case knows the shape of somebody else's object. A Telegram bot has no `request`, so it cannot call this use case.
+
+</details>
+
+<details markdown="1">
+<summary>Where in "Smachno" should the rule "no more than five orders per driver" go?</summary>
+
+Into the entities: it would work with a notebook too. Where to get the number of the driver's orders is decided by the use case, through a port.
+
+</details>
+
+**Change one requirement.** A Telegram bot now takes orders too. Which files appear, and which do not change at all?
+
+**What comes next.** The arrows in these diagrams have an exact meaning. Let us learn to read them: [UML for developers](uml.md).
 
 <!-- links -->
 

@@ -5,19 +5,41 @@ description: "The SOLID principles with Python code: SRP, OCP, LSP, ISP and DIP.
 
 # SOLID principles in Python with examples
 
-These are five principles of Robert Martin. Here is each one as a short phrase, with a sign that the code breaks it:
+Iryna asks: "Write the currency in the SMS, people keep asking 360 of what." Half a minute of work. The next morning the revenue report does not open. Anna did not touch the report. She did not even touch the money.
 
-| Principle | The idea | Sign of a violation | Patterns that help |
-|---|---|---|---|
-| **S** — Single Responsibility | a class has one reason to change | the class `OrderManager` calculates the price, writes to the database and sends an SMS | Facade, Command, Service Layer |
-| **O** — Open/Closed | open for extension, closed for modification | a new tariff = a new `elif` in an old function | Strategy, Decorator, Observer, Template Method |
-| **L** — Liskov Substitution | a subclass can be used in place of its parent | a subclass raises `NotImplementedError` or changes the meaning of a method | correct hierarchies, composition |
-| **I** — Interface Segregation | many narrow interfaces are better than one wide one | a class implements 10 methods and needs only 2 of them | Adapter, a `Protocol` with 1–2 methods |
-| **D** — Dependency Inversion | depend on abstractions, not on concrete things | `OrderService` itself creates `PostgresRepository()` | Factory, Dependency Injection, Repository |
+This chapter has five such stories. Each begins with code that works and one ordinary request that breaks it. We name the principle when it is already clear why it is needed. The summary table waits [at the end](#summary).
 
-Now each principle in code: the violation and the fix.
+## S: one reason to change
 
-#### S: one reason to change
+```python
+class OrderManager:
+    def __init__(self):
+        self.saved = []                         # a list instead of a database
+
+    def place(self, customer, total):
+        price = round(total * 1.2)
+        # Iryna: "write the currency in the SMS"
+        price = f"{price} UAH"
+        self.saved.append(price)
+        return f"SMS {customer}: {price}"
+
+
+manager = OrderManager()
+print(manager.place("Olena", 300))
+try:
+    print("revenue:", sum(manager.saved))
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+```text
+SMS Olena: 360 UAH
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+```
+
+> **Predict first:** the error is in the report, but the edit was in the SMS. Who at "Smachno" may ask to change the method `place`? Count the reasons.
+
+There are three reasons: Iryna changes the price, a developer changes the database, and then Iryna again, now the text of the message. While everything is in one method, each change touches the others. Let us take it apart:
 
 ```python
 class OrderManagerBad:                         # ❌ three reasons to change
@@ -53,7 +75,42 @@ True
 
 The behavior is the same, but a change in the SMS text no longer touches the class that counts money.
 
-#### O: extend without modifying
+## O: extend without modifying
+
+"Add drone delivery," says Iryna. Anna finds the function with the tariffs and adds a branch. The tariff tests are green.
+
+```python
+def fare(kind, km):
+    if kind == "taxi":
+        return km * 12
+    elif kind == "courier":
+        return 40
+    elif kind == "drone":                       # added
+        return 25 + km * 5
+    raise ValueError(kind)
+
+
+def minutes(kind, km):                          # another file, forgotten
+    if kind == "taxi":
+        return km * 2
+    elif kind == "courier":
+        return km * 6
+    raise ValueError(kind)
+
+
+print(fare("drone", 5), "UAH")
+try:
+    print(minutes("drone", 5), "min")
+except ValueError as error:
+    print("ValueError:", error)
+```
+
+```text
+50 UAH
+ValueError: drone
+```
+
+> **Predict first:** how do you make a new way of delivery something you **add**, instead of something you write into the middle of old functions?
 
 ```python
 def fare_bad(kind, km):                        # ❌ a new way = an edit here
@@ -77,18 +134,15 @@ print(fare_bad("taxi", 5), FARES["taxi"](5), FARES["drone"](5))
 60 60 50
 ```
 
-#### L: a subclass must keep the parent's contract
+The registry `FARES` knows only the price. When the time is needed together with it, each way becomes an object with two methods, `fare` and `minutes`. Then it is much harder to forget one of them, and the shape itself is called [Strategy](../behavioral/strategy.md).
 
-Barbara Liskov (1987): if `S` is a subtype of `T`, then an object of type `T` in a program can be replaced with an object of type `S`, and the program stays correct. In simpler words: **code that works with the parent should not have to guess that it was given a subclass.**
+There is a price too: a registry takes longer to read than two `if`s. While there are two ways and they do not change, keep the `if`.
 
-Four rules for the methods of a subclass:
+## L: a subclass must keep the parent's contract
 
-| Rule | What it means | A violation in "Smachno + Taxi" |
-|---|---|---|
-| **Do not strengthen preconditions** | the subclass does not demand more from the client than the parent does | `Delivery(order_id, district)` accepts any district, but `CourierDelivery` accepts only Podil |
-| **Do not weaken postconditions** | the subclass guarantees at least as much as the parent | the parent promises `fare() >= 0`, the subclass returns `None` |
-| **Keep the invariants** | the parent's integrity rules also hold in the subclass | the subclass allows a negative balance |
-| **Do not raise new exceptions** | only those the parent's client is ready for | `save()` in the subclass raises `NotImplementedError` |
+Anna writes a class for an archived receipt. An archived receipt is a receipt too, so inheritance seems natural.
+
+> **Predict first:** the function `save_all` saves a list of receipts and has worked for years. What happens when an archived one, which must not be saved, gets into the list?
 
 The classic violation is a "read-only" document that inherits from a document:
 
@@ -121,6 +175,19 @@ except PermissionError as error:
 ```text
 broken: an archived receipt cannot be changed
 ```
+
+Nobody touched the function, and yet it broke. The word "is" let us down: an archived receipt is a receipt in conversation, but it does not do what the class `Receipt` promised.
+
+Barbara Liskov (1987): if `S` is a subtype of `T`, then an object of type `T` in a program can be replaced with an object of type `S`, and the program stays correct. In simpler words: **code that works with the parent should not have to guess that it was given a subclass.**
+
+Four rules for the methods of a subclass:
+
+| Rule | What it means | A violation in "Smachno + Taxi" |
+|---|---|---|
+| **Do not strengthen preconditions** | the subclass does not demand more from the client than the parent does | `Delivery(order_id, district)` accepts any district, but `CourierDelivery` accepts only Podil |
+| **Do not weaken postconditions** | the subclass guarantees at least as much as the parent | the parent promises `fare() >= 0`, the subclass returns `None` |
+| **Keep the invariants** | the parent's integrity rules also hold in the subclass | the subclass allows a negative balance |
+| **Do not raise new exceptions** | only those the parent's client is ready for | `save()` in the subclass raises `NotImplementedError` |
 
 Now the client has to write `if not isinstance(r, ArchivedReceipt)`, so polymorphism is broken. The fix is to **split the contract**: everyone can "read", and only those who really know how can "save":
 
@@ -162,9 +229,11 @@ print(show_all([Receipt("#1"), ArchivedReceipt("#0")]), storage)
 
 You have already seen a violation of LSP: `FriendlyPickup` in the chapter [Inheritance and polymorphism](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) ("A subclass that breaks its parent").
 
-#### LSP in practice: five rules for Python
+### LSP in practice: five rules for Python
 
 Python does not check contracts when a class is defined, so it is especially easy to break LSP here. This is what you need to check in a subclass.
+
+> **Predict first:** a factory creates deliveries from a list of classes. A taxi needs a driver, so Anna made the driver a required argument. Which of the three classes below will not be created?
 
 **1. The constructor does not demand more than the parent's.** If the client creates objects through the class itself (a factory, a registry, `cls(...)`), a subclass with a new required argument breaks the creation. This is a real case from the chapter on inheritance: `TaxiDelivery` added a required `driver`.
 
@@ -303,6 +372,8 @@ So type annotations with `mypy`/`pyright` in CI are the main practical protectio
 
 The easiest way to catch violations of both rules is a **contract test**: one check of the parent's contract that you run for every implementation (in pytest, `@pytest.mark.parametrize` over the classes):
 
+> **Predict first:** the four classes below have the same method `nearest`. Which of them will break code written for the first one?
+
 ```python
 class DriverFinder:
     DRIVERS = {"Taras": 3.1, "Maria": 1.2, "Oleksii": 6.0}
@@ -375,7 +446,41 @@ A contract test turns LSP from advice into a check: a new implementation (`Postg
 | client code | `if isinstance(obj, ChildClass)` in business logic | any of the above: look for the contract that is broken |
 | a deep hierarchy | 3+ levels of inheritance for the sake of reuse | `typing.Protocol`: a contract for behavior without a hierarchy |
 
-#### I: narrow interfaces
+## I: narrow interfaces
+
+Iryna wants payment by card, by instalments and refunds. Anna describes a "real" payment method and adds cash:
+
+```python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount): ...
+
+    @abstractmethod
+    def refund(self, amount): ...
+
+    @abstractmethod
+    def installments(self, amount, months): ...
+
+
+class Cash(PaymentMethod):
+    def pay(self, amount):
+        return f"cash −{amount}"
+
+
+try:
+    print(Cash().pay(120))
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+```text
+TypeError: Can't instantiate abstract class Cash without an implementation for abstract methods 'installments', 'refund'
+```
+
+> **Predict first:** nobody pays cash by instalments. Should you add two empty methods to `Cash` so that Python goes quiet, or change the contract? How many methods does the till really call?
 
 ```python
 from typing import Protocol
@@ -419,7 +524,66 @@ cash −120 | card −120 | card +120
 
 One "fat" interface `PaymentMethod` with `pay`, `refund`, `split` and `installments` would force `Cash` to implement three stubs that raise exceptions, and that already breaks L.
 
-#### D: depend on abstractions
+## D: depend on abstractions
+
+The last request comes from Anna herself: to calculate the sum of an order on a laptop, on a train, without the internet.
+
+```python
+class PostgresRepository:
+    def __init__(self):
+        raise ConnectionError("no database")    # this is what happens on a train
+
+    def save(self, customer, total): ...
+
+
+class OrderService:
+    def __init__(self):
+        self.repo = PostgresRepository()        # it chose by itself what to work with
+
+    def place(self, customer, price, qty):
+        total = price * qty
+        self.repo.save(customer, total)
+        return total
+
+
+try:
+    print(OrderService().place("Olena", 120, 2))
+except ConnectionError as error:
+    print("ConnectionError:", error)
+```
+
+```text
+ConnectionError: no database
+```
+
+> **Predict first:** you do not need a database to multiply 120 by 2. Which single line is in the way?
+
+```python
+class OrderService:
+    def __init__(self, repo):                   # anything with a method save is passed in
+        self.repo = repo
+
+    def place(self, customer, price, qty):
+        total = price * qty
+        self.repo.save(customer, total)
+        return total
+
+
+class MemoryRepository:
+    def __init__(self):
+        self.rows = []
+
+    def save(self, customer, total):
+        self.rows.append((customer, total))
+
+
+repo = MemoryRepository()
+print(OrderService(repo).place("Olena", 120, 2), repo.rows)
+```
+
+```text
+240 [('Olena', 240)]
+```
 
 High-level modules (business rules) do not depend on low-level modules (the database, SMS). Both depend on an abstraction that **the high level defines**. This is exactly what we did in clean architecture (section [“Clean architecture in Python: layers, ports and adapters”](clean_architecture.md)): `PlaceOrder` declares the port `OrderRepository`, and `SqliteOrderRepository` implements it.
 
@@ -447,6 +611,47 @@ flowchart LR
 ```
 
 The arrow from `SqliteRepository` now goes **to** the abstraction: the dependency has been "inverted".
+
+## All five in one table { #summary }
+
+These are five principles of Robert Martin. Here is each one as a short phrase, with a sign that the code breaks it:
+
+| Principle | The idea | Sign of a violation | Patterns that help |
+|---|---|---|---|
+| **S** — Single Responsibility | a class has one reason to change | the class `OrderManager` calculates the price, writes to the database and sends an SMS | Facade, Command, Service Layer |
+| **O** — Open/Closed | open for extension, closed for modification | a new tariff = a new `elif` in an old function | Strategy, Decorator, Observer, Template Method |
+| **L** — Liskov Substitution | a subclass can be used in place of its parent | a subclass raises `NotImplementedError` or changes the meaning of a method | correct hierarchies, composition |
+| **I** — Interface Segregation | many narrow interfaces are better than one wide one | a class implements 10 methods and needs only 2 of them | Adapter, a `Protocol` with 1–2 methods |
+| **D** — Dependency Inversion | depend on abstractions, not on concrete things | `OrderService` itself creates `PostgresRepository()` | Factory, Dependency Injection, Repository |
+
+The principles help you find the cause of a pain, not decorate the code. A hundred-line script that nobody changes may break all five and still be a good script.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>A class has ten methods. Does it break S?</summary>
+
+The number of methods proves nothing. Ask how many different people or reasons make you change it. Ten methods about one thing may have one reason.
+
+</details>
+
+<details markdown="1">
+<summary>Why does a stub <code>refund()</code> with <code>raise NotImplementedError</code> in <code>Cash</code> break two principles at once?</summary>
+
+The contract is too big for cash, that is I. And code that calls `refund` for any payment will break exactly on this subclass, that is L.
+
+</details>
+
+<details markdown="1">
+<summary>A service receives its repository through the constructor, but one of its methods has <code>if isinstance(repo, PostgresRepository)</code>. Is D kept?</summary>
+
+No. The object is passed in, but the service still depends on a concrete class. Passing a dependency in and depending on an abstraction are different things.
+
+</details>
+
+**Change one requirement.** Iryna asks to send the receipt by e-mail too, but only for orders above 1000 UAH. Which class of this chapter changes, and which ones should not find out?
+
+**What comes next.** The registry of tariffs held functions instead of classes. When that is enough and when you need a class: [functions instead of classes](functions_instead_of_classes.md).
 
 <!-- links -->
 
