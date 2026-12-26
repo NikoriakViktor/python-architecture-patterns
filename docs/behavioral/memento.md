@@ -11,12 +11,14 @@ description: "Патерн Memento на Python: зберегти стан об'�
 basket = ["борщ"]
 history_list = []
 
-history_list.append(basket)                     # запам'ятали стан
+# запам'ятали стан
+history_list.append(basket)
 basket.append("узвар")
 history_list.append(basket)
 basket.append("пампушки")
 
-basket = history_list.pop()                     # «Назад»
+# «Назад»
+basket = history_list.pop()
 print(basket)
 ```
 

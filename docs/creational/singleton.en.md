@@ -16,7 +16,8 @@ class PlainSettings:
 
 basket = PlainSettings()
 receipt = PlainSettings()
-basket.tariffs["km"] = 14                 # the new price
+# the new price
+basket.tariffs["km"] = 14
 print("basket:", 5 * basket.tariffs["km"], "| receipt:", 5 * receipt.tariffs["km"])
 ```
 

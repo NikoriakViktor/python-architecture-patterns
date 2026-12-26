@@ -21,7 +21,8 @@ class OrderReadySMS:
 print(OrderReadyTelegram().send("olena"))
 print(OrderReadySMS().send("olena"))
 
-kinds, channels = 3, 3                          # ready, promo, driver has arrived
+# ready, promo, driver has arrived
+kinds, channels = 3, 3
 print("classes:", kinds * channels, "| with Viber:", kinds * (channels + 1))
 ```
 

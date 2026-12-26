@@ -12,7 +12,8 @@ free = ["Тарас", "Марія", "Олексій"]
 print([name for name in free])
 
 free = {"Поділ": ["Тарас"], "Оболонь": ["Марія", "Олексій"]}
-print([name for name in free])                  # той самий цикл у звіті
+# той самий цикл у звіті
+print([name for name in free])
 ```
 
 ```text

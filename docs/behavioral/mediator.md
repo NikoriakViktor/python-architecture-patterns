@@ -19,7 +19,8 @@ class SimpleRestaurant:
 
     def ready(self):
         self.driver.pick_up()
-        self.customer.tell("страва готова")     # дописали пізніше
+        # дописали пізніше
+        self.customer.tell("страва готова")
 
 
 try:

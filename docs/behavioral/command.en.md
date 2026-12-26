@@ -26,7 +26,8 @@ def undo_text():
 
 
 add_dish("uzvar")
-log.append("address → 12 Obolonska St")         # a new action, added yesterday
+# a new action, added yesterday
+log.append("address → 12 Obolonska St")
 undo_text()
 print(items)
 ```

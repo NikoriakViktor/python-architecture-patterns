@@ -9,7 +9,8 @@ description: "Патерн Template Method на Python: спільний пор�
 
 ```python
 def restaurant_report(rows):
-    if not rows:                                # прохання Ірини
+    # прохання Ірини
+    if not rows:
         return "=== Звіт ===\nданих немає"
     return "=== Звіт ===\n" + ", ".join(f"{d}: {n}" for d, n in rows)
 

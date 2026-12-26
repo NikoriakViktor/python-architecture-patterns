@@ -13,7 +13,8 @@ class OwnMap:
         return 7.4
 
 
-class NewMap:                                   # somebody else's code
+# somebody else's code
+class NewMap:
     def route(self, origin, destination):
         return {"meters": 7400, "seconds": 900}
 

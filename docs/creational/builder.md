@@ -139,7 +139,8 @@ ValueError: бракує: ресторан, адреса
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True, kw_only=True)             # лише іменовані аргументи
+# лише іменовані аргументи
+@dataclass(frozen=True, kw_only=True)
 class QuickOrder:
     restaurant: str
     items: tuple

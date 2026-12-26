@@ -92,7 +92,8 @@ If all you need from the tree is one sum, a function is enough. It also asks eve
 
 ```python
 def tree_total(node):
-    if isinstance(node, int):                   # the price of a dish
+    # the price of a dish
+    if isinstance(node, int):
         return node
     return sum(tree_total(child) for child in node.values())
 

@@ -12,7 +12,8 @@ class SlowMenu:
     requests = 0
 
     def menu(self, restaurant):
-        self.requests += 1                      # уявімо секунду мережі
+        # уявімо секунду мережі
+        self.requests += 1
         return ["Маргарита", "Пепероні"]
 
 
@@ -26,7 +27,8 @@ def menu_page(restaurant):
     return page_cache[restaurant]
 
 
-def bot_menu(restaurant):                       # бот писали пізніше
+# бот писали пізніше
+def bot_menu(restaurant):
     return slow.menu(restaurant)
 
 

@@ -105,7 +105,8 @@ BANKS = {
 }
 
 
-def pay(bank, amount):                     # the bank is chosen once
+# the bank is chosen once
+def pay(bank, amount):
     return f"{bank['charge'](amount)} | {bank['receipt'](amount)}"
 
 

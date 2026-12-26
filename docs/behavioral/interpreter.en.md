@@ -16,7 +16,8 @@ def promo_2(order):
     return order["night"] and order["vip"]
 
 
-PROMOS = [promo_1, promo_2]                     # Iryna asked for the third on Friday evening
+# Iryna asked for the third on Friday evening
+PROMOS = [promo_1, promo_2]
 order = {"night": True, "total": 620, "vip": False}
 print([promo(order) for promo in PROMOS])
 ```

@@ -11,12 +11,14 @@ Olena fills her basket, changes her mind and presses "Back". Before every change
 basket = ["borscht"]
 history_list = []
 
-history_list.append(basket)                     # remember the state
+# remember the state
+history_list.append(basket)
 basket.append("uzvar")
 history_list.append(basket)
 basket.append("pampushky")
 
-basket = history_list.pop()                     # "Back"
+# "Back"
+basket = history_list.pop()
 print(basket)
 ```
 

@@ -16,11 +16,13 @@ class PlainOrder:
         if self.status == "нове":
             self.status = "готується"
         elif self.status == "готується":
-            self.status = "в дорозі"            # новий статус додали тут
+            # новий статус додали тут
+            self.status = "в дорозі"
 
     def cancel(self):
         fee = 0
-        if self.status == "готується":          # а тут забули
+        # а тут забули
+        if self.status == "готується":
             fee = self.total // 2
         self.status = "скасоване"
         return f"скасовано, штраф {fee} грн"

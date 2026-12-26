@@ -16,11 +16,13 @@ class PlainOrder:
         if self.status == "new":
             self.status = "preparing"
         elif self.status == "preparing":
-            self.status = "on the way"          # the new status was added here
+            # the new status was added here
+            self.status = "on the way"
 
     def cancel(self):
         fee = 0
-        if self.status == "preparing":          # and forgotten here
+        # and forgotten here
+        if self.status == "preparing":
             fee = self.total // 2
         self.status = "cancelled"
         return f"cancelled, fee {fee} UAH"

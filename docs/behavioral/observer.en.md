@@ -19,7 +19,8 @@ def update_board(order):
 def ship(order):
     order["status"] = "on the way"
     send_sms(order)
-    update_board(order)                         # and three more lines below
+    # and three more lines below
+    update_board(order)
 
 
 order = {"id": 7, "status": "preparing"}

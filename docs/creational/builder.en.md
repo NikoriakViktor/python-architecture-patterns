@@ -139,7 +139,8 @@ If all the parts are known at once, you do not need a draft. The check can go in
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True, kw_only=True)             # named arguments only
+# named arguments only
+@dataclass(frozen=True, kw_only=True)
 class QuickOrder:
     restaurant: str
     items: tuple

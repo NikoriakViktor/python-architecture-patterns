@@ -12,7 +12,8 @@ free = ["Taras", "Maria", "Oleksii"]
 print([name for name in free])
 
 free = {"Podil": ["Taras"], "Obolon": ["Maria", "Oleksii"]}
-print([name for name in free])                  # the same loop in the report
+# the same loop in the report
+print([name for name in free])
 ```
 
 ```text

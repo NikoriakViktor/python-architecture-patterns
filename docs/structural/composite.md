@@ -92,7 +92,8 @@ for node in (menu, drinks, Dish("Борщ", 120)):  # однаковий вик�
 
 ```python
 def tree_total(node):
-    if isinstance(node, int):                   # ціна страви
+    # ціна страви
+    if isinstance(node, int):
         return node
     return sum(tree_total(child) for child in node.values())
 

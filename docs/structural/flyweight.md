@@ -85,7 +85,8 @@ import tracemalloc
 
 def memory(build):
     tracemalloc.start()
-    data = build()                              # тримаємо, поки міряємо
+    # тримаємо, поки міряємо
+    data = build()
     size = tracemalloc.get_traced_memory()[0]
     tracemalloc.stop()
     return size

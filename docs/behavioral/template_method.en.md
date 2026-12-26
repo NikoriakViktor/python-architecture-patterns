@@ -9,7 +9,8 @@ Every evening the restaurant gets a report on dishes, and the dispatch office a 
 
 ```python
 def restaurant_report(rows):
-    if not rows:                                # Iryna's request
+    # Iryna's request
+    if not rows:
         return "=== Report ===\nno data"
     return "=== Report ===\n" + ", ".join(f"{d}: {n}" for d, n in rows)
 

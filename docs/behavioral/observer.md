@@ -19,7 +19,8 @@ def update_board(order):
 def ship(order):
     order["status"] = "в дорозі"
     send_sms(order)
-    update_board(order)                         # і ще три рядки нижче
+    # і ще три рядки нижче
+    update_board(order)
 
 
 order = {"id": 7, "status": "готується"}
