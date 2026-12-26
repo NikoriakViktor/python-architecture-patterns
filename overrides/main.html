@@ -151,5 +151,6 @@
 <div class="nk-author">{{ "Author" if en else "Автор" }}: <a rel="author" href="https://nikoriak.dev/{{ 'en/' if en else '' }}about/">{{ "Viktor Nikoriak" if en else "Віктор Нікоряк" }}</a></div>
 {%- endset -%}
 {{ body | replace("</h1>", byline) | safe }}
+{% include "partials/reader_feedback.html" %}
 {% include "partials/share.html" %}
 {% endblock %}

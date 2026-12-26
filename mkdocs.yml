@@ -65,6 +65,9 @@ markdown_extensions:
         kwds:
           case: lower
 
+extra:
+  telegram: ""        # the readers' group; an empty value hides the button under the pages
+
 extra_css:
   - stylesheets/extra.css
   - stylesheets/share.css
