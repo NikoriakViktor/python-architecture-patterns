@@ -5,18 +5,27 @@ description: "The four pillars of OOP, encapsulating what changes, programming t
 
 # OOP principles behind design patterns
 
-Patterns are not a set of separate tricks. Almost every one of them applies several principles. If you know the principles, you can "derive" a pattern yourself.
+Olena has 100 UAH in her "Smachno" wallet. Anna stores it in the simplest way, in a dictionary:
 
-## The four pillars of OOP
+```python
+wallet = {"balance": 100}
 
-All patterns are built from four basic ideas of OOP (the chapters on classes, inheritance, encapsulation and `@property`). Here is each of them with one example from "Smachno + Taxi".
+# lunch
+wallet["balance"] -= 70
+# dinner, in another file of the project
+wallet["balance"] -= 70
+print(wallet["balance"])
+```
 
-| Pillar | The idea | In "Smachno + Taxi" | Chapter |
-|---|---|---|---|
-| **Abstraction** | a model keeps only what matters *in this context* | for the dispatch office a car is its capacity and its district; for a repair shop the same car is its mileage and the date of the last service | [Classes](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/) |
-| **Encapsulation** | an object controls its own state and **never becomes invalid**; from outside you see only the public interface | `Money` cannot be negative; you can change the amount only through methods | [Encapsulation](https://nikoriak.dev/python-fundamentals/en/05_oop/05_encapsulation/), [`@property`](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/) |
-| **Inheritance** | a new class gets the interface and the implementation of its parent | `TaxiDelivery(Delivery)` | [Inheritance](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) |
-| **Polymorphism** | one call, different behavior depending on the class of the object | `delivery.fare()` for a taxi, a courier and pickup | [Polymorphism](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) |
+```text
+-40
+```
+
+> **Predict first:** Python made no mistake, but the wallet should have refused the dinner. Where do you put the check: before the first line, before the second, or somewhere else? How many such places will there be in a year?
+
+If you check where the money is subtracted, every new file has to remember about it. It is safer when the wallet itself remembers. This is the first of the ideas that all patterns are made of.
+
+## An object that protects itself
 
 Encapsulation is not "a getter and a setter for every field". Its goal is an **invariant**: a rule that is always true for the object.
 
@@ -54,17 +63,67 @@ AttributeError: the balance cannot be assigned directly
 30
 ```
 
+> **Predict first:** the second payment was rejected, and assigning the balance directly did not work either. Who is now responsible for the rule "the balance is not negative"?
+
+Patterns are not a set of separate tricks. Almost every one of them applies several principles. If you know the principles, you can "derive" a pattern yourself.
+
+## The four pillars of OOP
+
+All patterns are built from four basic ideas of OOP (the chapters on classes, inheritance, encapsulation and `@property`). Here is each of them with one example from "Smachno + Taxi".
+
+| Pillar | The idea | In "Smachno + Taxi" | Chapter |
+|---|---|---|---|
+| **Abstraction** | a model keeps only what matters *in this context* | for the dispatch office a car is its capacity and its district; for a repair shop the same car is its mileage and the date of the last service | [Classes](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/) |
+| **Encapsulation** | an object controls its own state and **never becomes invalid**; from outside you see only the public interface | `Money` cannot be negative; you can change the amount only through methods | [Encapsulation](https://nikoriak.dev/python-fundamentals/en/05_oop/05_encapsulation/), [`@property`](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/) |
+| **Inheritance** | a new class gets the interface and the implementation of its parent | `TaxiDelivery(Delivery)` | [Inheritance](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) |
+| **Polymorphism** | one call, different behavior depending on the class of the object | `delivery.fare()` for a taxi, a courier and pickup | [Polymorphism](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) |
+
 Inheritance is the strongest relationship between classes: a subclass sees all the details of its parent and breaks when they change. That is why the principles below more often recommend **composition**, and polymorphism is achieved through a shared interface (ABC, `Protocol`, duck typing) and not through deep hierarchies.
 
 ## Encapsulate what changes
 
 Find the place in the code that changes most often (tariffs, payment methods, notification channels) and put it behind a stable interface. The rest of the code will stop changing together with it. This is the idea of Strategy, State, Bridge and Factory.
 
+> **Predict first:** in a year "Smachno" changed its tariffs three times, the notification channel twice and the way of adding up an order not once. Which of these is worth moving out, and which should be left alone?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The tariffs and the notifications. Leave the order sum as it is: a layer around something that does not change only adds reading.
+
+</details>
+
 ## Program to an interface, not to an implementation
 
 The code of the dispatch office should know "there is something with a `send(text)` method", not "there is a class `TelegramBot`". Then you can replace Telegram with SMS, or with a fake in tests ([Testing with pytest](https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/)), without touching the dispatch office.
 
+```python
+class Telegram:
+    def send(self, text):
+        return f"telegram: {text}"
+
+
+class Fake:                                     # for tests, without a network
+    def send(self, text):
+        return f"recorded: {text}"
+
+
+def notify_driver(channel, order_id):           # knows only about the method send
+    return channel.send(f"order {order_id}")
+
+
+print(notify_driver(Telegram(), 7), "|", notify_driver(Fake(), 7))
+```
+
+```text
+telegram: order 7 | recorded: order 7
+```
+
 ## Composition over inheritance
+
+Maria works as a courier on a bicycle. The first thought is `class BikeCourier(Courier)`. For a car, `CarCourier`; on foot, `WalkingCourier`.
+
+> **Predict first:** it started to rain, and Maria moved to a car in the middle of her shift. How does a `BikeCourier` object become a `CarCourier`? And how many classes will there be if couriers can also be "ours" and "partner"?
 
 Inheritance is the tightest relationship between classes: a subclass depends on all the details of its parent, and you cannot change the behavior while the program is running. Composition ("has a" instead of "is a") gives you flexibility.
 
@@ -117,6 +176,8 @@ classDiagram
     Transport <|.. Bike
 ```
 
+The second part of the question is visible too: three kinds of transport times two kinds of couriers would give six subclasses. With composition there are five independent pieces, and a new transport adds one, not two.
+
 ## What Python gives you out of the box
 
 | Python feature | Chapter of the book | Which pattern it simplifies |
@@ -130,6 +191,33 @@ classDiagram
 | `@dataclass`, default arguments | [`@property`, dunder methods](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/) | Builder |
 | `functools.singledispatch`, `match` | — | Visitor |
 | context managers, `with` | [Context managers](https://nikoriak.dev/python-fundamentals/en/04_program/07_context_managers/) | Template Method, Unit of Work |
+
+## Check your understanding
+
+<details markdown="1">
+<summary>A class has <code>get_balance()</code> and <code>set_balance()</code> with no check at all. Is this encapsulation?</summary>
+
+Only on the surface. Nobody protects the rule: `set_balance(-40)` works. Encapsulation begins with an invariant, not with access methods.
+
+</details>
+
+<details markdown="1">
+<summary>When is inheritance still a good choice?</summary>
+
+When the subclass really is its parent in every situation and keeps all its promises. The Liskov principle in the [chapter on SOLID](solid.md) gives an exact check.
+
+</details>
+
+<details markdown="1">
+<summary>Why does <code>Fake</code> work without a common parent class with <code>Telegram</code>?</summary>
+
+The function needs only the method `send`. In Python that is enough: what matters is what an object can do, not where it comes from.
+
+</details>
+
+**Change one requirement.** A wallet may go down to minus 50 UAH, but only for regular customers. Where do you write this rule so that no other file knows about it?
+
+**What comes next.** Robert Martin gathered these ideas into five checks. Let us see how code [breaks without each of them](solid.md).
 
 <!-- links -->
 

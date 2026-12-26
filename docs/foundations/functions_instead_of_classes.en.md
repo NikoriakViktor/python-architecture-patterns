@@ -5,9 +5,54 @@ description: "When a class with one method is too much: functions, Callable, par
 
 # Functions instead of classes in Python patterns
 
+"Smachno" has three discounts, and Anna writes them "as in the book about patterns": an interface and a class for each.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Discount(ABC):
+    @abstractmethod
+    def apply(self, amount): ...
+
+
+class NoDiscount(Discount):
+    def apply(self, amount):
+        return 0
+
+
+class StudentDiscount(Discount):
+    def apply(self, amount):
+        return 30
+
+
+def checkout(amount, discount):
+    return amount - discount.apply(amount)
+
+
+print(checkout(500, StudentDiscount()), checkout(500, NoDiscount()))
+```
+
+```text
+470 500
+```
+
+> **Predict first:** `StudentDiscount` has no `__init__` and not a single field. What does it know that an ordinary function would not?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+Nothing. Only one line does the work, and the rest is there to carry it to `checkout`. In Python you can pass a function without a wrapper.
+
+</details>
+
+## Where classes with one method come from
+
 In Java, a **functional interface** is an interface with one abstract method: `Runnable.run()`, `Comparator.compare()`, `Command.execute()`. To pass behavior there, you write a class that implements it.
 
 In Python, functions are first-class objects: you can store them in variables, pass them, return them and create them on the fly. So "an interface with one method" is simply **something you can call**. You can describe such a contract in three ways:
+
+> **Predict first:** below, a function, an object and a `lambda` are passed to the same `checkout`. Does `checkout` have to change for each case?
 
 ```python
 from typing import Callable, Protocol
@@ -50,6 +95,12 @@ True True False
 
 `checkout` does not care *what* it was given: a function, a `lambda` or an object with `__call__`. All that matters is that it can be called with one argument. This is the same duck typing, and `Protocol` or `Callable` only writes the contract down for mypy and the IDE.
 
+## A function that remembers
+
+A "10 percent" discount knows the number 10, so above it became an object. Does memory always need a class?
+
+> **Predict first:** `send` takes only the text. How will it know the channel when `make_notifier` has already finished?
+
 Two tools "sew" data into a function: closures and `functools.partial`:
 
 ```python
@@ -77,19 +128,52 @@ print(telegram("your order is ready"))
 [telegram] your order is ready
 ```
 
+## Which patterns become functions
+
 This is why some patterns shrink to functions in Python:
 
-| Pattern | Classic form (Java, C++) | Functional equivalent in Python | Where in this chapter |
+| Pattern | Classic form (Java, C++) | Functional equivalent in Python | Chapter |
 |---|---|---|---|
-| **Strategy** | an interface + a class for each strategy | a function as an argument: `Callable`, `key=` in `sorted` | 6.9 |
-| **Command** | the interface `Command.execute()` | a closure, `functools.partial`, `lambda` | 6.2 |
-| **Decorator** | a wrapper class with the same interface | a higher-order function and the `@` syntax | 5.4 |
-| **Observer** | the interface `Observer.update()` | a list of callback functions (callbacks) | 6.7 |
-| **Factory Method** | an abstract `Creator` and subclasses | a class or a function passed as a factory | 4.1 |
-| **Template Method** | an abstract class with steps | a skeleton function that takes the steps as functions | 6.10 |
-| **Dependency Injection** | a dependency container | a dependency function as a parameter, `partial` at startup | 4.5, 7 |
+| **Strategy** | an interface + a class for each strategy | a function as an argument: `Callable`, `key=` in `sorted` | [open](../behavioral/strategy.md) |
+| **Command** | the interface `Command.execute()` | a closure, `functools.partial`, `lambda` | [open](../behavioral/command.md) |
+| **Decorator** | a wrapper class with the same interface | a higher-order function and the `@` syntax | [open](../structural/decorator.md) |
+| **Observer** | the interface `Observer.update()` | a list of callback functions (callbacks) | [open](../behavioral/observer.md) |
+| **Factory Method** | an abstract `Creator` and subclasses | a class or a function passed as a factory | [open](../creational/factory_method.md) |
+| **Template Method** | an abstract class with steps | a skeleton function that takes the steps as functions | [open](../behavioral/template_method.md) |
+| **Dependency Injection** | a dependency container | a dependency function as a parameter, `partial` at startup | [open](../architecture/composition_root.md) |
+
+## When you still need a class
+
+> **Predict first:** a payment can charge money and refund it, and both actions need to know the transaction number. Two functions or one class?
 
 You need classes when a "strategy" has **state** and **several related methods** (for example, `pay()` and `refund()` of one provider), or when it is important that the contract is checked at creation (ABC). For one action without state, use a function.
+
+## Check your understanding
+
+<details markdown="1">
+<summary>How does <code>Percent(10)</code> differ from <code>partial(percent, 10)</code> for the function <code>checkout</code>?</summary>
+
+For `checkout` there is no difference: both can be called with an amount. For a person there is: an object lets you read `percent`, add methods and check the type.
+
+</details>
+
+<details markdown="1">
+<summary>You passed <code>student()</code> instead of <code>student</code>. What happens?</summary>
+
+The function is called at once, without its argument, and Python raises a `TypeError`. You have to pass the function itself, without brackets.
+
+</details>
+
+<details markdown="1">
+<summary>Why describe the contract with <code>Callable</code> if Python does not check it?</summary>
+
+For the reader, the IDE and mypy: they see a function that does not fit before you run it. At run time nothing changes.
+
+</details>
+
+**Change one requirement.** The discount must work only until 18:00. Is a function enough? And if you also have to explain to the cashier why the discount was refused?
+
+**What comes next.** The foundations are in place. The first group of patterns answers the question of [who creates objects and how](../creational/index.md).
 
 <!-- links -->
 
