@@ -273,6 +273,8 @@ A list can be changed around `add`, and the rules of the root would not run. A t
 
 **Change one requirement.** Iryna introduces a minimum order amount: 100 UAH. Which object checks this rule, and in which method?
 
+**What comes next.** The aggregate guards the rules, but it lives only while the program runs. Who saves it without letting SQL inside: [the repository](repository.md).
+
 <!-- links -->
 
 ## Related pages and links

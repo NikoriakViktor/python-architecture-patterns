@@ -328,6 +328,8 @@ They have different jobs. The class gives a clear message and can be tested with
 
 **Change one requirement.** For each delivery the courier also gets a point. Where do you add the line so that no point appears without a delivery?
 
+**What comes next.** The changes are saved together. But who opens this unit of work when orders come from both the site and the bot: [the service layer](service_layer.md).
+
 <!-- links -->
 
 ## Related pages and links

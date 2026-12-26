@@ -201,6 +201,8 @@ The amount is added twice. You need an idempotent handler, as in the chapter on 
 
 **Change one requirement.** Iryna also wants to see the most expensive dish of each order. What do you change: the aggregate, the repository or the read function?
 
+**What comes next.** We have seen each pattern on its own. Do they get along in one program: [all together](all_together.md).
+
 <!-- links -->
 
 ## Related pages and links

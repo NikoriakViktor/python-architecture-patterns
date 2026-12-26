@@ -171,7 +171,7 @@ Observer: each one listens to the event by itself. You need a mediator when the 
 
 **Change one requirement.** The tariff now switches to the night one by itself at 23:00. Is it still Strategy, or already State?
 
-**What comes next.** You know the patterns. Now let us apply them to real code that hurts: [refactoring](../refactoring/smachno_taxi.md).
+**What comes next.** The classes agree with each other. But an application also has a database, several entry points and other people's services, and none of these patterns says where they should live: [architectural patterns](../architecture/index.md).
 
 <!-- links -->
 

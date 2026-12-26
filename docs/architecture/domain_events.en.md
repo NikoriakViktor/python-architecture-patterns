@@ -301,6 +301,8 @@ A log that somebody reads, and a retry. An exception that is caught and forgotte
 
 **Change one requirement.** An order can be cancelled, and the points must be taken back. Which event do you add, and who handles it?
 
+**What comes next.** Side effects are apart from writing. But reading still builds a whole aggregate for one line on the screen: [CQRS](cqrs_and_events.md).
+
 <!-- links -->
 
 ## Related pages and links

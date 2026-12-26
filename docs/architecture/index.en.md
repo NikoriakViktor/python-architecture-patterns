@@ -130,6 +130,8 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |
 | An agent wrote working code but broke the layers. How do I stop that? | [Architecture for AI agents in Python: rules as tests](agent_codebase.md) |
 
+**What comes next.** Let us start with rules that know nothing about a database or a framework: [the entity, the value object and the aggregate](ddd_building_blocks.md).
+
 <!-- links -->
 
 ## Related pages and links

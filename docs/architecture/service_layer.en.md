@@ -250,6 +250,8 @@ It may, but watch the `commit`: if the inner one has saved its part and the oute
 
 **Change one requirement.** Iryna, the manager, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?
 
+**What comes next.** There is one scenario for every entry point. Yet after it an SMS must be sent and points added, and the service grows again: [events](domain_events.md).
+
 <!-- links -->
 
 ## Related pages and links
