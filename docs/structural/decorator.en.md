@@ -5,76 +5,50 @@ description: "The Decorator pattern in Python: add behaviour with wrappers, why 
 
 # Decorator pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Add responsibilities to an object dynamically by wrapping it in an object with **the same interface** |
-| **Task in "Smachno + Taxi"** | The price of a ride: a base tariff, and on top of it a night surcharge, a child seat, "a pet in the car". There are dozens of combinations, and you cannot write a class for each one |
-| **Participants** | `Component` (the interface: `cost()`, `describe()`); `ConcreteComponent` (the base ride); `Decorator` (holds another `Component` and has the same interface); `ConcreteDecorator` (an extra) |
-| **When to use it** | behavior has to be added and combined at run time; inheritance would cause an explosion of classes |
-| **When not to use it** | there is only one addition and it is permanent: put it in the class |
-| **The Pythonic way** | for **functions**, `@` decorators ([Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/)): logging, caching, retries, access checks |
+A night ride costs one and a half times more. A pet in the car costs 50 UAH extra. Anna made a subclass for each case, and combined them for both together.
 
-!!! note "Two kinds of &quot;decorators&quot;"
+```python
+class Ride:
+    def __init__(self, km):
+        self.km = km
 
-    The Decorator pattern wraps an **object** in an object with the same interface. The `@decorator` syntax in Python wraps a **function** in a function. The idea is the same (a wrapper that adds behavior and delegates the rest), but these are different mechanisms. You can also apply `@` to a class, and you can implement the pattern without `@`.
+    def cost(self):
+        return self.km * 12
 
-**The canonical GoF structure:**
 
-```mermaid
-classDiagram
-    direction LR
-    class Component {
-        <<interface>>
-        +operation()
-    }
-    class Decorator {
-        -Component wrapped
-        +operation()
-    }
-    Component <|.. ConcreteComponent
-    Component <|.. Decorator
-    Decorator o-- Component : wraps
-    Decorator <|-- ConcreteDecoratorA
-    Decorator <|-- ConcreteDecoratorB
+class PetRide(Ride):
+    def cost(self):
+        return super().cost() + 50
+
+
+class NightRide(Ride):
+    def cost(self):
+        return round(super().cost() * 1.5)
+
+
+class NightPetRide(NightRide, PetRide):
+    pass
+
+
+print(NightRide(10).cost(), PetRide(10).cost(), NightPetRide(10).cost())
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-classDiagram
-    direction LR
-    class Ride {
-        <<interface>>
-        +cost() int
-        +describe() str
-    }
-    class BaseRide {
-        +int km
-    }
-    class Extra {
-        -Ride ride
-    }
-    Ride <|.. BaseRide
-    Ride <|.. Extra
-    Extra o-- Ride
-    Extra <|-- Night
-    Extra <|-- ChildSeat
-    Extra <|-- Pet
+```text
+180 170 255
 ```
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant P as Pet
-    participant N as Night
-    participant B as BaseRide
-    C->>P: cost()
-    P->>N: cost()
-    N->>B: cost()
-    B-->>N: 120
-    N-->>P: 180 (×1.5)
-    P-->>C: 230 (+50)
-```
+> 🤔 **Predict first:** Iryna expected 180 + 50 = 230, and got 255. Where is the order of the surcharges written? And how many classes will there be when a child seat is added?
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+The order is hidden in the line `class NightPetRide(NightRide, PetRide)`. Three surcharges give seven combinations, that is, seven classes, and four give fifteen.
+
+</details>
+
+A surcharge is not really a ride. It is **put on top of** a ride. So let each one hold a ride inside, ask for its price and add its own part.
+
+## Wrappers that can be stacked
 
 ```python
 class BaseRide:
@@ -136,6 +110,10 @@ ride 10 km + night + pet = 230
 
 </details>
 
+Every wrapper has the same methods as the ride, so the next one does not notice the difference. This is a **decorator**. The order is now visible at the place of the call.
+
+## The same idea for functions
+
 **The Pythonic way:** a decorator function adds behavior to a **function**. Here it retries when an external API fails:
 
 ```python
@@ -176,6 +154,79 @@ attempt 2: timeout
 7 drivers nearby | free_drivers
 ```
 
+!!! note "Two kinds of &quot;decorators&quot;"
+
+    The Decorator pattern wraps an **object** in an object with the same interface. The `@decorator` syntax in Python wraps a **function** in a function. The idea is the same (a wrapper that adds behavior and delegates the rest), but these are different mechanisms. You can also apply `@` to a class, and you can implement the pattern without `@`.
+
+## Decorator: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Add responsibilities to an object dynamically by wrapping it in an object with **the same interface** |
+| **Task in "Smachno + Taxi"** | The price of a ride: a base tariff, and on top of it a night surcharge, a child seat, "a pet in the car". There are dozens of combinations, and you cannot write a class for each one |
+| **Participants** | `Component` (the interface: `cost()`, `describe()`); `ConcreteComponent` (the base ride); `Decorator` (holds another `Component` and has the same interface); `ConcreteDecorator` (an extra) |
+| **When to use it** | behavior has to be added and combined at run time; inheritance would cause an explosion of classes |
+| **When not to use it** | there is only one addition and it is permanent: put it in the class |
+| **The Pythonic way** | for **functions**, `@` decorators ([Decorators](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/)): logging, caching, retries, access checks |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Component {
+        <<interface>>
+        +operation()
+    }
+    class Decorator {
+        -Component wrapped
+        +operation()
+    }
+    Component <|.. ConcreteComponent
+    Component <|.. Decorator
+    Decorator o-- Component : wraps
+    Decorator <|-- ConcreteDecoratorA
+    Decorator <|-- ConcreteDecoratorB
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+classDiagram
+    direction LR
+    class Ride {
+        <<interface>>
+        +cost() int
+        +describe() str
+    }
+    class BaseRide {
+        +int km
+    }
+    class Extra {
+        -Ride ride
+    }
+    Ride <|.. BaseRide
+    Ride <|.. Extra
+    Extra o-- Ride
+    Extra <|-- Night
+    Extra <|-- ChildSeat
+    Extra <|-- Pet
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Pet
+    participant N as Night
+    participant B as BaseRide
+    C->>P: cost()
+    P->>N: cost()
+    N->>B: cost()
+    B-->>N: 120
+    N-->>P: 180 (×1.5)
+    P-->>C: 230 (+50)
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -198,6 +249,10 @@ No, you get `AttributeError`: `Extra` passes on only `cost` and `describe`. You 
 270: the surcharge is applied twice. The pattern itself does not protect you. Check such a rule where the wrappers are put together.
 
 </details>
+
+**Change one requirement.** A promo code takes off 20 UAH, but the price cannot go below 60. One wrapper or two, and in which order?
+
+**What comes next.** A decorator wraps one object. And if you need to hide five at once: [facade](facade.md).
 
 <!-- links -->
 

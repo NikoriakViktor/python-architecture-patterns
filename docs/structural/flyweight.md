@@ -5,6 +5,105 @@ description: "Патерн Flyweight на Python: спільний стан дл
 
 # Легковаговик (Flyweight) на Python
 
+Ірина хоче бачити на карті всі поїздки за день. Їх сто тисяч, і кожна точка має свою іконку й колір. Карта відкривається, але вкладка браузера з'їдає всю пам'ять ноутбука.
+
+```python
+class PlainMarker:
+    def __init__(self, icon, color):
+        self.icon, self.color = icon, color
+
+
+markers = [PlainMarker("🚕", "жовтий") for _ in range(100_000)]
+print("об'єктів:", len({id(m) for m in markers}))
+print("різних за змістом:", len({(m.icon, m.color) for m in markers}))
+```
+
+```text
+об'єктів: 100000
+різних за змістом: 1
+```
+
+> 🤔 **Як думаєш:** сто тисяч об'єктів, і всі кажуть те саме. Що в точці справді своє, а що можна мати одне на всіх?
+
+Свої лише координати. Жовте таксі всюди однакове, тож досить одного об'єкта, на який посилаються всі точки.
+
+## Спільне окремо, своє окремо
+
+```python
+from dataclasses import dataclass
+from functools import cache
+
+
+@dataclass(frozen=True)                       # незмінний — можна ділити
+class MarkerType:
+    icon: str
+    color: str
+
+
+@cache                                        # FlyweightFactory
+def marker(icon, color):
+    return MarkerType(icon, color)
+
+
+class Point:
+    __slots__ = ("lat", "lon", "kind")        # без __dict__ — менше пам'яті
+
+    def __init__(self, lat, lon, kind):
+        self.lat, self.lon, self.kind = lat, lon, kind
+
+
+points = [Point(50 + i / 1e5, 30.5, marker("🚕", "жовтий") if i % 3 else marker("🍲", "зелений"))
+          for i in range(100_000)]
+kinds = {id(p.kind) for p in points}
+print(len(points), "точок,", len(kinds), "об'єкти маркерів")
+print(marker("🚕", "жовтий") is points[1].kind)
+```
+
+> 🤔 **Як думаєш:** точок 100 000. Скільки об'єктів `MarkerType` створить програма?
+
+```text
+100000 точок, 2 об'єкти маркерів
+True
+```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+Два, бо в прикладі два види маркерів. `@cache` віддає вже створений об'єкт для тих самих значень.
+
+</details>
+
+Спільний незмінний об'єкт, на який посилаються тисячі інших, зветься **легковаговиком**.
+
+## Скільки пам'яті заощаджено
+
+Не вірмо на слово, а виміряймо. `tracemalloc` рахує, скільки пам'яті взяв код:
+
+```python
+import tracemalloc
+
+
+def memory(build):
+    tracemalloc.start()
+    data = build()                              # тримаємо, поки міряємо
+    size = tracemalloc.get_traced_memory()[0]
+    tracemalloc.stop()
+    return size
+
+
+own = memory(lambda: [PlainMarker("🚕", "жовтий") for _ in range(100_000)])
+shared = memory(lambda: [marker("🚕", "жовтий") for _ in range(100_000)])
+print("спільний маркер легший більш ніж у 5 разів:", own > 5 * shared)
+```
+
+```text
+спільний маркер легший більш ніж у 5 разів: True
+```
+
+У другому випадку на кожну точку припадає лише посилання у списку. Для сотні точок ця економія непомітна, тож спершу міряй, а потім ускладнюй.
+
+## Легковаговик: ролі й схема
+
 | Картка | |
 |---|---|
 | **Намір** | Тримати мільйони дрібних об'єктів, ділячи між ними **спільний незмінний стан** |
@@ -55,50 +154,6 @@ flowchart LR
     class T,F success
 ```
 
-```python
-from dataclasses import dataclass
-from functools import cache
-
-
-@dataclass(frozen=True)                       # незмінний — можна ділити
-class MarkerType:
-    icon: str
-    color: str
-
-
-@cache                                        # FlyweightFactory
-def marker(icon, color):
-    return MarkerType(icon, color)
-
-
-class Point:
-    __slots__ = ("lat", "lon", "kind")        # без __dict__ — менше пам'яті
-
-    def __init__(self, lat, lon, kind):
-        self.lat, self.lon, self.kind = lat, lon, kind
-
-
-points = [Point(50 + i / 1e5, 30.5, marker("🚕", "жовтий") if i % 3 else marker("🍲", "зелений"))
-          for i in range(100_000)]
-kinds = {id(p.kind) for p in points}
-print(len(points), "точок,", len(kinds), "об'єкти маркерів")
-print(marker("🚕", "жовтий") is points[1].kind)
-```
-
-> 🤔 **Як думаєш:** точок 100 000. Скільки об'єктів `MarkerType` створить програма?
-
-```text
-100000 точок, 2 об'єкти маркерів
-True
-```
-
-<details markdown="1">
-<summary>Перевір себе</summary>
-
-Два, бо в прикладі два види маркерів. `@cache` віддає вже створений об'єкт для тих самих значень.
-
-</details>
-
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -121,6 +176,10 @@ True
 У кожної точки вони свої, ділити нічого. У спільну частину йде тільки те, що повторюється.
 
 </details>
+
+**Зміни одну вимогу.** Кожна точка має показувати ще й час поїздки. Це спільний стан чи власний? А назва району?
+
+**Далі.** Тут кеш тримає об'єкти. А якщо запам'ятовувати треба відповіді повільного сервісу: [заступник](proxy.md).
 
 <!-- links -->
 

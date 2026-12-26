@@ -5,6 +5,91 @@ description: "Патерн Bridge на Python: дві незалежні осі 
 
 # Міст (Bridge) на Python
 
+«Смачно» пише клієнтам у Telegram і надсилає SMS. На кожне сполучення є свій клас, так було найшвидше.
+
+```python
+class OrderReadyTelegram:
+    def send(self, customer):
+        return f"telegram @{customer}: замовлення вже їде"
+
+
+class OrderReadySMS:
+    def send(self, customer):
+        return f"sms {customer}: замовлення готове"
+
+
+print(OrderReadyTelegram().send("olena"))
+print(OrderReadySMS().send("олена"))
+
+kinds, channels = 3, 3                          # готове, промо, водій прибув
+print("класів:", kinds * channels, "| разом з Viber:", kinds * (channels + 1))
+```
+
+```text
+telegram @olena: замовлення вже їде
+sms олена: замовлення готове
+класів: 9 | разом з Viber: 12
+```
+
+> 🤔 **Як думаєш:** Ірина змінила текст у Telegram, а в SMS лишився старий. Додали Viber, і треба ще три класи. Скільки в назві `OrderReadyTelegram` окремих думок?
+
+Дві: **що** сказати і **чим** доставити. Вони міняються незалежно, тож нехай і живуть окремо, а з'єднає їх одне посилання.
+
+## Дві осі, один зв'язок між ними
+
+```python
+class Telegram:
+    def deliver(self, customer, text):
+        return f"telegram @{customer}: {text}"
+
+
+class SMS:
+    def deliver(self, customer, text):
+        return f"sms {customer}: {text[:20]}…"      # SMS коротші
+
+
+class Notification:
+    def __init__(self, channel):
+        self.channel = channel                      # міст до другої ієрархії
+
+    def send(self, customer):
+        return self.channel.deliver(customer, self.text(customer))
+
+
+class OrderReady(Notification):
+    def text(self, customer):
+        return f"{customer}, ваше замовлення вже їде до вас!"
+
+
+class Promo(Notification):
+    def text(self, customer):
+        return "−20% на піцу до неділі"
+
+
+print(OrderReady(Telegram()).send("olena"))
+print(OrderReady(SMS()).send("олена"))
+print(Promo(Telegram()).send("taras"))
+```
+
+> 🤔 **Як думаєш:** є 3 види сповіщень і 4 канали. Скільки класів треба через наслідування, а скільки через міст?
+
+```text
+telegram @olena: olena, ваше замовлення вже їде до вас!
+sms олена: олена, ваше замовлен…
+telegram @taras: −20% на піцу до неділі
+```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+Через наслідування 3 × 4 = 12. Через міст 3 + 4 = 7 і спільний `Notification`.
+
+</details>
+
+Посилання `self.channel` і є **мостом**. Замість множення `3 × 4` тепер додавання `3 + 4`.
+
+## Міст: ролі й схема
+
 | Картка | |
 |---|---|
 | **Намір** | Розділити дві незалежні осі змін на дві ієрархії й з'єднати їх композицією |
@@ -79,55 +164,6 @@ classDiagram
     Channel <|.. SMS
 ```
 
-```python
-class Telegram:
-    def deliver(self, customer, text):
-        return f"telegram @{customer}: {text}"
-
-
-class SMS:
-    def deliver(self, customer, text):
-        return f"sms {customer}: {text[:20]}…"      # SMS коротші
-
-
-class Notification:
-    def __init__(self, channel):
-        self.channel = channel                      # міст до другої ієрархії
-
-    def send(self, customer):
-        return self.channel.deliver(customer, self.text(customer))
-
-
-class OrderReady(Notification):
-    def text(self, customer):
-        return f"{customer}, ваше замовлення вже їде до вас!"
-
-
-class Promo(Notification):
-    def text(self, customer):
-        return "−20% на піцу до неділі"
-
-
-print(OrderReady(Telegram()).send("olena"))
-print(OrderReady(SMS()).send("олена"))
-print(Promo(Telegram()).send("taras"))
-```
-
-> 🤔 **Як думаєш:** є 3 види сповіщень і 4 канали. Скільки класів треба через наслідування, а скільки через міст?
-
-```text
-telegram @olena: olena, ваше замовлення вже їде до вас!
-sms олена: олена, ваше замовлен…
-telegram @taras: −20% на піцу до неділі
-```
-
-<details markdown="1">
-<summary>Перевір себе</summary>
-
-Через наслідування 3 × 4 = 12. Через міст 3 + 4 = 7 і спільний `Notification`.
-
-</details>
-
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -150,6 +186,10 @@ telegram @taras: −20% на піцу до неділі
 Наміром. Стратегія замінює один алгоритм, а міст розводить дві осі, кожна з яких росте сама.
 
 </details>
+
+**Зміни одну вимогу.** Промо можна надсилати лише вдень, а сповіщення про замовлення завжди. На якій осі живе це правило?
+
+**Далі.** Тут об'єкт тримає один інший. А коли всередині цілого дерево: [компонувальник](composite.md).
 
 <!-- links -->
 

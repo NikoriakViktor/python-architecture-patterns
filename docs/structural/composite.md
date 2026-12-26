@@ -5,6 +5,107 @@ description: "Патерн Composite на Python: дерево «частина 
 
 # Компонувальник (Composite) на Python
 
+Ірина просить порахувати, скільки коштує все меню. У меню є розділи, у розділах страви. Анна пише один рядок, і він працює. Потім у «Напоях» з'являється підрозділ «Гарячі».
+
+```python
+simple_menu = {"Перші страви": {"Борщ": 120, "Юшка": 90}, "Напої": {"Узвар": 35}}
+
+
+def total(menu):
+    return sum(sum(section.values()) for section in menu.values())
+
+
+print(total(simple_menu))
+simple_menu["Напої"]["Гарячі напої"] = {"Чай": 40}
+try:
+    print(total(simple_menu))
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+```text
+245
+TypeError: unsupported operand type(s) for +: 'int' and 'dict'
+```
+
+> 🤔 **Як думаєш:** функція знала рівно два рівні. Можна дописати третій цикл, а потім четвертий. Що треба змінити, щоб глибина взагалі не мала значення?
+
+Питати не «який це рівень?», а «скільки ти коштуєш?». Страва відповість своєю ціною. Розділ спитає про те саме в усіх, хто всередині, і додасть.
+
+## Страва й розділ відповідають на одне питання
+
+```python
+class Dish:                                     # Leaf
+    def __init__(self, name, price):
+        self.name, self._price = name, price
+
+    def price(self):
+        return self._price
+
+    def count(self):
+        return 1
+
+
+class Category:                                 # Composite
+    def __init__(self, name, *children):
+        self.name = name
+        self.children = list(children)
+
+    def price(self):
+        return sum(child.price() for child in self.children)
+
+    def count(self):
+        return sum(child.count() for child in self.children)
+
+
+hot = Category("Гарячі напої", Dish("Чай", 40))
+drinks = Category("Напої", Dish("Узвар", 35), hot)
+first = Category("Перші страви", Dish("Борщ", 120), Dish("Юшка", 90))
+menu = Category("Борщ і Ко", first, drinks)
+
+for node in (menu, drinks, Dish("Борщ", 120)):  # однаковий виклик для всіх
+    print(f"{node.name}: {node.count()} страв, {node.price()} грн")
+```
+
+> 🤔 **Як думаєш:** у категорії «Напої» лежать узвар і ще одна категорія з чаєм. Що поверне `drinks.count()`?
+
+```text
+Борщ і Ко: 4 страв, 285 грн
+Напої: 2 страв, 75 грн
+Борщ: 1 страв, 120 грн
+```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+2\. Категорія не рахує своїх дітей як «один», а питає кожного: узвар відповідає 1, гарячі напої теж 1.
+
+</details>
+
+Клієнтський цикл не перевіряє `isinstance`: і страва, і категорія відповідають на `price()` і `count()`. Рекурсія ховається всередині `Category`.
+
+Коли частина й ціле мають однаковий інтерфейс, це **компонувальник**.
+
+## Коротше: рекурсія без класів
+
+Якщо від дерева треба лише одна сума, досить функції. Вона теж питає те саме в кожного вузла:
+
+```python
+def tree_total(node):
+    if isinstance(node, int):                   # ціна страви
+        return node
+    return sum(tree_total(child) for child in node.values())
+
+
+print(tree_total(simple_menu))
+```
+
+```text
+285
+```
+
+## Компонувальник: ролі й схема
+
 | Картка | |
 |---|---|
 | **Намір** | Працювати з деревом «частина — ціле» так, ніби кожен вузол — один об'єкт |
@@ -66,56 +167,6 @@ flowchart TD
     class B,S,U,T success
 ```
 
-```python
-class Dish:                                     # Leaf
-    def __init__(self, name, price):
-        self.name, self._price = name, price
-
-    def price(self):
-        return self._price
-
-    def count(self):
-        return 1
-
-
-class Category:                                 # Composite
-    def __init__(self, name, *children):
-        self.name = name
-        self.children = list(children)
-
-    def price(self):
-        return sum(child.price() for child in self.children)
-
-    def count(self):
-        return sum(child.count() for child in self.children)
-
-
-hot = Category("Гарячі напої", Dish("Чай", 40))
-drinks = Category("Напої", Dish("Узвар", 35), hot)
-first = Category("Перші страви", Dish("Борщ", 120), Dish("Юшка", 90))
-menu = Category("Борщ і Ко", first, drinks)
-
-for node in (menu, drinks, Dish("Борщ", 120)):  # однаковий виклик для всіх
-    print(f"{node.name}: {node.count()} страв, {node.price()} грн")
-```
-
-> 🤔 **Як думаєш:** у категорії «Напої» лежать узвар і ще одна категорія з чаєм. Що поверне `drinks.count()`?
-
-```text
-Борщ і Ко: 4 страв, 285 грн
-Напої: 2 страв, 75 грн
-Борщ: 1 страв, 120 грн
-```
-
-<details markdown="1">
-<summary>Перевір себе</summary>
-
-2\. Категорія не рахує своїх дітей як «один», а питає кожного: узвар відповідає 1, гарячі напої теж 1.
-
-</details>
-
-Клієнтський цикл не перевіряє `isinstance`: і страва, і категорія відповідають на `price()` і `count()`. Рекурсія ховається всередині `Category`.
-
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -138,6 +189,10 @@ for node in (menu, drinks, Dish("Борщ", 120)):  # однаковий вик�
 `price()` кликатиме себе без кінця, і Python зупинить його з `RecursionError`. Дерево не повинно мати циклів.
 
 </details>
+
+**Зміни одну вимогу.** На «Гарячі напої» діє знижка 10 відсотків. Який один метод зміниться, і чи помітять це батьківські розділи?
+
+**Далі.** Компонувальник тримає багато дітей. Якщо дитина одна, а обгорток багато, це [декоратор](decorator.md).
 
 <!-- links -->
 

@@ -5,6 +5,89 @@ description: "Патерн Adapter на Python: як під'єднати чуж�
 
 # Адаптер (Adapter) на Python
 
+Анна знайшла кращий картографічний сервіс. Метод у нього зветься інакше, тож у розрахунок ціни додали умову. Того ж вечора Олені показали ціну 88 800 грн.
+
+```python
+class OwnMap:
+    def distance_km(self, a, b):
+        return 7.4
+
+
+class NewMap:                                   # чужий код
+    def route(self, origin, destination):
+        return {"meters": 7400, "seconds": 900}
+
+
+def price(routes, a, b):
+    if isinstance(routes, NewMap):
+        km = routes.route(a, b)["meters"]
+    else:
+        km = routes.distance_km(a, b)
+    return round(km * 12)
+
+
+print(price(OwnMap(), "Поділ", "Оболонь"), price(NewMap(), "Поділ", "Оболонь"))
+```
+
+```text
+89 88800
+```
+
+> 🤔 **Як думаєш:** метри забули поділити на тисячу. Відстань потрібна ще й для часу в дорозі та звіту. Скільки таких `if` з'явиться, і хто пам'ятатиме про метри в кожному?
+
+Розрахунок ціни не винен, що в нового сервісу інші назви й одиниці. Нехай хтось один **перекладе** чужу мову на нашу, а решта коду навіть не дізнається про заміну.
+
+## Перекладач між двома інтерфейсами
+
+```python
+class GeoMapsAPI:                                   # чужий код — не чіпаємо
+    ROUTES = {("Поділ", "Оболонь"): 7400, ("Поділ", "Центр"): 2100}
+
+    def route(self, origin, destination):
+        return {"meters": self.ROUTES[(origin, destination)], "seconds": 900}
+
+
+class GeoMapsAdapter:                               # наш інтерфейс поверх чужого
+    def __init__(self, api):
+        self.api = api
+
+    def distance_km(self, a, b):
+        return self.api.route(origin=a, destination=b)["meters"] / 1000
+
+
+class PriceCalculator:
+    PER_KM = 12
+
+    def __init__(self, routes):                     # чекає будь-що з distance_km
+        self.routes = routes
+
+    def price(self, a, b):
+        return round(self.routes.distance_km(a, b) * self.PER_KM)
+
+
+calc = PriceCalculator(GeoMapsAdapter(GeoMapsAPI()))
+print(calc.price("Поділ", "Оболонь"), calc.price("Поділ", "Центр"))
+```
+
+> 🤔 **Як думаєш:** від Подолу до Оболоні 7400 метрів, кілометр коштує 12 грн. Яка буде ціна, і хто переведе метри в кілометри?
+
+```text
+89 25
+```
+
+<details markdown="1">
+<summary>Перевір себе</summary>
+
+89 грн: 7,4 × 12 = 88,8, а `round` округлює. Метри переводить адаптер, калькулятор про них не знає.
+
+</details>
+
+`PriceCalculator` нічого не знає про метри й словники. Завтра постачальник зміниться — з'явиться новий адаптер, а калькулятор лишиться тим самим.
+
+Такий перекладач зветься **адаптером**, як перехідник для розетки: прилад не змінився, стіна теж.
+
+## Адаптер: ролі й схема
+
 | Картка | |
 |---|---|
 | **Намір** | Перетворити інтерфейс чужого класу на той, якого чекає наш код |
@@ -71,51 +154,6 @@ sequenceDiagram
     A-->>P: 7.4
 ```
 
-```python
-class GeoMapsAPI:                                   # чужий код — не чіпаємо
-    ROUTES = {("Поділ", "Оболонь"): 7400, ("Поділ", "Центр"): 2100}
-
-    def route(self, origin, destination):
-        return {"meters": self.ROUTES[(origin, destination)], "seconds": 900}
-
-
-class GeoMapsAdapter:                               # наш інтерфейс поверх чужого
-    def __init__(self, api):
-        self.api = api
-
-    def distance_km(self, a, b):
-        return self.api.route(origin=a, destination=b)["meters"] / 1000
-
-
-class PriceCalculator:
-    PER_KM = 12
-
-    def __init__(self, routes):                     # чекає будь-що з distance_km
-        self.routes = routes
-
-    def price(self, a, b):
-        return round(self.routes.distance_km(a, b) * self.PER_KM)
-
-
-calc = PriceCalculator(GeoMapsAdapter(GeoMapsAPI()))
-print(calc.price("Поділ", "Оболонь"), calc.price("Поділ", "Центр"))
-```
-
-> 🤔 **Як думаєш:** від Подолу до Оболоні 7400 метрів, кілометр коштує 12 грн. Яка буде ціна, і хто переведе метри в кілометри?
-
-```text
-89 25
-```
-
-<details markdown="1">
-<summary>Перевір себе</summary>
-
-89 грн: 7,4 × 12 = 88,8, а `round` округлює. Метри переводить адаптер, калькулятор про них не знає.
-
-</details>
-
-`PriceCalculator` нічого не знає про метри й словники. Завтра постачальник зміниться — з'явиться новий адаптер, а калькулятор лишиться тим самим.
-
 ## 🧭 Перевір розуміння
 
 <details markdown="1">
@@ -138,6 +176,10 @@ print(calc.price("Поділ", "Оболонь"), calc.price("Поділ", "Це
 Адаптер підганяє один об'єкт під інтерфейс, якого вже чекають. Фасад придумує новий простий вхід до кількох об'єктів.
 
 </details>
+
+**Зміни одну вимогу.** Новий сервіс іноді не знає маршруту й повертає порожній словник. Хто має перетворити це на зрозумілу помилку: адаптер чи калькулятор?
+
+**Далі.** Адаптер рятує, коли класи вже не пасують. А якщо видно наперед, що все ростиме у два боки: [міст](bridge.md).
 
 <!-- links -->
 

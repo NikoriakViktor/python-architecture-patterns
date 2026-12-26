@@ -5,6 +5,107 @@ description: "The Composite pattern in Python: a part-whole tree in which one ob
 
 # Composite pattern in Python
 
+Iryna asks how much the whole menu costs. The menu has sections, and the sections have dishes. Anna writes one line, and it works. Then "Drinks" gets a subsection, "Hot drinks".
+
+```python
+simple_menu = {"First courses": {"Borscht": 120, "Fish soup": 90}, "Drinks": {"Uzvar": 35}}
+
+
+def total(menu):
+    return sum(sum(section.values()) for section in menu.values())
+
+
+print(total(simple_menu))
+simple_menu["Drinks"]["Hot drinks"] = {"Tea": 40}
+try:
+    print(total(simple_menu))
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+```text
+245
+TypeError: unsupported operand type(s) for +: 'int' and 'dict'
+```
+
+> 🤔 **Predict first:** the function knew exactly two levels. You can add a third loop, and then a fourth. What has to change so that the depth does not matter at all?
+
+Ask not "which level is this?" but "how much do you cost?". A dish answers with its price. A section asks everybody inside the same question and adds up the answers.
+
+## A dish and a section answer the same question
+
+```python
+class Dish:                                     # Leaf
+    def __init__(self, name, price):
+        self.name, self._price = name, price
+
+    def price(self):
+        return self._price
+
+    def count(self):
+        return 1
+
+
+class Category:                                 # Composite
+    def __init__(self, name, *children):
+        self.name = name
+        self.children = list(children)
+
+    def price(self):
+        return sum(child.price() for child in self.children)
+
+    def count(self):
+        return sum(child.count() for child in self.children)
+
+
+hot = Category("Hot drinks", Dish("Tea", 40))
+drinks = Category("Drinks", Dish("Uzvar", 35), hot)
+first = Category("First courses", Dish("Borscht", 120), Dish("Yushka", 90))
+menu = Category("Borscht & Co", first, drinks)
+
+for node in (menu, drinks, Dish("Borscht", 120)):  # the same call for all of them
+    print(f"{node.name}: dishes: {node.count()}, price: {node.price()} UAH")
+```
+
+> 🤔 **Predict first:** the category "Drinks" holds uzvar and another category with tea. What does `drinks.count()` return?
+
+```text
+Borscht & Co: dishes: 4, price: 285 UAH
+Drinks: dishes: 2, price: 75 UAH
+Borscht: dishes: 1, price: 120 UAH
+```
+
+<details markdown="1">
+<summary>Check yourself</summary>
+
+2\. A category does not count each child as one. It asks every child: uzvar answers 1, and the hot drinks answer 1 too.
+
+</details>
+
+The client loop does not check `isinstance`: both a dish and a category respond to `price()` and `count()`. The recursion is hidden inside `Category`.
+
+When the part and the whole have the same interface, it is a **composite**.
+
+## Shorter: recursion without classes
+
+If all you need from the tree is one sum, a function is enough. It also asks every node the same question:
+
+```python
+def tree_total(node):
+    if isinstance(node, int):                   # the price of a dish
+        return node
+    return sum(tree_total(child) for child in node.values())
+
+
+print(tree_total(simple_menu))
+```
+
+```text
+285
+```
+
+## Composite: roles and diagram
+
 | Card | |
 |---|---|
 | **Intent** | Work with a "part–whole" tree as if every node were a single object |
@@ -66,56 +167,6 @@ flowchart TD
     class B,S,U,T success
 ```
 
-```python
-class Dish:                                     # Leaf
-    def __init__(self, name, price):
-        self.name, self._price = name, price
-
-    def price(self):
-        return self._price
-
-    def count(self):
-        return 1
-
-
-class Category:                                 # Composite
-    def __init__(self, name, *children):
-        self.name = name
-        self.children = list(children)
-
-    def price(self):
-        return sum(child.price() for child in self.children)
-
-    def count(self):
-        return sum(child.count() for child in self.children)
-
-
-hot = Category("Hot drinks", Dish("Tea", 40))
-drinks = Category("Drinks", Dish("Uzvar", 35), hot)
-first = Category("First courses", Dish("Borscht", 120), Dish("Yushka", 90))
-menu = Category("Borscht & Co", first, drinks)
-
-for node in (menu, drinks, Dish("Borscht", 120)):  # the same call for all of them
-    print(f"{node.name}: dishes: {node.count()}, price: {node.price()} UAH")
-```
-
-> 🤔 **Predict first:** the category "Drinks" holds uzvar and another category with tea. What does `drinks.count()` return?
-
-```text
-Borscht & Co: dishes: 4, price: 285 UAH
-Drinks: dishes: 2, price: 75 UAH
-Borscht: dishes: 1, price: 120 UAH
-```
-
-<details markdown="1">
-<summary>Check yourself</summary>
-
-2\. A category does not count each child as one. It asks every child: uzvar answers 1, and the hot drinks answer 1 too.
-
-</details>
-
-The client loop does not check `isinstance`: both a dish and a category respond to `price()` and `count()`. The recursion is hidden inside `Category`.
-
 ## Check your understanding
 
 <details markdown="1">
@@ -138,6 +189,10 @@ So that a category can ask everyone in the same way and never check the type wit
 `price()` calls itself without end, and Python stops it with `RecursionError`. A tree must not contain cycles.
 
 </details>
+
+**Change one requirement.** "Hot drinks" get a 10 percent discount. Which single method changes, and will the parent sections notice?
+
+**What comes next.** A composite holds many children. If there is one child and many wrappers, it is a [decorator](decorator.md).
 
 <!-- links -->
 

@@ -5,50 +5,35 @@ description: "The Facade pattern in Python: one simple entrance to a complex sub
 
 # Facade pattern in Python
 
-| Card | |
-|---|---|
-| **Intent** | Give one simple entrance to a complex subsystem |
-| **Task in "Smachno + Taxi"** | Placing an order involves the restaurant's stock, the payment, the kitchen, the search for a driver and the notifications. The "Order" button, the bot and the API must all do it in the same way and know nothing about the five subsystems |
-| **Participants** | `Facade` (knows whom to call and in what order); the subsystem classes (they work without the facade too); the client (knows only the facade) |
-| **When to use it** | several clients repeat the same sequence of calls; you need to hide the complexity of a library |
-| **When not to use it** | the facade is turning into a "god object" that does everything and knows everything: split it into several |
-| **The Pythonic way** | a module or a function of the service layer: `place_order(...)` (section [“Architecture patterns in Python”](../architecture/index.md), Service Layer) |
+You can order on the site and in the Telegram bot. The bot was written later, and Anna copied the steps of placing an order from memory.
 
-**The canonical GoF structure:**
+```python
+def order_from_site(log):
+    log.append("stock: reserve")
+    log.append("payment: charge")
+    log.append("kitchen: cook")
 
-```mermaid
-classDiagram
-    direction LR
-    class Client
-    class Facade {
-        +operation()
-    }
-    Client --> Facade
-    Facade --> SubsystemA
-    Facade --> SubsystemB
-    Facade --> SubsystemC
+
+def order_from_bot(log):
+    log.append("payment: charge")
+    log.append("kitchen: cook")
+
+
+site, bot = [], []
+order_from_site(site)
+order_from_bot(bot)
+print("the bot skipped:", set(site) - set(bot))
 ```
 
-**In "Smachno + Taxi":**
-
-```mermaid
-sequenceDiagram
-    actor C as Client
-    participant F as OrderFacade
-    participant S as Stock
-    participant P as Payments
-    participant K as Kitchen
-    participant D as Drivers
-    C->>F: place_order("Olena", ["borscht"], 120)
-    activate F
-    F->>S: reserve(["borscht"])
-    F->>P: charge("Olena", 120)
-    F->>K: cook(["borscht"])
-    F->>D: assign()
-    D-->>F: "Taras"
-    F-->>C: "order accepted, your driver is Taras"
-    deactivate F
+```text
+the bot skipped: {'stock: reserve'}
 ```
+
+> 🤔 **Predict first:** the bot takes money for borscht that has run out. The mobile app comes next. Who should know the right order of the steps?
+
+Neither the site nor the bot. They need one action: "place an order". Let one object know the order of the steps, and let everybody else ask it.
+
+## One door to several subsystems
 
 ```python
 class Stock:
@@ -103,6 +88,55 @@ The dishes are reserved in stock, and the kitchen has not started cooking. The r
 
 </details>
 
+A simple entrance to a complex system is called a **facade**. It can do nothing by itself, but it knows whom to call and when.
+
+## Facade: roles and diagram
+
+| Card | |
+|---|---|
+| **Intent** | Give one simple entrance to a complex subsystem |
+| **Task in "Smachno + Taxi"** | Placing an order involves the restaurant's stock, the payment, the kitchen, the search for a driver and the notifications. The "Order" button, the bot and the API must all do it in the same way and know nothing about the five subsystems |
+| **Participants** | `Facade` (knows whom to call and in what order); the subsystem classes (they work without the facade too); the client (knows only the facade) |
+| **When to use it** | several clients repeat the same sequence of calls; you need to hide the complexity of a library |
+| **When not to use it** | the facade is turning into a "god object" that does everything and knows everything: split it into several |
+| **The Pythonic way** | a module or a function of the service layer: `place_order(...)` (section [“Architecture patterns in Python”](../architecture/index.md), Service Layer) |
+
+**The canonical GoF structure:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Client
+    class Facade {
+        +operation()
+    }
+    Client --> Facade
+    Facade --> SubsystemA
+    Facade --> SubsystemB
+    Facade --> SubsystemC
+```
+
+**In "Smachno + Taxi":**
+
+```mermaid
+sequenceDiagram
+    actor C as Client
+    participant F as OrderFacade
+    participant S as Stock
+    participant P as Payments
+    participant K as Kitchen
+    participant D as Drivers
+    C->>F: place_order("Olena", ["borscht"], 120)
+    activate F
+    F->>S: reserve(["borscht"])
+    F->>P: charge("Olena", 120)
+    F->>K: cook(["borscht"])
+    F->>D: assign()
+    D-->>F: "Taras"
+    F-->>C: "order accepted, your driver is Taras"
+    deactivate F
+```
+
 ## Check your understanding
 
 <details markdown="1">
@@ -125,6 +159,10 @@ No. A facade gives a convenient entrance, but it does not lock the subsystem.
 People change it for different reasons: payments today, reports tomorrow, then the driver schedule. Split it by use case.
 
 </details>
+
+**Change one requirement.** The bank rejected the payment. Add the cancellation of the reservation to `place_order`. Will you have to change the bot?
+
+**What comes next.** A facade hides complexity. The next pattern hides repetition in memory: [flyweight](flyweight.md).
 
 <!-- links -->
 
