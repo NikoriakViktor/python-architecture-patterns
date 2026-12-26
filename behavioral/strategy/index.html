@@ -1526,6 +1526,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#тариф-який-можна-передати" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Тариф, який можна передати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#стратегія-чи-стан" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Стратегія чи стан
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#стратегія-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Стратегія: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2764,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#тариф-який-можна-передати" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Тариф, який можна передати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#стратегія-чи-стан" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Стратегія чи стан
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#стратегія-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Стратегія: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2857,6 +2923,94 @@
 
 <h1 id="стратегія-strategy-на-python">Стратегія (Strategy) на Python<a class="headerlink" href="#стратегія-strategy-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>У розділі <a href="../../foundations/what_is_a_pattern/">«Що таке патерн»</a> Анна винесла тарифи з <code>if/elif</code> в окремі функції. Минув місяць, і Ірина приносить нове: нічна надбавка має діяти <strong>поверх будь-якого</strong> тарифу. У старій версії це виглядало б так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"per_km"</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"partner"</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="k">return</span> <span class="mi">40</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"per_km_night"</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"partner_night"</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">return</span> <span class="mi">60</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="p">(</span><span class="s2">"per_km_night"</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">),</span> <span class="n">cost</span><span class="p">(</span><span class="s2">"partner_night"</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">tariffs</span><span class="p">,</span> <span class="n">surcharges</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"гілок для всіх поєднань:"</span><span class="p">,</span> <span class="n">tariffs</span> <span class="o">*</span> <span class="n">surcharges</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>135 60
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>гілок для всіх поєднань: 12
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> чому «партнерський уночі» довелося порахувати на папері й записати як 60? Що мав би отримати нічний тариф, щоб порахувати це сам?</p>
+</blockquote>
+<p>Інший тариф. Якщо кожен тариф є річчю з однаковим методом <code>cost</code>, його можна передати замовленню, підмінити й навіть загорнути в інший.</p>
+<h2 id="тариф-який-можна-передати">Тариф, який можна передати<a class="headerlink" href="#тариф-який-можна-передати" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">Callable</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Tariff</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">PerKm</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">class</span><span class="w"> </span><span class="nc">Partner</span><span class="p">:</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="k">return</span> <span class="mi">40</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="n">Tariff</span><span class="p">):</span>         <span class="c1"># стратегія може загортати іншу</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">base</span> <span class="o">=</span> <span class="n">base</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">cost</span><span class="p">(</span><span class="n">km</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">,</span> <span class="n">tariff</span><span class="p">:</span> <span class="n">Tariff</span><span class="p">):</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tariff</span> <span class="o">=</span> <span class="n">km</span><span class="p">,</span> <span class="n">tariff</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tariff</span><span class="o">.</span><span class="n">cost</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="p">)</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="k">for</span> <span class="n">tariff</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PerKm</span><span class="p">(),</span> <span class="n">Partner</span><span class="p">(),</span> <span class="n">Night</span><span class="p">(</span><span class="n">PerKm</span><span class="p">())):</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">tariff</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">Delivery</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="n">tariff</span><span class="p">)</span><span class="o">.</span><span class="n">price</span><span class="p">())</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="c1"># пітонічно: стратегія = функція</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">Rule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">weekend</span><span class="p">:</span> <span class="n">Rule</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">km</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"weekend"</span><span class="p">,</span> <span class="n">weekend</span><span class="p">(</span><span class="mf">7.5</span><span class="p">))</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="n">drivers</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Тарас"</span><span class="p">,</span> <span class="mf">4.9</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Марія"</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Олексій"</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">)]</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># стратегія «найближчий»</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># стратегія «найкращий рейтинг»</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> 7,5 км за тарифом <code>PerKm</code> коштують 90 грн. Скільки покаже <code>Night(PerKm())</code>, а скільки було б з <code>Night(Partner())</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>PerKm 90
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Partner 40
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Night 135
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>weekend 75
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Марія
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Олексій
+</code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>135 і 60. <code>Night</code> не знає формули всередині, він лише множить чужий результат на 1,5.</p>
+</details>
+<p>Взаємозамінні способи зробити те саме звуться <strong>стратегіями</strong>. Замовлення не питає, який це тариф. Воно просить порахувати.</p>
+<h2 id="стратегія-чи-стан">Стратегія чи стан<a class="headerlink" href="#стратегія-чи-стан" title="Permanent link">&para;</a></h2>
+<p><strong>State чи Strategy?</strong> Структура однакова: контекст делегує об'єкту. Але <strong>Strategy обирає клієнт</strong> і вона не знає про інші стратегії, а <strong>стан змінює себе сам</strong> (<code>order.state = Cooking()</code>) і знає, куди переходити.</p>
+<h2 id="стратегія-ролі-й-схема">Стратегія: ролі й схема<a class="headerlink" href="#стратегія-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2895,7 +3049,6 @@
 </tr>
 </tbody>
 </table>
-<p><strong>State чи Strategy?</strong> Структура однакова: контекст делегує об'єкту. Але <strong>Strategy обирає клієнт</strong> і вона не знає про інші стратегії, а <strong>стан змінює себе сам</strong> (<code>order.state = Cooking()</code>) і знає, куди переходити.</p>
 <p><strong>Канонічна структура GoF:</strong></p>
 <pre class="mermaid"><code>classDiagram
     direction LR
@@ -2914,65 +3067,6 @@
     Strategy &lt;|.. ConcreteStrategyA
     Strategy &lt;|.. ConcreteStrategyB</code></pre>
 <p><strong>У «Смачно + Таксі»</strong> — класи і функції поруч:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">Callable</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Tariff</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">PerKm</span><span class="p">:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">class</span><span class="w"> </span><span class="nc">Partner</span><span class="p">:</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="k">return</span> <span class="mi">40</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">:</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="n">Tariff</span><span class="p">):</span>         <span class="c1"># стратегія може загортати іншу</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">base</span> <span class="o">=</span> <span class="n">base</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">cost</span><span class="p">(</span><span class="n">km</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">,</span> <span class="n">tariff</span><span class="p">:</span> <span class="n">Tariff</span><span class="p">):</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tariff</span> <span class="o">=</span> <span class="n">km</span><span class="p">,</span> <span class="n">tariff</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tariff</span><span class="o">.</span><span class="n">cost</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="p">)</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="k">for</span> <span class="n">tariff</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PerKm</span><span class="p">(),</span> <span class="n">Partner</span><span class="p">(),</span> <span class="n">Night</span><span class="p">(</span><span class="n">PerKm</span><span class="p">())):</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">tariff</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">Delivery</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="n">tariff</span><span class="p">)</span><span class="o">.</span><span class="n">price</span><span class="p">())</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="c1"># пітонічно: стратегія = функція</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="n">Rule</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="n">weekend</span><span class="p">:</span> <span class="n">Rule</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">km</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"weekend"</span><span class="p">,</span> <span class="n">weekend</span><span class="p">(</span><span class="mf">7.5</span><span class="p">))</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="n">drivers</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Тарас"</span><span class="p">,</span> <span class="mf">4.9</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Марія"</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Олексій"</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">)]</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># стратегія «найближчий»</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># стратегія «найкращий рейтинг»</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> 7,5 км за тарифом <code>PerKm</code> коштують 90 грн. Скільки покаже <code>Night(PerKm())</code>, а скільки було б з <code>Night(Partner())</code>?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>PerKm 90
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Partner 40
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Night 135
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>weekend 75
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Марія
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Олексій
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>135 і 60. <code>Night</code> не знає формули всередині, він лише множить чужий результат на 1,5.</p>
-</details>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Хто має вирішувати, що зараз діє нічний тариф?</summary>
@@ -2986,6 +3080,8 @@
 <summary>Де ти вже користувався стратегією, не називаючи її?</summary>
 <p>У <code>sorted(..., key=...)</code>: сортування те саме, а правило порівняння передаєш ти.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> Тариф має залежати ще й від погоди, яку знає чужий сервіс. Передати погоду в <code>cost</code>, у конструктор чи питати сервіс усередині?</p>
+<p><strong>Далі.</strong> Стратегія замінює весь спосіб. А якщо спільний порядок кроків, а різні лише деталі: <a href="../template_method/">шаблонний метод</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

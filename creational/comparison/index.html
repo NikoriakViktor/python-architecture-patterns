@@ -875,10 +875,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#factory-method-чи-abstract-factory" class="md-nav__link">
+  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Factory Method чи Abstract Factory?
+        Один приклад, що росте: від функції до Abstract Factory
       </span>
     </span>
   </a>
@@ -886,10 +886,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
+  <a href="#чим-вони-різняться" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Один приклад, що росте: від функції до Abstract Factory
+        Чим вони різняться
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-method-чи-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Factory Method чи Abstract Factory?
       </span>
     </span>
   </a>
@@ -2764,10 +2775,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#factory-method-чи-abstract-factory" class="md-nav__link">
+  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Factory Method чи Abstract Factory?
+        Один приклад, що росте: від функції до Abstract Factory
       </span>
     </span>
   </a>
@@ -2775,10 +2786,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
+  <a href="#чим-вони-різняться" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Один приклад, що росте: від функції до Abstract Factory
+        Чим вони різняться
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-method-чи-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Factory Method чи Abstract Factory?
       </span>
     </span>
   </a>
@@ -2911,125 +2933,9 @@
 
 <h1 id="порівняння-породжувальних-патернів">Порівняння породжувальних патернів<a class="headerlink" href="#порівняння-породжувальних-патернів" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Що створює</th>
-<th>Хто вирішує, який клас</th>
-<th>Коли повертає результат</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Проста фабрика</strong></td>
-<td>один продукт</td>
-<td>одна функція за параметром</td>
-<td>одразу</td>
-</tr>
-<tr>
-<td><strong>Factory Method</strong></td>
-<td>один продукт</td>
-<td>підклас творця</td>
-<td>одразу, всередині алгоритму творця</td>
-</tr>
-<tr>
-<td><strong>Abstract Factory</strong></td>
-<td>родину сумісних продуктів</td>
-<td>обрана фабрика</td>
-<td>одразу, кожен продукт окремим методом</td>
-</tr>
-<tr>
-<td><strong>Builder</strong></td>
-<td>один складний продукт</td>
-<td>клієнт покроково</td>
-<td><strong>лише в кінці</strong> — <code>build()</code></td>
-</tr>
-<tr>
-<td><strong>Prototype</strong></td>
-<td>копію зразка</td>
-<td>зразок сам себе копіює</td>
-<td>одразу</td>
-</tr>
-<tr>
-<td><strong>Singleton</strong></td>
-<td>той самий єдиний об'єкт</td>
-<td>сам клас</td>
-<td>одразу, завжди той самий</td>
-</tr>
-</tbody>
-</table>
-<h4 id="factory-method-чи-abstract-factory">Factory Method чи Abstract Factory?<a class="headerlink" href="#factory-method-чи-abstract-factory" title="Permanent link">&para;</a></h4>
-<p>Найчастіше плутають саме ці два. Різниця — у фокусі й механізмі:</p>
-<table>
-<thead>
-<tr>
-<th>Критерій</th>
-<th>Factory Method</th>
-<th>Abstract Factory</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Що створює</strong></td>
-<td><strong>один</strong> продукт</td>
-<td><strong>родину</strong> сумісних продуктів</td>
-</tr>
-<tr>
-<td><strong>Механізм</strong></td>
-<td><strong>наслідування</strong>: підклас творця перевизначає метод</td>
-<td><strong>композиція</strong>: об'єкт-фабрику передають клієнту</td>
-</tr>
-<tr>
-<td><strong>Класифікація GoF</strong></td>
-<td>патерн рівня <strong>класів</strong></td>
-<td>патерн рівня <strong>об'єктів</strong></td>
-</tr>
-<tr>
-<td><strong>Інтерфейс фабрики</strong></td>
-<td>один метод створення</td>
-<td>по методу на кожен вид продукту</td>
-</tr>
-<tr>
-<td><strong>Де ще живе логіка</strong></td>
-<td>творець містить бізнес-алгоритм (<code>plan()</code>), що використовує продукт</td>
-<td>фабрика лише створює; логіка — у клієнті (<code>checkout()</code>)</td>
-</tr>
-<tr>
-<td><strong>Легко додати</strong></td>
-<td>новий продукт — новий підклас творця</td>
-<td>нову <strong>родину</strong> — нову фабрику</td>
-</tr>
-<tr>
-<td><strong>Важко додати</strong></td>
-<td>—</td>
-<td>новий <strong>вид</strong> продукту: змінюються інтерфейс і всі фабрики</td>
-</tr>
-</tbody>
-</table>
-<pre class="mermaid"><code>flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    subgraph FM ["Factory Method — наслідування"]
-        direction TB
-        D["Delivery.plan()"] -- "self.create_transport()" --&gt; BD["BikeDelivery&lt;br&gt;перевизначив метод"]
-    end
-    subgraph AF ["Abstract Factory — композиція"]
-        direction TB
-        CH["checkout(factory)"] -- "factory.create_payment()&lt;br&gt;factory.create_receipt()" --&gt; MF["MonoFactory&lt;br&gt;переданий об'єкт"]
-    end
-    FM ~~~ AF
-
-    class D,CH step
-    class BD,MF success</code></pre>
-<p>Патерни не виключають один одного: методи абстрактної фабрики найчастіше <strong>і є</strong> фабричними методами в її підкласах (рідше — клонують прототипи).</p>
-<p>Еволюція в реальних проєктах часто така: <strong>проста фабрика → Factory Method</strong> (коли з'являється спільний алгоритм) <strong>→ Abstract Factory</strong> (коли продуктів стає кілька й вони мусять пасувати один одному). Abstract Factory часто реалізують через фабричні методи, а самі фабрики — як одинаки.</p>
+<p>Анна прочитала п'ять розділів і питає: «Мені треба створити транспорт для доставки. Який патерн брати?» Максим відповідає питанням: «А що саме завтра зміниться?» Без неї будь-який вибір навмання.</p>
 <h2 id="один-приклад-що-росте-від-функції-до-abstract-factory">Один приклад, що росте: від функції до Abstract Factory<a class="headerlink" href="#один-приклад-що-росте-від-функції-до-abstract-factory" title="Permanent link">&para;</a></h2>
-<p>Таблиці легше зрозуміти на одній задачі. «Смачно» створює транспорт для доставки, і вимоги з'являються по одній.</p>
+<p>«Смачно» створює транспорт для доставки, і вимоги з'являються по одній.</p>
 <p><strong>Вимога 1: створити транспорт за назвою.</strong> Досить словника, це проста фабрика.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
@@ -3101,6 +3007,125 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>('Bike', 'рюкзак') ('Car', 'короб')
 </code></pre></div>
+<h2 id="чим-вони-різняться">Чим вони різняться<a class="headerlink" href="#чим-вони-різняться" title="Permanent link">&para;</a></h2>
+<p>Тепер таблиця коротко повторює те, що щойно сталося в коді, і додає решту патернів:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Що створює</th>
+<th>Хто вирішує, який клас</th>
+<th>Коли повертає результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Проста фабрика</strong></td>
+<td>один продукт</td>
+<td>одна функція за параметром</td>
+<td>одразу</td>
+</tr>
+<tr>
+<td><strong>Factory Method</strong></td>
+<td>один продукт</td>
+<td>підклас творця</td>
+<td>одразу, всередині алгоритму творця</td>
+</tr>
+<tr>
+<td><strong>Abstract Factory</strong></td>
+<td>родину сумісних продуктів</td>
+<td>обрана фабрика</td>
+<td>одразу, кожен продукт окремим методом</td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td>один складний продукт</td>
+<td>клієнт покроково</td>
+<td><strong>лише в кінці</strong> — <code>build()</code></td>
+</tr>
+<tr>
+<td><strong>Prototype</strong></td>
+<td>копію зразка</td>
+<td>зразок сам себе копіює</td>
+<td>одразу</td>
+</tr>
+<tr>
+<td><strong>Singleton</strong></td>
+<td>той самий єдиний об'єкт</td>
+<td>сам клас</td>
+<td>одразу, завжди той самий</td>
+</tr>
+</tbody>
+</table>
+<h2 id="factory-method-чи-abstract-factory">Factory Method чи Abstract Factory?<a class="headerlink" href="#factory-method-чи-abstract-factory" title="Permanent link">&para;</a></h2>
+<p>Найчастіше плутають саме ці два. Різниця — у фокусі й механізмі:</p>
+<table>
+<thead>
+<tr>
+<th>Критерій</th>
+<th>Factory Method</th>
+<th>Abstract Factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Що створює</strong></td>
+<td><strong>один</strong> продукт</td>
+<td><strong>родину</strong> сумісних продуктів</td>
+</tr>
+<tr>
+<td><strong>Механізм</strong></td>
+<td><strong>наслідування</strong>: підклас творця перевизначає метод</td>
+<td><strong>композиція</strong>: об'єкт-фабрику передають клієнту</td>
+</tr>
+<tr>
+<td><strong>Класифікація GoF</strong></td>
+<td>патерн рівня <strong>класів</strong></td>
+<td>патерн рівня <strong>об'єктів</strong></td>
+</tr>
+<tr>
+<td><strong>Інтерфейс фабрики</strong></td>
+<td>один метод створення</td>
+<td>по методу на кожен вид продукту</td>
+</tr>
+<tr>
+<td><strong>Де ще живе логіка</strong></td>
+<td>творець містить бізнес-алгоритм (<code>plan()</code>), що використовує продукт</td>
+<td>фабрика лише створює; логіка — у клієнті (<code>checkout()</code>)</td>
+</tr>
+<tr>
+<td><strong>Легко додати</strong></td>
+<td>новий продукт — новий підклас творця</td>
+<td>нову <strong>родину</strong> — нову фабрику</td>
+</tr>
+<tr>
+<td><strong>Важко додати</strong></td>
+<td>—</td>
+<td>новий <strong>вид</strong> продукту: змінюються інтерфейс і всі фабрики</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph FM ["Factory Method — наслідування"]
+        direction TB
+        D["Delivery.plan()"] -- "self.create_transport()" --&gt; BD["BikeDelivery&lt;br&gt;перевизначив метод"]
+    end
+    subgraph AF ["Abstract Factory — композиція"]
+        direction TB
+        CH["checkout(factory)"] -- "factory.create_payment()&lt;br&gt;factory.create_receipt()" --&gt; MF["MonoFactory&lt;br&gt;переданий об'єкт"]
+    end
+    FM ~~~ AF
+
+    class D,CH step
+    class BD,MF success</code></pre>
+<p>Патерни не виключають один одного: методи абстрактної фабрики найчастіше <strong>і є</strong> фабричними методами в її підкласах (рідше — клонують прототипи).</p>
+<p>Еволюція в реальних проєктах часто така: <strong>проста фабрика → Factory Method</strong> (коли з'являється спільний алгоритм) <strong>→ Abstract Factory</strong> (коли продуктів стає кілька й вони мусять пасувати один одному). Abstract Factory часто реалізують через фабричні методи, а самі фабрики — як одинаки.</p>
 <h2 id="коли-в-python-патерн-не-потрібен">Коли в Python патерн не потрібен<a class="headerlink" href="#коли-в-python-патерн-не-потрібен" title="Permanent link">&para;</a></h2>
 <p>Класи в Python самі є об'єктами, які можна передати як аргумент. Тому Factory Method часто стискається до параметра:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># передаємо сам клас</span>
@@ -3156,6 +3181,12 @@
 <summary>Продукт один, а спільного алгоритму немає. Який патерн узяти?</summary>
 <p>Проста фабрика: словник або функція. Factory Method окупається тоді, коли є спільний алгоритм, у який вставляють створення.</p>
 </details>
+<details>
+<summary>Об'єкт складають п'ять хвилин, поки клієнт обирає. Чому тут не допоможе фабрика?</summary>
+<p>Фабрика віддає результат одразу. Поки частини збираються, потрібен хтось, хто їх тримає й перевіряє наприкінці, тобто будівельник.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> До велосипеда й авто додали дрон, якому сумка не потрібна. Яка з трьох версій прийме його без зайвого коду?</p>
+<p><strong>Далі.</strong> Об'єкти створено. Тепер з'єднаємо їх так, щоб вони пасували один одному: <a href="../../structural/">структурні патерни</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

@@ -848,6 +848,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#клас-який-не-створює-другого-обєкта" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Клас, який не створює другого об'єкта
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#пастка-спадкування" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -896,6 +907,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Способи в Python — що обрати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#одинак-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Одинак: ролі й схема
       </span>
     </span>
   </a>
@@ -2786,6 +2808,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#клас-який-не-створює-другого-обєкта" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Клас, який не створює другого об'єкта
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#пастка-спадкування" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2834,6 +2867,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Способи в Python — що обрати
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#одинак-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Одинак: ролі й схема
       </span>
     </span>
   </a>
@@ -2955,6 +2999,290 @@
 
 <h1 id="одинак-singleton-на-python-пять-способів">Одинак (Singleton) на Python: п'ять способів<a class="headerlink" href="#одинак-singleton-на-python-пять-способів" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Тарифи лежать у файлі. Кожна частина «Смачно» читає їх сама, коли потрібно. Ірина піднімає ціну кілометра до 14 грн, і відразу дзвонить Олена: у кошику одна сума, а в чеку інша.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">PlainSettings</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"читаю файл…"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tariffs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">}</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">basket</span> <span class="o">=</span> <span class="n">PlainSettings</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">receipt</span> <span class="o">=</span> <span class="n">PlainSettings</span><span class="p">()</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># нова ціна</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">basket</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"кошик:"</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">basket</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">],</span> <span class="s2">"| чек:"</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">receipt</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>читаю файл…
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>читаю файл…
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>кошик: 70 | чек: 60
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> файл прочитано двічі, і тарифів тепер два. Де зробити так, щоб об'єкт був один: у кошику, у чеку чи в самому класі?</p>
+</blockquote>
+<p>Кошик і чек одне про одного не знають, тому перша відповідь зазвичай така: нехай клас сам стежить, щоб його екземпляр був один. Це <strong>одинак</strong>. Нижче побачимо, що він працює, і чому за нього доводиться платити.</p>
+<h2 id="клас-який-не-створює-другого-обєкта">Клас, який не створює другого об'єкта<a class="headerlink" href="#клас-який-не-створює-другого-обєкта" title="Permanent link">&para;</a></h2>
+<p>Класична форма через <code>__new__</code> — щоб упізнавати її в чужому коді:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                 <span class="c1"># створюємо лише раз</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span><span class="o">.</span><span class="n">tariffs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"night"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">a</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">])</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> ми змінили тариф через <code>a</code>. Який тариф побачить <code>b</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>True 14
+</code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>14. <code>Settings()</code> вдруге повернув той самий об'єкт, тож <code>a</code> і <code>b</code> — два імені одних налаштувань.</p>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Пастка: <code>__init__</code> викликається щоразу</p>
+<p><code>__new__</code> повертає той самий об'єкт, але Python після нього <strong>щоразу</strong> викликає <code>__init__</code>. Якщо ініціалізація стоїть в <code>__init__</code>, другий виклик перезапише стан першого:</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Київ"</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"__init__(</span><span class="si">{</span><span class="n">city</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">city</span>                          <span class="c1"># ❌ перезапис при кожному виклику</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Київ"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Львів"</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">city</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>__init__('Київ')
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>__init__('Львів')
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>True Львів
+</code></pre></div>
+<p>Тому ініціалізацію роблять лише в <code>__new__</code> (як вище) або ставлять прапорець <code>if getattr(self, "_initialized", False): return</code>. Обидва варіанти — ще одна причина віддати перевагу модулю чи <code>@cache</code>.</p>
+<p>Пітонічна форма — модуль (файл <code>settings.py</code>) або кешована функція:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nd">@cache</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>                       <span class="c1"># тіло виконається один раз</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"читаю налаштування з файлу…"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"night"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">],</span> <span class="n">get_settings</span><span class="p">()</span> <span class="ow">is</span> <span class="n">get_settings</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>читаю налаштування з файлу…
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>14 True
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у класу з'явився нащадок для тестів. Чий екземпляр він отримає, якщо батька вже створено?</p>
+</blockquote>
+<h2 id="пастка-спадкування">Пастка спадкування<a class="headerlink" href="#пастка-спадкування" title="Permanent link">&para;</a></h2>
+<p><code>_instance</code> — атрибут <strong>батьківського</strong> класу. Нащадок його успадковує, тож може отримати екземпляр батька:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestSettings</span><span class="p">(</span><span class="n">Settings</span><span class="p">):</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="k">pass</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="n">prod</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="n">test</span> <span class="o">=</span> <span class="n">TestSettings</span><span class="p">()</span>                 <span class="c1"># очікуємо TestSettings…</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">test</span> <span class="ow">is</span> <span class="n">prod</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Settings True
+</code></pre></div>
+<p><code>TestSettings._instance</code> знайшовся в батька — і нащадок повернув чужий об'єкт. Ліки — зберігати екземпляри окремо для кожного класу, як у метакласі нижче.</p>
+<h2 id="одинак-через-метаклас">Одинак через метаклас<a class="headerlink" href="#одинак-через-метаклас" title="Permanent link">&para;</a></h2>
+<p>Клас — теж об'єкт, екземпляр свого метакласу <code>type</code> (розділ «Класи, простір імен»). Вираз <code>Settings()</code> — це виклик <code>type.__call__</code>, який уже сам викликає <code>__new__</code> і <code>__init__</code>. Перехопивши <code>__call__</code>, керуємо створенням ззовні класу, а сам клас лишається звичайним:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SingletonMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">_instances</span> <span class="o">=</span> <span class="p">{}</span>                               <span class="c1"># окремо для кожного класу</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">:</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">SingletonMeta</span><span class="p">):</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Київ"</span><span class="p">):</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"__init__(</span><span class="si">{</span><span class="n">city</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">)</span>              <span class="c1"># виконається один раз</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">city</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestSettings</span><span class="p">(</span><span class="n">Settings</span><span class="p">):</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="k">pass</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Київ"</span><span class="p">),</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Львів"</span><span class="p">)</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="n">t</span> <span class="o">=</span> <span class="n">TestSettings</span><span class="p">(</span><span class="s2">"тест"</span><span class="p">)</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">city</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">t</span> <span class="ow">is</span> <span class="n">a</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>__init__('Київ')
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>__init__('тест')
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>True Київ TestSettings False
+</code></pre></div>
+<p>Обидві пастки зникли: <code>__init__</code> не повторюється, а нащадок має власний екземпляр. Логіка «один екземпляр» живе в метакласі, окремо від бізнес-логіки класу.</p>
+<h2 id="borg-monostate-різні-обєкти-спільний-стан">Borg (Monostate): різні об'єкти, спільний стан<a class="headerlink" href="#borg-monostate-різні-обєкти-спільний-стан" title="Permanent link">&para;</a></h2>
+<p>Альтернатива від Алекса Мартеллі: нехай об'єктів буде скільки завгодно, але всі вони ділять <strong>один словник атрибутів</strong> <code>__dict__</code>. Важливо не те, що об'єкт один (<code>is</code>), а те, що стан один.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Borg</span><span class="p">:</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">_shared_state</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="n">obj</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>            <span class="c1"># без *args: object.__new__ їх не приймає</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="n">obj</span><span class="o">.</span><span class="vm">__dict__</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_shared_state</span>      <span class="c1"># усі екземпляри — один словник</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="k">return</span> <span class="n">obj</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dispatcher</span><span class="p">(</span><span class="n">Borg</span><span class="p">):</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="k">pass</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span> <span class="o">=</span> <span class="n">Borg</span><span class="p">(),</span> <span class="n">Dispatcher</span><span class="p">()</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="n">b1</span><span class="o">.</span><span class="n">shift</span> <span class="o">=</span> <span class="s2">"нічна"</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">b2</span><span class="o">.</span><span class="n">shift</span><span class="p">,</span> <span class="n">b1</span> <span class="ow">is</span> <span class="n">b2</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>нічна False
+</code></pre></div>
+<h2 id="потокобезпечний-одинак">Потокобезпечний одинак<a class="headerlink" href="#потокобезпечний-одинак" title="Permanent link">&para;</a></h2>
+<p>Перевірка <code>if cls._instance is None</code> і створення — це <strong>check-then-act</strong>, та сама гонитва, що зі списком <code>imported</code> у розділі <a href="https://nikoriak.dev/python-fundamentals/07_concurrency/01_concurrency_intro/">Вступ до конкурентності</a>. Два потоки можуть одночасно побачити <code>None</code>, і кожен створить свій «єдиний» екземпляр:</p>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> п'ять потоків одночасно питають: «Екземпляр уже є?» Скільки з них почують «ні»?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pool</span><span class="p">:</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>                  <span class="c1"># відкриваємо з'єднання з базою</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">SafePool</span><span class="p">:</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>    <span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>             <span class="c1"># швидка перевірка без замка</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>            <span class="k">with</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>                <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>     <span class="c1"># повторна — вже під замком</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>                    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>                    <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Pool</span><span class="p">,</span> <span class="n">SafePool</span><span class="p">):</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a>    <span class="n">ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>    <span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">cls</span><span class="p">())))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+<a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>    <span class="k">for</span> <span class="n">thread</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>        <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a>    <span class="k">for</span> <span class="n">thread</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a>        <span class="n">thread</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'один екземпляр'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'КІЛЬКА екземплярів'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Pool: КІЛЬКА екземплярів
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>SafePool: один екземпляр
+</code></pre></div>
+<p>Повторна перевірка під замком (<strong>double-checked locking</strong>) потрібна, бо поки потік чекав на замок, інший міг уже створити екземпляр. Модуль і <code>@cache</code> тут простіші: імпорт модуля Python захищає своїм замком сам. Для <code>@cache</code> це не гарантовано — при гонитві функція може виконатися двічі, тому важку ініціалізацію з потоків теж беруть під <code>Lock</code>.</p>
+<h2 id="способи-в-python--що-обрати">Способи в Python — що обрати<a class="headerlink" href="#способи-в-python--що-обрати" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Спосіб</th>
+<th>Як</th>
+<th>Переваги</th>
+<th>Мінуси</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Модуль</strong></td>
+<td>об'єкт на рівні файлу <code>settings.py</code></td>
+<td>найпростіше, ідіоматично, імпорт потокобезпечний</td>
+<td>створюється під час імпорту, навіть якщо не потрібен</td>
+</tr>
+<tr>
+<td><strong><code>@cache</code> на функції</strong></td>
+<td><code>get_settings()</code></td>
+<td>ліниво; легко підмінити в тестах (<code>get_settings.cache_clear()</code>, DI)</td>
+<td>функція, а не клас</td>
+</tr>
+<tr>
+<td><strong><code>__new__</code></strong></td>
+<td><code>_instance</code> у класі</td>
+<td>класична форма, впізнавана</td>
+<td>пастки <code>__init__</code> і спадкування, гонитва потоків</td>
+</tr>
+<tr>
+<td><strong>Метаклас</strong></td>
+<td><code>metaclass=SingletonMeta</code></td>
+<td>чисте розділення; окремий екземпляр для кожного класу</td>
+<td>метакласи складні для читання</td>
+</tr>
+<tr>
+<td><strong>Borg</strong></td>
+<td>спільний <code>__dict__</code></td>
+<td>можна наслідувати й створювати скільки завгодно</td>
+<td><code>is</code> повертає <code>False</code> — дивує читача</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Одинак і тести</p>
+<p>Одинак тягне стан між тестами: тест А змінив тариф — тест Б падає «сам по собі». Тому в FastAPI налаштування дістають через <code>Depends(get_settings)</code>: у тесті залежність можна підмінити. Це <strong>Dependency Injection</strong> — найкращі ліки від зайвих одинаків.</p>
+</div>
+<p>Рефакторинг від одинака до передачі залежності — одна зміна сигнатури:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nd">@cache</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">}</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">delivery_price_hidden</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>                <span class="c1"># ❌ залежність схована всередині</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">]</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">delivery_price</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">settings</span><span class="p">):</span>             <span class="c1"># ✅ залежність — параметр</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price_hidden</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">get_settings</span><span class="p">()))</span>      <span class="c1"># у продакшені</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}))</span>          <span class="c1"># у тесті — без жодних моків</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>60
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>60
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>100
+</code></pre></div>
+<h2 id="одинак-ролі-й-схема">Одинак: ролі й схема<a class="headerlink" href="#одинак-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -3007,261 +3335,6 @@
         +__new__(cls) Settings
     }
     Settings --&gt; Settings : _instance</code></pre>
-<p>Класична форма через <code>__new__</code> — щоб упізнавати її в чужому коді:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                 <span class="c1"># створюємо лише раз</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span><span class="o">.</span><span class="n">tariffs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"night"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">a</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">tariffs</span><span class="p">[</span><span class="s2">"km"</span><span class="p">])</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> ми змінили тариф через <code>a</code>. Який тариф побачить <code>b</code>?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True 14
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>14. <code>Settings()</code> вдруге повернув той самий об'єкт, тож <code>a</code> і <code>b</code> — два імені одних налаштувань.</p>
-</details>
-<div class="admonition warning">
-<p class="admonition-title">Пастка: <code>__init__</code> викликається щоразу</p>
-<p><code>__new__</code> повертає той самий об'єкт, але Python після нього <strong>щоразу</strong> викликає <code>__init__</code>. Якщо ініціалізація стоїть в <code>__init__</code>, другий виклик перезапише стан першого:</p>
-</div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Київ"</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"__init__(</span><span class="si">{</span><span class="n">city</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">city</span>                          <span class="c1"># ❌ перезапис при кожному виклику</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Київ"</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Львів"</span><span class="p">)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">city</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>__init__('Київ')
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>__init__('Львів')
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>True Львів
-</code></pre></div>
-<p>Тому ініціалізацію роблять лише в <code>__new__</code> (як вище) або ставлять прапорець <code>if getattr(self, "_initialized", False): return</code>. Обидва варіанти — ще одна причина віддати перевагу модулю чи <code>@cache</code>.</p>
-<p>Пітонічна форма — модуль (файл <code>settings.py</code>) або кешована функція:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nd">@cache</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>                       <span class="c1"># тіло виконається один раз</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"читаю налаштування з файлу…"</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"night"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">}</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">14</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">],</span> <span class="n">get_settings</span><span class="p">()</span> <span class="ow">is</span> <span class="n">get_settings</span><span class="p">())</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>читаю налаштування з файлу…
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>14 True
-</code></pre></div>
-<h4 id="пастка-спадкування">Пастка спадкування<a class="headerlink" href="#пастка-спадкування" title="Permanent link">&para;</a></h4>
-<p><code>_instance</code> — атрибут <strong>батьківського</strong> класу. Нащадок його успадковує, тож може отримати екземпляр батька:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestSettings</span><span class="p">(</span><span class="n">Settings</span><span class="p">):</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">pass</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">prod</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">test</span> <span class="o">=</span> <span class="n">TestSettings</span><span class="p">()</span>                 <span class="c1"># очікуємо TestSettings…</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">test</span> <span class="ow">is</span> <span class="n">prod</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Settings True
-</code></pre></div>
-<p><code>TestSettings._instance</code> знайшовся в батька — і нащадок повернув чужий об'єкт. Ліки — зберігати екземпляри окремо для кожного класу, як у метакласі нижче.</p>
-<h4 id="одинак-через-метаклас">Одинак через метаклас<a class="headerlink" href="#одинак-через-метаклас" title="Permanent link">&para;</a></h4>
-<p>Клас — теж об'єкт, екземпляр свого метакласу <code>type</code> (розділ «Класи, простір імен»). Вираз <code>Settings()</code> — це виклик <code>type.__call__</code>, який уже сам викликає <code>__new__</code> і <code>__init__</code>. Перехопивши <code>__call__</code>, керуємо створенням ззовні класу, а сам клас лишається звичайним:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SingletonMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">_instances</span> <span class="o">=</span> <span class="p">{}</span>                               <span class="c1"># окремо для кожного класу</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">:</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">SingletonMeta</span><span class="p">):</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Київ"</span><span class="p">):</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"__init__(</span><span class="si">{</span><span class="n">city</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">)</span>              <span class="c1"># виконається один раз</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">city</span>
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
-<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestSettings</span><span class="p">(</span><span class="n">Settings</span><span class="p">):</span>
-<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="k">pass</span>
-<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>
-<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
-<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Київ"</span><span class="p">),</span> <span class="n">Settings</span><span class="p">(</span><span class="s2">"Львів"</span><span class="p">)</span>
-<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="n">t</span> <span class="o">=</span> <span class="n">TestSettings</span><span class="p">(</span><span class="s2">"тест"</span><span class="p">)</span>
-<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">city</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">t</span> <span class="ow">is</span> <span class="n">a</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>__init__('Київ')
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>__init__('тест')
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>True Київ TestSettings False
-</code></pre></div>
-<p>Обидві пастки зникли: <code>__init__</code> не повторюється, а нащадок має власний екземпляр. Логіка «один екземпляр» живе в метакласі, окремо від бізнес-логіки класу.</p>
-<h4 id="borg-monostate-різні-обєкти-спільний-стан">Borg (Monostate): різні об'єкти, спільний стан<a class="headerlink" href="#borg-monostate-різні-обєкти-спільний-стан" title="Permanent link">&para;</a></h4>
-<p>Альтернатива від Алекса Мартеллі: нехай об'єктів буде скільки завгодно, але всі вони ділять <strong>один словник атрибутів</strong> <code>__dict__</code>. Важливо не те, що об'єкт один (<code>is</code>), а те, що стан один.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Borg</span><span class="p">:</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">_shared_state</span> <span class="o">=</span> <span class="p">{}</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="n">obj</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>            <span class="c1"># без *args: object.__new__ їх не приймає</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">obj</span><span class="o">.</span><span class="vm">__dict__</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_shared_state</span>      <span class="c1"># усі екземпляри — один словник</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="k">return</span> <span class="n">obj</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dispatcher</span><span class="p">(</span><span class="n">Borg</span><span class="p">):</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">pass</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span> <span class="o">=</span> <span class="n">Borg</span><span class="p">(),</span> <span class="n">Dispatcher</span><span class="p">()</span>
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="n">b1</span><span class="o">.</span><span class="n">shift</span> <span class="o">=</span> <span class="s2">"нічна"</span>
-<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">b2</span><span class="o">.</span><span class="n">shift</span><span class="p">,</span> <span class="n">b1</span> <span class="ow">is</span> <span class="n">b2</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>нічна False
-</code></pre></div>
-<h4 id="потокобезпечний-одинак">Потокобезпечний одинак<a class="headerlink" href="#потокобезпечний-одинак" title="Permanent link">&para;</a></h4>
-<p>Перевірка <code>if cls._instance is None</code> і створення — це <strong>check-then-act</strong>, та сама гонитва, що зі списком <code>imported</code> у розділі <a href="https://nikoriak.dev/python-fundamentals/07_concurrency/01_concurrency_intro/">Вступ до конкурентності</a>. Два потоки можуть одночасно побачити <code>None</code>, і кожен створить свій «єдиний» екземпляр:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pool</span><span class="p">:</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>                  <span class="c1"># відкриваємо з'єднання з базою</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
-<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>
-<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">SafePool</span><span class="p">:</span>
-<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>    <span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>
-<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>             <span class="c1"># швидка перевірка без замка</span>
-<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>            <span class="k">with</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
-<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>                <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>     <span class="c1"># повторна — вже під замком</span>
-<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>                    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
-<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>                    <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>
-<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>
-<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a><span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Pool</span><span class="p">,</span> <span class="n">SafePool</span><span class="p">):</span>
-<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>    <span class="n">ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>    <span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">cls</span><span class="p">())))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
-<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>    <span class="k">for</span> <span class="n">thread</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
-<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>        <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a>    <span class="k">for</span> <span class="n">thread</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
-<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>        <span class="n">thread</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
-<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'один екземпляр'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'КІЛЬКА екземплярів'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Pool: КІЛЬКА екземплярів
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>SafePool: один екземпляр
-</code></pre></div>
-<p>Повторна перевірка під замком (<strong>double-checked locking</strong>) потрібна, бо поки потік чекав на замок, інший міг уже створити екземпляр. Модуль і <code>@cache</code> тут простіші: імпорт модуля Python захищає своїм замком сам. Для <code>@cache</code> це не гарантовано — при гонитві функція може виконатися двічі, тому важку ініціалізацію з потоків теж беруть під <code>Lock</code>.</p>
-<h4 id="способи-в-python--що-обрати">Способи в Python — що обрати<a class="headerlink" href="#способи-в-python--що-обрати" title="Permanent link">&para;</a></h4>
-<table>
-<thead>
-<tr>
-<th>Спосіб</th>
-<th>Як</th>
-<th>Переваги</th>
-<th>Мінуси</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Модуль</strong></td>
-<td>об'єкт на рівні файлу <code>settings.py</code></td>
-<td>найпростіше, ідіоматично, імпорт потокобезпечний</td>
-<td>створюється під час імпорту, навіть якщо не потрібен</td>
-</tr>
-<tr>
-<td><strong><code>@cache</code> на функції</strong></td>
-<td><code>get_settings()</code></td>
-<td>ліниво; легко підмінити в тестах (<code>get_settings.cache_clear()</code>, DI)</td>
-<td>функція, а не клас</td>
-</tr>
-<tr>
-<td><strong><code>__new__</code></strong></td>
-<td><code>_instance</code> у класі</td>
-<td>класична форма, впізнавана</td>
-<td>пастки <code>__init__</code> і спадкування, гонитва потоків</td>
-</tr>
-<tr>
-<td><strong>Метаклас</strong></td>
-<td><code>metaclass=SingletonMeta</code></td>
-<td>чисте розділення; окремий екземпляр для кожного класу</td>
-<td>метакласи складні для читання</td>
-</tr>
-<tr>
-<td><strong>Borg</strong></td>
-<td>спільний <code>__dict__</code></td>
-<td>можна наслідувати й створювати скільки завгодно</td>
-<td><code>is</code> повертає <code>False</code> — дивує читача</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">Одинак і тести</p>
-<p>Одинак тягне стан між тестами: тест А змінив тариф — тест Б падає «сам по собі». Тому в FastAPI налаштування дістають через <code>Depends(get_settings)</code>: у тесті залежність можна підмінити. Це <strong>Dependency Injection</strong> — найкращі ліки від зайвих одинаків.</p>
-</div>
-<p>Рефакторинг від одинака до передачі залежності — одна зміна сигнатури:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nd">@cache</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">12</span><span class="p">}</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">delivery_price_hidden</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>                <span class="c1"># ❌ залежність схована всередині</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="n">get_settings</span><span class="p">()[</span><span class="s2">"km"</span><span class="p">]</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
-<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
-<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">delivery_price</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">settings</span><span class="p">):</span>             <span class="c1"># ✅ залежність — параметр</span>
-<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span>
-<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
-<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
-<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price_hidden</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
-<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">get_settings</span><span class="p">()))</span>      <span class="c1"># у продакшені</span>
-<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">delivery_price</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="p">{</span><span class="s2">"km"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}))</span>          <span class="c1"># у тесті — без жодних моків</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>60
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>60
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>100
-</code></pre></div>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Чому тест може впасти, хоча його код правильний?</summary>
@@ -3275,6 +3348,8 @@
 <summary>З чого почати, якщо одне значення справді потрібне всій програмі?</summary>
 <p>З модуля або функції з <code>@cache</code>. Класична форма через <code>__new__</code> потрібна передусім, щоб упізнати її в чужому коді.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> «Смачно» відкривається у Львові зі своїми тарифами, і обидва міста обслуговує один процес. Що станеться з одинаком, а що з параметром <code>settings</code>?</p>
+<p><strong>Далі.</strong> П'ять патернів, і всі «щось створюють». Як не переплутати їх: <a href="../comparison/">порівняння на одному прикладі</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

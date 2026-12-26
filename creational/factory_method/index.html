@@ -740,6 +740,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#розрахунок-один-а-транспорт-створює-підклас" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Розрахунок один, а транспорт створює підклас
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#чи-потрібні-тут-підкласи" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи потрібні тут підкласи
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#фабричний-метод-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Фабричний метод: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2764,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#розрахунок-один-а-транспорт-створює-підклас" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Розрахунок один, а транспорт створює підклас
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#чи-потрібні-тут-підкласи" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи потрібні тут підкласи
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#фабричний-метод-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Фабричний метод: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2845,6 +2911,95 @@
 
 <h1 id="фабричний-метод-factory-method-на-python">Фабричний метод (Factory Method) на Python<a class="headerlink" href="#фабричний-метод-factory-method-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>«Смачно» возить їжу велосипедом і машиною. Час рахують майже однаково, тож Анна написала дві схожі функції. Потім Ірина попросила: «Додавай п'ять хвилин, щоб кур'єр устиг віддати замовлення».</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan_bike</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"велосипед: </span><span class="si">{</span><span class="n">km</span><span class="si">}</span><span class="s2"> км за </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">km</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="si">}</span><span class="s2"> хв"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan_city</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"авто: </span><span class="si">{</span><span class="n">km</span><span class="si">}</span><span class="s2"> км за </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">km</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="si">}</span><span class="s2"> хв"</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan_bike</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan_city</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>велосипед: 6 км за 24 хв
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>авто: 6 км за 14 хв
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> п'ять хвилин потрібні всім, а додали їх лише для авто. Що в цих двох функціях однакове, а що справді різне?</p>
+</blockquote>
+<p>Однаковий розрахунок. Різний лише транспорт. Отже, розрахунок має жити в одному місці й <strong>не знати</strong>, який саме транспорт йому дадуть. Хтось інший мусить його створити.</p>
+<h2 id="розрахунок-один-а-транспорт-створює-підклас">Розрахунок один, а транспорт створює підклас<a class="headerlink" href="#розрахунок-один-а-транспорт-створює-підклас" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"велосипед"</span><span class="p">,</span> <span class="mi">15</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"авто"</span><span class="p">,</span> <span class="mi">40</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>                       <span class="c1"># загальний алгоритм — однаковий</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span>   <span class="c1"># фабричний метод</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">minutes</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transport</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">km</span><span class="si">}</span><span class="s2"> км за </span><span class="si">{</span><span class="n">minutes</span><span class="si">}</span><span class="s2"> хв"</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="nd">@abstractmethod</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="k">class</span><span class="w"> </span><span class="nc">CityDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="k">for</span> <span class="n">service</span> <span class="ow">in</span> <span class="p">(</span><span class="n">BikeDelivery</span><span class="p">(),</span> <span class="n">CityDelivery</span><span class="p">()):</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у методі <code>plan</code> немає ні <code>Bike</code>, ні <code>Car</code>. Звідки він дізнається, яким транспортом їхати?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>велосипед: 6 км за 24 хв
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>авто: 6 км за 9 хв
+</code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p><code>self</code> тут — об'єкт підкласу. <code>self.create_transport()</code> викликає метод <code>BikeDelivery</code> або <code>CityDelivery</code>, і транспорт обирає саме підклас.</p>
+</details>
+<p><code>plan</code> не знає жодного конкретного класу транспорту. Додати самокат — новий підклас <code>ScooterDelivery</code>, без правок у <code>Delivery</code>.</p>
+<p>Метод <code>create_transport</code>, який підклас визначає по-своєму, і зветься <strong>фабричним методом</strong>. П'ять хвилин Ірини тепер дописують один раз, у <code>plan</code>.</p>
+<h2 id="чи-потрібні-тут-підкласи">Чи потрібні тут підкласи<a class="headerlink" href="#чи-потрібні-тут-підкласи" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у кожному підкласі один метод, і той лише повертає клас. Чи не можна передати цей клас прямо?</p>
+</blockquote>
+<p><strong>Пітонічно</strong> — та сама гнучкість без ієрархії служб:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"велосипед"</span><span class="p">,</span> <span class="mi">15</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transport_factory</span><span class="p">):</span>    <span class="c1"># клас — теж «фабрика»</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport_factory</span> <span class="o">=</span> <span class="n">transport_factory</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transport_factory</span><span class="p">()</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transport</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">km</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">transport</span><span class="o">.</span><span class="n">speed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="si">}</span><span class="s2"> хв"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">Delivery</span><span class="p">(</span><span class="n">Bike</span><span class="p">)</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>велосипед: 24 хв
+</code></pre></div>
+<h2 id="фабричний-метод-ролі-й-схема">Фабричний метод: ролі й схема<a class="headerlink" href="#фабричний-метод-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2935,69 +3090,6 @@
     B--&gt;&gt;D: велосипед
     D--&gt;&gt;C: "велосипед: 6 км за 24 хв"
     deactivate D</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"велосипед"</span><span class="p">,</span> <span class="mi">15</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"авто"</span><span class="p">,</span> <span class="mi">40</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>                       <span class="c1"># загальний алгоритм — однаковий</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span>   <span class="c1"># фабричний метод</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="n">minutes</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transport</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">km</span><span class="si">}</span><span class="s2"> км за </span><span class="si">{</span><span class="n">minutes</span><span class="si">}</span><span class="s2"> хв"</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="nd">@abstractmethod</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="o">...</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">class</span><span class="w"> </span><span class="nc">CityDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">for</span> <span class="n">service</span> <span class="ow">in</span> <span class="p">(</span><span class="n">BikeDelivery</span><span class="p">(),</span> <span class="n">CityDelivery</span><span class="p">()):</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> у методі <code>plan</code> немає ні <code>Bike</code>, ні <code>Car</code>. Звідки він дізнається, яким транспортом їхати?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>велосипед: 6 км за 24 хв
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>авто: 6 км за 9 хв
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p><code>self</code> тут — об'єкт підкласу. <code>self.create_transport()</code> викликає метод <code>BikeDelivery</code> або <code>CityDelivery</code>, і транспорт обирає саме підклас.</p>
-</details>
-<p><code>plan</code> не знає жодного конкретного класу транспорту. Додати самокат — новий підклас <code>ScooterDelivery</code>, без правок у <code>Delivery</code>.</p>
-<p><strong>Пітонічно</strong> — та сама гнучкість без ієрархії служб:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">name</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="s2">"велосипед"</span><span class="p">,</span> <span class="mi">15</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transport_factory</span><span class="p">):</span>    <span class="c1"># клас — теж «фабрика»</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">transport_factory</span> <span class="o">=</span> <span class="n">transport_factory</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transport_factory</span><span class="p">()</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">transport</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">km</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">transport</span><span class="o">.</span><span class="n">speed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="si">}</span><span class="s2"> хв"</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">Delivery</span><span class="p">(</span><span class="n">Bike</span><span class="p">)</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>велосипед: 24 хв
-</code></pre></div>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Служба купила самокати. Які класи з'являться, а який не зміниться?</summary>
@@ -3011,6 +3103,8 @@
 <summary>Коли вистачить передати клас параметром?</summary>
 <p>Коли служби різняться лише транспортом. Окремі підкласи виправдані, якщо в кожної служби є ще й своя поведінка.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> Велосипеду потрібен ще й рюкзак, а машині короб, і плутати їх не можна. Скільки фабричних методів стане в службі?</p>
+<p><strong>Далі.</strong> Коли речей, які мають пасувати одна одній, стає кілька, їх створює <a href="../abstract_factory/">абстрактна фабрика</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

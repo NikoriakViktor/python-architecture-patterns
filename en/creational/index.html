@@ -2673,6 +2673,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2776,8 +2787,7 @@
 
 <h1 id="creational-patterns-and-simple-factory-in-python">Creational patterns and Simple Factory in Python<a class="headerlink" href="#creational-patterns-and-simple-factory-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>The shared idea:</strong> the code that <em>uses</em> an object should not have to know <em>how</em> the object is created or <em>which exact class</em> it belongs to. Then you add a new class in one place, not in every <code>if</code> across the project.</p>
-<p>Let's start with the problem that all five patterns solve. The dispatch office chooses a vehicle for a delivery:</p>
+<p>The dispatch office chooses a vehicle for a delivery:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"bicycle"</span>
@@ -2792,7 +2802,11 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2 km: bicycle | 9 km: car
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the same choice is also needed in the price calculation and in the report. What happens when the limit of "3 km" becomes "4 km"?</p>
+</blockquote>
 <p>While there is only one such <code>if</code>, all is well. But when the same choice is repeated in the price calculation, in the report and in the notification, every new kind of vehicle means edits in all of these places. Creational patterns gather the creation of objects in one place.</p>
+<p><strong>The shared idea:</strong> the code that <em>uses</em> an object should not have to know <em>how</em> the object is created or <em>which exact class</em> it belongs to. Then you add a new class in one place, not in every <code>if</code> across the project.</p>
 <h2 id="idiom-simple-factory">Idiom: Simple Factory<a class="headerlink" href="#idiom-simple-factory" title="Permanent link">&para;</a></h2>
 <p>This is not a GoF pattern, but it is the most common first step: <strong>one function that knows what to create</strong>. Head First starts with exactly this idiom.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
@@ -2826,6 +2840,20 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>car, 40 km/h
 </code></pre></div>
 <p>A new vehicle is one line in the dictionary. In Python, a simple factory with a registry dictionary covers most of the tasks for which people write a Factory Method in Java.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why is a dictionary <code>name → class</code> better than a chain of <code>if</code>?</summary>
+<p>A new vehicle becomes a new line of data, and the code of the choice does not change. Besides, you can print a dictionary, check it in a test and extend it from another module.</p>
+</details>
+<details>
+<summary>When is a simple factory no longer enough?</summary>
+<p>When a shared algorithm grows around the creation, when things must fit together, or when an object is put together gradually.</p>
+</details>
+<details>
+<summary>Should every constructor call be hidden behind a factory?</summary>
+<p>No. If there is one class and no choice, <code>Order(...)</code> is more honest and shorter.</p>
+</details>
+<p><strong>What comes next.</strong> Let us start with the case when there is a shared calculation around the creation: <a href="factory_method/">factory method</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

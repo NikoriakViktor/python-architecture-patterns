@@ -2448,6 +2448,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-way-from-the-pain-to-the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The way from the pain to the shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-example-start-at-the-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An example: start at the receipt
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2720,6 +2753,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-way-from-the-pain-to-the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The way from the pain to the shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-example-start-at-the-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An example: start at the receipt
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2813,6 +2879,33 @@
 
 <h1 id="how-to-choose-a-design-pattern">How to choose a design pattern<a class="headerlink" href="#how-to-choose-a-design-pattern" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Anna shows Maksym three functions. Each has a long <code>if/elif</code>. "It is the same problem, isn't it? Which pattern do I take?"</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"taxi"</span><span class="p">:</span> <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"courier"</span><span class="p">:</span> <span class="k">return</span> <span class="mi">40</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="n">status</span><span class="p">):</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"new"</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"no fee"</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">elif</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"preparing"</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"half the price"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">make</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"taxi"</span><span class="p">:</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"taxi"</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"drone"</span><span class="p">:</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"drone"</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">(</span><span class="s2">"taxi"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">cancel</span><span class="p">(</span><span class="s2">"new"</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">make</span><span class="p">(</span><span class="s2">"drone"</span><span class="p">)[</span><span class="s2">"seats"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>60 | no fee | 0
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the shape is the same. But what does each <code>if</code> choose: a way to calculate, behaviour that depends on a status, or a class to create?</p>
+</blockquote>
+<details>
+<summary>Check yourself</summary>
+<p>In turn: a formula, behaviour by status, an object. These are three different rows of the table below: Strategy, State and Factory. Code that looks the same does not mean the same pain.</p>
+</details>
 <p>You choose a pattern <strong>from the pain</strong>, not from its name. First describe the problem in one sentence, and then look for it in the left column.</p>
 <table>
 <thead>
@@ -2945,6 +3038,7 @@
 </tr>
 </tbody>
 </table>
+<h2 id="the-way-from-the-pain-to-the-shape">The way from the pain to the shape<a class="headerlink" href="#the-way-from-the-pain-to-the-shape" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2956,9 +3050,9 @@
     NO["do not use a pattern&lt;br&gt;YAGNI"]
     Q1{"is the problem&lt;br&gt;in creation?"}
     Q2{"is the problem in&lt;br&gt;combining objects?"}
-    C["creational&lt;br&gt;section 4"]
-    S["structural&lt;br&gt;section 5"]
-    B["behavioral&lt;br&gt;section 6"]
+    C["creational&lt;br&gt;Part II"]
+    S["structural&lt;br&gt;Part III"]
+    B["behavioral&lt;br&gt;Part IV"]
     F{"is a function&lt;br&gt;enough?"}
     PY["Pythonic form"]
     CL["classic form"]
@@ -2978,7 +3072,8 @@
     class NO error
     class C,S,B step
     class PY,CL success</code></pre>
-<p><strong>An example: start at the receipt.</strong> "What changes when Iryna adds a bicycle courier?" asks Maksym. Anna lists the delivery price, the checkout screen and the member discount. Only the delivery price needs a new rule.</p>
+<h2 id="an-example-start-at-the-receipt">An example: start at the receipt<a class="headerlink" href="#an-example-start-at-the-receipt" title="Permanent link">&para;</a></h2>
+<p>"What changes when Iryna adds a bicycle courier?" asks Maksym. Anna lists the delivery price, the checkout screen and the member discount. Only the delivery price needs a new rule.</p>
 <p>A member buys goods worth 200 UAH and pays 30 UAH for delivery. A 10% discount on the goods gives 210 UAH. The same discount on everything gives 207 UAH. Decide which receipt is correct before you name a pattern.</p>
 <table>
 <thead>
@@ -3017,6 +3112,21 @@
 </tbody>
 </table>
 <p><strong>Decide when to stop.</strong> For a single fixed fee, write a function and a test. Add another abstraction when you can name the second behavior or the rule it protects. Now add bicycle delivery to your own code. Which existing files did you have to edit? More small examples to compare with are in <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/">Patterns by problem</a>.</p>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Two rows of the table fit at the same time. Which one do you choose?</summary>
+<p>The one that describes the <strong>reason for change</strong>. Ask what exactly you will be asked to change next time.</p>
+</details>
+<details>
+<summary>Nothing in the table fits. Is it bad?</summary>
+<p>No, it is the usual state. Most code does not need a pattern: a function, a module and a clear name are enough.</p>
+</details>
+<details>
+<summary>What is the column "Pythonic form" for?</summary>
+<p>Many patterns were invented for languages where a function cannot be passed as a value. In Python half of them are shorter.</p>
+</details>
+<p><strong>Change one requirement.</strong> Iryna's new requirement: the discount works only at five in the evening on Tuesdays. Find the row of the table. And if there are twenty such rules?</p>
+<p><strong>What comes next.</strong> Check yourself on the whole book: <a href="../../reference/self_check/">questions with answers</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

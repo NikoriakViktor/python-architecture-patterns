@@ -2662,6 +2662,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2777,65 +2788,77 @@
 
 <h1 id="behavioral-patterns-in-python">Behavioral patterns in Python<a class="headerlink" href="#behavioral-patterns-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Every object in "Smachno" is created and connected. Now they have to agree: who checks the order, who tells the customer, who decides whether it can still be cancelled. While <code>if</code> conditions do all this, every new request from Iryna touches old code.</p>
 <p><strong>The shared idea:</strong> divide the <strong>responsibilities</strong> between objects and organize their <strong>communication</strong> so that the participants know as little as possible about each other. This section has the most sequence and state diagrams: you see behavior over time, not in the structure.</p>
+<p>Find your pain in the table, and you will learn the name afterwards:</p>
 <table>
 <thead>
 <tr>
+<th>What hurts</th>
 <th>Pattern</th>
-<th>In one sentence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="chain_of_responsibility/">Chain of Responsibility pattern in Python</a></td>
-<td>The Chain of Responsibility pattern in Python: independent checks in a row, stopping the chain, and a list of functions instead of classes.</td>
+<td>Checks are nested one inside another, and you cannot reorder them</td>
+<td><a href="chain_of_responsibility/">Chain of Responsibility</a></td>
 </tr>
 <tr>
-<td><a href="command/">Command pattern in Python: undo and history</a></td>
-<td>The Command pattern in Python: an action as an object, undo, history and a queue. Classic and functional versions.</td>
+<td>People ask for an "Undo" button, a queue or a log of actions</td>
+<td><a href="command/">Command</a></td>
 </tr>
 <tr>
-<td><a href="interpreter/">Interpreter pattern in Python</a></td>
-<td>The Interpreter pattern in Python: a small language of rules, an expression tree and evaluation.</td>
+<td>A new rule every week, and every time it takes a programmer</td>
+<td><a href="interpreter/">Interpreter</a></td>
 </tr>
 <tr>
-<td><a href="iterator/">Iterator pattern in Python</a></td>
-<td>The Iterator pattern in Python: walk through your own collection with <strong>iter</strong> and a generator without exposing its structure.</td>
+<td>The way of storing changed, and all the loops broke</td>
+<td><a href="iterator/">Iterator</a></td>
 </tr>
 <tr>
-<td><a href="mediator/">Mediator pattern in Python</a></td>
-<td>The Mediator pattern in Python: objects talk through one centre instead of all to all. UML, code and limits.</td>
+<td>Every object knows every other one</td>
+<td><a href="mediator/">Mediator</a></td>
 </tr>
 <tr>
-<td><a href="memento/">Memento pattern in Python</a></td>
-<td>The Memento pattern in Python: save the state of an object and go back to it, with a frozen dataclass as a snapshot.</td>
+<td>You need to put everything back as it was</td>
+<td><a href="memento/">Memento</a></td>
 </tr>
 <tr>
-<td><a href="observer/">Observer pattern in Python: events and subscribers</a></td>
-<td>The Observer pattern in Python: one event, many reactions. Subscribing, unsubscribing, failing subscribers and a list of functions.</td>
+<td>One event, many reactions, and all of them are written into one method</td>
+<td><a href="observer/">Observer</a></td>
 </tr>
 <tr>
-<td><a href="state/">State pattern in Python: a finite state machine</a></td>
-<td>The State pattern in Python: order statuses without an if in every method, state classes and a transition table.</td>
+<td><code>if status == ...</code> in every method</td>
+<td><a href="state/">State</a></td>
 </tr>
 <tr>
-<td><a href="strategy/">Strategy pattern in Python</a></td>
-<td>The Strategy pattern in Python: interchangeable algorithms instead of if/elif, as a class or as a function argument.</td>
+<td>A long <code>if/elif</code> chooses a formula</td>
+<td><a href="strategy/">Strategy</a></td>
 </tr>
 <tr>
-<td><a href="template_method/">Template Method pattern in Python</a></td>
-<td>The Template Method pattern in Python: a shared order of steps with different details, abstract classes and a skeleton function.</td>
+<td>Copied functions with the same order of steps</td>
+<td><a href="template_method/">Template Method</a></td>
 </tr>
 <tr>
-<td><a href="visitor/">Visitor pattern in Python and singledispatch</a></td>
-<td>The Visitor pattern in Python: new operations over a stable hierarchy, double dispatch, singledispatch and match.</td>
+<td>Stable classes keep growing new methods</td>
+<td><a href="visitor/">Visitor</a></td>
 </tr>
 <tr>
-<td><a href="comparison/">Behavioral patterns compared: Strategy vs State and others</a></td>
-<td>Strategy or State, Command or Strategy, Mediator or Observer: how similar behavioral patterns differ.</td>
+<td>Two patterns look alike, and it is not clear which one is yours</td>
+<td><a href="comparison/">Behavioral patterns compared</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why is it easier to show behaviour with a sequence diagram than with a class diagram?</summary>
+<p>A class diagram shows who knows whom. Who is called first and what happens after a failure is visible only in time.</p>
+</details>
+<details>
+<summary>Which of these patterns do you already use every day?</summary>
+<p>Iterator: every <code>for</code> loop. And <code>sorted(..., key=...)</code> is a strategy.</p>
+</details>
+<p><strong>What comes next.</strong> Let us start with checks that have grown into one tangle: <a href="chain_of_responsibility/">chain of responsibility</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

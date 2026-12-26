@@ -2352,6 +2352,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-engine-as-a-part-not-as-a-class-of-car" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The engine as a part, not as a class of car
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2720,6 +2742,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-engine-as-a-part-not-as-a-class-of-car" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The engine as a part, not as a class of car
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2859,6 +2903,7 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>nissan leaf 75.0
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>most efficient: nissan leaf
 </code></pre></div>
+<p>The code works. Then the car fleet of "Smachno + Taxi" arrives.</p>
 <p>New requirements from the "Smachno + Taxi" car fleet:</p>
 <ol>
 <li>a hybrid (×1.7), and a car can <strong>change its engine</strong> after a refit (gasoline → gas);</li>
@@ -2866,6 +2911,29 @@
 <li>the fleet must be sorted by efficiency, by weight or by origin;</li>
 <li>go through the fleet with <code>for</code> and filter it without copying lists.</li>
 </ol>
+<p>Anna starts with the first requirement: a new engine, so a new subclass. <code>ford torino</code> was refitted as a hybrid, and she creates it again.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">HybridCar</span><span class="p">(</span><span class="n">Car</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_mpg</span> <span class="o">*</span> <span class="mf">1.7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">torino</span> <span class="o">=</span> <span class="n">fleet</span><span class="o">.</span><span class="n">cars</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># collected over a year</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">torino</span><span class="o">.</span><span class="n">trips</span> <span class="o">=</span> <span class="mi">120</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">refitted</span> <span class="o">=</span> <span class="n">HybridCar</span><span class="p">(</span><span class="n">torino</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">_mpg</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">origin</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"the same car:"</span><span class="p">,</span> <span class="n">refitted</span> <span class="ow">is</span> <span class="n">torino</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"the trips are kept:"</span><span class="p">,</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">refitted</span><span class="p">,</span> <span class="s2">"trips"</span><span class="p">))</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"still in the fleet:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">fleet</span><span class="o">.</span><span class="n">cars</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>the same car: False
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>the trips are kept: False
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>still in the fleet: GasolineCar
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the workshop replaced one part, and the program made us buy a new car. What in the class <code>GasolineCar</code> is really a separate thing?</p>
+</blockquote>
+<p>The engine. A car <strong>has</strong> an engine, it <strong>is not</strong> an engine. The other requirements also point at places where things have grown together. Try to name each one yourself, and then compare with the table:</p>
 <table>
 <thead>
 <tr>
@@ -2902,95 +2970,103 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">PositiveNumber</span><span class="p">:</span>                              <span class="c1"># the descriptor from the chapter on descriptors</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__set_name__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="n">name</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">owner</span><span class="p">):</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="bp">self</span> <span class="k">if</span> <span class="n">instance</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__set__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be &gt; 0, got </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="nb">setattr</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">Engine</span><span class="p">:</span>                                      <span class="c1"># Strategy: the engine is a rule</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mpg</span><span class="p">):</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">mpg</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">factor</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">GASOLINE</span><span class="p">,</span> <span class="n">DIESEL</span> <span class="o">=</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"gasoline"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"diesel"</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">ELECTRIC</span><span class="p">,</span> <span class="n">HYBRID</span> <span class="o">=</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"electric"</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"hybrid"</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">)</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="n">mpg</span> <span class="o">=</span> <span class="n">PositiveNumber</span><span class="p">()</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">weight</span> <span class="o">=</span> <span class="n">PositiveNumber</span><span class="p">()</span>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">engine</span><span class="p">):</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mpg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">engine</span>                       <span class="c1"># it has an engine, it is not an engine</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mpg</span><span class="p">)</span>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="k">class</span><span class="w"> </span><span class="nc">EuroConsumption</span><span class="p">:</span>                             <span class="c1"># Adapter: mpg → L/100 km</span>
-<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">car</span><span class="p">):</span>
-<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">car</span> <span class="o">=</span> <span class="n">car</span>
-<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>
-<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">liters_per_100km</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="mf">235.2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
-<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>
-<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarFleet</span><span class="p">:</span>
-<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cars</span><span class="p">):</span>
-<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_cars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span>
-<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>
-<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                            <span class="c1"># Iterator</span>
-<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cars</span><span class="p">)</span>
-<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>
-<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">where</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">):</span>                         <span class="c1"># a lazy filter: a generator</span>
-<a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">car</span> <span class="k">for</span> <span class="n">car</span> <span class="ow">in</span> <span class="bp">self</span> <span class="k">if</span> <span class="n">test</span><span class="p">(</span><span class="n">car</span><span class="p">))</span>
-<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>
-<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">best</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>                           <span class="c1"># Strategy through key=</span>
-<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a>        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
-<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>
-<a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a>
-<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a><span class="n">fleet</span> <span class="o">=</span> <span class="n">CarFleet</span><span class="p">([</span><span class="n">Car</span><span class="p">(</span><span class="s2">"ford torino"</span><span class="p">,</span> <span class="mf">17.0</span><span class="p">,</span> <span class="mi">3449</span><span class="p">,</span> <span class="s2">"usa"</span><span class="p">,</span> <span class="n">GASOLINE</span><span class="p">),</span>
-<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a>                  <span class="n">Car</span><span class="p">(</span><span class="s2">"vw rabbit"</span><span class="p">,</span> <span class="mf">29.0</span><span class="p">,</span> <span class="mi">1937</span><span class="p">,</span> <span class="s2">"europe"</span><span class="p">,</span> <span class="n">DIESEL</span><span class="p">),</span>
-<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a>                  <span class="n">Car</span><span class="p">(</span><span class="s2">"nissan leaf"</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mi">3300</span><span class="p">,</span> <span class="s2">"japan"</span><span class="p">,</span> <span class="n">ELECTRIC</span><span class="p">)])</span>
-<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="k">for</span> <span class="n">car</span> <span class="ow">in</span> <span class="n">fleet</span><span class="p">:</span>
-<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">car</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">())</span>
-<a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"most efficient:"</span><span class="p">,</span> <span class="n">fleet</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">Car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>
-<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="n">torino</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">fleet</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">origin</span> <span class="o">==</span> <span class="s2">"usa"</span><span class="p">))</span>
-<a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a><span class="n">torino</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">HYBRID</span>                             <span class="c1"># refitted: still the same object</span>
-<a id="__codelineno-2-73" name="__codelineno-2-73" href="#__codelineno-2-73"></a><span class="nb">print</span><span class="p">(</span><span class="n">torino</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">efficiency</span><span class="p">())</span>
-<a id="__codelineno-2-74" name="__codelineno-2-74" href="#__codelineno-2-74"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"L/100 km:"</span><span class="p">,</span> <span class="n">EuroConsumption</span><span class="p">(</span><span class="n">torino</span><span class="p">)</span><span class="o">.</span><span class="n">liters_per_100km</span><span class="p">())</span>
-<a id="__codelineno-2-75" name="__codelineno-2-75" href="#__codelineno-2-75"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"heaviest:"</span><span class="p">,</span> <span class="n">fleet</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a>    <span class="n">torino</span><span class="o">.</span><span class="n">mpg</span> <span class="o">=</span> <span class="o">-</span><span class="mi">5</span>
-<a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-2-79" name="__codelineno-2-79" href="#__codelineno-2-79"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<h2 id="the-engine-as-a-part-not-as-a-class-of-car">The engine as a part, not as a class of car<a class="headerlink" href="#the-engine-as-a-part-not-as-a-class-of-car" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">PositiveNumber</span><span class="p">:</span>                              <span class="c1"># the descriptor from the chapter on descriptors</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__set_name__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="n">name</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">owner</span><span class="p">):</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">return</span> <span class="bp">self</span> <span class="k">if</span> <span class="n">instance</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__set__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be &gt; 0, got </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="nb">setattr</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">Engine</span><span class="p">:</span>                                      <span class="c1"># Strategy: the engine is a rule</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mpg</span><span class="p">):</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">mpg</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">factor</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="n">GASOLINE</span><span class="p">,</span> <span class="n">DIESEL</span> <span class="o">=</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"gasoline"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"diesel"</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="n">ELECTRIC</span><span class="p">,</span> <span class="n">HYBRID</span> <span class="o">=</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"electric"</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span> <span class="n">Engine</span><span class="p">(</span><span class="s2">"hybrid"</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">)</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>    <span class="n">mpg</span> <span class="o">=</span> <span class="n">PositiveNumber</span><span class="p">()</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="n">weight</span> <span class="o">=</span> <span class="n">PositiveNumber</span><span class="p">()</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">engine</span><span class="p">):</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mpg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">engine</span>                       <span class="c1"># it has an engine, it is not an engine</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">efficiency</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mpg</span><span class="p">)</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="k">class</span><span class="w"> </span><span class="nc">EuroConsumption</span><span class="p">:</span>                             <span class="c1"># Adapter: mpg → L/100 km</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">car</span><span class="p">):</span>
+<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">car</span> <span class="o">=</span> <span class="n">car</span>
+<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>
+<a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">liters_per_100km</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="mf">235.2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a>
+<a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a>
+<a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarFleet</span><span class="p">:</span>
+<a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cars</span><span class="p">):</span>
+<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_cars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span>
+<a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a>
+<a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                            <span class="c1"># Iterator</span>
+<a id="__codelineno-4-55" name="__codelineno-4-55" href="#__codelineno-4-55"></a>        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cars</span><span class="p">)</span>
+<a id="__codelineno-4-56" name="__codelineno-4-56" href="#__codelineno-4-56"></a>
+<a id="__codelineno-4-57" name="__codelineno-4-57" href="#__codelineno-4-57"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">where</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">):</span>                         <span class="c1"># a lazy filter: a generator</span>
+<a id="__codelineno-4-58" name="__codelineno-4-58" href="#__codelineno-4-58"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">car</span> <span class="k">for</span> <span class="n">car</span> <span class="ow">in</span> <span class="bp">self</span> <span class="k">if</span> <span class="n">test</span><span class="p">(</span><span class="n">car</span><span class="p">))</span>
+<a id="__codelineno-4-59" name="__codelineno-4-59" href="#__codelineno-4-59"></a>
+<a id="__codelineno-4-60" name="__codelineno-4-60" href="#__codelineno-4-60"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">best</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>                           <span class="c1"># Strategy through key=</span>
+<a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a>        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
+<a id="__codelineno-4-62" name="__codelineno-4-62" href="#__codelineno-4-62"></a>
+<a id="__codelineno-4-63" name="__codelineno-4-63" href="#__codelineno-4-63"></a>
+<a id="__codelineno-4-64" name="__codelineno-4-64" href="#__codelineno-4-64"></a><span class="n">fleet</span> <span class="o">=</span> <span class="n">CarFleet</span><span class="p">([</span><span class="n">Car</span><span class="p">(</span><span class="s2">"ford torino"</span><span class="p">,</span> <span class="mf">17.0</span><span class="p">,</span> <span class="mi">3449</span><span class="p">,</span> <span class="s2">"usa"</span><span class="p">,</span> <span class="n">GASOLINE</span><span class="p">),</span>
+<a id="__codelineno-4-65" name="__codelineno-4-65" href="#__codelineno-4-65"></a>                  <span class="n">Car</span><span class="p">(</span><span class="s2">"vw rabbit"</span><span class="p">,</span> <span class="mf">29.0</span><span class="p">,</span> <span class="mi">1937</span><span class="p">,</span> <span class="s2">"europe"</span><span class="p">,</span> <span class="n">DIESEL</span><span class="p">),</span>
+<a id="__codelineno-4-66" name="__codelineno-4-66" href="#__codelineno-4-66"></a>                  <span class="n">Car</span><span class="p">(</span><span class="s2">"nissan leaf"</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mi">3300</span><span class="p">,</span> <span class="s2">"japan"</span><span class="p">,</span> <span class="n">ELECTRIC</span><span class="p">)])</span>
+<a id="__codelineno-4-67" name="__codelineno-4-67" href="#__codelineno-4-67"></a><span class="k">for</span> <span class="n">car</span> <span class="ow">in</span> <span class="n">fleet</span><span class="p">:</span>
+<a id="__codelineno-4-68" name="__codelineno-4-68" href="#__codelineno-4-68"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">car</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">())</span>
+<a id="__codelineno-4-69" name="__codelineno-4-69" href="#__codelineno-4-69"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"most efficient:"</span><span class="p">,</span> <span class="n">fleet</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">Car</span><span class="o">.</span><span class="n">efficiency</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<a id="__codelineno-4-70" name="__codelineno-4-70" href="#__codelineno-4-70"></a>
+<a id="__codelineno-4-71" name="__codelineno-4-71" href="#__codelineno-4-71"></a><span class="n">torino</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">fleet</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">origin</span> <span class="o">==</span> <span class="s2">"usa"</span><span class="p">))</span>
+<a id="__codelineno-4-72" name="__codelineno-4-72" href="#__codelineno-4-72"></a><span class="n">torino</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">HYBRID</span>                             <span class="c1"># refitted: still the same object</span>
+<a id="__codelineno-4-73" name="__codelineno-4-73" href="#__codelineno-4-73"></a><span class="nb">print</span><span class="p">(</span><span class="n">torino</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">torino</span><span class="o">.</span><span class="n">efficiency</span><span class="p">())</span>
+<a id="__codelineno-4-74" name="__codelineno-4-74" href="#__codelineno-4-74"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"L/100 km:"</span><span class="p">,</span> <span class="n">EuroConsumption</span><span class="p">(</span><span class="n">torino</span><span class="p">)</span><span class="o">.</span><span class="n">liters_per_100km</span><span class="p">())</span>
+<a id="__codelineno-4-75" name="__codelineno-4-75" href="#__codelineno-4-75"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"heaviest:"</span><span class="p">,</span> <span class="n">fleet</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<a id="__codelineno-4-76" name="__codelineno-4-76" href="#__codelineno-4-76"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-77" name="__codelineno-4-77" href="#__codelineno-4-77"></a>    <span class="n">torino</span><span class="o">.</span><span class="n">mpg</span> <span class="o">=</span> <span class="o">-</span><span class="mi">5</span>
+<a id="__codelineno-4-78" name="__codelineno-4-78" href="#__codelineno-4-78"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-79" name="__codelineno-4-79" href="#__codelineno-4-79"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ford torino 17.0
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>vw rabbit 34.8
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>nissan leaf 75.0
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>most efficient: nissan leaf
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ford torino hybrid 28.9
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>L/100 km: 8.1
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>heaviest: ford torino
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>ValueError: mpg must be &gt; 0, got -5
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the consumption of a hybrid is calculated through <code>efficiency()</code>. Do you have to change <code>EuroConsumption</code> when the car gets another engine?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ford torino 17.0
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>vw rabbit 34.8
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>nissan leaf 75.0
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>most efficient: nissan leaf
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>ford torino hybrid 28.9
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>L/100 km: 8.1
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>heaviest: ford torino
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>ValueError: mpg must be &gt; 0, got -5
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>No. The adapter asks the car, and the car asks its engine. That is why 8.1 l came out by itself.</p>
+</details>
 <p>The first four lines match the starting code. The hybrid appeared as one line, <code>HYBRID = Engine("hybrid", 1.7)</code>, without a separate class <code>HybridCar</code>. Compare: in the starting code <code>ford torino</code> is a <code>GasolineCar</code> for as long as it exists, because replacing the class of a living object is not something you do in normal code, but an engine strategy is easy to replace.</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
@@ -3026,7 +3102,21 @@
     CarFleet o-- "0..*" Car : Iterator
     EuroConsumption --&gt; Car : Adapter
     Car ..&gt; PositiveNumber : validation</code></pre>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why is <code>Engine</code> immutable (<code>frozen</code>)?</summary>
+<p>All the hybrids of the fleet share one object, <code>HYBRID</code>. If it could be changed, editing one car would change them all.</p>
+</details>
+<details>
+<summary>Why have <code>best(key=...)</code> if there is <code>max(fleet, key=...)</code>?</summary>
+<p>There is almost no reason: thanks to <code>__iter__</code> the built-in <code>max</code> works too. The method pays off when it gets a rule of the fleet, for example "without the written-off cars".</p>
+</details>
+<details>
+<summary>Was the starting code bad?</summary>
+<p>No. While nobody changes an engine, the subclasses are easy to read. They became a flaw together with the new requirement.</p>
+</details>
 <p>Try it yourself: the state of a car (in service → at maintenance → under repair → written off) as State; notifications to the dispatch office and the accounting department when a car goes to maintenance as Observer; a fleet report in CSV and in PDF as Strategy exporters.</p>
+<p><strong>What comes next.</strong> Here the refactoring fitted into one step. And when there are five requirements and the service is bigger: <a href="../smachno_taxi/">the delivery service, step by step</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

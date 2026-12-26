@@ -875,10 +875,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#factory-method-or-abstract-factory" class="md-nav__link">
+  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Factory Method or Abstract Factory?
+        One example that grows: from a function to Abstract Factory
       </span>
     </span>
   </a>
@@ -886,10 +886,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
+  <a href="#how-they-differ" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        One example that grows: from a function to Abstract Factory
+        How they differ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-method-or-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Factory Method or Abstract Factory?
       </span>
     </span>
   </a>
@@ -2764,10 +2775,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#factory-method-or-abstract-factory" class="md-nav__link">
+  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Factory Method or Abstract Factory?
+        One example that grows: from a function to Abstract Factory
       </span>
     </span>
   </a>
@@ -2775,10 +2786,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#one-example-that-grows-from-a-function-to-abstract-factory" class="md-nav__link">
+  <a href="#how-they-differ" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        One example that grows: from a function to Abstract Factory
+        How they differ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#factory-method-or-abstract-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Factory Method or Abstract Factory?
       </span>
     </span>
   </a>
@@ -2911,125 +2933,9 @@
 
 <h1 id="creational-patterns-compared-which-one-to-choose">Creational patterns compared: which one to choose<a class="headerlink" href="#creational-patterns-compared-which-one-to-choose" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>What it creates</th>
-<th>Who decides which class</th>
-<th>When it returns the result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Simple factory</strong></td>
-<td>one product</td>
-<td>one function, by its parameter</td>
-<td>immediately</td>
-</tr>
-<tr>
-<td><strong>Factory Method</strong></td>
-<td>one product</td>
-<td>a subclass of the creator</td>
-<td>immediately, inside the creator's algorithm</td>
-</tr>
-<tr>
-<td><strong>Abstract Factory</strong></td>
-<td>a family of compatible products</td>
-<td>the chosen factory</td>
-<td>immediately, each product through its own method</td>
-</tr>
-<tr>
-<td><strong>Builder</strong></td>
-<td>one complex product</td>
-<td>the client, step by step</td>
-<td><strong>only at the end</strong>, in <code>build()</code></td>
-</tr>
-<tr>
-<td><strong>Prototype</strong></td>
-<td>a copy of a sample</td>
-<td>the sample copies itself</td>
-<td>immediately</td>
-</tr>
-<tr>
-<td><strong>Singleton</strong></td>
-<td>the same single object</td>
-<td>the class itself</td>
-<td>immediately, always the same one</td>
-</tr>
-</tbody>
-</table>
-<h4 id="factory-method-or-abstract-factory">Factory Method or Abstract Factory?<a class="headerlink" href="#factory-method-or-abstract-factory" title="Permanent link">&para;</a></h4>
-<p>These two are confused most often. They differ in focus and in mechanism:</p>
-<table>
-<thead>
-<tr>
-<th>Criterion</th>
-<th>Factory Method</th>
-<th>Abstract Factory</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>What it creates</strong></td>
-<td><strong>one</strong> product</td>
-<td>a <strong>family</strong> of compatible products</td>
-</tr>
-<tr>
-<td><strong>Mechanism</strong></td>
-<td><strong>inheritance</strong>: a subclass of the creator overrides a method</td>
-<td><strong>composition</strong>: a factory object is passed to the client</td>
-</tr>
-<tr>
-<td><strong>GoF classification</strong></td>
-<td>a <strong>class</strong> pattern</td>
-<td>an <strong>object</strong> pattern</td>
-</tr>
-<tr>
-<td><strong>Factory interface</strong></td>
-<td>one creation method</td>
-<td>one method for each kind of product</td>
-</tr>
-<tr>
-<td><strong>Where the other logic lives</strong></td>
-<td>the creator contains a business algorithm (<code>plan()</code>) that uses the product</td>
-<td>the factory only creates; the logic is in the client (<code>checkout()</code>)</td>
-</tr>
-<tr>
-<td><strong>Easy to add</strong></td>
-<td>a new product: a new subclass of the creator</td>
-<td>a new <strong>family</strong>: a new factory</td>
-</tr>
-<tr>
-<td><strong>Hard to add</strong></td>
-<td>—</td>
-<td>a new <strong>kind</strong> of product: the interface and all the factories change</td>
-</tr>
-</tbody>
-</table>
-<pre class="mermaid"><code>flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    subgraph FM ["Factory Method: inheritance"]
-        direction TB
-        D["Delivery.plan()"] -- "self.create_transport()" --&gt; BD["BikeDelivery&lt;br&gt;overrode the method"]
-    end
-    subgraph AF ["Abstract Factory: composition"]
-        direction TB
-        CH["checkout(factory)"] -- "factory.create_payment()&lt;br&gt;factory.create_receipt()" --&gt; MF["MonoFactory&lt;br&gt;the object passed in"]
-    end
-    FM ~~~ AF
-
-    class D,CH step
-    class BD,MF success</code></pre>
-<p>The patterns do not exclude each other: most often the methods of an abstract factory <strong>are</strong> factory methods in its subclasses (less often, they clone prototypes).</p>
-<p>In real projects the design often evolves like this: <strong>simple factory → Factory Method</strong> (when a shared algorithm appears) <strong>→ Abstract Factory</strong> (when there are several products and they must fit together). An Abstract Factory is often implemented with factory methods, and the factories themselves are often singletons.</p>
+<p>Anna has read five chapters and asks: "I need to create a transport for a delivery. Which pattern do I take?" Maksym answers with a question: "And what exactly will change tomorrow?" Without it, any choice is a guess.</p>
 <h2 id="one-example-that-grows-from-a-function-to-abstract-factory">One example that grows: from a function to Abstract Factory<a class="headerlink" href="#one-example-that-grows-from-a-function-to-abstract-factory" title="Permanent link">&para;</a></h2>
-<p>The tables are easier to understand on one problem. "Smachno" creates transport for deliveries, and the requirements arrive one at a time.</p>
+<p>"Smachno" creates transport for deliveries, and the requirements arrive one at a time.</p>
 <p><strong>Requirement 1: create transport by name.</strong> A dictionary is enough, and this is a simple factory.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
@@ -3101,6 +3007,125 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>('Bike', 'backpack') ('Car', 'box')
 </code></pre></div>
+<h2 id="how-they-differ">How they differ<a class="headerlink" href="#how-they-differ" title="Permanent link">&para;</a></h2>
+<p>Now the table briefly repeats what has just happened in the code and adds the other patterns:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it creates</th>
+<th>Who decides which class</th>
+<th>When it returns the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple factory</strong></td>
+<td>one product</td>
+<td>one function, by its parameter</td>
+<td>immediately</td>
+</tr>
+<tr>
+<td><strong>Factory Method</strong></td>
+<td>one product</td>
+<td>a subclass of the creator</td>
+<td>immediately, inside the creator's algorithm</td>
+</tr>
+<tr>
+<td><strong>Abstract Factory</strong></td>
+<td>a family of compatible products</td>
+<td>the chosen factory</td>
+<td>immediately, each product through its own method</td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td>one complex product</td>
+<td>the client, step by step</td>
+<td><strong>only at the end</strong>, in <code>build()</code></td>
+</tr>
+<tr>
+<td><strong>Prototype</strong></td>
+<td>a copy of a sample</td>
+<td>the sample copies itself</td>
+<td>immediately</td>
+</tr>
+<tr>
+<td><strong>Singleton</strong></td>
+<td>the same single object</td>
+<td>the class itself</td>
+<td>immediately, always the same one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="factory-method-or-abstract-factory">Factory Method or Abstract Factory?<a class="headerlink" href="#factory-method-or-abstract-factory" title="Permanent link">&para;</a></h2>
+<p>These two are confused most often. They differ in focus and in mechanism:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Factory Method</th>
+<th>Abstract Factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it creates</strong></td>
+<td><strong>one</strong> product</td>
+<td>a <strong>family</strong> of compatible products</td>
+</tr>
+<tr>
+<td><strong>Mechanism</strong></td>
+<td><strong>inheritance</strong>: a subclass of the creator overrides a method</td>
+<td><strong>composition</strong>: a factory object is passed to the client</td>
+</tr>
+<tr>
+<td><strong>GoF classification</strong></td>
+<td>a <strong>class</strong> pattern</td>
+<td>an <strong>object</strong> pattern</td>
+</tr>
+<tr>
+<td><strong>Factory interface</strong></td>
+<td>one creation method</td>
+<td>one method for each kind of product</td>
+</tr>
+<tr>
+<td><strong>Where the other logic lives</strong></td>
+<td>the creator contains a business algorithm (<code>plan()</code>) that uses the product</td>
+<td>the factory only creates; the logic is in the client (<code>checkout()</code>)</td>
+</tr>
+<tr>
+<td><strong>Easy to add</strong></td>
+<td>a new product: a new subclass of the creator</td>
+<td>a new <strong>family</strong>: a new factory</td>
+</tr>
+<tr>
+<td><strong>Hard to add</strong></td>
+<td>—</td>
+<td>a new <strong>kind</strong> of product: the interface and all the factories change</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph FM ["Factory Method: inheritance"]
+        direction TB
+        D["Delivery.plan()"] -- "self.create_transport()" --&gt; BD["BikeDelivery&lt;br&gt;overrode the method"]
+    end
+    subgraph AF ["Abstract Factory: composition"]
+        direction TB
+        CH["checkout(factory)"] -- "factory.create_payment()&lt;br&gt;factory.create_receipt()" --&gt; MF["MonoFactory&lt;br&gt;the object passed in"]
+    end
+    FM ~~~ AF
+
+    class D,CH step
+    class BD,MF success</code></pre>
+<p>The patterns do not exclude each other: most often the methods of an abstract factory <strong>are</strong> factory methods in its subclasses (less often, they clone prototypes).</p>
+<p>In real projects the design often evolves like this: <strong>simple factory → Factory Method</strong> (when a shared algorithm appears) <strong>→ Abstract Factory</strong> (when there are several products and they must fit together). An Abstract Factory is often implemented with factory methods, and the factories themselves are often singletons.</p>
 <h2 id="when-python-does-not-need-the-pattern">When Python does not need the pattern<a class="headerlink" href="#when-python-does-not-need-the-pattern" title="Permanent link">&para;</a></h2>
 <p>Classes in Python are objects themselves and can be passed as an argument. That is why Factory Method often shrinks to a parameter:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># pass the class itself</span>
@@ -3156,6 +3181,12 @@
 <summary>There is one product and no shared algorithm. Which pattern should you take?</summary>
 <p>A simple factory: a dictionary or a function. Factory Method pays off when there is a shared algorithm into which the creation is inserted.</p>
 </details>
+<details>
+<summary>An object is being put together for five minutes while the customer chooses. Why does a factory not help here?</summary>
+<p>A factory returns the result at once. While the parts are being gathered, somebody has to hold them and check them at the end, and that is a builder.</p>
+</details>
+<p><strong>Change one requirement.</strong> A drone, which needs no bag, joins the bicycle and the car. Which of the three versions accepts it without extra code?</p>
+<p><strong>What comes next.</strong> The objects are created. Now let us connect them so that they fit together: <a href="../../structural/">structural patterns</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

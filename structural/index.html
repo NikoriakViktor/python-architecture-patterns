@@ -2662,6 +2662,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2769,49 +2780,61 @@
 
 <h1 id="структурні-патерни-на-python">Структурні патерни на Python<a class="headerlink" href="#структурні-патерни-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Кожен клас у «Смачно» працює. Незручно стає, коли їх треба з'єднати: карта віддає метри, а ми чекаємо кілометри; бот і сайт повторюють ті самі кроки; надбавок стільки, що на кожне поєднання свій клас.</p>
 <p><strong>Спільна ідея:</strong> як скласти класи й об'єкти у більшу структуру так, щоб її частини можна було замінювати й комбінувати. Майже всі структурні патерни — це <strong>обгортка</strong> чи <strong>композиція</strong>: один об'єкт тримає інший і перенаправляє йому виклики. Різниця — <em>навіщо</em> обгортати.</p>
+<p>Знайди в таблиці свій біль, а назву дізнаєшся після:</p>
 <table>
 <thead>
 <tr>
+<th>Що болить</th>
 <th>Патерн</th>
-<th>Одним реченням</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="adapter/">Адаптер (Adapter) на Python</a></td>
-<td>Патерн Adapter на Python: як під'єднати чужий інтерфейс, не змінюючи свого коду. UML, приклад і функція-обгортка.</td>
+<td>Чужий сервіс має інші назви методів і одиниці, і по всьому коду розповзлися <code>if</code></td>
+<td><a href="adapter/">Адаптер (Adapter)</a></td>
 </tr>
 <tr>
-<td><a href="bridge/">Міст (Bridge) на Python</a></td>
-<td>Патерн Bridge на Python: дві незалежні осі змін без вибуху підкласів. UML, код і порівняння з композицією.</td>
+<td>Класи множаться: види сповіщень × канали доставки</td>
+<td><a href="bridge/">Міст (Bridge)</a></td>
 </tr>
 <tr>
-<td><a href="composite/">Компонувальник (Composite) на Python</a></td>
-<td>Патерн Composite на Python: дерево «частина — ціле», у якому один об'єкт і група мають однаковий інтерфейс.</td>
+<td>Дані вкладені, як меню з розділами, і функція ламається на новому рівні</td>
+<td><a href="composite/">Компонувальник (Composite)</a></td>
 </tr>
 <tr>
-<td><a href="decorator/">Декоратор (Decorator) як патерн на Python</a></td>
-<td>Патерн Decorator на Python: додавати поведінку обгортками, порядок обгорток і різниця з синтаксисом @decorator.</td>
+<td>Надбавок багато, їх поєднують по-різному, і порядок впливає на ціну</td>
+<td><a href="decorator/">Декоратор (Decorator)</a></td>
 </tr>
 <tr>
-<td><a href="facade/">Фасад (Facade) на Python</a></td>
-<td>Патерн Facade на Python: один простий вхід до складної підсистеми. UML, приклад і межа з божественним об'єктом.</td>
+<td>Сайт, бот і застосунок повторюють ті самі п'ять кроків, і хтось забуває один</td>
+<td><a href="facade/">Фасад (Facade)</a></td>
 </tr>
 <tr>
-<td><a href="flyweight/">Легковаговик (Flyweight) на Python</a></td>
-<td>Патерн Flyweight на Python: спільний стан для багатьох об'єктів, економія пам'яті, cache і <strong>slots</strong>.</td>
+<td>Сто тисяч об'єктів, і майже всі однакові</td>
+<td><a href="flyweight/">Легковаговик (Flyweight)</a></td>
 </tr>
 <tr>
-<td><a href="proxy/">Заступник (Proxy) на Python</a></td>
-<td>Патерн Proxy на Python: кеш, права доступу й відкладене створення перед справжнім об'єктом.</td>
+<td>Справжній об'єкт повільний, дорогий або доступний не всім</td>
+<td><a href="proxy/">Заступник (Proxy)</a></td>
 </tr>
 <tr>
-<td><a href="comparison/">Adapter, Decorator, Proxy, Facade: у чому різниця</a></td>
-<td>Чим відрізняються схожі обгортки: Adapter, Decorator, Proxy, Facade і Bridge. Таблиця й запитання для вибору.</td>
+<td>Обгортки схожі, і незрозуміло, яка з них твоя</td>
+<td><a href="comparison/">Порівняння обгорток</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому майже всі ці патерни тримають об'єкт усередині, а не наслідують його?</summary>
+<p>Об'єкт усередині можна замінити під час роботи й загорнути ще раз. Наслідування фіксує зв'язок назавжди й множить класи.</p>
+</details>
+<details>
+<summary>Чи шкодить зайва обгортка?</summary>
+<p>Так. Кожен шар треба прочитати, а в traceback він додає ще один рядок. Загортай, коли біль уже є.</p>
+</details>
+<p><strong>Далі.</strong> Почнімо з чужого сервісу, який говорить не нашою мовою: <a href="adapter/">адаптер</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

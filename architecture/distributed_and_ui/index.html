@@ -2202,10 +2202,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#карта-патернів-між-сервісами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Карта патернів між сервісами
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-партнер-не-відповідає-взагалі" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли партнер не відповідає взагалі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#патерни-інтерфейсу-орієнтир" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Патерни інтерфейсу (орієнтир)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2731,10 +2764,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#карта-патернів-між-сервісами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Карта патернів між сервісами
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коли-партнер-не-відповідає-взагалі" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли партнер не відповідає взагалі
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#патерни-інтерфейсу-орієнтир" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Патерни інтерфейсу (орієнтир)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
       </span>
     </span>
   </a>
@@ -2859,6 +2925,61 @@
 
 <h1 id="патерни-розподілених-систем-api-та-інтерфейсу">Патерни розподілених систем, API та інтерфейсу<a class="headerlink" href="#патерни-розподілених-систем-api-та-інтерфейсу" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Олена платить за борщ. Банк списав гроші, але відповідь загубилася в мережі. Програма вважає, що оплати не було, і чемно пробує ще раз.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bank</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">charges</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">charges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charges</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>            <span class="k">raise</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"відповідь загубилася"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">return</span> <span class="s2">"оплачено"</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">bank</span> <span class="o">=</span> <span class="n">Bank</span><span class="p">()</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">bank</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">155</span><span class="p">))</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="k">break</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">except</span> <span class="ne">TimeoutError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"TimeoutError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"списано:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">bank</span><span class="o">.</span><span class="n">charges</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>TimeoutError: відповідь загубилася
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>оплачено
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>списано: 310
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> усередині однієї програми функція або спрацювала, або ні. Яка третя відповідь з'являється між двома серверами?</p>
+</blockquote>
+<p>«Не знаю». Гроші списано двічі, і винних немає: повторити було розумно. Бракує одного: банк не може впізнати, що це та сама оплата. Дамо їй ім'я.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarefulBank</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="c1"># уже бачили цей запит</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="k">return</span> <span class="s2">"оплачено раніше"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">amount</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">raise</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"відповідь загубилася"</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">bank</span> <span class="o">=</span> <span class="n">CarefulBank</span><span class="p">()</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">bank</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="s2">"order-17"</span><span class="p">,</span> <span class="mi">155</span><span class="p">))</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">except</span> <span class="ne">TimeoutError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"TimeoutError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"списано:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">bank</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>TimeoutError: відповідь загубилася
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>оплачено раніше
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>списано: 155
+</code></pre></div>
+<p>Це <strong>ключ ідемпотентності</strong>, один із патернів, що живуть між програмами, а не між класами.</p>
+<h2 id="карта-патернів-між-сервісами">Карта патернів між сервісами<a class="headerlink" href="#карта-патернів-між-сервісами" title="Permanent link">&para;</a></h2>
 <p>Коли «Смачно + Таксі» виросте з одного застосунку в кілька сервісів, з'являться патерни іншого масштабу. Тут — лише карта, щоб упізнавати назви; детальніше — книги з розділу «Джерела».</p>
 <table>
 <thead>
@@ -2926,7 +3047,33 @@
 </tr>
 </tbody>
 </table>
+<h2 id="коли-партнер-не-відповідає-взагалі">Коли партнер не відповідає взагалі<a class="headerlink" href="#коли-партнер-не-відповідає-взагалі" title="Permanent link">&para;</a></h2>
+<p>У рядку Circuit Breaker сказано «чекаємо таймаутів». Порахуймо, скільки. Кожен запит до мертвого сервісу висить 30 секунд, а клієнтів сто:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">TIMEOUT</span> <span class="o">=</span> <span class="mi">30</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">waiting</span><span class="p">(</span><span class="n">customers</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">seconds</span> <span class="o">=</span> <span class="n">failures</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">customers</span><span class="p">):</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="c1"># вимикач розімкнено</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">if</span> <span class="n">limit</span> <span class="ow">and</span> <span class="n">failures</span> <span class="o">&gt;=</span> <span class="n">limit</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>            <span class="k">continue</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">seconds</span> <span class="o">+=</span> <span class="n">TIMEOUT</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="n">failures</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">return</span> <span class="n">seconds</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"без вимикача:"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="o">//</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"хв"</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"вимикач після 3 помилок:"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"с"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>без вимикача: 50 хв
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>вимикач після 3 помилок: 90 с
+</code></pre></div>
+<p>Решта клієнтів одразу бачить чесне «спробуйте пізніше». Справжній вимикач ще й час від часу пробує один запит, щоб дізнатися, чи партнер ожив.</p>
 <h2 id="патерни-інтерфейсу-орієнтир">Патерни інтерфейсу (орієнтир)<a class="headerlink" href="#патерни-інтерфейсу-орієнтир" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> диспетчер дивиться на екран дві секунди між дзвінками. Клієнт оформлює замовлення п'ять хвилин. Чи може їм підійти однаковий екран?</p>
+</blockquote>
 <p>Патерни є і в UI — повторювані рішення для екранів:</p>
 <table>
 <thead>
@@ -2970,6 +3117,21 @@
 </tbody>
 </table>
 <p>На бекенді за кожним UI-патерном стоять ті самі патерни коду: Wizard — Builder і State; Dashboard — CQRS-читання; Grid — пагінація й Specification/Interpreter для фільтрів.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Застосунок один, база одна. Які рядки першої таблиці потрібні вже зараз?</summary>
+<p>Повтор із паузою, ключ ідемпотентності й пагінація. Чужі сервіси та довгі списки є й у моноліта. Gateway, BFF і Saga чекають, поки сервісів стане кілька.</p>
+</details>
+<details>
+<summary>Чому не можна просто повторювати запит, доки не вийде?</summary>
+<p>Якщо сервіс перевантажено, повтори його доб'ють. Тому пауза зростає, кількість спроб обмежена, а вимикач зупиняє всіх.</p>
+</details>
+<details>
+<summary>Хто має придумати ключ ідемпотентності: клієнт чи сервер?</summary>
+<p>Клієнт, і до першої спроби. Якщо ключ створює сервер, другий запит прийде без нього й виглядатиме новим.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Ресторан не прийняв уже оплачене замовлення. Гроші в одному сервісі, замовлення в іншому. Який рядок таблиці описує повернення? Приклад є в розділі <a href="../all_together/">«Усе разом»</a>.</p>
+<p><strong>Далі.</strong> Чи варто взагалі ділити застосунок на сервіси, вирішують не патерни, а потреба: <a href="../monolith_workers/">моноліт із воркерами</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

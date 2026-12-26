@@ -1310,6 +1310,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#кожна-перевірка-окремо-порядок-окремо" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Кожна перевірка окремо, порядок окремо
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коротше-список-функцій" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коротше: список функцій
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ланцюжок-обовязків-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ланцюжок обов'язків: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2764,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#кожна-перевірка-окремо-порядок-окремо" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Кожна перевірка окремо, порядок окремо
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коротше-список-функцій" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коротше: список функцій
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ланцюжок-обовязків-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ланцюжок обов'язків: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2857,6 +2923,99 @@
 
 <h1 id="ланцюжок-обовязків-chain-of-responsibility-на-python">Ланцюжок обов'язків (Chain of Responsibility) на Python<a class="headerlink" href="#ланцюжок-обовязків-chain-of-responsibility-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Перш ніж прийняти замовлення, «Смачно» перевіряє, чи відчинено ресторан і чи недалеко адреса. Анна вклала перевірки одну в одну. Потім Ірина попросила додати оплату.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">accept_nested</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">order</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"paid"</span><span class="p">]:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                <span class="k">return</span> <span class="s2">"прийнято"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>            <span class="k">return</span> <span class="s2">"оплата не пройшла"</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="s2">"адреса поза зоною"</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">accept_nested</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}))</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">accept_nested</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>оплата не пройшла
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>None
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> уночі клієнт замість відповіді отримав <code>None</code>. Що треба зробити, щоб переставити перевірку оплати на перше місце? Скільки рядків зміниться?</p>
+</blockquote>
+<p>Майже всі: у вкладених <code>if</code> порядок записано відступами. А перевірки між собою не пов'язані. Кожна могла б бути окремою ланкою: або зупиняє замовлення, або передає його далі.</p>
+<h2 id="кожна-перевірка-окремо-порядок-окремо">Кожна перевірка окремо, порядок окремо<a class="headerlink" href="#кожна-перевірка-окремо-порядок-окремо" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Check</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">then</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handler</span><span class="p">):</span>                  <span class="c1"># будуємо ланцюжок: a.then(b).then(c)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">handler</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="n">handler</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"відмова: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="k">else</span> <span class="s2">"прийнято"</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">RestaurantOpen</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">order</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span> <span class="k">else</span> <span class="s2">"ресторан зачинено"</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">InZone</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">15</span> <span class="k">else</span> <span class="s2">"адреса поза зоною"</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Paid</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"paid"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"оплата не пройшла"</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">chain</span> <span class="o">=</span> <span class="n">RestaurantOpen</span><span class="p">()</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">chain</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">InZone</span><span class="p">())</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">Paid</span><span class="p">())</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}))</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у третього замовлення дві біди: адреса поза зоною і оплата не пройшла. Скільки причин побачить клієнт?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>прийнято
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>відмова: ресторан зачинено
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>відмова: адреса поза зоною
+</code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Одну. <code>InZone</code> повертає відмову, і до <code>Paid</code> запит уже не доходить.</p>
+</details>
+<p>Це <strong>ланцюжок обов'язків</strong>. Порядок перевірок тепер видно в одному рядку, де ланки з'єднують.</p>
+<h2 id="коротше-список-функцій">Коротше: список функцій<a class="headerlink" href="#коротше-список-функцій" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> кожна ланка зберігає лише посилання на наступну. Що в Python уже вміє тримати речі по порядку?</p>
+</blockquote>
+<p><strong>Пітонічно</strong> — список функцій:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">CHECKS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">o</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span> <span class="k">else</span> <span class="s2">"ресторан зачинено"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">o</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">15</span> <span class="k">else</span> <span class="s2">"адреса поза зоною"</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">]</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">accept</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">for</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">CHECKS</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">if</span> <span class="n">problem</span> <span class="o">:=</span> <span class="n">check</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"відмова: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">return</span> <span class="s2">"прийнято"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">accept</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>відмова: адреса поза зоною
+</code></pre></div>
+<h2 id="ланцюжок-обовязків-ролі-й-схема">Ланцюжок обов'язків: ролі й схема<a class="headerlink" href="#ланцюжок-обовязків-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2928,72 +3087,6 @@
     class H1,H2,H3 decision
     class OK success
     class X error</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Check</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">then</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handler</span><span class="p">):</span>                  <span class="c1"># будуємо ланцюжок: a.then(b).then(c)</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">handler</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="n">handler</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="n">problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"відмова: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="k">else</span> <span class="s2">"прийнято"</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">RestaurantOpen</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">order</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span> <span class="k">else</span> <span class="s2">"ресторан зачинено"</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">InZone</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">15</span> <span class="k">else</span> <span class="s2">"адреса поза зоною"</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Paid</span><span class="p">(</span><span class="n">Check</span><span class="p">):</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"paid"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"оплата не пройшла"</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="n">chain</span> <span class="o">=</span> <span class="n">RestaurantOpen</span><span class="p">()</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="n">chain</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">InZone</span><span class="p">())</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">Paid</span><span class="p">())</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="nb">print</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}))</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> у третього замовлення дві біди: адреса поза зоною і оплата не пройшла. Скільки причин побачить клієнт?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>прийнято
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>відмова: ресторан зачинено
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>відмова: адреса поза зоною
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>Одну. <code>InZone</code> повертає відмову, і до <code>Paid</code> запит уже не доходить.</p>
-</details>
-<p><strong>Пітонічно</strong> — список функцій:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">CHECKS</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">o</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">22</span> <span class="k">else</span> <span class="s2">"ресторан зачинено"</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">o</span><span class="p">[</span><span class="s2">"km"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">15</span> <span class="k">else</span> <span class="s2">"адреса поза зоною"</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">]</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">accept</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">for</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">CHECKS</span><span class="p">:</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">if</span> <span class="n">problem</span> <span class="o">:=</span> <span class="n">check</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"відмова: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">return</span> <span class="s2">"прийнято"</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">accept</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span> <span class="s2">"km"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}))</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>відмова: адреса поза зоною
-</code></pre></div>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Як показати всі причини одразу?</summary>
@@ -3007,6 +3100,8 @@
 <summary>Що не так у рядку <code>chain = RestaurantOpen().then(InZone())</code>?</summary>
 <p><code>then</code> повертає <code>InZone</code>, тож у <code>chain</code> опиниться друга ланка, а перевірка годин роботи загубиться. Перший обробник зберігають окремо.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> Постійним клієнтам дозволено платити після доставки. Нова ланка чи зміна в <code>Paid</code>?</p>
+<p><strong>Далі.</strong> Тут запит іде від ланки до ланки. А якщо саму дію треба зберегти й потім скасувати: <a href="../command/">команда</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

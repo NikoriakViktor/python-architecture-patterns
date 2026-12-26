@@ -821,6 +821,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-order-copies-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The order copies itself
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shorter-dataclassesreplace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shorter: dataclasses.replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prototype-roles-and-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prototype: roles and diagram
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2764,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-order-copies-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The order copies itself
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shorter-dataclassesreplace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shorter: dataclasses.replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prototype-roles-and-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prototype: roles and diagram
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2845,6 +2911,113 @@
 
 <h1 id="prototype-pattern-in-python-copy-and-deepcopy">Prototype pattern in Python: copy and deepcopy<a class="headerlink" href="#prototype-pattern-in-python-copy-and-deepcopy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Olena presses "Repeat order". Anna writes the shortest thing that comes to mind: today's order equals yesterday's, only the day is different.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleOrder</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">note</span> <span class="o">=</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">],</span> <span class="s2">"Mon"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"allergic to nuts"</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"Tue"</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"yesterday's order was on"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>yesterday's order was on Tue
+</code></pre></div>
+<p>The assignment did not create a second order, only a second name for the same one. The history is spoiled. The second attempt is to create a new one and carry the fields over by hand.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">today</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="n">yesterday</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"note:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">note</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>note: ''
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the field with the allergy got lost, because it was added later and the "Repeat" button was forgotten. Who knows the full list of the fields of an order: the button, or the order itself?</p>
+</blockquote>
+<p>The order itself. So you should ask the order for a copy. This is called <strong>Prototype</strong>: a new object is born by copying a ready sample.</p>
+<h2 id="the-order-copies-itself">The order copies itself<a class="headerlink" href="#the-order-copies-itself" title="Permanent link">&para;</a></h2>
+<p>The main trap of a prototype is a <strong>shallow copy</strong>: the original and the copy share the nested list.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">customer</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>                 <span class="c1"># nested list</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="n">day</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>         <span class="c1"># deep copy: its own lists</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">],</span> <span class="s2">"Mon"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">yesterday</span><span class="p">)</span>             <span class="c1"># ❌ shallow</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">shallow</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"pampushky"</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"original after shallow:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>                  <span class="c1"># ✅ deep</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"Tue"</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"varenyky"</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"original:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"copy:    "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> we add garlic bread only to <code>shallow.items</code>. What do we see in <code>yesterday.items</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>original after shallow: ['borscht', 'uzvar', 'pampushky']
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>original: ['borscht', 'uzvar', 'pampushky'] Mon
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>copy:     ['borscht', 'uzvar', 'pampushky', 'varenyky'] Tue
+</code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>It appears there too. <code>copy.copy</code> copied the order, but the two orders share one list of dishes.</p>
+</details>
+<pre class="mermaid"><code>flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    subgraph SH ["copy.copy: shallow"]
+        direction LR
+        Y1["yesterday"] --&gt; L1["list of dishes"]
+        S1["shallow"] --&gt; L1
+    end
+    subgraph DP ["copy.deepcopy: deep"]
+        direction LR
+        Y2["yesterday"] --&gt; L2["list of dishes"]
+        T2["today"] --&gt; L3["its own list"]
+    end
+    SH ~~~ DP
+
+    class Y1,S1 step
+    class L1 error
+    class Y2,T2,L2 step
+    class L3 success</code></pre>
+<h2 id="shorter-dataclassesreplace">Shorter: dataclasses.replace<a class="headerlink" href="#shorter-dataclassesreplace" title="Permanent link">&para;</a></h2>
+<p>If the order is immutable and the dishes are in a tuple, you do not need a deep copy at all. Nobody can spoil what is shared:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">FrozenOrder</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">day</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">monday</span> <span class="o">=</span> <span class="n">FrozenOrder</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">),</span> <span class="s2">"Mon"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"allergic to nuts"</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">tuesday</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">monday</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="s2">"Tue"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="n">monday</span><span class="o">.</span><span class="n">items</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"varenyky"</span><span class="p">,))</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuesday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">monday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">monday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Tue ('borscht', 'uzvar', 'varenyky') | allergic to nuts
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Mon ('borscht', 'uzvar')
+</code></pre></div>
+<h2 id="prototype-roles-and-diagram">Prototype: roles and diagram<a class="headerlink" href="#prototype-roles-and-diagram" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2907,66 +3080,6 @@
     }
     Prototype &lt;|.. Order
     Order ..&gt; Order : clone() creates a copy</code></pre>
-<p>The main trap of a prototype is a <strong>shallow copy</strong>: the original and the copy share the nested list.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">customer</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>                 <span class="c1"># nested list</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="n">day</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>         <span class="c1"># deep copy: its own lists</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">],</span> <span class="s2">"Mon"</span><span class="p">)</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">yesterday</span><span class="p">)</span>             <span class="c1"># ❌ shallow</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">shallow</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"pampushky"</span><span class="p">)</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"original after shallow:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>                  <span class="c1"># ✅ deep</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"Tue"</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"varenyky"</span><span class="p">)</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"original:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"copy:    "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> we add garlic bread only to <code>shallow.items</code>. What do we see in <code>yesterday.items</code>?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>original after shallow: ['borscht', 'uzvar', 'pampushky']
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>original: ['borscht', 'uzvar', 'pampushky'] Mon
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>copy:     ['borscht', 'uzvar', 'pampushky', 'varenyky'] Tue
-</code></pre></div>
-<details>
-<summary>Check yourself</summary>
-<p>It appears there too. <code>copy.copy</code> copied the order, but the two orders share one list of dishes.</p>
-</details>
-<pre class="mermaid"><code>flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    subgraph SH ["copy.copy: shallow"]
-        direction LR
-        Y1["yesterday"] --&gt; L1["list of dishes"]
-        S1["shallow"] --&gt; L1
-    end
-    subgraph DP ["copy.deepcopy: deep"]
-        direction LR
-        Y2["yesterday"] --&gt; L2["list of dishes"]
-        T2["today"] --&gt; L3["its own list"]
-    end
-    SH ~~~ DP
-
-    class Y1,S1 step
-    class L1 error
-    class Y2,T2,L2 step
-    class L3 success</code></pre>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>If we changed <code>shallow.day</code>, would the day of the original change?</summary>
@@ -2980,6 +3093,8 @@
 <summary>An order holds a <code>threading.Lock</code>. What does <code>deepcopy</code> do?</summary>
 <p>It fails with <code>TypeError</code>: a lock cannot be copied. Then you write your own <code>__deepcopy__</code> or keep such resources out of the object.</p>
 </details>
+<p><strong>Change one requirement.</strong> The order now has a payment number. Should the copy inherit it too? Where do you write this rule?</p>
+<p><strong>What comes next.</strong> A prototype makes a second object out of the first. And if there must be no second one at all: <a href="../singleton/">singleton</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

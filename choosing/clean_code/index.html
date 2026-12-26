@@ -2591,6 +2591,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2952,6 +2963,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3045,6 +3067,7 @@
 
 <h1 id="чистий-код-запахи-антипатерни-й-зайві-патерни">Чистий код: запахи, антипатерни й зайві патерни<a class="headerlink" href="#чистий-код-запахи-антипатерни-й-зайві-патерни" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Максим переглядає код Анни. Він ще не прочитав жодного рядка до кінця, а вже показує на екран: «Тут щось не так». «Звідки ти знаєш?» «Пахне». Цей розділ про те, з чого складається такий нюх.</p>
 <p>Патерни відповідають на питання «як влаштувати». <strong>Чистий код</strong> (Роберт Мартін, <em>Clean Code</em>, 2008) — на питання «як зрозуміти, що влаштовано погано». Його список <strong>запахів коду</strong> (позначки G1–G36 у розділі 17 книги) — найкращий детектор того, де потрібен патерн.</p>
 <h2 id="що-таке-чистий-код">Що таке чистий код<a class="headerlink" href="#що-таке-чистий-код" title="Permanent link">&para;</a></h2>
 <p>Мартін зібрав визначення кількох авторів. Бйорн Страуструп: чистий код <strong>елегантний і ефективний</strong>, логіка в ньому <strong>пряма</strong> — помилкам важко сховатись; залежностей <strong>мінімум</strong>; обробка помилок <strong>повна</strong>; і він <strong>добре робить одну річ</strong>. Дейв Томас додає: код без тестів не може бути чистим.</p>
@@ -3057,9 +3080,16 @@
 </ol>
 <p>Четверте правило — пряма заборона «патернів заради патернів».</p>
 <h2 id="запахи-які-лікуються-патернами">Запахи, які лікуються патернами<a class="headerlink" href="#запахи-які-лікуються-патернами" title="Permanent link">&para;</a></h2>
-<h4 id="g23--один-switch-на-тип">G23 — «Один switch на тип»<a class="headerlink" href="#g23--один-switch-на-тип" title="Permanent link">&para;</a></h4>
+<p>Кожен запах нижче починається з питання. Спробуй відповісти, перш ніж читати далі.</p>
+<h3 id="g23--один-switch-на-тип">G23 — «Один switch на тип»<a class="headerlink" href="#g23--один-switch-на-тип" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> той самий <code>if kind == "taxi"</code> стоїть у розрахунку ціни, у звіті й в SMS. З'явився дрон. Скільки місць ти не забудеш?</p>
+</blockquote>
 <p>Для кожного виду вибору в програмі має бути <strong>не більше одного</strong> <code>switch</code>/<code>if-elif</code>; і він має створювати поліморфні об'єкти, які далі все роблять самі. Крок 2 рефакторингу (розділ <a href="../../refactoring/smachno_taxi/">«Рефакторинг до патернів: сервіс доставки крок за кроком»</a>) іде ще далі: вибір лишився тільки у фабриці, і там це вже не <code>if</code>, а реєстр.</p>
-<h4 id="g14--функціональна-заздрість-feature-envy">G14 — Функціональна заздрість (Feature Envy)<a class="headerlink" href="#g14--функціональна-заздрість-feature-envy" title="Permanent link">&para;</a></h4>
+<h3 id="g14--функціональна-заздрість-feature-envy">G14 — Функціональна заздрість (Feature Envy)<a class="headerlink" href="#g14--функціональна-заздрість-feature-envy" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> клас <code>ReceiptBad</code> нижче не має жодного власного поля. Що це каже про метод <code>total</code>?</p>
+</blockquote>
 <p>Метод частіше звертається до даних <strong>чужого</strong> об'єкта, ніж свого, — «заздрить» йому. Ліки: перенести метод туди, де дані.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
@@ -3086,7 +3116,10 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>140 140
 </code></pre></div>
-<h4 id="закон-деметри-говори-лише-з-друзями">Закон Деметри: «говори лише з друзями»<a class="headerlink" href="#закон-деметри-говори-лише-з-друзями" title="Permanent link">&para;</a></h4>
+<h3 id="закон-деметри-говори-лише-з-друзями">Закон Деметри: «говори лише з друзями»<a class="headerlink" href="#закон-деметри-говори-лише-з-друзями" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> водій завів другий телефон, і <code>Driver</code> тепер тримає список. Який із двох рядків <code>print</code> нижче зламається?</p>
+</blockquote>
 <p>Метод може викликати методи: свого об'єкта, своїх параметрів, об'єктів, які сам створив, і своїх атрибутів. Але <strong>не</strong> методи об'єктів, які повернули ці «друзі». Ланцюжок <code>a.b().c().d()</code> — «аварія потяга» (train wreck): код знає внутрішню будову трьох чужих класів.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Phone</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">number</span><span class="p">):</span>
@@ -3113,12 +3146,45 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>+380671112233
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>+380671112233
 </code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>Перший: він знає, що телефон один і лежить у полі <code>_phone</code>. Другому байдуже, бо відповідає сам водій.</p>
+</details>
 <p>Facade і Mediator — це закон Деметри на рівні підсистем.</p>
-<h4 id="розділення-команд-і-запитів-cqs">Розділення команд і запитів (CQS)<a class="headerlink" href="#розділення-команд-і-запитів-cqs" title="Permanent link">&para;</a></h4>
+<h3 id="розділення-команд-і-запитів-cqs">Розділення команд і запитів (CQS)<a class="headerlink" href="#розділення-команд-і-запитів-cqs" title="Permanent link">&para;</a></h3>
 <p>Метод або <strong>змінює</strong> стан (команда, повертає <code>None</code>), або <strong>відповідає</strong> на питання (запит, не змінює нічого). <code>list.sort()</code> — команда, <code>sorted()</code> — запит. Метод <code>set_status("x")</code>, що повертає <code>True</code>/<code>False</code>, змушує читача гадати: «це перевірка чи зміна?». На рівні архітектури CQS стає CQRS (розділ <a href="../../architecture/cqrs_and_events/">«CQRS на Python: запис окремо від читання»</a>).</p>
-<h4 id="тимчасова-привязка-temporal-coupling">Тимчасова прив'язка (Temporal Coupling)<a class="headerlink" href="#тимчасова-привязка-temporal-coupling" title="Permanent link">&para;</a></h4>
+<h3 id="тимчасова-привязка-temporal-coupling">Тимчасова прив'язка (Temporal Coupling)<a class="headerlink" href="#тимчасова-привязка-temporal-coupling" title="Permanent link">&para;</a></h3>
 <p>Методи треба викликати в певному порядку, але код цього не показує: <code>builder.reset(); builder.load(); builder.run()</code>. Ліки — зробити порядок явним: результат одного кроку стає аргументом наступного, або Template Method фіксує порядок у одному методі.</p>
-<h4 id="антисиметрія-даних-і-обєктів">Антисиметрія даних і об'єктів<a class="headerlink" href="#антисиметрія-даних-і-обєктів" title="Permanent link">&para;</a></h4>
+<p>Ось як це ламається:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DayReport</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">DayReport</span><span class="p">()</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">():</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="k">return</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">(</span><span class="n">load</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>AttributeError: 'DayReport' object has no attribute 'rows'
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>155
+</code></pre></div>
+<p>У другій версії переплутати порядок неможливо: без <code>load()</code> немає чого передати в <code>total</code>.</p>
+<h3 id="антисиметрія-даних-і-обєктів">Антисиметрія даних і об'єктів<a class="headerlink" href="#антисиметрія-даних-і-обєктів" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3147,6 +3213,9 @@
 </table>
 <p>Ні те, ні інше не «правильне» — обирай за тим, що змінюватиметься частіше. Visitor — спроба отримати переваги структур даних в об'єктному світі (легко додати операцію), State і Strategy — навпаки.</p>
 <h2 id="антипатерни">Антипатерни<a class="headerlink" href="#антипатерни" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> ти вивчив 23 патерни. Який із антипатернів нижче тепер загрожує найбільше саме тобі?</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -3198,6 +3267,10 @@
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Перевір себе</summary>
+<p>«Золотий молоток» і «спекулятивна загальність»: коли знаєш багато форм, хочеться їх приміряти. Питання «що болить?» зупиняє.</p>
+</details>
 <p>Три коротких правила, що стримують надмір:</p>
 <ul>
 <li><strong>YAGNI</strong> (You Aren't Gonna Need It) — не пиши те, чого ще не просили;</li>
@@ -3242,6 +3315,21 @@
 </tr>
 </tbody>
 </table>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Два методи мають однакові три рядки. Це вже дублювання?</summary>
+<p>Лише якщо вони змінюються з однієї причини. Якщо податок і чайові сьогодні випадково рахуються однаково, спільна функція зв'яже те, що завтра розійдеться.</p>
+</details>
+<details>
+<summary>Чи запах завжди означає помилку?</summary>
+<p>Ні. Це привід подивитися. Один <code>if/elif</code> у фабриці пахне так само, але там йому й місце.</p>
+</details>
+<details>
+<summary>Чому правило «мінімум класів» стоїть останнім?</summary>
+<p>Спершу код має працювати, не повторюватися й бути зрозумілим. Прибирати класи ціною ясності не варто.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Візьми свою найдовшу функцію й знайди в ній один запах із цього розділу. Яка найменша зміна його прибере?</p>
+<p><strong>Далі.</strong> Запах помічено. Яка форма від нього допоможе: <a href="../how_to_choose/">як обрати патерн</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

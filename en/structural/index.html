@@ -2662,6 +2662,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2769,49 +2780,61 @@
 
 <h1 id="structural-patterns-in-python">Structural patterns in Python<a class="headerlink" href="#structural-patterns-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Every class in "Smachno" works. It becomes awkward when you have to connect them: the map returns metres and we expect kilometres; the bot and the site repeat the same steps; there are so many surcharges that every combination has its own class.</p>
 <p><strong>The shared idea:</strong> how to combine classes and objects into a larger structure so that its parts can be replaced and recombined. Almost all structural patterns are a <strong>wrapper</strong> or a <strong>composition</strong>: one object holds another and forwards calls to it. The difference is <em>why</em> you wrap.</p>
+<p>Find your pain in the table, and you will learn the name afterwards:</p>
 <table>
 <thead>
 <tr>
+<th>What hurts</th>
 <th>Pattern</th>
-<th>In one sentence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="adapter/">Adapter pattern in Python</a></td>
-<td>The Adapter pattern in Python: connect someone else's interface without changing your code. UML, an example and a wrapper function.</td>
+<td>Somebody else's service has different method names and units, and <code>if</code>s have spread all over the code</td>
+<td><a href="adapter/">Adapter</a></td>
 </tr>
 <tr>
-<td><a href="bridge/">Bridge pattern in Python</a></td>
-<td>The Bridge pattern in Python: two independent directions of change without an explosion of subclasses. UML, code and composition.</td>
+<td>Classes multiply: kinds of notifications × delivery channels</td>
+<td><a href="bridge/">Bridge</a></td>
 </tr>
 <tr>
-<td><a href="composite/">Composite pattern in Python</a></td>
-<td>The Composite pattern in Python: a part-whole tree in which one object and a group share the same interface.</td>
+<td>The data is nested, like a menu with sections, and the function breaks on a new level</td>
+<td><a href="composite/">Composite</a></td>
 </tr>
 <tr>
-<td><a href="decorator/">Decorator pattern in Python</a></td>
-<td>The Decorator pattern in Python: add behaviour with wrappers, why their order matters and how it differs from the @decorator syntax.</td>
+<td>There are many surcharges, they are combined in different ways, and the order affects the price</td>
+<td><a href="decorator/">Decorator</a></td>
 </tr>
 <tr>
-<td><a href="facade/">Facade pattern in Python</a></td>
-<td>The Facade pattern in Python: one simple entrance to a complex subsystem. UML, an example and the line between a facade and a god object.</td>
+<td>The site, the bot and the app repeat the same five steps, and somebody forgets one</td>
+<td><a href="facade/">Facade</a></td>
 </tr>
 <tr>
-<td><a href="flyweight/">Flyweight pattern in Python</a></td>
-<td>The Flyweight pattern in Python: shared state for many objects, less memory, cache and <strong>slots</strong>.</td>
+<td>A hundred thousand objects, and almost all of them are the same</td>
+<td><a href="flyweight/">Flyweight</a></td>
 </tr>
 <tr>
-<td><a href="proxy/">Proxy pattern in Python</a></td>
-<td>The Proxy pattern in Python: caching, access rights and lazy creation in front of the real object.</td>
+<td>The real object is slow, expensive or not open to everybody</td>
+<td><a href="proxy/">Proxy</a></td>
 </tr>
 <tr>
-<td><a href="comparison/">Adapter vs Decorator vs Proxy vs Facade</a></td>
-<td>How wrappers that look alike differ: Adapter, Decorator, Proxy, Facade and Bridge, with a table for choosing.</td>
+<td>The wrappers look alike, and it is not clear which one is yours</td>
+<td><a href="comparison/">Wrappers compared</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Why do almost all of these patterns hold an object inside instead of inheriting from it?</summary>
+<p>The object inside can be replaced at run time and wrapped again. Inheritance fixes the link for good and multiplies classes.</p>
+</details>
+<details>
+<summary>Does an extra wrapper do any harm?</summary>
+<p>Yes. Every layer has to be read, and it adds another line to a traceback. Wrap when the pain is already there.</p>
+</details>
+<p><strong>What comes next.</strong> Let us start with a foreign service that does not speak our language: <a href="adapter/">adapter</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

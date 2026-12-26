@@ -1651,6 +1651,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#усі-одинадцять-в-одній-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Усі одинадцять в одній таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2819,6 +2830,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#усі-одинадцять-в-одній-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Усі одинадцять в одній таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2945,84 +2967,7 @@
 
 <h1 id="порівняння-поведінкових-патернів">Порівняння поведінкових патернів<a class="headerlink" href="#порівняння-поведінкових-патернів" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<table>
-<thead>
-<tr>
-<th>Патерн</th>
-<th>Одним реченням</th>
-<th>Схожий на</th>
-<th>Відмінність</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Chain of Responsibility</strong></td>
-<td>передай далі, якщо не твоє</td>
-<td>Decorator</td>
-<td>ланцюжок може зупинитись; декоратор завжди передає</td>
-</tr>
-<tr>
-<td><strong>Command</strong></td>
-<td>дія як об'єкт</td>
-<td>Strategy</td>
-<td>команда — <em>що</em> зробити (і відмінити); стратегія — <em>як</em> обчислити</td>
-</tr>
-<tr>
-<td><strong>Interpreter</strong></td>
-<td>граматика як дерево класів</td>
-<td>Composite</td>
-<td>той самий Composite, але з метою обчислювати мову</td>
-</tr>
-<tr>
-<td><strong>Iterator</strong></td>
-<td>перебір без знання будови</td>
-<td>—</td>
-<td>вбудований у Python</td>
-</tr>
-<tr>
-<td><strong>Mediator</strong></td>
-<td>усі говорять через одного</td>
-<td>Observer, Facade</td>
-<td>посередник <em>координує</em> двосторонньо; фасад лише спрощує вхід</td>
-</tr>
-<tr>
-<td><strong>Memento</strong></td>
-<td>знімок стану для відкату</td>
-<td>Command</td>
-<td>зберігає стан, а не дію</td>
-</tr>
-<tr>
-<td><strong>Observer</strong></td>
-<td>сповісти всіх підписників</td>
-<td>Mediator</td>
-<td>видавець не знає, хто й що зробить</td>
-</tr>
-<tr>
-<td><strong>State</strong></td>
-<td>поведінка залежить від стану</td>
-<td>Strategy</td>
-<td>стан змінює себе сам</td>
-</tr>
-<tr>
-<td><strong>Strategy</strong></td>
-<td>взаємозамінний алгоритм</td>
-<td>State, Template Method</td>
-<td>композиція замість наслідування (Template)</td>
-</tr>
-<tr>
-<td><strong>Template Method</strong></td>
-<td>кістяк у батька, кроки в дітей</td>
-<td>Strategy</td>
-<td>наслідування; змінюються кроки, а не весь алгоритм</td>
-</tr>
-<tr>
-<td><strong>Visitor</strong></td>
-<td>нова операція без зміни класів</td>
-<td>—</td>
-<td>легко додати операцію, важко — новий вид елемента</td>
-</tr>
-</tbody>
-</table>
+<p>Анна малює дві діаграми класів, для тарифів і для статусів замовлення, і вони виходять однакові: об'єкт тримає інший і віддає йому роботу. «То навіщо дві назви?» Максим відповідає: «Спитай не як вони влаштовані, а хто кого міняє».</p>
 <h2 id="strategy-чи-state-хто-міняє-обєкт-усередині">Strategy чи State: хто міняє об'єкт усередині<a class="headerlink" href="#strategy-чи-state-хто-міняє-обєкт-усередині" title="Permanent link">&para;</a></h2>
 <p>Обидва патерни тримають усередині об'єкт і віддають йому роботу, тож діаграми класів у них майже однакові. Різницю видно, коли запитати, хто й коли замінює цей внутрішній об'єкт.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
@@ -3126,6 +3071,85 @@
 <p>Кухня лише оголосила новину, і це Observer. Диспетчер знає, хто вільний, і вирішує, кому везти, а це вже Mediator. Вони не суперники: тут посередник підписаний на подію так само, як SMS.</p>
 <h2 id="strategy-чи-template-method">Strategy чи Template Method<a class="headerlink" href="#strategy-чи-template-method" title="Permanent link">&para;</a></h2>
 <p>Обидва змінюють частину алгоритму. Template Method робить це наслідуванням: порядок кроків у батьківському класі, а нащадок перевизначає крок. Strategy робить це композицією: крок передають як об'єкт або функцію. У Python починай зі Strategy: функцію легше підмінити в тесті, ніж створити нащадка. Template Method виправданий, коли кроків кілька й вони мають спільні дані.</p>
+<h2 id="усі-одинадцять-в-одній-таблиці">Усі одинадцять в одній таблиці<a class="headerlink" href="#усі-одинадцять-в-одній-таблиці" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Патерн</th>
+<th>Одним реченням</th>
+<th>Схожий на</th>
+<th>Відмінність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chain of Responsibility</strong></td>
+<td>передай далі, якщо не твоє</td>
+<td>Decorator</td>
+<td>ланцюжок може зупинитись; декоратор завжди передає</td>
+</tr>
+<tr>
+<td><strong>Command</strong></td>
+<td>дія як об'єкт</td>
+<td>Strategy</td>
+<td>команда — <em>що</em> зробити (і відмінити); стратегія — <em>як</em> обчислити</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>граматика як дерево класів</td>
+<td>Composite</td>
+<td>той самий Composite, але з метою обчислювати мову</td>
+</tr>
+<tr>
+<td><strong>Iterator</strong></td>
+<td>перебір без знання будови</td>
+<td>—</td>
+<td>вбудований у Python</td>
+</tr>
+<tr>
+<td><strong>Mediator</strong></td>
+<td>усі говорять через одного</td>
+<td>Observer, Facade</td>
+<td>посередник <em>координує</em> двосторонньо; фасад лише спрощує вхід</td>
+</tr>
+<tr>
+<td><strong>Memento</strong></td>
+<td>знімок стану для відкату</td>
+<td>Command</td>
+<td>зберігає стан, а не дію</td>
+</tr>
+<tr>
+<td><strong>Observer</strong></td>
+<td>сповісти всіх підписників</td>
+<td>Mediator</td>
+<td>видавець не знає, хто й що зробить</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>поведінка залежить від стану</td>
+<td>Strategy</td>
+<td>стан змінює себе сам</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>взаємозамінний алгоритм</td>
+<td>State, Template Method</td>
+<td>композиція замість наслідування (Template)</td>
+</tr>
+<tr>
+<td><strong>Template Method</strong></td>
+<td>кістяк у батька, кроки в дітей</td>
+<td>Strategy</td>
+<td>наслідування; змінюються кроки, а не весь алгоритм</td>
+</tr>
+<tr>
+<td><strong>Visitor</strong></td>
+<td>нова операція без зміни класів</td>
+<td>—</td>
+<td>легко додати операцію, важко — новий вид елемента</td>
+</tr>
+</tbody>
+</table>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Діаграми класів Strategy і State майже однакові. Яке одне запитання їх розрізнить?</summary>
@@ -3135,6 +3159,12 @@
 <summary>Коли звичайної функції вже мало й потрібен об'єкт-команда?</summary>
 <p>Коли дію треба зберегти разом із даними: скасувати, повторити, покласти в чергу або записати в журнал.</p>
 </details>
+<details>
+<summary>SMS і аналітика не залежать одна від одної. Observer чи Mediator?</summary>
+<p>Observer: кожен слухає подію сам. Посередник потрібен, коли реакції треба узгодити, наприклад вибрати одного вільного водія.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Тариф тепер сам перемикається на нічний о 23:00. Це досі Strategy чи вже State?</p>
+<p><strong>Далі.</strong> Патерни відомі. Тепер прикладемо їх до справжнього коду, який болить: <a href="../../refactoring/smachno_taxi/">рефакторинг</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

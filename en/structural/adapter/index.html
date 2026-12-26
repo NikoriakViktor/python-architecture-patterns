@@ -994,6 +994,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#a-translator-between-two-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A translator between two interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-roles-and-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter: roles and diagram
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2753,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#a-translator-between-two-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A translator between two interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-roles-and-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adapter: roles and diagram
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2849,6 +2893,75 @@
 
 <h1 id="adapter-pattern-in-python">Adapter pattern in Python<a class="headerlink" href="#adapter-pattern-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Anna found a better map service. Its method has a different name, so a condition was added to the price calculation. That same evening Olena was shown a price of 88,800 UAH.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">OwnMap</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">distance_km</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="mf">7.4</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># somebody else's code</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">NewMap</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">route</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">"meters"</span><span class="p">:</span> <span class="mi">7400</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">:</span> <span class="mi">900</span><span class="p">}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">routes</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">routes</span><span class="p">,</span> <span class="n">NewMap</span><span class="p">):</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">km</span> <span class="o">=</span> <span class="n">routes</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[</span><span class="s2">"meters"</span><span class="p">]</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="n">km</span> <span class="o">=</span> <span class="n">routes</span><span class="o">.</span><span class="n">distance_km</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">(</span><span class="n">OwnMap</span><span class="p">(),</span> <span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">),</span> <span class="n">price</span><span class="p">(</span><span class="n">NewMap</span><span class="p">(),</span> <span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>89 88800
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> somebody forgot to divide the metres by a thousand. The distance is also needed for the travel time and for the report. How many such <code>if</code>s will there be, and who will remember about the metres in each of them?</p>
+</blockquote>
+<p>The price calculation is not to blame for the new service's different names and units. Let one object <strong>translate</strong> the foreign language into ours, and the rest of the code will not even learn about the change.</p>
+<h2 id="a-translator-between-two-interfaces">A translator between two interfaces<a class="headerlink" href="#a-translator-between-two-interfaces" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">GeoMapsAPI</span><span class="p">:</span>                                   <span class="c1"># external code: we do not touch it</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">ROUTES</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">):</span> <span class="mi">7400</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Center"</span><span class="p">):</span> <span class="mi">2100</span><span class="p">}</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">route</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">"meters"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ROUTES</span><span class="p">[(</span><span class="n">origin</span><span class="p">,</span> <span class="n">destination</span><span class="p">)],</span> <span class="s2">"seconds"</span><span class="p">:</span> <span class="mi">900</span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">GeoMapsAdapter</span><span class="p">:</span>                               <span class="c1"># our interface on top of theirs</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">api</span> <span class="o">=</span> <span class="n">api</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">distance_km</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">destination</span><span class="o">=</span><span class="n">b</span><span class="p">)[</span><span class="s2">"meters"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">PriceCalculator</span><span class="p">:</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">PER_KM</span> <span class="o">=</span> <span class="mi">12</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">routes</span><span class="p">):</span>                     <span class="c1"># expects anything with distance_km</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">routes</span> <span class="o">=</span> <span class="n">routes</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">routes</span><span class="o">.</span><span class="n">distance_km</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">PER_KM</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">calc</span> <span class="o">=</span> <span class="n">PriceCalculator</span><span class="p">(</span><span class="n">GeoMapsAdapter</span><span class="p">(</span><span class="n">GeoMapsAPI</span><span class="p">()))</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">),</span> <span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Center"</span><span class="p">))</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> it is 7400 metres from Podil to Obolon, and a kilometre costs 12 UAH. What is the price, and who converts metres to kilometres?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>89 25
+</code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>89 UAH: 7.4 × 12 = 88.8, and <code>round</code> rounds it. The adapter converts the metres. The calculator knows nothing about them.</p>
+</details>
+<p><code>PriceCalculator</code> knows nothing about meters and dictionaries. If the provider changes tomorrow, we write a new adapter, and the calculator stays the same.</p>
+<p>Such a translator is called an <strong>adapter</strong>, like a travel plug: the device has not changed, and neither has the wall.</p>
+<h2 id="adapter-roles-and-diagram">Adapter: roles and diagram<a class="headerlink" href="#adapter-roles-and-diagram" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2929,44 +3042,6 @@
     A-&gt;&gt;G: route(origin="Podil", destination="Obolon")
     G--&gt;&gt;A: {"meters": 7400, "seconds": 900}
     A--&gt;&gt;P: 7.4</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">GeoMapsAPI</span><span class="p">:</span>                                   <span class="c1"># external code: we do not touch it</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">ROUTES</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">):</span> <span class="mi">7400</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Center"</span><span class="p">):</span> <span class="mi">2100</span><span class="p">}</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">route</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">"meters"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ROUTES</span><span class="p">[(</span><span class="n">origin</span><span class="p">,</span> <span class="n">destination</span><span class="p">)],</span> <span class="s2">"seconds"</span><span class="p">:</span> <span class="mi">900</span><span class="p">}</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">GeoMapsAdapter</span><span class="p">:</span>                               <span class="c1"># our interface on top of theirs</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">api</span><span class="p">):</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">api</span> <span class="o">=</span> <span class="n">api</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">distance_km</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">destination</span><span class="o">=</span><span class="n">b</span><span class="p">)[</span><span class="s2">"meters"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">PriceCalculator</span><span class="p">:</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">PER_KM</span> <span class="o">=</span> <span class="mi">12</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">routes</span><span class="p">):</span>                     <span class="c1"># expects anything with distance_km</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">routes</span> <span class="o">=</span> <span class="n">routes</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">routes</span><span class="o">.</span><span class="n">distance_km</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">PER_KM</span><span class="p">)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">calc</span> <span class="o">=</span> <span class="n">PriceCalculator</span><span class="p">(</span><span class="n">GeoMapsAdapter</span><span class="p">(</span><span class="n">GeoMapsAPI</span><span class="p">()))</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Obolon"</span><span class="p">),</span> <span class="n">calc</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="s2">"Podil"</span><span class="p">,</span> <span class="s2">"Center"</span><span class="p">))</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> it is 7400 metres from Podil to Obolon, and a kilometre costs 12 UAH. What is the price, and who converts metres to kilometres?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>89 25
-</code></pre></div>
-<details>
-<summary>Check yourself</summary>
-<p>89 UAH: 7.4 × 12 = 88.8, and <code>round</code> rounds it. The adapter converts the metres. The calculator knows nothing about them.</p>
-</details>
-<p><code>PriceCalculator</code> knows nothing about meters and dictionaries. If the provider changes tomorrow, we write a new adapter, and the calculator stays the same.</p>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>What happens if you give the calculator <code>GeoMapsAPI()</code> itself?</summary>
@@ -2980,6 +3055,8 @@
 <summary>How does an adapter differ from a facade?</summary>
 <p>An adapter fits one object to an interface that is already expected. A facade invents a new simple entrance to several objects.</p>
 </details>
+<p><strong>Change one requirement.</strong> Sometimes the new service does not know the route and returns an empty dictionary. Who should turn this into a clear error: the adapter or the calculator?</p>
+<p><strong>What comes next.</strong> An adapter helps when classes already do not fit. And if you can see in advance that things will grow in two directions: <a href="../bridge/">bridge</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

@@ -1651,6 +1651,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#all-eleven-in-one-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All eleven in one table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2819,6 +2830,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#all-eleven-in-one-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All eleven in one table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2945,84 +2967,7 @@
 
 <h1 id="behavioral-patterns-compared-strategy-vs-state-and-others">Behavioral patterns compared: Strategy vs State and others<a class="headerlink" href="#behavioral-patterns-compared-strategy-vs-state-and-others" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<table>
-<thead>
-<tr>
-<th>Pattern</th>
-<th>In one sentence</th>
-<th>Similar to</th>
-<th>Difference</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Chain of Responsibility</strong></td>
-<td>pass it on if it is not yours</td>
-<td>Decorator</td>
-<td>a chain can stop; a decorator always passes the call on</td>
-</tr>
-<tr>
-<td><strong>Command</strong></td>
-<td>an action as an object</td>
-<td>Strategy</td>
-<td>a command is <em>what</em> to do (and undo); a strategy is <em>how</em> to calculate</td>
-</tr>
-<tr>
-<td><strong>Interpreter</strong></td>
-<td>a grammar as a tree of classes</td>
-<td>Composite</td>
-<td>the same Composite, but its goal is to evaluate a language</td>
-</tr>
-<tr>
-<td><strong>Iterator</strong></td>
-<td>going through items without knowing the structure</td>
-<td>—</td>
-<td>built into Python</td>
-</tr>
-<tr>
-<td><strong>Mediator</strong></td>
-<td>everyone talks through one object</td>
-<td>Observer, Facade</td>
-<td>a mediator <em>coordinates</em> in both directions; a facade only simplifies the entrance</td>
-</tr>
-<tr>
-<td><strong>Memento</strong></td>
-<td>a snapshot of the state for a rollback</td>
-<td>Command</td>
-<td>stores the state, not the action</td>
-</tr>
-<tr>
-<td><strong>Observer</strong></td>
-<td>notify all the subscribers</td>
-<td>Mediator</td>
-<td>the publisher does not know who will do what</td>
-</tr>
-<tr>
-<td><strong>State</strong></td>
-<td>the behavior depends on the state</td>
-<td>Strategy</td>
-<td>a state changes itself</td>
-</tr>
-<tr>
-<td><strong>Strategy</strong></td>
-<td>an interchangeable algorithm</td>
-<td>State, Template Method</td>
-<td>composition instead of inheritance (Template)</td>
-</tr>
-<tr>
-<td><strong>Template Method</strong></td>
-<td>the skeleton is in the parent, the steps are in the children</td>
-<td>Strategy</td>
-<td>inheritance; the steps change, not the whole algorithm</td>
-</tr>
-<tr>
-<td><strong>Visitor</strong></td>
-<td>a new operation without changing the classes</td>
-<td>—</td>
-<td>adding an operation is easy, adding a new kind of element is hard</td>
-</tr>
-</tbody>
-</table>
+<p>Anna draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."</p>
 <h2 id="strategy-or-state-who-changes-the-object-inside">Strategy or State: who changes the object inside<a class="headerlink" href="#strategy-or-state-who-changes-the-object-inside" title="Permanent link">&para;</a></h2>
 <p>Both patterns hold an object inside and hand the work to it, so their class diagrams are almost the same. The difference shows when you ask who replaces the inner object, and when.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
@@ -3126,6 +3071,85 @@
 <p>The kitchen only announced the news, and that is Observer. The dispatcher knows who is free and decides who delivers, and that is Mediator. They are not rivals: here the mediator subscribes to the event just as the SMS does.</p>
 <h2 id="strategy-or-template-method">Strategy or Template Method<a class="headerlink" href="#strategy-or-template-method" title="Permanent link">&para;</a></h2>
 <p>Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.</p>
+<h2 id="all-eleven-in-one-table">All eleven in one table<a class="headerlink" href="#all-eleven-in-one-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>In one sentence</th>
+<th>Similar to</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chain of Responsibility</strong></td>
+<td>pass it on if it is not yours</td>
+<td>Decorator</td>
+<td>a chain can stop; a decorator always passes the call on</td>
+</tr>
+<tr>
+<td><strong>Command</strong></td>
+<td>an action as an object</td>
+<td>Strategy</td>
+<td>a command is <em>what</em> to do (and undo); a strategy is <em>how</em> to calculate</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>a grammar as a tree of classes</td>
+<td>Composite</td>
+<td>the same Composite, but its goal is to evaluate a language</td>
+</tr>
+<tr>
+<td><strong>Iterator</strong></td>
+<td>going through items without knowing the structure</td>
+<td>—</td>
+<td>built into Python</td>
+</tr>
+<tr>
+<td><strong>Mediator</strong></td>
+<td>everyone talks through one object</td>
+<td>Observer, Facade</td>
+<td>a mediator <em>coordinates</em> in both directions; a facade only simplifies the entrance</td>
+</tr>
+<tr>
+<td><strong>Memento</strong></td>
+<td>a snapshot of the state for a rollback</td>
+<td>Command</td>
+<td>stores the state, not the action</td>
+</tr>
+<tr>
+<td><strong>Observer</strong></td>
+<td>notify all the subscribers</td>
+<td>Mediator</td>
+<td>the publisher does not know who will do what</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>the behavior depends on the state</td>
+<td>Strategy</td>
+<td>a state changes itself</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>an interchangeable algorithm</td>
+<td>State, Template Method</td>
+<td>composition instead of inheritance (Template)</td>
+</tr>
+<tr>
+<td><strong>Template Method</strong></td>
+<td>the skeleton is in the parent, the steps are in the children</td>
+<td>Strategy</td>
+<td>inheritance; the steps change, not the whole algorithm</td>
+</tr>
+<tr>
+<td><strong>Visitor</strong></td>
+<td>a new operation without changing the classes</td>
+<td>—</td>
+<td>adding an operation is easy, adding a new kind of element is hard</td>
+</tr>
+</tbody>
+</table>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>The class diagrams of Strategy and State are almost the same. Which single question tells them apart?</summary>
@@ -3135,6 +3159,12 @@
 <summary>When is a plain function no longer enough, so that you need a command object?</summary>
 <p>When the action has to be kept together with its data: to undo it, repeat it, queue it or write it to a log.</p>
 </details>
+<details>
+<summary>The SMS and the analytics do not depend on each other. Observer or Mediator?</summary>
+<p>Observer: each one listens to the event by itself. You need a mediator when the reactions must be coordinated, for example to choose one free driver.</p>
+</details>
+<p><strong>Change one requirement.</strong> The tariff now switches to the night one by itself at 23:00. Is it still Strategy, or already State?</p>
+<p><strong>What comes next.</strong> You know the patterns. Now let us apply them to real code that hurts: <a href="../../refactoring/smachno_taxi/">refactoring</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

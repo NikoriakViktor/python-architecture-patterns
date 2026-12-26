@@ -2673,6 +2673,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2776,8 +2787,7 @@
 
 <h1 id="породжувальні-патерни-і-проста-фабрика">Породжувальні патерни і проста фабрика<a class="headerlink" href="#породжувальні-патерни-і-проста-фабрика" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Спільна ідея:</strong> код, що <em>використовує</em> об'єкт, не має знати, <em>як</em> і <em>якого саме класу</em> цей об'єкт створюється. Тоді новий клас додається в одному місці, а не в кожному <code>if</code> по всьому проєкту.</p>
-<p>Почнімо з проблеми, яку розв'язують усі п'ять. Диспетчерська обирає транспорт для доставки:</p>
+<p>Диспетчерська обирає транспорт для доставки:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"велосипед"</span>
@@ -2792,7 +2802,11 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2 км: велосипед | 9 км: авто
 </code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> той самий вибір потрібен ще в розрахунку ціни й у звіті. Що станеться, коли межу «3 км» змінять на «4 км»?</p>
+</blockquote>
 <p>Поки такий <code>if</code> один, усе гаразд. Коли той самий вибір повторюється в розрахунку ціни, у звіті, у сповіщенні — кожен новий вид транспорту вимагає правок у всіх цих місцях. Породжувальні патерни збирають створення в одне місце.</p>
+<p><strong>Спільна ідея:</strong> код, що <em>використовує</em> об'єкт, не має знати, <em>як</em> і <em>якого саме класу</em> цей об'єкт створюється. Тоді новий клас додається в одному місці, а не в кожному <code>if</code> по всьому проєкту.</p>
 <h2 id="ідіома-проста-фабрика-simple-factory">Ідіома: проста фабрика (Simple Factory)<a class="headerlink" href="#ідіома-проста-фабрика-simple-factory" title="Permanent link">&para;</a></h2>
 <p>Це не патерн GoF, а найпоширеніший перший крок: <strong>одна функція, яка знає, що створити</strong>. Head First починає саме з неї.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
@@ -2826,6 +2840,20 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>авто, 40 км/год
 </code></pre></div>
 <p>Новий транспорт — один рядок у словнику. У Python проста фабрика зі словником-реєстром закриває більшість задач, для яких у Java пишуть Factory Method.</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому словник <code>назва → клас</code> кращий за ланцюжок <code>if</code>?</summary>
+<p>Новий транспорт стає новим рядком даних, а код вибору не змінюється. Крім того, словник можна показати, перевірити в тесті й доповнити з іншого модуля.</p>
+</details>
+<details>
+<summary>Коли простої фабрики вже мало?</summary>
+<p>Коли навколо створення з'являється спільний алгоритм, коли речі мають пасувати одна одній або коли об'єкт складають поступово.</p>
+</details>
+<details>
+<summary>Чи треба ховати за фабрикою кожен виклик конструктора?</summary>
+<p>Ні. Якщо клас один і вибору немає, <code>Order(...)</code> чесніший і коротший.</p>
+</details>
+<p><strong>Далі.</strong> Почнімо з випадку, коли довкола створення є спільний розрахунок: <a href="factory_method/">фабричний метод</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

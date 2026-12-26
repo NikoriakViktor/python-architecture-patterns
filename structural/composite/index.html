@@ -1048,6 +1048,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#страва-й-розділ-відповідають-на-одне-питання" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Страва й розділ відповідають на одне питання
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коротше-рекурсія-без-класів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коротше: рекурсія без класів
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#компонувальник-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Компонувальник: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2731,6 +2764,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#страва-й-розділ-відповідають-на-одне-питання" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Страва й розділ відповідають на одне питання
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#коротше-рекурсія-без-класів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коротше: рекурсія без класів
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#компонувальник-ролі-й-схема" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Компонувальник: ролі й схема
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2849,6 +2915,87 @@
 
 <h1 id="компонувальник-composite-на-python">Компонувальник (Composite) на Python<a class="headerlink" href="#компонувальник-composite-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Ірина просить порахувати, скільки коштує все меню. У меню є розділи, у розділах страви. Анна пише один рядок, і він працює. Потім у «Напоях» з'являється підрозділ «Гарячі».</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">simple_menu</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Перші страви"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Борщ"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"Юшка"</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span> <span class="s2">"Напої"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Узвар"</span><span class="p">:</span> <span class="mi">35</span><span class="p">}}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">menu</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">menu</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">(</span><span class="n">simple_menu</span><span class="p">))</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">simple_menu</span><span class="p">[</span><span class="s2">"Напої"</span><span class="p">][</span><span class="s2">"Гарячі напої"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Чай"</span><span class="p">:</span> <span class="mi">40</span><span class="p">}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">(</span><span class="n">simple_menu</span><span class="p">))</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>245
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>TypeError: unsupported operand type(s) for +: 'int' and 'dict'
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> функція знала рівно два рівні. Можна дописати третій цикл, а потім четвертий. Що треба змінити, щоб глибина взагалі не мала значення?</p>
+</blockquote>
+<p>Питати не «який це рівень?», а «скільки ти коштуєш?». Страва відповість своєю ціною. Розділ спитає про те саме в усіх, хто всередині, і додасть.</p>
+<h2 id="страва-й-розділ-відповідають-на-одне-питання">Страва й розділ відповідають на одне питання<a class="headerlink" href="#страва-й-розділ-відповідають-на-одне-питання" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dish</span><span class="p">:</span>                                     <span class="c1"># Leaf</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">price</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_price</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">price</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_price</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="mi">1</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Category</span><span class="p">:</span>                                 <span class="c1"># Composite</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">children</span><span class="p">):</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">children</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">price</span><span class="p">()</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">hot</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Гарячі напої"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Чай"</span><span class="p">,</span> <span class="mi">40</span><span class="p">))</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">drinks</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Напої"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">),</span> <span class="n">hot</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Перші страви"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Юшка"</span><span class="p">,</span> <span class="mi">90</span><span class="p">))</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">menu</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Борщ і Ко"</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">drinks</span><span class="p">)</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="p">(</span><span class="n">menu</span><span class="p">,</span> <span class="n">drinks</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)):</span>  <span class="c1"># однаковий виклик для всіх</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> страв, </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">price</span><span class="p">()</span><span class="si">}</span><span class="s2"> грн"</span><span class="p">)</span>
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> у категорії «Напої» лежать узвар і ще одна категорія з чаєм. Що поверне <code>drinks.count()</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Борщ і Ко: 4 страв, 285 грн
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Напої: 2 страв, 75 грн
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Борщ: 1 страв, 120 грн
+</code></pre></div>
+<details>
+<summary>Перевір себе</summary>
+<p>2. Категорія не рахує своїх дітей як «один», а питає кожного: узвар відповідає 1, гарячі напої теж 1.</p>
+</details>
+<p>Клієнтський цикл не перевіряє <code>isinstance</code>: і страва, і категорія відповідають на <code>price()</code> і <code>count()</code>. Рекурсія ховається всередині <code>Category</code>.</p>
+<p>Коли частина й ціле мають однаковий інтерфейс, це <strong>компонувальник</strong>.</p>
+<h2 id="коротше-рекурсія-без-класів">Коротше: рекурсія без класів<a class="headerlink" href="#коротше-рекурсія-без-класів" title="Permanent link">&para;</a></h2>
+<p>Якщо від дерева треба лише одна сума, досить функції. Вона теж питає те саме в кожного вузла:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">tree_total</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="c1"># ціна страви</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="k">return</span> <span class="n">node</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">tree_total</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">tree_total</span><span class="p">(</span><span class="n">simple_menu</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>285
+</code></pre></div>
+<h2 id="компонувальник-ролі-й-схема">Компонувальник: ролі й схема<a class="headerlink" href="#компонувальник-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2927,49 +3074,6 @@
 
     class M,F,D,H decision
     class B,S,U,T success</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dish</span><span class="p">:</span>                                     <span class="c1"># Leaf</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">price</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_price</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">price</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_price</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">return</span> <span class="mi">1</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Category</span><span class="p">:</span>                                 <span class="c1"># Composite</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">children</span><span class="p">):</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">children</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">price</span><span class="p">()</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">hot</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Гарячі напої"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Чай"</span><span class="p">,</span> <span class="mi">40</span><span class="p">))</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">drinks</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Напої"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">),</span> <span class="n">hot</span><span class="p">)</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Перші страви"</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Юшка"</span><span class="p">,</span> <span class="mi">90</span><span class="p">))</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="n">menu</span> <span class="o">=</span> <span class="n">Category</span><span class="p">(</span><span class="s2">"Борщ і Ко"</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">drinks</span><span class="p">)</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="p">(</span><span class="n">menu</span><span class="p">,</span> <span class="n">drinks</span><span class="p">,</span> <span class="n">Dish</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)):</span>  <span class="c1"># однаковий виклик для всіх</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> страв, </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">price</span><span class="p">()</span><span class="si">}</span><span class="s2"> грн"</span><span class="p">)</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> у категорії «Напої» лежать узвар і ще одна категорія з чаєм. Що поверне <code>drinks.count()</code>?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Борщ і Ко: 4 страв, 285 грн
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Напої: 2 страв, 75 грн
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Борщ: 1 страв, 120 грн
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>2. Категорія не рахує своїх дітей як «один», а питає кожного: узвар відповідає 1, гарячі напої теж 1.</p>
-</details>
-<p>Клієнтський цикл не перевіряє <code>isinstance</code>: і страва, і категорія відповідають на <code>price()</code> і <code>count()</code>. Рекурсія ховається всередині <code>Category</code>.</p>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Навіщо страві метод <code>count()</code>, який завжди повертає 1?</summary>
@@ -2983,6 +3087,8 @@
 <summary>Що станеться, якщо категорію випадково додати до самої себе?</summary>
 <p><code>price()</code> кликатиме себе без кінця, і Python зупинить його з <code>RecursionError</code>. Дерево не повинно мати циклів.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> На «Гарячі напої» діє знижка 10 відсотків. Який один метод зміниться, і чи помітять це батьківські розділи?</p>
+<p><strong>Далі.</strong> Компонувальник тримає багато дітей. Якщо дитина одна, а обгорток багато, це <a href="../decorator/">декоратор</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

@@ -2448,6 +2448,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#шлях-від-болю-до-форми" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Шлях від болю до форми
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#приклад-почни-з-чека" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Приклад: почни з чека
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2720,6 +2753,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#шлях-від-болю-до-форми" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Шлях від болю до форми
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#приклад-почни-з-чека" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Приклад: почни з чека
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2813,6 +2879,33 @@
 
 <h1 id="як-обрати-патерн-проєктування">Як обрати патерн проєктування<a class="headerlink" href="#як-обрати-патерн-проєктування" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Анна показує Максимові три функції. У кожній довгий <code>if/elif</code>. «Це ж та сама проблема? Який патерн брати?»</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"taxi"</span><span class="p">:</span> <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"courier"</span><span class="p">:</span> <span class="k">return</span> <span class="mi">40</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="n">status</span><span class="p">):</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"нове"</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"без штрафу"</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">elif</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"готується"</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"половина ціни"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">make</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"taxi"</span><span class="p">:</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"taxi"</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"drone"</span><span class="p">:</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"drone"</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">(</span><span class="s2">"taxi"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">cancel</span><span class="p">(</span><span class="s2">"нове"</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">make</span><span class="p">(</span><span class="s2">"drone"</span><span class="p">)[</span><span class="s2">"seats"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>60 | без штрафу | 0
+</code></pre></div>
+<blockquote>
+<p>🤔 <strong>Як думаєш:</strong> форма однакова. А що обирає кожен <code>if</code>: спосіб порахувати, поведінку від статусу чи клас, який створити?</p>
+</blockquote>
+<details>
+<summary>Перевір себе</summary>
+<p>По черзі: формулу, поведінку за статусом, об'єкт. Це три різні рядки таблиці нижче: Strategy, State і Factory. Однаковий вигляд коду ще не означає однакового болю.</p>
+</details>
 <p>Патерн обирають <strong>від болю</strong>, а не від назви. Спершу сформулюй проблему одним реченням — потім шукай її в лівій колонці.</p>
 <table>
 <thead>
@@ -2945,6 +3038,7 @@
 </tr>
 </tbody>
 </table>
+<h2 id="шлях-від-болю-до-форми">Шлях від болю до форми<a class="headerlink" href="#шлях-від-болю-до-форми" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -2956,9 +3050,9 @@
     NO["не бери патерн&lt;br&gt;YAGNI"]
     Q1{"проблема&lt;br&gt;у створенні?"}
     Q2{"проблема у&lt;br&gt;складанні об'єктів?"}
-    C["породжувальні&lt;br&gt;розділ 4"]
-    S["структурні&lt;br&gt;розділ 5"]
-    B["поведінкові&lt;br&gt;розділ 6"]
+    C["породжувальні&lt;br&gt;частина II"]
+    S["структурні&lt;br&gt;частина III"]
+    B["поведінкові&lt;br&gt;частина IV"]
     F{"вистачить&lt;br&gt;функції?"}
     PY["пітонічна форма"]
     CL["класична форма"]
@@ -2978,6 +3072,61 @@
     class NO error
     class C,S,B step
     class PY,CL success</code></pre>
+<h2 id="приклад-почни-з-чека">Приклад: почни з чека<a class="headerlink" href="#приклад-почни-з-чека" title="Permanent link">&para;</a></h2>
+<p>«Що зміниться, коли Ірина додасть велокур'єра?», питає Максим. Анна називає ціну доставки, екран оформлення і знижку для постійних клієнтів. Нового правила потребує лише ціна доставки.</p>
+<p>Постійний клієнт купує страв на 200 грн і платить 30 грн за доставку. Знижка 10 % лише на страви дає 210 грн. Та сама знижка на все дає 207 грн. Виріши, який чек правильний, перш ніж називати патерн.</p>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Що спробувати</th>
+<th>Найменший корисний тест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Яке правило ціни діє?</td>
+<td><a href="../../behavioral/strategy/">Strategy</a></td>
+<td>той самий кошик, два правила</td>
+</tr>
+<tr>
+<td>Чи можуть два рішення мінятися незалежно?</td>
+<td><a href="../../structural/bridge/">Bridge</a></td>
+<td>дві знижки на два способи доставки</td>
+</tr>
+<tr>
+<td>Чи має кожен розрахунок проходити ті самі перевірки?</td>
+<td><a href="../../behavioral/template_method/">Template Method</a></td>
+<td>від'ємна відстань у кожній реалізації</td>
+</tr>
+<tr>
+<td>Хто може відхилити повторну дію?</td>
+<td><a href="../../behavioral/state/">State</a></td>
+<td>забрати те саме замовлення двічі</td>
+</tr>
+<tr>
+<td>Як тесту обійтися без чужого сервісу?</td>
+<td><a href="../../foundations/clean_architecture/">чиста архітектура</a></td>
+<td>записати один вихідний запит</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Виріши, коли зупинитися.</strong> Для однієї сталої ціни напиши функцію і тест. Наступну абстракцію додавай тоді, коли можеш назвати другу поведінку або правило, яке вона захищає. А тепер додай велокур'єра у свій код. Які наявні файли довелося відкрити?</p>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Два рядки таблиці підходять одночасно. Який обрати?</summary>
+<p>Той, що описує <strong>причину змін</strong>. Спитай, що саме попросять змінити наступного разу.</p>
+</details>
+<details>
+<summary>Нічого з таблиці не підходить. Це погано?</summary>
+<p>Ні, це звичайний стан. Більшість коду не потребує патерна: досить функції, модуля й зрозумілої назви.</p>
+</details>
+<details>
+<summary>Навіщо стовпець «Пітонічна форма»?</summary>
+<p>Багато патернів придумано для мов, де функцію не можна передати як значення. У Python половина з них коротша.</p>
+</details>
+<p><strong>Зміни одну вимогу.</strong> Іринина нова вимога: знижка діє лише о п'ятій вечора у вівторок. Знайди рядок таблиці. А якщо таких правил стане двадцять?</p>
+<p><strong>Далі.</strong> Перевір себе на всій книзі: <a href="../../reference/self_check/">питання з відповідями</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

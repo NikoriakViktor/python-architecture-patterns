@@ -2662,6 +2662,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#-перевір-розуміння" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Перевір розуміння
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі-за-темою" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2777,65 +2788,77 @@
 
 <h1 id="поведінкові-патерни-на-python">Поведінкові патерни на Python<a class="headerlink" href="#поведінкові-патерни-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p>Кожен об'єкт у «Смачно» створено, і всі з'єднано. Тепер вони мають домовитися: хто перевіряє замовлення, хто сповіщає клієнта, хто вирішує, чи можна ще скасувати. Поки все це роблять умови <code>if</code>, кожне нове прохання Ірини зачіпає старий код.</p>
 <p><strong>Спільна ідея:</strong> розподілити <strong>обов'язки</strong> між об'єктами та організувати їхнє <strong>спілкування</strong> так, щоб учасники знали одне про одного якомога менше. Тут найбільше діаграм послідовності й станів: поведінку видно в часі, а не в структурі.</p>
+<p>Знайди в таблиці свій біль, а назву дізнаєшся після:</p>
 <table>
 <thead>
 <tr>
+<th>Що болить</th>
 <th>Патерн</th>
-<th>Одним реченням</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="chain_of_responsibility/">Ланцюжок обов'язків (Chain of Responsibility) на Python</a></td>
-<td>Патерн Chain of Responsibility на Python: незалежні перевірки по черзі, зупинка ланцюжка і список функцій замість класів.</td>
+<td>Перевірки вкладено одна в одну, і їх не переставити</td>
+<td><a href="chain_of_responsibility/">Ланцюжок обов'язків (Chain of Responsibility)</a></td>
 </tr>
 <tr>
-<td><a href="command/">Команда (Command) на Python: undo і журнал дій</a></td>
-<td>Патерн Command на Python: дія як об'єкт, скасування, історія і черга. Класична та функціональна версії.</td>
+<td>Просять кнопку «Скасувати», чергу або журнал дій</td>
+<td><a href="command/">Команда (Command)</a></td>
 </tr>
 <tr>
-<td><a href="interpreter/">Інтерпретатор (Interpreter) на Python</a></td>
-<td>Патерн Interpreter на Python: маленька мова правил, дерево виразів і обчислення без eval.</td>
+<td>Щотижня нове правило, і щоразу потрібен програміст</td>
+<td><a href="interpreter/">Інтерпретатор (Interpreter)</a></td>
 </tr>
 <tr>
-<td><a href="iterator/">Ітератор (Iterator) як патерн на Python</a></td>
-<td>Патерн Iterator на Python: обхід своєї колекції через <strong>iter</strong> і генератор, не розкриваючи її будови.</td>
+<td>Змінили спосіб зберігання, і зламалися всі цикли</td>
+<td><a href="iterator/">Ітератор (Iterator)</a></td>
 </tr>
 <tr>
-<td><a href="mediator/">Посередник (Mediator) на Python</a></td>
-<td>Патерн Mediator на Python: об'єкти спілкуються через один центр, а не кожен з кожним. UML, код і межі.</td>
+<td>Кожен об'єкт знає кожного</td>
+<td><a href="mediator/">Посередник (Mediator)</a></td>
 </tr>
 <tr>
-<td><a href="memento/">Знімок (Memento) на Python</a></td>
-<td>Патерн Memento на Python: зберегти стан об'єкта й повернутися до нього, frozen dataclass як знімок.</td>
+<td>Треба повернути все, як було</td>
+<td><a href="memento/">Знімок (Memento)</a></td>
 </tr>
 <tr>
-<td><a href="observer/">Спостерігач (Observer) на Python: події й підписки</a></td>
-<td>Патерн Observer на Python: одна подія, багато реакцій. Підписка, відписка, помилки підписників і список функцій.</td>
+<td>Одна подія, багато реакцій, і всі вписано в один метод</td>
+<td><a href="observer/">Спостерігач (Observer)</a></td>
 </tr>
 <tr>
-<td><a href="state/">Стан (State) на Python: скінченний автомат</a></td>
-<td>Патерн State на Python: статуси замовлення без if у кожному методі, класи станів і таблиця переходів.</td>
+<td>У кожному методі <code>if status == ...</code></td>
+<td><a href="state/">Стан (State)</a></td>
 </tr>
 <tr>
-<td><a href="strategy/">Стратегія (Strategy) на Python</a></td>
-<td>Патерн Strategy на Python: взаємозамінні алгоритми замість if/elif, клас чи функція як аргумент.</td>
+<td>Довгий <code>if/elif</code> обирає формулу</td>
+<td><a href="strategy/">Стратегія (Strategy)</a></td>
 </tr>
 <tr>
-<td><a href="template_method/">Шаблонний метод (Template Method) на Python</a></td>
-<td>Патерн Template Method на Python: спільний порядок кроків і різні деталі. Абстрактні класи та функція-каркас.</td>
+<td>Скопійовані функції з однаковим порядком кроків</td>
+<td><a href="template_method/">Шаблонний метод (Template Method)</a></td>
 </tr>
 <tr>
-<td><a href="visitor/">Відвідувач (Visitor) на Python і singledispatch</a></td>
-<td>Патерн Visitor на Python: нові операції над стабільною ієрархією, подвійна диспетчеризація, singledispatch і match.</td>
+<td>Сталі класи обростають новими методами</td>
+<td><a href="visitor/">Відвідувач (Visitor)</a></td>
 </tr>
 <tr>
+<td>Два патерни схожі, і не ясно, який твій</td>
 <td><a href="comparison/">Порівняння поведінкових патернів</a></td>
-<td>Strategy чи State, Command чи Strategy, Mediator чи Observer: чим відрізняються схожі поведінкові патерни.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Чому поведінку зручніше показувати діаграмою послідовності, а не класів?</summary>
+<p>Діаграма класів показує, хто кого знає. Хто кого викликає першим і що станеться після збою, видно лише в часі.</p>
+</details>
+<details>
+<summary>Який із цих патернів ти вже використовуєш щодня?</summary>
+<p>Ітератор: кожен цикл <code>for</code>. А <code>sorted(..., key=...)</code> це стратегія.</p>
+</details>
+<p><strong>Далі.</strong> Почнімо з перевірок, які зрослися в один клубок: <a href="chain_of_responsibility/">ланцюжок обов'язків</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

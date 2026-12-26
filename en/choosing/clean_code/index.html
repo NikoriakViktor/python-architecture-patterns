@@ -2591,6 +2591,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2952,6 +2963,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check your understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-pages-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3045,6 +3067,7 @@
 
 <h1 id="clean-code-in-python-smells-antipatterns-and-needless-patterns">Clean code in Python: smells, antipatterns and needless patterns<a class="headerlink" href="#clean-code-in-python-smells-antipatterns-and-needless-patterns" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Maksym is looking through Anna's code. He has not read a single line to the end yet, but he is already pointing at the screen: "Something is wrong here." "How do you know?" "It smells." This chapter is about what such a sense of smell is made of.</p>
 <p>Patterns answer the question "how do I arrange this?". <strong>Clean code</strong> (Robert Martin, <em>Clean Code</em>, 2008) answers the question "how do I see that something is arranged badly?". Its list of <strong>code smells</strong> (marked G1–G36 in chapter 17 of the book) is the best detector of places that need a pattern.</p>
 <h2 id="what-clean-code-is">What clean code is<a class="headerlink" href="#what-clean-code-is" title="Permanent link">&para;</a></h2>
 <p>Martin collected definitions from several authors. Bjarne Stroustrup: clean code is <strong>elegant and efficient</strong>, its logic is <strong>straightforward</strong>, so that it is hard for bugs to hide; dependencies are <strong>minimal</strong>; error handling is <strong>complete</strong>; and it <strong>does one thing well</strong>. Dave Thomas adds: code without tests cannot be clean.</p>
@@ -3057,9 +3080,16 @@
 </ol>
 <p>The fourth rule directly forbids "patterns for the sake of patterns".</p>
 <h2 id="smells-that-patterns-cure">Smells that patterns cure<a class="headerlink" href="#smells-that-patterns-cure" title="Permanent link">&para;</a></h2>
-<h4 id="g23-one-switch-per-type">G23: "one switch per type"<a class="headerlink" href="#g23-one-switch-per-type" title="Permanent link">&para;</a></h4>
+<p>Each smell below starts with a question. Try to answer before you read on.</p>
+<h3 id="g23-one-switch-per-type">G23: "one switch per type"<a class="headerlink" href="#g23-one-switch-per-type" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the same <code>if kind == "taxi"</code> stands in the price calculation, in the report and in the SMS. A drone appears. How many places will you remember?</p>
+</blockquote>
 <p>For each kind of choice in a program there should be <strong>no more than one</strong> <code>switch</code>/<code>if-elif</code>, and it should create polymorphic objects that do everything else themselves. This is exactly step 2 of the refactoring (section <a href="../../refactoring/smachno_taxi/">“Refactoring to patterns in Python, step by step”</a>): <code>if kind == …</code> was replaced by one choice, inside the factory.</p>
-<h4 id="g14-feature-envy">G14: Feature Envy<a class="headerlink" href="#g14-feature-envy" title="Permanent link">&para;</a></h4>
+<h3 id="g14-feature-envy">G14: Feature Envy<a class="headerlink" href="#g14-feature-envy" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the class <code>ReceiptBad</code> below has no field of its own. What does it say about the method <code>total</code>?</p>
+</blockquote>
 <p>A method uses the data of <strong>another</strong> object more often than its own: it "envies" that object. The cure is to move the method to where the data is.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
@@ -3086,7 +3116,10 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>140 140
 </code></pre></div>
-<h4 id="the-law-of-demeter-talk-only-to-your-friends">The Law of Demeter: "talk only to your friends"<a class="headerlink" href="#the-law-of-demeter-talk-only-to-your-friends" title="Permanent link">&para;</a></h4>
+<h3 id="the-law-of-demeter-talk-only-to-your-friends">The Law of Demeter: "talk only to your friends"<a class="headerlink" href="#the-law-of-demeter-talk-only-to-your-friends" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> the driver got a second phone, and <code>Driver</code> now holds a list. Which of the two <code>print</code> lines below will break?</p>
+</blockquote>
 <p>A method may call the methods of its own object, of its parameters, of objects that it created itself, and of its own attributes. But it may <strong>not</strong> call the methods of objects that these "friends" returned. The chain <code>a.b().c().d()</code> is a "train wreck": the code knows the inner structure of three classes that are not its own.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Phone</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">number</span><span class="p">):</span>
@@ -3113,12 +3146,45 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>+380671112233
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>+380671112233
 </code></pre></div>
+<details>
+<summary>Check yourself</summary>
+<p>The first one: it knows that there is one phone and that it is in the field <code>_phone</code>. The second does not care, because the driver answers.</p>
+</details>
 <p>Facade and Mediator are the Law of Demeter at the level of subsystems.</p>
-<h4 id="commandquery-separation-cqs">Command–Query Separation (CQS)<a class="headerlink" href="#commandquery-separation-cqs" title="Permanent link">&para;</a></h4>
+<h3 id="commandquery-separation-cqs">Command–Query Separation (CQS)<a class="headerlink" href="#commandquery-separation-cqs" title="Permanent link">&para;</a></h3>
 <p>A method either <strong>changes</strong> state (a command, returns <code>None</code>) or <strong>answers</strong> a question (a query, changes nothing). <code>list.sort()</code> is a command, <code>sorted()</code> is a query. A method <code>set_status("x")</code> that returns <code>True</code>/<code>False</code> makes the reader guess: "is this a check or a change?". At the level of architecture CQS becomes CQRS (section <a href="../../architecture/cqrs_and_events/">“CQRS in Python: writing apart from reading”</a>).</p>
-<h4 id="temporal-coupling">Temporal Coupling<a class="headerlink" href="#temporal-coupling" title="Permanent link">&para;</a></h4>
+<h3 id="temporal-coupling">Temporal Coupling<a class="headerlink" href="#temporal-coupling" title="Permanent link">&para;</a></h3>
 <p>Methods must be called in a certain order, but the code does not show it: <code>builder.reset(); builder.load(); builder.run()</code>. The cure is to make the order explicit: the result of one step becomes an argument of the next one, or a Template Method fixes the order in one method.</p>
-<h4 id="the-antisymmetry-of-data-and-objects">The antisymmetry of data and objects<a class="headerlink" href="#the-antisymmetry-of-data-and-objects" title="Permanent link">&para;</a></h4>
+<p>This is how it breaks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DayReport</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">DayReport</span><span class="p">()</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">():</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="k">return</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">(</span><span class="n">load</span><span class="p">()))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>AttributeError: 'DayReport' object has no attribute 'rows'
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>155
+</code></pre></div>
+<p>In the second version you cannot mix up the order: without <code>load()</code> there is nothing to pass to <code>total</code>.</p>
+<h3 id="the-antisymmetry-of-data-and-objects">The antisymmetry of data and objects<a class="headerlink" href="#the-antisymmetry-of-data-and-objects" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3147,6 +3213,9 @@
 </table>
 <p>Neither of them is the "right" one: choose by what will change more often. Visitor is an attempt to get the advantages of data structures in the world of objects (an operation is easy to add); State and Strategy are the opposite.</p>
 <h2 id="antipatterns">Antipatterns<a class="headerlink" href="#antipatterns" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🤔 <strong>Predict first:</strong> you have learned 23 patterns. Which of the antipatterns below now threatens you the most?</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -3198,6 +3267,10 @@
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Check yourself</summary>
+<p>The "golden hammer" and "speculative generality": when you know many shapes, you want to try them on. The question "what hurts?" stops you.</p>
+</details>
 <p>Three short rules that hold back excess:</p>
 <ul>
 <li><strong>YAGNI</strong> (You Aren't Gonna Need It): do not write what nobody has asked for yet;</li>
@@ -3242,6 +3315,21 @@
 </tr>
 </tbody>
 </table>
+<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Two methods have the same three lines. Is it duplication?</summary>
+<p>Only if they change for the same reason. If the tax and the tip happen to be calculated in the same way today, a shared function will tie together things that will part tomorrow.</p>
+</details>
+<details>
+<summary>Does a smell always mean a mistake?</summary>
+<p>No. It is a reason to look. A single <code>if/elif</code> in a factory smells the same, but that is where it belongs.</p>
+</details>
+<details>
+<summary>Why does the rule "as few classes as possible" come last?</summary>
+<p>First the code must work, not repeat itself and be clear. It is not worth removing classes at the price of clarity.</p>
+</details>
+<p><strong>Change one requirement.</strong> Take your longest function and find one smell from this chapter in it. What is the smallest change that removes it?</p>
+<p><strong>What comes next.</strong> You have noticed the smell. Which shape helps against it: <a href="../how_to_choose/">how to choose a pattern</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
