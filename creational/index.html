@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Породжувальні патерни в Python: що вони вирішують, з чого почати і як працює проста фабрика зі словником.">
+        <meta name="description" content="Породжувальні патерни проєктування на Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton і проста фабрика зі словником.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,7 +35,7 @@
       <link rel="icon" href="../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    <title>Породжувальні патерни і проста фабрика</title>
+    <title>Породжувальні патерни на Python і проста фабрика</title>
 
     
       
@@ -78,8 +78,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Породжувальні патерни і проста фабрика">
-<meta property="og:description" content="Породжувальні патерни в Python: що вони вирішують, з чого почати і як працює проста фабрика зі словником.">
+<meta property="og:title" content="Породжувальні патерни на Python і проста фабрика">
+<meta property="og:description" content="Породжувальні патерни проєктування на Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton і проста фабрика зі словником.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/creational/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
@@ -87,8 +87,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Породжувальні патерни і проста фабрика">
-<meta name="twitter:description" content="Породжувальні патерни в Python: що вони вирішують, з чого почати і як працює проста фабрика зі словником.">
+<meta name="twitter:title" content="Породжувальні патерни на Python і проста фабрика">
+<meta name="twitter:description" content="Породжувальні патерни проєктування на Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton і проста фабрика зі словником.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -97,9 +97,9 @@
     {
       "@type": ["TechArticle", "Chapter"],
       "@id": "https://nikoriak.dev/python-architecture-patterns/creational/#chapter",
-      "headline": "Породжувальні патерни і проста фабрика",
-      "name": "Породжувальні патерни і проста фабрика",
-      "description": "Породжувальні патерни в Python: що вони вирішують, з чого почати і як працює проста фабрика зі словником.",
+      "headline": "Породжувальні патерни на Python і проста фабрика",
+      "name": "Породжувальні патерни на Python і проста фабрика",
+      "description": "Породжувальні патерни проєктування на Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton і проста фабрика зі словником.",
       "url": "https://nikoriak.dev/python-architecture-patterns/creational/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/creational/",
       "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
@@ -116,7 +116,7 @@
     },
     {
       "@type": "BreadcrumbList",
-      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/","name":"Породжувальні патерни і проста фабрика","position":2}]
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/","name":"Породжувальні патерни на Python і проста фабрика","position":2}]
     }
   ]
 }
@@ -190,7 +190,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Породжувальні патерни і проста фабрика
+              Породжувальні патерни на Python і проста фабрика
             
           </span>
         </div>
@@ -463,7 +463,7 @@
   <span class="md-ellipsis">
     
   
-  Чиста архітектура на Python: шари, порти, адаптери
+  Чиста архітектура
 
     
   </span>
@@ -490,7 +490,7 @@
   <span class="md-ellipsis">
     
   
-  UML для програміста: діаграми класів, послідовності, станів
+  UML: класи, послідовності, стани
 
     
   </span>
@@ -517,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-  Принципи ООП, на яких стоять патерни
+  Принципи ООП
 
     
   </span>
@@ -544,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  SOLID на Python: п'ять принципів із прикладами
+  SOLID: п'ять принципів
 
     
   </span>
@@ -571,7 +571,7 @@
   <span class="md-ellipsis">
     
   
-  Функція замість класу: функціональні інтерфейси в Python
+  Функція замість класу
 
     
   </span>
@@ -688,7 +688,7 @@
   <span class="md-ellipsis">
     
   
-  Фабричний метод (Factory Method) на Python
+  Фабричний метод (Factory Method)
 
     
   </span>
@@ -715,7 +715,7 @@
   <span class="md-ellipsis">
     
   
-  Абстрактна фабрика (Abstract Factory) на Python
+  Абстрактна фабрика (Abstract Factory)
 
     
   </span>
@@ -742,7 +742,7 @@
   <span class="md-ellipsis">
     
   
-  Будівельник (Builder) на Python
+  Будівельник (Builder)
 
     
   </span>
@@ -769,7 +769,7 @@
   <span class="md-ellipsis">
     
   
-  Прототип (Prototype) на Python: copy і deepcopy
+  Прототип (Prototype)
 
     
   </span>
@@ -796,7 +796,7 @@
   <span class="md-ellipsis">
     
   
-  Одинак (Singleton) на Python: п'ять способів
+  Одинак (Singleton)
 
     
   </span>
@@ -942,7 +942,7 @@
   <span class="md-ellipsis">
     
   
-  Адаптер (Adapter) на Python
+  Адаптер (Adapter)
 
     
   </span>
@@ -969,7 +969,7 @@
   <span class="md-ellipsis">
     
   
-  Міст (Bridge) на Python
+  Міст (Bridge)
 
     
   </span>
@@ -996,7 +996,7 @@
   <span class="md-ellipsis">
     
   
-  Компонувальник (Composite) на Python
+  Компонувальник (Composite)
 
     
   </span>
@@ -1023,7 +1023,7 @@
   <span class="md-ellipsis">
     
   
-  Декоратор (Decorator) як патерн на Python
+  Декоратор (Decorator)
 
     
   </span>
@@ -1050,7 +1050,7 @@
   <span class="md-ellipsis">
     
   
-  Фасад (Facade) на Python
+  Фасад (Facade)
 
     
   </span>
@@ -1077,7 +1077,7 @@
   <span class="md-ellipsis">
     
   
-  Легковаговик (Flyweight) на Python
+  Легковаговик (Flyweight)
 
     
   </span>
@@ -1104,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-  Заступник (Proxy) на Python
+  Заступник, або проксі (Proxy)
 
     
   </span>
@@ -1131,7 +1131,7 @@
   <span class="md-ellipsis">
     
   
-  Adapter, Decorator, Proxy, Facade: у чому різниця
+  Adapter, Decorator, Proxy, Facade: різниця
 
     
   </span>
@@ -1258,7 +1258,7 @@
   <span class="md-ellipsis">
     
   
-  Ланцюжок обов'язків (Chain of Responsibility) на Python
+  Ланцюжок обов'язків (Chain of Responsibility)
 
     
   </span>
@@ -1285,7 +1285,7 @@
   <span class="md-ellipsis">
     
   
-  Команда (Command) на Python: undo і журнал дій
+  Команда (Command)
 
     
   </span>
@@ -1312,7 +1312,7 @@
   <span class="md-ellipsis">
     
   
-  Інтерпретатор (Interpreter) на Python
+  Інтерпретатор (Interpreter)
 
     
   </span>
@@ -1339,7 +1339,7 @@
   <span class="md-ellipsis">
     
   
-  Ітератор (Iterator) як патерн на Python
+  Ітератор (Iterator)
 
     
   </span>
@@ -1366,7 +1366,7 @@
   <span class="md-ellipsis">
     
   
-  Посередник (Mediator) на Python
+  Посередник (Mediator)
 
     
   </span>
@@ -1393,7 +1393,7 @@
   <span class="md-ellipsis">
     
   
-  Знімок (Memento) на Python
+  Знімок (Memento)
 
     
   </span>
@@ -1420,7 +1420,7 @@
   <span class="md-ellipsis">
     
   
-  Спостерігач (Observer) на Python: події й підписки
+  Спостерігач (Observer)
 
     
   </span>
@@ -1447,7 +1447,7 @@
   <span class="md-ellipsis">
     
   
-  Стан (State) на Python: скінченний автомат
+  Стан (State)
 
     
   </span>
@@ -1474,7 +1474,7 @@
   <span class="md-ellipsis">
     
   
-  Стратегія (Strategy) на Python
+  Стратегія (Strategy)
 
     
   </span>
@@ -1501,7 +1501,7 @@
   <span class="md-ellipsis">
     
   
-  Шаблонний метод (Template Method) на Python
+  Шаблонний метод (Template Method)
 
     
   </span>
@@ -1528,7 +1528,7 @@
   <span class="md-ellipsis">
     
   
-  Відвідувач (Visitor) на Python і singledispatch
+  Відвідувач (Visitor)
 
     
   </span>
@@ -2246,7 +2246,7 @@
   <span class="md-ellipsis">
     
   
-  Рефакторинг до патернів: сервіс доставки крок за кроком
+  Сервіс доставки крок за кроком
 
     
   </span>
@@ -2273,7 +2273,7 @@
   <span class="md-ellipsis">
     
   
-  Рефакторинг до патернів: аналіз «Титаніка»
+  Фільтри «Титаніка» і Specification
 
     
   </span>
@@ -2300,7 +2300,7 @@
   <span class="md-ellipsis">
     
   
-  Рефакторинг до патернів: класи автомобілів
+  Класи автомобілів: композиція
 
     
   </span>
@@ -2423,7 +2423,7 @@
   <span class="md-ellipsis">
     
   
-  Чистий код: запахи, антипатерни й зайві патерни
+  Чистий код: запахи й антипатерни
 
     
   </span>
@@ -2450,7 +2450,7 @@
   <span class="md-ellipsis">
     
   
-  Патерни у стандартній бібліотеці Python
+  Патерни у стандартній бібліотеці
 
     
   </span>
@@ -2546,7 +2546,7 @@
   <span class="md-ellipsis">
     
   
-  Питання про патерни проєктування з відповідями
+  Питання з відповідями
 
     
   </span>
@@ -2573,7 +2573,7 @@
   <span class="md-ellipsis">
     
   
-  Глосарій: архітектура і патерни
+  Глосарій
 
     
   </span>
@@ -2600,7 +2600,7 @@
   <span class="md-ellipsis">
     
   
-  Джерела про патерни й архітектуру
+  Джерела
 
     
   </span>
@@ -2785,8 +2785,9 @@
   
 
 
-<h1 id="породжувальні-патерни-і-проста-фабрика">Породжувальні патерни і проста фабрика<a class="headerlink" href="#породжувальні-патерни-і-проста-фабрика" title="Permanent link">&para;</a></h1>
+<h1 id="породжувальні-патерни-на-python-і-проста-фабрика">Породжувальні патерни на Python і проста фабрика<a class="headerlink" href="#породжувальні-патерни-на-python-і-проста-фабрика" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+<p><strong>Коротко.</strong> Породжувальні патерни відповідають на питання, хто й як створює об'єкти. Код, який користується об'єктом, не має знати його точного класу. Починай із простої фабрики: функції зі словником «назва → клас». Складніші патерни бери, коли її замало.</p>
 <p>Диспетчерська обирає транспорт для доставки:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
@@ -2858,7 +2859,7 @@
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>У цій книзі:</strong> <a href="factory_method/">Фабричний метод (Factory Method) на Python</a> · <a href="abstract_factory/">Абстрактна фабрика (Abstract Factory) на Python</a> · <a href="comparison/">Порівняння породжувальних патернів</a></li>
+<li><strong>У цій книзі:</strong> <a href="factory_method/">Патерн Фабричний метод (Factory Method) на Python: приклад</a> · <a href="abstract_factory/">Патерн Абстрактна фабрика (Abstract Factory) на Python</a> · <a href="comparison/">Factory Method чи Abstract Factory: порівняння на Python</a></li>
 <li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_factory/">Патерн 2: Function Factory (Фабрика функцій)</a></li>
 </ul>
 
@@ -2913,7 +2914,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../foundations/functions_instead_of_classes/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Функція замість класу: функціональні інтерфейси в Python">
+          <a href="../foundations/functions_instead_of_classes/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Функція замість класу">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2923,20 +2924,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Функція замість класу: функціональні інтерфейси в Python
+                Функція замість класу
               </div>
             </div>
           </a>
         
         
           
-          <a href="./factory_method/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Фабричний метод (Factory Method) на Python">
+          <a href="./factory_method/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Фабричний метод (Factory Method)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Фабричний метод (Factory Method) на Python
+                Фабричний метод (Factory Method)
               </div>
             </div>
             <div class="md-footer__button md-icon">
