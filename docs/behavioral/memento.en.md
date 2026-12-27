@@ -1,9 +1,11 @@
 ---
-title: "Memento pattern in Python"
-description: "The Memento pattern in Python: save the state of an object and go back to it, with a frozen dataclass as a snapshot."
+title: "Memento Pattern in Python: Undo with Snapshots"
+description: "The Memento pattern in Python: save the state of an object and return to it. A frozen dataclass as a snapshot, UML, Memento or Command."
 ---
 
-# Memento pattern in Python
+# Memento Pattern in Python: Undo with Snapshots
+
+**In short.** A memento saves the state of an object so that you can return to it later. The object itself takes the snapshot and restores itself from it, and the history only stores snapshots. In Python an immutable `@dataclass(frozen=True)` or a tuple makes a handy snapshot.
 
 Olena fills her basket, changes her mind and presses "Back". Before every change Anna remembers the list of dishes.
 
@@ -186,7 +188,7 @@ A second stack: before going back, you put the current state there.
 
 ## Related pages and links
 
-- **In this book:** [Command pattern in Python: undo and history](command.md) · [Prototype pattern in Python: copy and deepcopy](../creational/prototype.md)
+- **In this book:** [Command Pattern in Python: Undo and History Example](command.md) · [Prototype Pattern in Python: copy vs deepcopy](../creational/prototype.md)
 - **Python Fundamentals:** [Value object — compare money by meaning](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_value_object/)
 - **Python documentation:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html) · [`copy`](https://docs.python.org/3/library/copy.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/memento)

@@ -1,9 +1,11 @@
 ---
-title: "Патерни у стандартній бібліотеці Python"
-description: "Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади, які можна запустити."
+title: "Патерни проєктування у стандартній бібліотеці Python"
+description: "Де патерни проєктування вже є у стандартній бібліотеці Python: sorted, lru_cache, singledispatch, logging, partial. Таблиця й приклади."
 ---
 
-# Патерни у стандартній бібліотеці Python
+# Патерни проєктування у стандартній бібліотеці Python
+
+**Коротко.** Багато патернів у Python уже готові: `sorted(key=...)` – це Strategy, цикл `for` – Iterator, `lru_cache` – Proxy, `singledispatch` – Visitor, `partial` – Command. Перш ніж писати свій клас, перевір, чи немає потрібного у стандартній бібліотеці.
 
 Ти вже користуєшся патернами щодня:
 
@@ -135,6 +137,6 @@ print([describe(item) for item in (Dish(), Discount())])
 
 ## Далі за темою
 
-- **У цій книзі:** [Як обрати патерн проєктування](how_to_choose.md) · [Функція замість класу: функціональні інтерфейси в Python](../foundations/functions_instead_of_classes.md)
+- **У цій книзі:** [Який патерн проєктування обрати: таблиця від проблеми](how_to_choose.md) · [Функція замість класу в Python: Callable, partial, замикання](../foundations/functions_instead_of_classes.md)
 - **Python Fundamentals:** [Модулі та стандартна бібліотека: кафе розкладає код на файли](https://nikoriak.dev/python-fundamentals/04_program/01_modules_stdlib/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [`collections.abc`](https://docs.python.org/3/library/collections.abc.html)

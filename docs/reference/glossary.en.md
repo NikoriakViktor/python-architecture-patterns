@@ -1,9 +1,11 @@
 ---
-title: "Glossary of architecture and patterns"
-description: "Short definitions of architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others."
+title: "Software Architecture Glossary: Patterns and Terms"
+description: "Short definitions of software architecture and pattern terms: aggregate, port, adapter, Data Mapper, outbox, idempotency, AI agent and others."
 ---
 
-# Glossary of architecture and patterns
+# Software Architecture Glossary: Patterns and Terms
+
+**In short.** Here are short definitions of the terms used in the book: from aggregate and port to idempotency and AI agent.
 
 | Term | Meaning |
 |---|---|
@@ -64,4 +66,4 @@ description: "Short definitions of architecture and pattern terms: aggregate, po
 
 ## Related pages and links
 
-- **In this book:** [Design pattern questions and answers](self_check.md) · [What is a design pattern?](../foundations/what_is_a_pattern.md)
+- **In this book:** [Design Patterns Interview Questions and Answers for Python](self_check.md) · [What Is a Design Pattern? The 23 GoF Patterns Explained](../foundations/what_is_a_pattern.md)

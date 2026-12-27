@@ -5,7 +5,7 @@ description: "Application architecture in Python: ports and adapters, Repository
 
 # Architecture patterns in Python
 
-Section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
+Section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
 
 But architecture is more than patterns. This part has five blocks; read them in order or start with the one you need now:
 
@@ -43,7 +43,7 @@ flowchart TD
 
 ## Style and isolation
 
-**Ports and adapters** (the hexagonal architecture of Alistair Cockburn, 2005) is the same idea as the clean architecture from section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md): the core declares **ports** (`abc.ABC` or `typing.Protocol`), and the outside world connects through **adapters** (a SQLAlchemy repository, a FastAPI route, a queue client).
+**Ports and adapters** (the hexagonal architecture of Alistair Cockburn, 2005) is the same idea as the clean architecture from section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md): the core declares **ports** (`abc.ABC` or `typing.Protocol`), and the outside world connects through **adapters** (a SQLAlchemy repository, a FastAPI route, a queue client).
 
 **Functional Core, Imperative Shell** (Gary Bernhardt) is another view of the same boundary: in the center there are **pure functions** and immutable data (no `print`, no database, no clock), and all input and output is in a thin shell around them.
 
@@ -136,7 +136,7 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 
 ## Related pages and links
 
-- **In this book:** [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md)
+- **In this book:** [Clean Architecture in Python: Example with Ports and Adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md)
 - **Notes Chat App (Django):** [Part VI. Application architecture](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

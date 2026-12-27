@@ -1,9 +1,11 @@
 ---
-title: "Clean code in Python: smells, antipatterns and needless patterns"
-description: "Clean code in Python: smells that patterns cure, antipatterns, the Law of Demeter, CQS and F.I.R.S.T. tests."
+title: "Clean Code in Python: Code Smells and Antipatterns"
+description: "Clean code in Python: code smells that patterns cure, antipatterns, the Law of Demeter, command-query separation and clean F.I.R.S.T. tests."
 ---
 
-# Clean code in Python: smells, antipatterns and needless patterns
+# Clean Code in Python: Code Smells and Antipatterns
+
+**In short.** Clean code is easy to read and safe to change. A code smell is a sign that something is built badly: a long `if` by type in several places, a method that works with someone else's data, a long chain of dots. Each smell suggests which refactoring is needed.
 
 Maksym is looking through Anna's code. He has not read a single line to the end yet, but he is already pointing at the screen: "Something is wrong here." "How do you know?" "It smells." This chapter is about what such a sense of smell is made of.
 
@@ -30,7 +32,7 @@ Each smell below starts with a question. Try to answer before you read on.
 
 > 🤔 **Predict first:** the same `if kind == "taxi"` stands in the price calculation, in the report and in the SMS. A drone appears. How many places will you remember?
 
-For each kind of choice in a program there should be **no more than one** `switch`/`if-elif`, and it should create polymorphic objects that do everything else themselves. This is exactly step 2 of the refactoring (section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md)): `if kind == …` was replaced by one choice, inside the factory.
+For each kind of choice in a program there should be **no more than one** `switch`/`if-elif`, and it should create polymorphic objects that do everything else themselves. This is exactly step 2 of the refactoring (section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md)): `if kind == …` was replaced by one choice, inside the factory.
 
 ### G14: Feature Envy
 
@@ -170,12 +172,12 @@ Neither of them is the "right" one: choose by what will change more often. Visit
 
 | Antipattern | Sign | Cure |
 |---|---|---|
-| **God Object** | a class of 2000 lines that knows everything: `DeliveryService` from section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) before the refactoring, if it keeps growing | SRP, Facade + services, Repository |
+| **God Object** | a class of 2000 lines that knows everything: `DeliveryService` from section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) before the refactoring, if it keeps growing | SRP, Facade + services, Repository |
 | **Singletonitis** | "it is handy to get it from anywhere" → global state everywhere | Dependency Injection, composition root |
-| **Golden Hammer** | "I have just learned Visitor, so now it is everywhere" | the rule "start from the pain", section [“How to choose a design pattern”](how_to_choose.md) |
+| **Golden Hammer** | "I have just learned Visitor, so now it is everywhere" | the rule "start from the pain", section [“Which Design Pattern to Use: a Table from Problem to Pattern”](how_to_choose.md) |
 | **Speculative Generality** | interfaces and factories "for the future" that have one implementation | YAGNI; add the abstraction when a second implementation appears |
 | **Anemic Model** | entity classes are only fields, and all the logic is in "managers" | move the rules into the entities (the cure for Feature Envy) |
-| **Lasagna** | more layers than content: controller → service → manager → repository → DAO for one `SELECT` | clean architecture "as needed" (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)) |
+| **Lasagna** | more layers than content: controller → service → manager → repository → DAO for one `SELECT` | clean architecture "as needed" (section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md)) |
 | **Poltergeist** | a class that lives for a moment and only passes a call on | delete it, call directly |
 | **Copy-paste** | identical blocks with small differences | Template Method, Strategy, a function |
 
@@ -235,7 +237,7 @@ First the code must work, not repeat itself and be clear. It is not worth removi
 
 ## Related pages and links
 
-- **In this book:** [SOLID principles in Python with examples](../foundations/solid.md) · [Refactoring to patterns in Python, step by step](../refactoring/smachno_taxi.md) · [How to choose a design pattern](how_to_choose.md)
+- **In this book:** [SOLID Principles in Python Explained with Examples](../foundations/solid.md) · [Refactoring Python Code to Patterns: Step-by-Step Example](../refactoring/smachno_taxi.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](how_to_choose.md)
 - **Python Fundamentals:** [Testing a pricing rule with pytest](https://nikoriak.dev/python-fundamentals/en/04_program/09_pytest/)
 - **Notes Chat App (Django):** [Part VIII. Testing and Quality](https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/)
 - **Python documentation:** [`unittest.mock`](https://docs.python.org/3/library/unittest.mock.html)

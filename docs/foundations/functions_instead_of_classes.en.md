@@ -1,9 +1,11 @@
 ---
-title: "Functions instead of classes in Python patterns"
-description: "When a class with one method is too much: functions, Callable, partial and closures as design patterns in Python."
+title: "Functions Instead of Classes in Python: Callable and partial"
+description: "When a class with one method is needless: functions as arguments, Callable, partial and closures instead of classes in Python design patterns."
 ---
 
-# Functions instead of classes in Python patterns
+# Functions Instead of Classes in Python: Callable and partial
+
+**In short.** If a class has only one method and no state, in Python a plain function replaces it: you can pass it as an argument and put it into a dictionary. A closure or `functools.partial` remembers the settings. A class is needed when there is state or several related actions.
 
 "Smachno" has three discounts, and Anna writes them "as in the book about patterns": an interface and a class for each.
 
@@ -179,6 +181,6 @@ For the reader, the IDE and mypy: they see a function that does not fit before y
 
 ## Related pages and links
 
-- **In this book:** [Strategy pattern in Python](../behavioral/strategy.md) · [Command pattern in Python: undo and history](../behavioral/command.md) · [OOP principles behind design patterns](oop_principles.md)
+- **In this book:** [Strategy Pattern in Python: Example Instead of if/elif](../behavioral/strategy.md) · [Command Pattern in Python: Undo and History Example](../behavioral/command.md) · [OOP Principles in Python: Examples, Composition or Inheritance](oop_principles.md)
 - **Python Fundamentals:** [Functions as first-class objects](https://nikoriak.dev/python-fundamentals/en/03_functions/04_function_objects/) · [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/) · [Pure functions and immutable orders](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_05_pure_functions/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [functional programming](https://docs.python.org/3/howto/functional.html)

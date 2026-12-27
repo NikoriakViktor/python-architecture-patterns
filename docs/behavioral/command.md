@@ -1,9 +1,11 @@
 ---
-title: "Команда (Command) на Python: undo і журнал дій"
-description: "Патерн Command на Python: дія як об'єкт, скасування, історія і черга. Класична та функціональна версії."
+title: "Патерн Команда (Command) на Python: undo і журнал дій"
+description: "Патерн Команда (Command) на Python: дія як об'єкт, скасування, історія і черга. Приклад, UML, класична й коротка версії."
 ---
 
-# Команда (Command) на Python: undo і журнал дій
+# Патерн Команда (Command) на Python: undo і журнал дій
+
+**Коротко.** Команда перетворює дію на об'єкт, тому її можна зберегти, поставити в чергу, записати в журнал і скасувати. Для undo команда має два методи: виконати й повернути назад. Якщо скасовувати не треба, у Python вистачить функції або `functools.partial`.
 
 Диспетчер додав узвар не в те замовлення й просить кнопку «Скасувати». Анна зберігає в журналі, що сталося, звичайним текстом.
 
@@ -231,7 +233,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Знімок (Memento) на Python](memento.md) · [Стратегія (Strategy) на Python](strategy.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
+- **У цій книзі:** [Патерн Знімок (Memento) на Python: undo через копію стану](memento.md) · [Патерн Стратегія (Strategy) на Python: приклад замість if/elif](strategy.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн: об'єкт-функція — Surge](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_04_callable_object/)
 - **Notes Chat App (Django):** [Django Tasks — Celery та Асинхронні Задачі](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_tasks_full/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html)

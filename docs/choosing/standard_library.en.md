@@ -1,9 +1,11 @@
 ---
-title: "Design patterns in the Python standard library"
-description: "Design patterns already in the Python standard library: sorted, lru_cache, singledispatch, logging, partial. A table and examples you can run."
+title: "Design Patterns in the Python Standard Library"
+description: "Where design patterns already live in the Python standard library: sorted, lru_cache, singledispatch, logging, partial. A table and examples."
 ---
 
-# Design patterns in the Python standard library
+# Design Patterns in the Python Standard Library
+
+**In short.** Many patterns are ready in Python: `sorted(key=...)` is Strategy, the `for` loop is Iterator, `lru_cache` is Proxy, `singledispatch` is Visitor, `partial` is Command. Before you write your own class, check whether the standard library already has what you need.
 
 You already use patterns every day:
 
@@ -135,6 +137,6 @@ A pattern describes roles, not classes. The sorting algorithm is fixed, and the 
 
 ## Related pages and links
 
-- **In this book:** [How to choose a design pattern](how_to_choose.md) · [Functions instead of classes in Python patterns](../foundations/functions_instead_of_classes.md)
+- **In this book:** [Which Design Pattern to Use: a Table from Problem to Pattern](how_to_choose.md) · [Functions Instead of Classes in Python: Callable and partial](../foundations/functions_instead_of_classes.md)
 - **Python Fundamentals:** [Modules and the Python standard library](https://nikoriak.dev/python-fundamentals/en/04_program/01_modules_stdlib/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [`collections.abc`](https://docs.python.org/3/library/collections.abc.html)

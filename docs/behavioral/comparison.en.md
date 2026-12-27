@@ -1,9 +1,11 @@
 ---
-title: "Strategy vs State, Observer vs Mediator: patterns compared"
-description: "Strategy vs State, Command vs Strategy, Observer vs Mediator: one question that tells each pair apart, with Python examples you can run."
+title: "Strategy vs State Pattern, Observer vs Mediator in Python"
+description: "How Strategy differs from State, Command from Strategy, Observer from Mediator. One question for each pair and Python examples you can run."
 ---
 
-# Behavioral patterns compared: Strategy vs State and others
+# Strategy vs State Pattern, Observer vs Mediator in Python
+
+**In short.** The caller chooses a strategy, and a state changes itself. A command says what to do, a strategy says in what way. An observer only reports an event, a mediator decides what happens next.
 
 Anna draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."
 
@@ -177,5 +179,5 @@ Observer: each one listens to the event by itself. You need a mediator when the 
 
 ## Related pages and links
 
-- **In this book:** [State pattern in Python: a finite state machine](state.md) · [Strategy pattern in Python](strategy.md) · [How to choose a design pattern](../choosing/how_to_choose.md)
+- **In this book:** [State Pattern in Python: State Machine Example](state.md) · [Strategy Pattern in Python: Example Instead of if/elif](strategy.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md)
 - **Python Fundamentals:** [Patterns by problem](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/)

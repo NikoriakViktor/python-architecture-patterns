@@ -1,9 +1,11 @@
 ---
-title: "Proxy pattern in Python"
-description: "The Proxy pattern in Python: caching, access rights and lazy creation in front of the real object."
+title: "Proxy Pattern in Python: Cache and Access Control Example"
+description: "The Proxy pattern in Python: a cache, access rights and lazy creation in front of the real object. An example and a UML diagram."
 ---
 
-# Proxy pattern in Python
+# Proxy Pattern in Python: Cache and Access Control Example
+
+**In short.** A proxy stands in front of the real object, has the same interface and decides whether to let a call through. This is how you add a cache, an access check or lazy creation, and the calling code does not change. Python already has a cache for functions: `functools.cache`.
 
 The menu of a restaurant comes from a partner, and each request takes a second. Anna remembered the answer right on the menu page. The partner still complains about the load.
 
@@ -192,7 +194,7 @@ By the purpose: a proxy controls access to an object, and a decorator adds behav
 
 ## Related pages and links
 
-- **In this book:** [Decorator pattern in Python](decorator.md) · [Flyweight pattern in Python](flyweight.md) · [Adapter vs Decorator vs Proxy vs Facade](comparison.md)
+- **In this book:** [Decorator Pattern in Python: Example and @decorator](decorator.md) · [Flyweight Pattern in Python: Example That Saves Memory](flyweight.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md)
 - **Python Fundamentals:** [Properties and special methods](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/)
 - **Notes Chat App (Django):** [Caching in Django](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/)
 - **News Hub (FastAPI):** [Стратегії кешу](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/caching/) (in Ukrainian)

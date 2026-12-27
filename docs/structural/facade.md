@@ -1,9 +1,11 @@
 ---
-title: "Фасад (Facade) на Python"
-description: "Патерн Facade на Python: один простий вхід до складної підсистеми. UML, приклад і межа з божественним об'єктом."
+title: "Патерн Фасад (Facade) на Python: приклад і UML"
+description: "Патерн Фасад (Facade) на Python: один простий вхід до складної підсистеми. Приклад з оформленням замовлення, UML і межі фасаду."
 ---
 
-# Фасад (Facade) на Python
+# Патерн Фасад (Facade) на Python: приклад і UML
+
+**Коротко.** Фасад дає один простий метод замість кількох викликів у правильному порядку. Сайт і бот викликають той самий `place_order`, а кроки живуть в одному місці. Стеж, щоб фасад лише керував кроками, а не став класом, який робить усе.
 
 Замовити можна на сайті й у Telegram-боті. Бота писали пізніше, і кроки оформлення Анна перенесла по пам'яті.
 
@@ -168,7 +170,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Адаптер (Adapter) на Python](adapter.md) · [Service Layer на Python: один сценарій для всіх входів](../architecture/service_layer.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **У цій книзі:** [Патерн Адаптер (Adapter) на Python: приклад і UML](adapter.md) · [Service Layer на Python: один сценарій для всіх входів](../architecture/service_layer.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
 - **Python Fundamentals:** [Патерн: фасад — Dispatcher](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_facade/)
 - **Notes Chat App (Django):** [Django Services — Шар бізнес-логіки](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/facade)

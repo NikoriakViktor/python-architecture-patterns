@@ -1,9 +1,11 @@
 ---
 title: "Factory Method чи Abstract Factory: порівняння на Python"
-description: "Factory Method, Abstract Factory, Builder, Prototype чи Singleton: один приклад на Python, що росте з вимогами, і коли патерн замінює звичайна функція."
+description: "Чим Factory Method відрізняється від Abstract Factory, Builder, Prototype і Singleton: один приклад на Python, що росте разом із вимогами."
 ---
 
-# Порівняння породжувальних патернів
+# Factory Method чи Abstract Factory: порівняння на Python
+
+**Коротко.** Фабричний метод створює один об'єкт, і вибір робить підклас. Абстрактна фабрика створює родину сумісних об'єктів, і її передають готовою. Будівельник складає один об'єкт частинами, прототип копіює, одинак не дає створити другий. Якщо треба лише «назва → клас», досить словника.
 
 Анна прочитала п'ять розділів і питає: «Мені треба створити транспорт для доставки. Який патерн брати?» Максим відповідає питанням: «А що саме завтра зміниться?» Без неї будь-який вибір навмання.
 
@@ -204,5 +206,5 @@ print(plan(5, Bike), plan(5, Car))
 
 ## Далі за темою
 
-- **У цій книзі:** [Фабричний метод (Factory Method) на Python](factory_method.md) · [Будівельник (Builder) на Python](builder.md) · [Як обрати патерн проєктування](../choosing/how_to_choose.md)
+- **У цій книзі:** [Патерн Фабричний метод (Factory Method) на Python: приклад](factory_method.md) · [Патерн Будівельник (Builder) на Python: приклад і UML](builder.md) · [Який патерн проєктування обрати: таблиця від проблеми](../choosing/how_to_choose.md)
 - **Python Fundamentals:** [🏛️ Класи як архітектурні патерни — зміст](https://nikoriak.dev/python-fundamentals/05_oop/patterns/)

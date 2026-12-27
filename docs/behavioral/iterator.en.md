@@ -1,9 +1,11 @@
 ---
-title: "Iterator pattern in Python"
-description: "The Iterator pattern in Python: walk through your own collection with __iter__ and a generator without exposing its structure."
+title: "Iterator Pattern in Python: Example with a Generator"
+description: "The Iterator pattern in Python: walk your own collection with a for loop through the __iter__ method and a generator with yield. Example and UML."
 ---
 
-# Iterator pattern in Python
+# Iterator Pattern in Python: Example with a Generator
+
+**In short.** An iterator lets you go through all the elements of a collection without knowing how it is built. In Python it is part of the language: add an `__iter__` method with `yield` to a class, and the object works in `for`, `list()` and `sum()`.
 
 Free drivers were kept in an ordinary list. The dispatch office, the report and the bot all looped over it. Then the drivers were split by district, and the list became a dictionary.
 
@@ -170,7 +172,7 @@ Inside itself: after `yield` it stops together with its loop variables and goes 
 
 ## Related pages and links
 
-- **In this book:** [Composite pattern in Python](../structural/composite.md) · [Visitor pattern in Python and singledispatch](visitor.md)
+- **In this book:** [Composite Pattern in Python: a Tree Example with UML](../structural/composite.md) · [Visitor Pattern in Python: Example with singledispatch](visitor.md)
 - **Python Fundamentals:** [Iterator — preview a shift log](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_iterator/) · [Iterables, iterators and generators](https://nikoriak.dev/python-fundamentals/en/03_functions/07_iterators_generators/)
 - **Python documentation:** [`collections.abc`](https://docs.python.org/3/library/collections.abc.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/iterator)

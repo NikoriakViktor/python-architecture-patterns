@@ -1,9 +1,11 @@
 ---
-title: "Структурні патерни на Python"
-description: "Сім структурних патернів на Python: Adapter, Bridge, Composite, Decorator, Facade, Flyweight і Proxy. Який коли брати."
+title: "Структурні патерни на Python: сім патернів і коли який"
+description: "Сім структурних патернів на Python: Adapter, Bridge, Composite, Decorator, Facade, Flyweight і Proxy. Яку проблему вирішує кожен."
 ---
 
-# Структурні патерни на Python
+# Структурні патерни на Python: сім патернів і коли який
+
+**Коротко.** Структурні патерни показують, як скласти класи й об'єкти в більшу структуру і не зламати її при зміні частин. Майже всі вони тримаються на одному прийомі: один об'єкт зберігає інший і передає йому роботу. Обирай за проблемою з таблиці нижче.
 
 Кожен клас у «Смачно» працює. Незручно стає, коли їх треба з'єднати: карта віддає метри, а ми чекаємо кілометри; бот і сайт повторюють ті самі кроки; надбавок стільки, що на кожне поєднання свій клас.
 
@@ -44,5 +46,5 @@ description: "Сім структурних патернів на Python: Adapte
 
 ## Далі за темою
 
-- **У цій книзі:** [Адаптер (Adapter) на Python](adapter.md) · [Декоратор (Decorator) як патерн на Python](decorator.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **У цій книзі:** [Патерн Адаптер (Adapter) на Python: приклад і UML](adapter.md) · [Патерн Декоратор на Python: обгортки і різниця з @decorator](decorator.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
 - **Python Fundamentals:** [Патерн: композиція замість успадкування — ComposedDelivery](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_03_composition/)

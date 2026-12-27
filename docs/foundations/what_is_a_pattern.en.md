@@ -1,9 +1,11 @@
 ---
-title: "What is a design pattern?"
-description: "What a design pattern is, where the 23 Gang of Four patterns came from, how they are grouped and why many of them become one function in Python."
+title: "What Is a Design Pattern? The 23 GoF Patterns Explained"
+description: "What a design pattern is in simple words: a Python example, the three groups of the 23 GoF patterns, a short history and when a pattern is not needed."
 ---
 
-# What is a design pattern?
+# What Is a Design Pattern? The 23 GoF Patterns Explained
+
+**In short.** A design pattern is a name and a scheme for a solution that repeats in different programs. It is not a library or ready code but roles: who knows what and who calls whom. There are 23 classic patterns: creational, structural and behavioral.
 
 The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways. Anna wrote it the way everyone would:
 
@@ -186,5 +188,5 @@ No branch matched, and the function reached its end without a `return`. In the s
 
 ## Related pages and links
 
-- **In this book:** [How to choose a design pattern](../choosing/how_to_choose.md) · [Creational patterns and Simple Factory in Python](../creational/index.md) · [Structural patterns](../structural/index.md) · [Behavioral patterns](../behavioral/index.md)
+- **In this book:** [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md) · [Creational Patterns in Python and the Simple Factory](../creational/index.md) · [Structural patterns](../structural/index.md) · [Behavioral patterns](../behavioral/index.md)
 - **Python Fundamentals:** [Patterns by problem](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/)

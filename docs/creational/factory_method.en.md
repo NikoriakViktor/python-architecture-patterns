@@ -1,9 +1,11 @@
 ---
-title: "Factory Method pattern in Python"
-description: "The Factory Method pattern in Python: the problem, a UML diagram, classic code, the Pythonic version and when not to use it."
+title: "Factory Method Pattern in Python: Example and UML"
+description: "The Factory Method pattern in Python: a delivery example, UML, the classic code, a shorter version and when you do not need it."
 ---
 
-# Factory Method pattern in Python
+# Factory Method Pattern in Python: Example and UML
+
+**In short.** A factory method is a method that creates an object and that a subclass can override. The shared algorithm stays in the base class, and the child decides which object to create. In Python it is often enough to pass a class as a parameter.
 
 "Smachno" delivers food by bicycle and by car. The time is counted almost the same way, so Anna wrote two similar functions. Then Iryna asked: "Add five minutes, so that the courier has time to hand the order over."
 
@@ -221,7 +223,7 @@ When the services differ only in the transport. Separate subclasses pay off if e
 
 ## Related pages and links
 
-- **In this book:** [Creational patterns and Simple Factory in Python](index.md) · [Abstract Factory pattern in Python](abstract_factory.md) · [Template Method pattern in Python](../behavioral/template_method.md)
+- **In this book:** [Creational Patterns in Python and the Simple Factory](index.md) · [Abstract Factory Pattern in Python: Example and UML](abstract_factory.md) · [Template Method Pattern in Python: Example and UML](../behavioral/template_method.md)
 - **Python Fundamentals:** [Factory method — construct an order from text](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_factory_method/) · [Function factory — configure a discount](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_factory/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/factory-method)

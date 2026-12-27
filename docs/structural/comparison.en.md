@@ -1,9 +1,11 @@
 ---
 title: "Adapter vs Decorator vs Proxy vs Facade in Python"
-description: "Adapter, Decorator, Proxy or Facade: four wrappers around one Python object, a decision diagram and a rule that is easy to remember."
+description: "How Adapter, Decorator, Proxy and Facade differ: four wrappers around one object in Python, a table, a decision scheme and a simple rule."
 ---
 
-# Adapter vs Decorator vs Proxy vs Facade
+# Adapter vs Decorator vs Proxy vs Facade in Python
+
+**In short.** Look at the interface and the purpose. An adapter changes the interface. A decorator keeps it and adds behavior. A proxy keeps it and decides whether to let a call through. A facade gives a new simple interface to several objects at once.
 
 In a code review Anna writes: "This is a decorator." Maksym answers: "No, it is a proxy." Both are looking at the same class: it holds another object and calls its method. Who is right?
 
@@ -174,5 +176,5 @@ Anna. The call always reaches the real object, and the wrapper only adds behavio
 
 ## Related pages and links
 
-- **In this book:** [Adapter pattern in Python](adapter.md) · [Decorator pattern in Python](decorator.md) · [Proxy pattern in Python](proxy.md) · [How to choose a design pattern](../choosing/how_to_choose.md)
+- **In this book:** [Adapter Pattern in Python: Example and UML](adapter.md) · [Decorator Pattern in Python: Example and @decorator](decorator.md) · [Proxy Pattern in Python: Cache and Access Control Example](proxy.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md)
 - **Python Fundamentals:** [Decorator — record a successful quote](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_decorator/)

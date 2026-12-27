@@ -82,7 +82,7 @@ When "Smachno + Taxi" grows from one application into several services, patterns
 | **Transactional Outbox** | the data was written to the database, but the event did not reach the queue | the event is written to an `outbox` table in the same transaction, and a separate process sends it |
 | **Saga** | a transaction covers several services | a sequence of local transactions with compensating actions if something fails |
 | **Circuit Breaker** | a partner service is down, but we keep sending requests and waiting for timeouts | after N errors we "open the circuit" and stop the calls for a while, and answer at once |
-| **Retry + Backoff** | the network sometimes fails | repeat with a growing pause (Decorator from section [“Decorator pattern in Python”](../structural/decorator.md)) |
+| **Retry + Backoff** | the network sometimes fails | repeat with a growing pause (Decorator from section [“Decorator Pattern in Python: Example and @decorator”](../structural/decorator.md)) |
 | **Idempotency Key** | the client repeated a payment because of a timeout | a key for the request: a repeated request with the same key is not executed a second time |
 | **Pagination** (offset / cursor) | 100,000 orders in one response | `?limit=20&cursor=...`: in portions; a cursor is more stable than an offset |
 | **API versioning** | we changed the response and broke old clients | `/api/v1/…`, `/api/v2/…` or a version header |
@@ -165,5 +165,5 @@ The client, and before the first attempt. If the server creates the key, the sec
 
 ## Related pages and links
 
-- **In this book:** [Architecture patterns in Python](index.md) · [Proxy pattern in Python](../structural/proxy.md)
+- **In this book:** [Architecture patterns in Python](index.md) · [Proxy Pattern in Python: Cache and Access Control Example](../structural/proxy.md)
 - **News Hub (FastAPI):** [Rate limit: алгоритми й місце в системі](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/rate_limiting/) (in Ukrainian) · [Мікросервіси: коли варто](https://nikoriak.dev/news_hub/10_docker_and_ci/microservices/) (in Ukrainian)

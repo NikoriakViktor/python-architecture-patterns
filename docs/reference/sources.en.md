@@ -1,9 +1,11 @@
 ---
-title: "Sources on patterns and architecture"
-description: "The books, articles and documentation behind this book on architecture and patterns in Python."
+title: "Design Patterns and Software Architecture Books: Sources"
+description: "Books, articles and documentation on design patterns and software architecture: from the Gang of Four to Architecture Patterns with Python."
 ---
 
-# Sources on patterns and architecture
+# Design Patterns and Software Architecture Books: Sources
+
+**In short.** For a first meeting with patterns the easiest book is Head First Design Patterns, and the original source is Design Patterns by the Gang of Four. About architecture in Python itself read Architecture Patterns with Python: it is free to read online.
 
 **Books**
 
@@ -29,4 +31,4 @@ description: "The books, articles and documentation behind this book on architec
 
 ## Related pages and links
 
-- **In this book:** [Glossary of architecture and patterns](glossary.md)
+- **In this book:** [Software Architecture Glossary: Patterns and Terms](glossary.md)

@@ -220,7 +220,7 @@ The clock is the same kind of dependency. The function takes `now` or a `clock` 
 
 ## Related pages and links
 
-- **In this book:** [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md) · [All together](all_together.md) · [Singleton](../creational/singleton.md)
+- **In this book:** [Clean Architecture in Python: Example with Ports and Adapters](../foundations/clean_architecture.md) · [All together](all_together.md) · [Singleton](../creational/singleton.md)
 - **Python Fundamentals:** [Dependency injection and a test double](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/)
 - **News Hub (FastAPI):** [Залежності: Depends](https://nikoriak.dev/news_hub/03_fastapi_core/dependencies/) (in Ukrainian)
 - **Python documentation:** [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol) · [`functools.partial`](https://docs.python.org/3/library/functools.html#functools.partial) · [`unittest.mock`](https://docs.python.org/3/library/unittest.mock.html)

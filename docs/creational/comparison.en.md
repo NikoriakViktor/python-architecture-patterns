@@ -1,9 +1,11 @@
 ---
 title: "Factory Method vs Abstract Factory vs Builder in Python"
-description: "Factory Method, Abstract Factory, Builder, Prototype or Singleton: one Python example that grows with the requirements, and when a function is enough."
+description: "How Factory Method differs from Abstract Factory, Builder, Prototype and Singleton: one Python example that grows together with the requirements."
 ---
 
-# Creational patterns compared: which one to choose
+# Factory Method vs Abstract Factory vs Builder in Python
+
+**In short.** A factory method creates one object, and a subclass makes the choice. An abstract factory creates a family of compatible objects and is passed in ready. A builder assembles one object from parts, a prototype copies, a singleton does not let you create a second one. If you only need “name → class”, a dictionary is enough.
 
 Anna has read five chapters and asks: "I need to create a transport for a delivery. Which pattern do I take?" Maksym answers with a question: "And what exactly will change tomorrow?" Without it, any choice is a guess.
 
@@ -204,5 +206,5 @@ A factory returns the result at once. While the parts are being gathered, somebo
 
 ## Related pages and links
 
-- **In this book:** [Factory Method pattern in Python](factory_method.md) · [Builder pattern in Python](builder.md) · [How to choose a design pattern](../choosing/how_to_choose.md)
+- **In this book:** [Factory Method Pattern in Python: Example and UML](factory_method.md) · [Builder Pattern in Python: Example, UML and dataclass](builder.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md)
 - **Python Fundamentals:** [Patterns by problem](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/)

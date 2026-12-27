@@ -1,9 +1,11 @@
 ---
-title: "Породжувальні патерни і проста фабрика"
-description: "Породжувальні патерни в Python: що вони вирішують, з чого почати і як працює проста фабрика зі словником."
+title: "Породжувальні патерни на Python і проста фабрика"
+description: "Породжувальні патерни проєктування на Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton і проста фабрика зі словником."
 ---
 
-# Породжувальні патерни і проста фабрика
+# Породжувальні патерни на Python і проста фабрика
+
+**Коротко.** Породжувальні патерни відповідають на питання, хто й як створює об'єкти. Код, який користується об'єктом, не має знати його точного класу. Починай із простої фабрики: функції зі словником «назва → клас». Складніші патерни бери, коли її замало.
 
 Диспетчерська обирає транспорт для доставки:
 
@@ -100,5 +102,5 @@ print(make_transport("car").describe())
 
 ## Далі за темою
 
-- **У цій книзі:** [Фабричний метод (Factory Method) на Python](factory_method.md) · [Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Порівняння породжувальних патернів](comparison.md)
+- **У цій книзі:** [Патерн Фабричний метод (Factory Method) на Python: приклад](factory_method.md) · [Патерн Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Factory Method чи Abstract Factory: порівняння на Python](comparison.md)
 - **Python Fundamentals:** [Патерн 2: Function Factory (Фабрика функцій)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_factory/)

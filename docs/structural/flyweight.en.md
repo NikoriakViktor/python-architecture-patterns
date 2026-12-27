@@ -1,9 +1,11 @@
 ---
-title: "Flyweight pattern in Python"
-description: "The Flyweight pattern in Python: shared state for many objects, less memory, cache and __slots__."
+title: "Flyweight Pattern in Python: Example That Saves Memory"
+description: "The Flyweight pattern in Python: shared state for many objects, functools.cache, __slots__, a memory measurement, an example and UML."
 ---
 
-# Flyweight pattern in Python
+# Flyweight Pattern in Python: Example That Saves Memory
+
+**In short.** A flyweight saves memory when there are very many objects and their data repeats. The same immutable part is stored once and shared by all, and each object keeps its own part separately. In Python a function with `functools.cache` is enough for this. For hundreds of objects you do not need it.
 
 Iryna wants to see all the rides of the day on a map. There are a hundred thousand of them, and every point has its icon and colour. The map opens, but it eats all the memory of the laptop.
 
@@ -186,7 +188,7 @@ Every point has its own, so there is nothing to share. Only what repeats goes in
 
 ## Related pages and links
 
-- **In this book:** [Singleton in Python: five ways and their problems](../creational/singleton.md) · [Proxy pattern in Python](proxy.md)
+- **In this book:** [Singleton Pattern in Python: Five Ways and Their Problems](../creational/singleton.md) · [Proxy Pattern in Python: Cache and Access Control Example](proxy.md)
 - **Python Fundamentals:** [Properties and special methods](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [`__slots__`](https://docs.python.org/3/reference/datamodel.html#slots)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/flyweight)

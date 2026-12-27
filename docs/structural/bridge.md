@@ -1,9 +1,11 @@
 ---
-title: "Міст (Bridge) на Python"
-description: "Патерн Bridge на Python: дві незалежні осі змін без вибуху підкласів. UML, код і порівняння з композицією."
+title: "Патерн Міст (Bridge) на Python: дві осі без зайвих класів"
+description: "Патерн Міст (Bridge) на Python: два незалежні напрями змін без вибуху підкласів. Приклад зі сповіщеннями, UML і композиція."
 ---
 
-# Міст (Bridge) на Python
+# Патерн Міст (Bridge) на Python: дві осі без зайвих класів
+
+**Коротко.** Міст розділяє дві речі, які змінюються незалежно, наприклад вид повідомлення й канал доставки, на дві ієрархії та з'єднує їх композицією. Замість класу на кожне поєднання маєш додавання: новий канал – один клас. Якщо напрям змін один, міст зайвий.
 
 «Смачно» пише клієнтам у Telegram і надсилає SMS. На кожне сполучення є свій клас, так було найшвидше.
 
@@ -196,7 +198,7 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Стратегія (Strategy) на Python](../behavioral/strategy.md) · [Адаптер (Adapter) на Python](adapter.md) · [Принципи ООП, на яких стоять патерни](../foundations/oop_principles.md)
+- **У цій книзі:** [Патерн Стратегія (Strategy) на Python: приклад замість if/elif](../behavioral/strategy.md) · [Патерн Адаптер (Adapter) на Python: приклад і UML](adapter.md) · [Принципи ООП у Python: приклади, композиція і наслідування](../foundations/oop_principles.md)
 - **Python Fundamentals:** [Патерн: композиція замість успадкування — ComposedDelivery](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_03_composition/)
 - **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/bridge)

@@ -1,9 +1,11 @@
 ---
-title: "State pattern in Python: a finite state machine"
-description: "The State pattern in Python: order statuses without an if in every method, state classes and a transition table."
+title: "State Pattern in Python: State Machine Example"
+description: "The State pattern in Python: order statuses without an if in every method. State classes, a transition table, an example and UML."
 ---
 
-# State pattern in Python: a finite state machine
+# State Pattern in Python: State Machine Example
+
+**In short.** The State pattern moves the behavior of each status into its own class, and the object behaves as its current state allows. Long `if status == ...` chains disappear. If the behavior is almost the same, a dictionary of transitions `{(state, event): new_state}` is enough.
 
 A new order can be cancelled for free, and one that is already being cooked for half the price. Anna checks the status in every method. Then the status "on the way" appeared.
 
@@ -167,7 +169,7 @@ ValueError: cancel is forbidden in the state "on the way"
 | Card | |
 |---|---|
 | **Intent** | An object changes its behavior together with its state, as if its class changed |
-| **Task in "Smachno + Taxi"** | An order (the state diagram from section [“UML for Python developers: class, sequence and state diagrams”](../foundations/uml.md)): `cancel()` is free in the state "new", has a fee in "cooking" and is forbidden in "on the way". Every method has an `if status == ...` with five branches |
+| **Task in "Smachno + Taxi"** | An order (the state diagram from section [“UML Class and Sequence Diagrams with Python Examples”](../foundations/uml.md)): `cancel()` is free in the state "new", has a fee in "cooking" and is forbidden in "on the way". Every method has an `if status == ...` with five branches |
 | **Participants** | `Context` (the order: holds the current state and delegates to it); `State` (the interface of the actions); `ConcreteState` (the behavior in one state + the decision where to go next) |
 | **When to use** | many methods with the same `if/elif` on the status; a life cycle with clear transitions |
 | **When not to use** | there are 2–3 states and the behavior is almost the same: a dictionary of allowed transitions is simpler |
@@ -240,7 +242,7 @@ A new class appears, and `Cooking.next` leads to it. `Order` stays the same.
 
 ## Related pages and links
 
-- **In this book:** [Strategy pattern in Python](strategy.md) · [Behavioral patterns compared: Strategy vs State and others](comparison.md) · [UML for Python developers: class, sequence and state diagrams](../foundations/uml.md)
+- **In this book:** [Strategy Pattern in Python: Example Instead of if/elif](strategy.md) · [Strategy vs State Pattern, Observer vs Mediator in Python](comparison.md) · [UML Class and Sequence Diagrams with Python Examples](../foundations/uml.md)
 - **Python Fundamentals:** [State machine — prevent a second collection](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_state_machine/)
 - **Python documentation:** [`enum`](https://docs.python.org/3/library/enum.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/state)

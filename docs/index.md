@@ -5,6 +5,8 @@ description: "Відкрита книга про архітектуру й па�
 
 # Архітектура і патерни на Python
 
+**Коротко.** Книга пояснює 23 патерни проєктування й архітектуру застосунку на Python: коли патерн справді потрібен, а коли досить однієї функції. Кожен розділ починається з проблеми в коді, далі йдуть приклад, схема й коротша версія для Python. Книга безкоштовна й відкрита.
+
 Анна вміє писати класи, але вони народжуються «як вийшло». Одного дня диспетчерська «Смачно + Таксі» просить четвертий спосіб рахувати доставку, і для цього доводиться відкрити функцію на 40 рядків `if/elif`, яку всі бояться чіпати. Максим каже: «Це не твоя помилка. Для таких задач уже є відомі форми коду, і в них є назви».
 
 Ця книга про ці форми: як розкласти програму на шари, які патерни проєктування справді потрібні в Python і коли замість патерну вистачить однієї функції. А ще про рішення поза патернами: як спроєктувати базу й класи, яку базу, фреймворк і фронтенд обрати, як підключити мовну модель. Усі приклади живуть в одній системі: ресторани готують замовлення, кур'єри їх возять, диспетчерська все координує.
@@ -28,50 +30,50 @@ description: "Відкрита книга про архітектуру й па�
 
 ### Частина I. Основа: шари, UML, принципи
 
-- [Що таке патерн проєктування](foundations/what_is_a_pattern.md)
+- [Патерни проєктування: що це простими словами, 23 патерни GoF](foundations/what_is_a_pattern.md)
 - [Чиста архітектура на Python: шари, порти, адаптери](foundations/clean_architecture.md)
-- [UML для програміста: діаграми класів, послідовності, станів](foundations/uml.md)
-- [Принципи ООП, на яких стоять патерни](foundations/oop_principles.md)
-- [SOLID на Python: п'ять принципів із прикладами](foundations/solid.md)
-- [Функція замість класу: функціональні інтерфейси в Python](foundations/functions_instead_of_classes.md)
+- [UML діаграма класів і послідовності: зв'язки і приклади](foundations/uml.md)
+- [Принципи ООП у Python: приклади, композиція і наслідування](foundations/oop_principles.md)
+- [SOLID принципи на Python простими словами, з прикладами](foundations/solid.md)
+- [Функція замість класу в Python: Callable, partial, замикання](foundations/functions_instead_of_classes.md)
 
 ### Частина II. Породжувальні патерни
 
-- [Породжувальні патерни і проста фабрика](creational/index.md)
-- [Фабричний метод (Factory Method) на Python](creational/factory_method.md)
-- [Абстрактна фабрика (Abstract Factory) на Python](creational/abstract_factory.md)
-- [Будівельник (Builder) на Python](creational/builder.md)
-- [Прототип (Prototype) на Python: copy і deepcopy](creational/prototype.md)
-- [Одинак (Singleton) на Python: п'ять способів](creational/singleton.md)
-- [Порівняння породжувальних патернів](creational/comparison.md)
+- [Породжувальні патерни на Python і проста фабрика](creational/index.md)
+- [Патерн Фабричний метод (Factory Method) на Python: приклад](creational/factory_method.md)
+- [Патерн Абстрактна фабрика (Abstract Factory) на Python](creational/abstract_factory.md)
+- [Патерн Будівельник (Builder) на Python: приклад і UML](creational/builder.md)
+- [Патерн Прототип (Prototype) на Python: copy чи deepcopy](creational/prototype.md)
+- [Патерн Одинак (Singleton) на Python: п'ять способів](creational/singleton.md)
+- [Factory Method чи Abstract Factory: порівняння на Python](creational/comparison.md)
 
 ### Частина III. Структурні патерни
 
-- [Структурні патерни на Python](structural/index.md)
-- [Адаптер (Adapter) на Python](structural/adapter.md)
-- [Міст (Bridge) на Python](structural/bridge.md)
-- [Компонувальник (Composite) на Python](structural/composite.md)
-- [Декоратор (Decorator) як патерн на Python](structural/decorator.md)
-- [Фасад (Facade) на Python](structural/facade.md)
-- [Легковаговик (Flyweight) на Python](structural/flyweight.md)
-- [Заступник (Proxy) на Python](structural/proxy.md)
+- [Структурні патерни на Python: сім патернів і коли який](structural/index.md)
+- [Патерн Адаптер (Adapter) на Python: приклад і UML](structural/adapter.md)
+- [Патерн Міст (Bridge) на Python: дві осі без зайвих класів](structural/bridge.md)
+- [Патерн Компонувальник (Composite) на Python: дерево об'єктів](structural/composite.md)
+- [Патерн Декоратор на Python: обгортки і різниця з @decorator](structural/decorator.md)
+- [Патерн Фасад (Facade) на Python: приклад і UML](structural/facade.md)
+- [Патерн Легковаговик (Flyweight) на Python: економія пам'яті](structural/flyweight.md)
+- [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](structural/proxy.md)
 - [Adapter, Decorator, Proxy, Facade: у чому різниця](structural/comparison.md)
 
 ### Частина IV. Поведінкові патерни
 
-- [Поведінкові патерни на Python](behavioral/index.md)
-- [Ланцюжок обов'язків (Chain of Responsibility) на Python](behavioral/chain_of_responsibility.md)
-- [Команда (Command) на Python: undo і журнал дій](behavioral/command.md)
-- [Інтерпретатор (Interpreter) на Python](behavioral/interpreter.md)
-- [Ітератор (Iterator) як патерн на Python](behavioral/iterator.md)
-- [Посередник (Mediator) на Python](behavioral/mediator.md)
-- [Знімок (Memento) на Python](behavioral/memento.md)
-- [Спостерігач (Observer) на Python: події й підписки](behavioral/observer.md)
-- [Стан (State) на Python: скінченний автомат](behavioral/state.md)
-- [Стратегія (Strategy) на Python](behavioral/strategy.md)
-- [Шаблонний метод (Template Method) на Python](behavioral/template_method.md)
-- [Відвідувач (Visitor) на Python і singledispatch](behavioral/visitor.md)
-- [Порівняння поведінкових патернів](behavioral/comparison.md)
+- [Поведінкові патерни на Python: одинадцять і коли який](behavioral/index.md)
+- [Патерн Ланцюжок обов'язків (Chain of Responsibility) на Python](behavioral/chain_of_responsibility.md)
+- [Патерн Команда (Command) на Python: undo і журнал дій](behavioral/command.md)
+- [Патерн Інтерпретатор (Interpreter) на Python: мова правил](behavioral/interpreter.md)
+- [Патерн Ітератор (Iterator) на Python: генератор і yield](behavioral/iterator.md)
+- [Патерн Посередник (Mediator) на Python: приклад і UML](behavioral/mediator.md)
+- [Патерн Знімок (Memento) на Python: undo через копію стану](behavioral/memento.md)
+- [Патерн Спостерігач (Observer) на Python: події і підписки](behavioral/observer.md)
+- [Патерн Стан (State) на Python: скінченний автомат](behavioral/state.md)
+- [Патерн Стратегія (Strategy) на Python: приклад замість if/elif](behavioral/strategy.md)
+- [Патерн Шаблонний метод (Template Method) на Python: приклад](behavioral/template_method.md)
+- [Патерн Відвідувач (Visitor) на Python і singledispatch](behavioral/visitor.md)
+- [Strategy чи State, Observer чи Mediator: порівняння патернів](behavioral/comparison.md)
 
 ### Частина V. Архітектура застосунку
 
@@ -114,21 +116,21 @@ description: "Відкрита книга про архітектуру й па�
 
 ### Частина VI. Рефакторинг до патернів
 
-- [Рефакторинг до патернів: сервіс доставки крок за кроком](refactoring/smachno_taxi.md)
-- [Рефакторинг до патернів: аналіз «Титаніка»](refactoring/titanic.md)
-- [Рефакторинг до патернів: класи автомобілів](refactoring/cars.md)
+- [Рефакторинг коду на Python: приклад крок за кроком](refactoring/smachno_taxi.md)
+- [Патерн Specification на Python: складні фільтри без повторів](refactoring/titanic.md)
+- [Композиція замість наслідування на Python: приклад із Car](refactoring/cars.md)
 
 ### Частина VII. Як обирати
 
-- [Як обрати патерн проєктування](choosing/how_to_choose.md)
-- [Чистий код: запахи, антипатерни й зайві патерни](choosing/clean_code.md)
-- [Патерни у стандартній бібліотеці Python](choosing/standard_library.md)
+- [Який патерн проєктування обрати: таблиця від проблеми](choosing/how_to_choose.md)
+- [Чистий код на Python: запахи коду й антипатерни](choosing/clean_code.md)
+- [Патерни проєктування у стандартній бібліотеці Python](choosing/standard_library.md)
 
 ### Довідник
 
-- [Питання про патерни проєктування з відповідями](reference/self_check.md)
-- [Глосарій: архітектура і патерни](reference/glossary.md)
-- [Джерела про патерни й архітектуру](reference/sources.md)
+- [Патерни проєктування: питання з відповідями до співбесіди](reference/self_check.md)
+- [Глосарій термінів: архітектура програм і патерни](reference/glossary.md)
+- [Книги про патерни проєктування й архітектуру: джерела](reference/sources.md)
 
 ## Інші книги
 

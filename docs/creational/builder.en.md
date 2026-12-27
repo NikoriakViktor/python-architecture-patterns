@@ -1,9 +1,11 @@
 ---
-title: "Builder pattern in Python"
-description: "The Builder pattern in Python: assemble a complex object step by step, check it as a whole, and see why a dataclass is often enough."
+title: "Builder Pattern in Python: Example, UML and dataclass"
+description: "The Builder pattern in Python: a complex object step by step, a check that it is complete, UML and cases when a dataclass is enough."
 ---
 
-# Builder pattern in Python
+# Builder Pattern in Python: Example, UML and dataclass
+
+**In short.** A builder assembles a complex object step by step and returns it only when it is complete. It is useful when there are many fields and the steps really are spread over time. For three to five fields in Python it is simpler to take a `@dataclass` with keyword arguments.
 
 An order grows new fields: restaurant, dishes, address, promo code, comment, "contactless". Anna adds them to the constructor one by one.
 
@@ -277,7 +279,7 @@ It silently gives no discount: `PROMOS.get(self._promo, 0)` returns 0. It is kin
 
 ## Related pages and links
 
-- **In this book:** [Abstract Factory pattern in Python](abstract_factory.md) · [Prototype pattern in Python: copy and deepcopy](prototype.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **In this book:** [Abstract Factory Pattern in Python: Example and UML](abstract_factory.md) · [Prototype Pattern in Python: copy vs deepcopy](prototype.md) · [Factory Method vs Abstract Factory vs Builder in Python](comparison.md)
 - **Python Fundamentals:** [Properties and special methods](https://nikoriak.dev/python-fundamentals/en/05_oop/07_property_dunder/)
 - **Python documentation:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/builder)

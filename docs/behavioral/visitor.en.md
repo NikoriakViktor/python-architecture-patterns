@@ -1,9 +1,11 @@
 ---
-title: "Visitor pattern in Python and singledispatch"
-description: "The Visitor pattern in Python: new operations over a stable hierarchy, double dispatch, singledispatch and match."
+title: "Visitor Pattern in Python: Example with singledispatch"
+description: "The Visitor pattern in Python: new operations without changing classes, double dispatch, singledispatch, match, an example and UML."
 ---
 
-# Visitor pattern in Python and singledispatch
+# Visitor Pattern in Python: Example with singledispatch
+
+**In short.** A visitor moves a new operation out of the classes into a separate object, so a tax, a label or a report is added without touching the classes themselves. In Python `functools.singledispatch` or `match` is shorter. If new kinds of objects appear often, this pattern is inconvenient.
 
 A dish and a drink know their price. The accountants ask for the tax, and Anna adds a method. The kitchen asks for the time, the analysts for calories, the restaurant for a label. The menu classes grow every week.
 
@@ -198,7 +200,7 @@ It calls the base function, which raises `TypeError` with the name of the type. 
 
 ## Related pages and links
 
-- **In this book:** [Composite pattern in Python](../structural/composite.md) · [Interpreter pattern in Python](interpreter.md)
+- **In this book:** [Composite Pattern in Python: a Tree Example with UML](../structural/composite.md) · [Interpreter Pattern in Python: a Small Rule Language](interpreter.md)
 - **Python Fundamentals:** [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [the match statement](https://docs.python.org/3/reference/compound_stmts.html#the-match-statement)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/visitor)

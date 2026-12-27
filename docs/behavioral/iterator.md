@@ -1,9 +1,11 @@
 ---
-title: "Ітератор (Iterator) як патерн на Python"
-description: "Патерн Iterator на Python: обхід своєї колекції через __iter__ і генератор, не розкриваючи її будови."
+title: "Патерн Ітератор (Iterator) на Python: генератор і yield"
+description: "Патерн Ітератор (Iterator) на Python: обхід власної колекції циклом for через метод __iter__ і генератор з yield. Приклад і UML."
 ---
 
-# Ітератор (Iterator) як патерн на Python
+# Патерн Ітератор (Iterator) на Python: генератор і yield
+
+**Коротко.** Ітератор дає змогу пройти всі елементи колекції, не знаючи, як вона влаштована. У Python він вбудований у мову: додай класу метод `__iter__` з `yield`, і об'єкт працюватиме в `for`, `list()` та `sum()`.
 
 Вільних водіїв тримали у звичайному списку. Список перебирали в диспетчерській, у звіті й у боті. Потім водіїв розділили за районами, і список став словником.
 
@@ -170,7 +172,7 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Компонувальник (Composite) на Python](../structural/composite.md) · [Відвідувач (Visitor) на Python і singledispatch](visitor.md)
+- **У цій книзі:** [Патерн Компонувальник (Composite) на Python: дерево об'єктів](../structural/composite.md) · [Патерн Відвідувач (Visitor) на Python і singledispatch](visitor.md)
 - **Python Fundamentals:** [Патерн: ітератор — ShiftLog і Peekable](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_iterator/) · [Ітератори й генератори](https://nikoriak.dev/python-fundamentals/03_functions/07_iterators_generators/)
 - **Документація Python:** [`collections.abc`](https://docs.python.org/3/library/collections.abc.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/iterator)

@@ -1,9 +1,11 @@
 ---
 title: "Чиста архітектура на Python: шари, порти, адаптери"
-description: "Чиста архітектура на прикладі одного сервісу доставки: чотири кола, правило залежностей, порти й адаптери, той самий код до і після."
+description: "Чиста архітектура на прикладі сервісу доставки: чотири кола, правило залежностей, порти й адаптери, той самий код на Python до і після."
 ---
 
 # Чиста архітектура на Python: шари, порти, адаптери
+
+**Коротко.** Чиста архітектура відділяє правила бізнесу від бази даних, фреймворку й чужих сервісів. Головне правило одне: залежності в коді спрямовані лише всередину. Внутрішній код оголошує інтерфейс (порт), а зовнішній його реалізує (адаптер). Тому правила можна перевірити без бази.
 
 Ірина просить дрібницю: «Підніми мінімальне замовлення до 150 грн». Анна міняє одне число й хоче його перевірити. Для цього їй потрібні база даних і телефон, на який прийде SMS. Щось тут не так: правило про гроші не має нічого спільного з телефоном.
 
@@ -470,7 +472,7 @@ smachno_taxi/
 
 ## Далі за темою
 
-- **У цій книзі:** [SOLID на Python: п'ять принципів із прикладами](solid.md) · [Архітектурні патерни на Python](../architecture/index.md) · [Composition Root і bootstrap.py на Python](../architecture/composition_root.md)
+- **У цій книзі:** [SOLID принципи на Python простими словами, з прикладами](solid.md) · [Архітектурні патерни на Python](../architecture/index.md) · [Composition Root і bootstrap.py на Python](../architecture/composition_root.md)
 - **Python Fundamentals:** [Патерн: впровадження залежності і тестовий двійник — SmsGateway](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/06_application_architecture/services_selectors/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/)

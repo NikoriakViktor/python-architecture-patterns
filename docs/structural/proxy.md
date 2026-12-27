@@ -1,9 +1,11 @@
 ---
-title: "Заступник (Proxy) на Python"
-description: "Патерн Proxy на Python: кеш, права доступу й відкладене створення перед справжнім об'єктом."
+title: "Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ"
+description: "Патерн Проксі (Proxy, або Заступник) на Python: кеш, права доступу й відкладене створення перед справжнім об'єктом. Приклад і UML."
 ---
 
-# Заступник (Proxy) на Python
+# Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ
+
+**Коротко.** Проксі стоїть перед справжнім об'єктом, має той самий інтерфейс і вирішує, чи пускати виклик далі. Так додають кеш, перевірку прав або відкладене створення, а код, який викликає, не змінюється. Кеш для функції в Python уже є: `functools.cache`.
 
 Меню ресторану приходить від партнера, і кожен запит триває секунду. Анна запам'ятала відповідь просто на сторінці меню. Партнер усе одно скаржиться на навантаження.
 
@@ -192,7 +194,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Декоратор (Decorator) як патерн на Python](decorator.md) · [Легковаговик (Flyweight) на Python](flyweight.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **У цій книзі:** [Патерн Декоратор на Python: обгортки і різниця з @decorator](decorator.md) · [Патерн Легковаговик (Flyweight) на Python: економія пам'яті](flyweight.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
 - **Python Fundamentals:** [@property, декоратори класів, dunder](https://nikoriak.dev/python-fundamentals/05_oop/07_property_dunder/)
 - **Notes Chat App (Django):** [Кешування в Django](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_cache_full/)
 - **News Hub (FastAPI):** [Стратегії кешу](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/caching/)

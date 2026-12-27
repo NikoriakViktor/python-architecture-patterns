@@ -1,9 +1,11 @@
 ---
-title: "Фабричний метод (Factory Method) на Python"
-description: "Патерн Factory Method на Python: задача, UML, класичний код, пітонічна версія і коли він не потрібен."
+title: "Патерн Фабричний метод (Factory Method) на Python: приклад"
+description: "Патерн Фабричний метод (Factory Method) на Python: приклад із доставкою, UML, класичний код, коротша версія і коли він не потрібен."
 ---
 
-# Фабричний метод (Factory Method) на Python
+# Патерн Фабричний метод (Factory Method) на Python: приклад
+
+**Коротко.** Фабричний метод – це метод, який створює об'єкт і який підклас може перевизначити. Спільний алгоритм лишається в базовому класі, а який саме об'єкт створити, вирішує нащадок. У Python часто досить передати клас параметром.
 
 «Смачно» возить їжу велосипедом і машиною. Час рахують майже однаково, тож Анна написала дві схожі функції. Потім Ірина попросила: «Додавай п'ять хвилин, щоб кур'єр устиг віддати замовлення».
 
@@ -221,7 +223,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Породжувальні патерни і проста фабрика](index.md) · [Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Шаблонний метод (Template Method) на Python](../behavioral/template_method.md)
+- **У цій книзі:** [Породжувальні патерни на Python і проста фабрика](index.md) · [Патерн Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Патерн Шаблонний метод (Template Method) на Python: приклад](../behavioral/template_method.md)
 - **Python Fundamentals:** [Патерн: фабричний метод — Order.from_line](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_factory_method/) · [Патерн 2: Function Factory (Фабрика функцій)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_factory/)
 - **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/factory-method)

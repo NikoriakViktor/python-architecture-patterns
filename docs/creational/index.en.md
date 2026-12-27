@@ -1,9 +1,11 @@
 ---
-title: "Creational patterns and Simple Factory in Python"
-description: "Creational design patterns in Python: what they solve, where to start and how a Simple Factory with a dictionary works."
+title: "Creational Patterns in Python and the Simple Factory"
+description: "Creational design patterns in Python: Factory Method, Abstract Factory, Builder, Prototype, Singleton and a simple factory with a dictionary."
 ---
 
-# Creational patterns and Simple Factory in Python
+# Creational Patterns in Python and the Simple Factory
+
+**In short.** Creational patterns answer the question of who creates objects and how. The code that uses an object should not know its exact class. Start with a simple factory: a function with a dictionary “name → class”. Take the more complex patterns when it is not enough.
 
 The dispatch office chooses a vehicle for a delivery:
 
@@ -100,5 +102,5 @@ No. If there is one class and no choice, <code>Order(...)</code> is more honest 
 
 ## Related pages and links
 
-- **In this book:** [Factory Method pattern in Python](factory_method.md) · [Abstract Factory pattern in Python](abstract_factory.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **In this book:** [Factory Method Pattern in Python: Example and UML](factory_method.md) · [Abstract Factory Pattern in Python: Example and UML](abstract_factory.md) · [Factory Method vs Abstract Factory vs Builder in Python](comparison.md)
 - **Python Fundamentals:** [Function factory — configure a discount](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_factory/)

@@ -1,9 +1,11 @@
 ---
-title: "Strategy pattern in Python"
-description: "The Strategy pattern in Python: interchangeable algorithms instead of if/elif, as a class or as a function argument."
+title: "Strategy Pattern in Python: Example Instead of if/elif"
+description: "The Strategy pattern in Python: interchangeable algorithms instead of if/elif, a class or a function as an argument, UML and Strategy vs State."
 ---
 
-# Strategy pattern in Python
+# Strategy Pattern in Python: Example Instead of if/elif
+
+**In short.** A strategy moves each way to calculate something into its own function or class with the same call. The needed way is passed from outside, so a new one is added without edits in the old code. In Python a strategy is often a function, like `key=` in `sorted`.
 
 In the chapter ["What is a pattern"](../foundations/what_is_a_pattern.md) Anna moved the tariffs out of `if/elif` into separate functions. A month later Iryna brings something new: the night surcharge must work **on top of any** tariff. In the old version it would look like this:
 
@@ -112,7 +114,7 @@ Interchangeable ways to do the same thing are called **strategies**. The order d
 | Card | |
 |---|---|
 | **Intent** | A family of interchangeable algorithms behind one interface; the algorithm is chosen and replaced while the program runs |
-| **Task in "Smachno + Taxi"** | The same task as in section [“What is a design pattern?”](../foundations/what_is_a_pattern.md): the delivery price by distance, a fixed one for partners, one with a night surcharge. A new tariff should not touch the order code |
+| **Task in "Smachno + Taxi"** | The same task as in section [“What Is a Design Pattern? The 23 GoF Patterns Explained”](../foundations/what_is_a_pattern.md): the delivery price by distance, a fixed one for partners, one with a night surcharge. A new tariff should not touch the order code |
 | **Participants** | `Context` (the order: holds a strategy and delegates the calculation to it); `Strategy` (the interface `cost(km)`); `ConcreteStrategy` (a tariff) |
 | **When to use** | several versions of one algorithm, chosen by a setting or by data; an `if/elif` that chooses a formula |
 | **When not to use** | there is only one version: do not invent an interface in advance |
@@ -173,7 +175,7 @@ In `sorted(..., key=...)`: the sorting is the same, and you pass the rule of com
 
 ## Related pages and links
 
-- **In this book:** [State pattern in Python: a finite state machine](state.md) · [Template Method pattern in Python](template_method.md) · [Functions instead of classes in Python patterns](../foundations/functions_instead_of_classes.md)
+- **In this book:** [State Pattern in Python: State Machine Example](state.md) · [Template Method Pattern in Python: Example and UML](template_method.md) · [Functions Instead of Classes in Python: Callable and partial](../foundations/functions_instead_of_classes.md)
 - **Python Fundamentals:** [Strategy — choose a discount at checkout](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_strategy/)
 - **Python documentation:** [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol) · [functional programming](https://docs.python.org/3/howto/functional.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/strategy)

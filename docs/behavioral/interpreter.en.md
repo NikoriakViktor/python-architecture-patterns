@@ -1,9 +1,11 @@
 ---
-title: "Interpreter pattern in Python"
-description: "The Interpreter pattern in Python: a small language of rules, an expression tree and evaluation."
+title: "Interpreter Pattern in Python: a Small Rule Language"
+description: "The Interpreter pattern in Python: a small language of rules, an expression tree and evaluation without eval. An example and UML."
 ---
 
-# Interpreter pattern in Python
+# Interpreter Pattern in Python: a Small Rule Language
+
+**In short.** An interpreter describes a small language with classes: every rule is a tree node with an `evaluate` method. This way promotion conditions can be written as text without releasing a new version of the program. For a large grammar take a ready parser, not this pattern.
 
 Every week Iryna invents a new promotion: "at night, if the sum is over 500", "at night for vip customers". Every time Anna adds a function and deploys a new version.
 
@@ -196,6 +198,6 @@ Only during evaluation: `ctx[self.name]` raises `KeyError`. It is better to chec
 
 ## Related pages and links
 
-- **In this book:** [Composite pattern in Python](../structural/composite.md) · [Visitor pattern in Python and singledispatch](visitor.md)
+- **In this book:** [Composite Pattern in Python: a Tree Example with UML](../structural/composite.md) · [Visitor Pattern in Python: Example with singledispatch](visitor.md)
 - **Python Fundamentals:** [Recursion, merge sort and backtracking](https://nikoriak.dev/python-fundamentals/en/03_functions/10_recursion/)
 - **Python documentation:** [`ast`](https://docs.python.org/3/library/ast.html)

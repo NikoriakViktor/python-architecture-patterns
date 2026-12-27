@@ -1,9 +1,11 @@
 ---
-title: "Prototype pattern in Python: copy and deepcopy"
-description: "The Prototype pattern in Python: copy a ready object, the difference between copy and deepcopy, and dataclasses.replace."
+title: "Prototype Pattern in Python: copy vs deepcopy"
+description: "The Prototype pattern in Python: a copy of a ready object, the difference between copy and deepcopy, dataclasses.replace, an example and UML."
 ---
 
-# Prototype pattern in Python: copy and deepcopy
+# Prototype Pattern in Python: copy vs deepcopy
+
+**In short.** A prototype creates a new object by copying a ready one. `copy.copy` copies only the top level, so a nested list stays shared, and `copy.deepcopy` copies everything inside. For a dataclass `dataclasses.replace` is handy: it changes one field.
 
 Olena presses "Repeat order". Anna writes the shortest thing that comes to mind: today's order equals yesterday's, only the day is different.
 
@@ -216,7 +218,7 @@ It fails with `TypeError`: a lock cannot be copied. Then you write your own `__d
 
 ## Related pages and links
 
-- **In this book:** [Builder pattern in Python](builder.md) · [Memento pattern in Python](../behavioral/memento.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **In this book:** [Builder Pattern in Python: Example, UML and dataclass](builder.md) · [Memento Pattern in Python: Undo with Snapshots](../behavioral/memento.md) · [Factory Method vs Abstract Factory vs Builder in Python](comparison.md)
 - **Python Fundamentals:** [Who owns the receipts? Classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/)
 - **Python documentation:** [`copy`](https://docs.python.org/3/library/copy.html) · [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/prototype)

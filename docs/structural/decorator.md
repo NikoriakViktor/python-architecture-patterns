@@ -1,9 +1,11 @@
 ---
-title: "Декоратор (Decorator) як патерн на Python"
-description: "Патерн Decorator на Python: додавати поведінку обгортками, порядок обгорток і різниця з синтаксисом @decorator."
+title: "Патерн Декоратор на Python: обгортки і різниця з @decorator"
+description: "Патерн Декоратор (Decorator) на Python: додати поведінку обгортками, порядок обгорток, UML і чим він відрізняється від синтаксису @decorator."
 ---
 
-# Декоратор (Decorator) як патерн на Python
+# Патерн Декоратор на Python: обгортки і різниця з @decorator
+
+**Коротко.** Декоратор додає об'єкту поведінку, загортаючи його в інший об'єкт із тим самим інтерфейсом. Обгортки можна складати, і порядок має значення. Синтаксис `@decorator` у Python – та сама ідея для функцій: логування, кеш, повтори.
 
 Нічна поїздка дорожча в півтора раза. За тварину в салоні доплата 50 грн. Анна зробила для кожного випадку підклас, а для обох разом поєднала їх.
 
@@ -258,7 +260,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Заступник (Proxy) на Python](proxy.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md) · [Ланцюжок обов'язків (Chain of Responsibility) на Python](../behavioral/chain_of_responsibility.md)
+- **У цій книзі:** [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](proxy.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md) · [Патерн Ланцюжок обов'язків (Chain of Responsibility) на Python](../behavioral/chain_of_responsibility.md)
 - **Python Fundamentals:** [Патерн 3: Decorator (Декоратор)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_03_decorator/) · [Декоратори](https://nikoriak.dev/python-fundamentals/03_functions/05_decorators/)
 - **News Hub (FastAPI):** [Middleware: шари навколо застосунку](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/middleware/)
 - **Документація Python:** [декоратор](https://docs.python.org/3/glossary.html#term-decorator) · [`functools`](https://docs.python.org/3/library/functools.html)

@@ -1,9 +1,11 @@
 ---
-title: "Відвідувач (Visitor) на Python і singledispatch"
-description: "Патерн Visitor на Python: нові операції над стабільною ієрархією, подвійна диспетчеризація, singledispatch і match."
+title: "Патерн Відвідувач (Visitor) на Python і singledispatch"
+description: "Патерн Відвідувач (Visitor) на Python: нові операції без зміни класів, подвійна диспетчеризація, singledispatch, match і UML."
 ---
 
-# Відвідувач (Visitor) на Python і singledispatch
+# Патерн Відвідувач (Visitor) на Python і singledispatch
+
+**Коротко.** Відвідувач виносить нову операцію з класів в окремий об'єкт, тому податок, етикетку чи звіт додають, не чіпаючи самих класів. У Python коротше працюють `functools.singledispatch` або `match`. Якщо часто з'являються нові види об'єктів, цей патерн незручний.
 
 Страва й напій знають свою ціну. Бухгалтерія просить податок, і Анна дописує метод. Кухня просить час, аналітика калорії, ресторан етикетку. Класи меню ростуть щотижня.
 
@@ -198,7 +200,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Компонувальник (Composite) на Python](../structural/composite.md) · [Інтерпретатор (Interpreter) на Python](interpreter.md)
+- **У цій книзі:** [Патерн Компонувальник (Composite) на Python: дерево об'єктів](../structural/composite.md) · [Патерн Інтерпретатор (Interpreter) на Python: мова правил](interpreter.md)
 - **Python Fundamentals:** [Наслідування, поліморфізм: таксі, кур'єр, самовивіз](https://nikoriak.dev/python-fundamentals/05_oop/03_inheritance_polymorphism/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [інструкція match](https://docs.python.org/3/reference/compound_stmts.html#the-match-statement)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/visitor)
