@@ -1,13 +1,13 @@
 ---
-title: "Database migrations in Python: changing a live schema"
+title: "Zero-Downtime Database Migrations: Expand, Migrate, Contract"
 description: "Changing a database schema under a running application: migrations as scripts, expand – migrate – contract, old and new code side by side. SQLite examples."
 ---
 
-# Database migrations in Python: changing a live schema
-
-"Smachno" decided to tidy up the names: the column `phone` becomes `phone_number`. Anna writes one line of `ALTER TABLE`, updates the code and deploys. The site already runs the new version, and the till in the hall runs the old one for another minute. Three orders fail with an error during that minute. "But I changed both the database and the code," says Anna. "At the same moment?" asks Maksym. "There is one database, and there are always two versions of the code during a deployment."
+# Zero-Downtime Database Migrations: Expand, Migrate, Contract
 
 **In short.** A schema changes together with the application, and every change is recorded as a **migration**: a small script in the repository, applied once and in order. A dangerous change (rename, split, delete) is broken into steps, each compatible with both the old and the new code: **expand, migrate, contract**.
+
+"Smachno" decided to tidy up the names: the column `phone` becomes `phone_number`. Anna writes one line of `ALTER TABLE`, updates the code and deploys. The site already runs the new version, and the till in the hall runs the old one for another minute. Three orders fail with an error during that minute. "But I changed both the database and the code," says Anna. "At the same moment?" asks Maksym. "There is one database, and there are always two versions of the code during a deployment."
 
 The examples on this page continue one another: run them from top to bottom. They run on SQLite; a separate section covers what is specific to PostgreSQL.
 

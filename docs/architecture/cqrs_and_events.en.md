@@ -1,9 +1,11 @@
 ---
-title: "CQRS in Python: writing apart from reading"
+title: "CQRS in Python: Example, Read Model and the N+1 Problem"
 description: "CQRS in Python with SQLite: why an orders page makes 101 queries, how to read it with one, and when a separate table for reading is worth it."
 ---
 
-# CQRS in Python: writing apart from reading
+# CQRS in Python: Example, Read Model and the N+1 Problem
+
+**In short.** CQRS separates writing from reading. Changes go through the model with its rules, and a page reads data with a separate function, in one query. This needs neither a second database nor a queue. A separate table for reading is added only when a measurement has shown that the query is slow.
 
 Iryna opens the page "Today's orders" and waits. Anna did everything right: she took the orders from the repository and calculated the sums with the method `total()`. "How many queries does this page make?" asks Maksym. Anna thinks it is one.
 

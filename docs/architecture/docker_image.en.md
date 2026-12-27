@@ -1,13 +1,13 @@
 ---
-title: "Docker for Python: one image from laptop to server"
-description: "Why you need a container if you have venv: the image as a unit of delivery, layer order in a Dockerfile, secrets, data and stopping a container. Real output."
+title: "Dockerfile for Python: Image, Layers and Secrets Explained"
+description: "Docker for Python: why a container if there is venv, the order of layers in a Dockerfile, secrets, data and stopping a container. Real output."
 ---
 
-# Docker for Python: one image from laptop to server
-
-On Anna's laptop the report service works. On the server it crashes: the Python version there is different and a system library is missing. "But I deployed the same code," says Anna. "The code is the same," agrees Maksym. "And what else does it need to start?"
+# Dockerfile for Python: Image, Layers and Secrets Explained
 
 **In short.** An application is more than its code: it needs an interpreter, packages and system libraries. An **image** gathers all of this into one unchanging file that starts the same way on a laptop, in CI and on a server. Settings and data do not go into the image: they come from outside.
+
+On Anna's laptop the report service works. On the server it crashes: the Python version there is different and a system library is missing. "But I deployed the same code," says Anna. "The code is the same," agrees Maksym. "And what else does it need to start?"
 
 The full example is in the folder [`examples/cafe_workers`](https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers). The outputs on this page come from runs on 26 December 2026; the times on your machine will differ.
 
@@ -167,7 +167,7 @@ During an update `docker stop` sends the process SIGTERM: "finish what you are d
 
 > 🤔 **Predict first:** what will happen to a job that counts a report for fifteen seconds?
 
-It will be cut off. For a web server ten seconds are usually enough, for background work often not; how to live with this is shown in the chapter ["Celery and Redis: why a task vanished or ran twice"](worker_failures.md). Two things are worth doing right now:
+It will be cut off. For a web server ten seconds are usually enough, for background work often not; how to live with this is shown in the chapter ["Celery and Redis: Why a Task Is Lost or Runs Twice"](worker_failures.md). Two things are worth doing right now:
 
 - Write `CMD` as a list: `["fastapi", "run", …]`. A line without brackets is started through `/bin/sh -c`, and the shell does not pass the signal on ([reference](https://docs.docker.com/reference/dockerfile/#entrypoint)).
 - Look at the exit code. `137` means the process was killed by force: it did not stop in time or took too much memory.

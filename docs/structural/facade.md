@@ -101,7 +101,7 @@ print(OrderFacade().place_order("Олена", ["борщ", "узвар"], 155))
 | **Учасники** | `Facade` (знає, кого й у якому порядку викликати); класи підсистеми (працюють і без фасаду); клієнт (знає лише фасад) |
 | **Коли брати** | кілька клієнтів повторюють ту саму послідовність викликів; треба сховати складність бібліотеки |
 | **Коли не брати** | фасад перетворюється на «божественний об'єкт», який робить усе й знає все — розділи на кілька |
-| **Пітонічно** | модуль або функція сервісного шару: `place_order(...)` (розділ [«Архітектурні патерни на Python»](../architecture/index.md), Service Layer) |
+| **Пітонічно** | модуль або функція сервісного шару: `place_order(...)` (розділ [«Архітектурні патерни на Python: Repository, DDD, CQRS та інші»](../architecture/index.md), Service Layer) |
 
 **Канонічна структура GoF:**
 
@@ -170,7 +170,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Патерн Адаптер (Adapter) на Python: приклад і UML](adapter.md) · [Service Layer на Python: один сценарій для всіх входів](../architecture/service_layer.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
+- **У цій книзі:** [Патерн Адаптер (Adapter) на Python: приклад і UML](adapter.md) · [Service Layer на Python: сервісний шар із прикладом](../architecture/service_layer.md) · [Adapter, Decorator, Proxy, Facade: у чому різниця](comparison.md)
 - **Python Fundamentals:** [Патерн: фасад — Dispatcher](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_facade/)
 - **Notes Chat App (Django):** [Django Services — Шар бізнес-логіки](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/facade)

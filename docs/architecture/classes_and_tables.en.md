@@ -1,13 +1,13 @@
 ---
-title: "Classes and tables in Python: Active Record or Data Mapper"
+title: "Active Record vs Data Mapper: Django ORM and SQLAlchemy"
 description: "Should classes mirror tables: where objects and rows diverge, a hand-written Data Mapper on SQLite, the lost update and a version number, Django and SQLAlchemy."
 ---
 
-# Classes and tables in Python: Active Record or Data Mapper
-
-Anna now has a [database schema](schema_design.md) with the tables `payments` and `refunds`, and a [class `Payment`](class_design.md) that guards the refund rule itself. What is left is to save one into the other. She writes an `INSERT` and gets an error: the database does not know what `Money` is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"
+# Active Record vs Data Mapper: Django ORM and SQLAlchemy
 
 **In short.** Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. **Active Record**: the class is a table row, like a Django model. **Data Mapper**: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the [repository](repository.md) of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.
+
+Anna now has a [database schema](schema_design.md) with the tables `payments` and `refunds`, and a [class `Payment`](class_design.md) that guards the refund rule itself. What is left is to save one into the other. She writes an `INSERT` and gets an error: the database does not know what `Money` is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on SQLite without third-party libraries; the two blocks with Django and SQLAlchemy at the end need those packages installed.
 

@@ -1,13 +1,13 @@
 ---
-title: "A data lake in Python: layers and the source of truth"
-description: "Raw, clean and ready data (bronze, silver, gold): why a lake needs layers, who owns the truth, how workers rebuild data and why it is safe. Python examples."
+title: "Data Lake in Python: Bronze, Silver and Gold Layers"
+description: "A data lake in Python: why it needs bronze, silver and gold layers, where the source of truth is, how workers rebuild the data and why it is safe."
 ---
 
-# A data lake in Python: layers and the source of truth
-
-Every evening the till sends a file of sales. Anna writes a script: remove the empty and strange rows, save a clean file. A month later Iryna asks: "And where are the refunds?" The refunds were negative amounts, and the script threw them away as "strange". "I'll fix the rule and recalculate," says Anna. "From what?" asks Maksym. The script overwrote the till's file every day.
+# Data Lake in Python: Bronze, Silver and Gold Layers
 
 **In short.** Data in a lake is kept in **layers**: raw (as it came, never changed), clean (checked and uniform) and ready (the answer to a question). Every fact has one **source of truth**. Everything else is a copy that can be deleted and built again. Workers rebuild the data, and it is the layers that make a repeated run safe.
+
+Every evening the till sends a file of sales. Anna writes a script: remove the empty and strange rows, save a clean file. A month later Iryna asks: "And where are the refunds?" The refunds were negative amounts, and the script threw them away as "strange". "I'll fix the rule and recalculate," says Anna. "From what?" asks Maksym. The script overwrote the till's file every day.
 
 This continues the chapter ["Data for reports"](analytics_data.md): that one was about *what* to store data in, this one is about *how* to arrange it. The examples run on the standard library and continue one another: run them from top to bottom.
 

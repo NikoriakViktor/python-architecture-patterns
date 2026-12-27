@@ -204,6 +204,6 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Патерн Спостерігач (Observer) на Python: події і підписки](observer.md) · [Патерн Фасад (Facade) на Python: приклад і UML](../structural/facade.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
+- **У цій книзі:** [Патерн Спостерігач (Observer) на Python: події і підписки](observer.md) · [Патерн Фасад (Facade) на Python: приклад і UML](../structural/facade.md) · [Domain Events і Outbox на Python: події без втрат](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн: сервіс і агрегат — DeliveryService](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_service_aggregate/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/mediator)

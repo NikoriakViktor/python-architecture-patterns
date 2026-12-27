@@ -101,7 +101,7 @@ A simple entrance to a complex system is called a **facade**. It can do nothing 
 | **Participants** | `Facade` (knows whom to call and in what order); the subsystem classes (they work without the facade too); the client (knows only the facade) |
 | **When to use it** | several clients repeat the same sequence of calls; you need to hide the complexity of a library |
 | **When not to use it** | the facade is turning into a "god object" that does everything and knows everything: split it into several |
-| **The Pythonic way** | a module or a function of the service layer: `place_order(...)` (section [“Architecture patterns in Python”](../architecture/index.md), Service Layer) |
+| **The Pythonic way** | a module or a function of the service layer: `place_order(...)` (section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md), Service Layer) |
 
 **The canonical GoF structure:**
 
@@ -170,7 +170,7 @@ People change it for different reasons: payments today, reports tomorrow, then t
 
 ## Related pages and links
 
-- **In this book:** [Adapter Pattern in Python: Example and UML](adapter.md) · [Service Layer in Python: one use case for every entrance](../architecture/service_layer.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md)
+- **In this book:** [Adapter Pattern in Python: Example and UML](adapter.md) · [Service Layer Pattern in Python: One Use Case, Many Entrances](../architecture/service_layer.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md)
 - **Python Fundamentals:** [Facade — one request to the dispatcher](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_facade/)
 - **Notes Chat App (Django):** [Django Services — the business logic layer](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_services_full/)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/facade)

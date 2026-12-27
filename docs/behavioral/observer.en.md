@@ -226,7 +226,7 @@ WeakSet holds: 0
 | **Participants** | `Subject` / publisher (the list of subscribers, `attach`, `detach`, `notify`); `Observer` / subscriber (`update`); concrete publishers and subscribers |
 | **When to use** | one event, many independent reactions, and the list of reactions changes; a UI that updates when the model changes; domain events |
 | **When not to use** | there is one permanent reaction: just call it; chains of notifications where it is hard to see who changed what |
-| **Pythonic** | a list of callback functions; Django signals (`post_save`); Message Bus (section [“Architecture patterns in Python”](../architecture/index.md)) |
+| **Pythonic** | a list of callback functions; Django signals (`post_save`); Message Bus (section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md)) |
 | **Layer** | entities produce events, adapters subscribe |
 
 **The canonical GoF structure:**
@@ -304,7 +304,7 @@ The list gets shorter in the middle of the loop, and the next subscriber is skip
 
 ## Related pages and links
 
-- **In this book:** [Mediator Pattern in Python: Example and UML](mediator.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
+- **In this book:** [Mediator Pattern in Python: Example and UML](mediator.md) · [Domain Events and the Transactional Outbox Pattern in Python](../architecture/domain_events.md)
 - **Python Fundamentals:** [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/)
 - **Python documentation:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/observer)

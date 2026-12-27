@@ -439,7 +439,7 @@ smachno_taxi/
 
 Мінімальна версія, яка окупається майже завжди: **винести бізнес-правила з обробників у звичайні функції чи класи без імпортів фреймворку**. Це вже половина чистої архітектури.
 
-> **Детальніше:** шари Layers → Service Layer → Repository → Unit of Work розібрано в розділі [«Архітектурні патерни на Python»](../architecture/index.md).
+> **Детальніше:** шари Layers → Service Layer → Repository → Unit of Work розібрано в розділі [«Архітектурні патерни на Python: Repository, DDD, CQRS та інші»](../architecture/index.md).
 
 ## 🧭 Перевір розуміння
 
@@ -472,7 +472,7 @@ smachno_taxi/
 
 ## Далі за темою
 
-- **У цій книзі:** [SOLID принципи на Python простими словами, з прикладами](solid.md) · [Архітектурні патерни на Python](../architecture/index.md) · [Composition Root і bootstrap.py на Python](../architecture/composition_root.md)
+- **У цій книзі:** [SOLID принципи на Python простими словами, з прикладами](solid.md) · [Архітектурні патерни на Python: Repository, DDD, CQRS та інші](../architecture/index.md) · [Dependency Injection на Python: Composition Root, приклад](../architecture/composition_root.md)
 - **Python Fundamentals:** [Патерн: впровадження залежності і тестовий двійник — SmsGateway](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/06_application_architecture/services_selectors/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/)

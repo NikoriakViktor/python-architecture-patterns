@@ -1,13 +1,13 @@
 ---
-title: "Database design in Python: from facts to tables"
+title: "Database Schema Design: Steps, Normalization, Example"
 description: "How to design a database schema: each fact once, normalization through three failures, keys, constraints, money as integers, an index. Examples in SQLite."
 ---
 
-# Database design in Python: from facts to tables
-
-For years Iryna kept the orders of "Smachno" in a spreadsheet: a row per order, with the customer, the phone, the list of dishes and the total in it. Anna moves it into a database as it is. A week later Olena changes her phone number, and she has two phones in the database. "Which one is right?" asks Iryna. "Both are recorded with the same confidence," says Maksym. "The database does not know that this is one fact: we did not tell it."
+# Database Schema Design: Steps, Normalization, Example
 
 **In short.** A schema is designed from a list of facts about the domain. Two questions for every table: is each fact recorded **once**, and is every rule that binds everyone recorded as a **constraint in the database**. Code can be bypassed: there is a second service, a script, a manual fix. A database constraint cannot.
+
+For years Iryna kept the orders of "Smachno" in a spreadsheet: a row per order, with the customer, the phone, the list of dishes and the total in it. Anna moves it into a database as it is. A week later Olena changes her phone number, and she has two phones in the database. "Which one is right?" asks Iryna. "Both are recorded with the same confidence," says Maksym. "The database does not know that this is one fact: we did not tell it."
 
 The examples on this page continue one another: run them from top to bottom. They run on SQLite from the [`sqlite3`](https://docs.python.org/3/library/sqlite3.html) module; the differences in PostgreSQL are collected in a table at the end.
 

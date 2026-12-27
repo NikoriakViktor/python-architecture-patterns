@@ -1,9 +1,11 @@
 ---
-title: "Service Layer in Python: one use case for every entrance"
+title: "Service Layer Pattern in Python: One Use Case, Many Entrances"
 description: "The Service Layer pattern in Python: one use case for the website, the bot and the tests. What belongs in the route, the service and the model."
 ---
 
-# Service Layer in Python: one use case for every entrance
+# Service Layer Pattern in Python: One Use Case, Many Entrances
+
+**In short.** A service layer gathers the steps of one use case into one function, for example `cancel_order`. The site, the bot and the tests call it, so they behave the same way. The function knows nothing about HTTP and does not hold the rules: the model checks them, and the entrance chooses the response code.
 
 The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"
 

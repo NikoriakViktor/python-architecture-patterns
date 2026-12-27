@@ -1,13 +1,13 @@
 ---
-title: "Data for reports: Parquet, DuckDB and a data lake in Python"
+title: "DuckDB and Parquet in Python: Where to Keep Data for Reports"
 description: "Where to keep data for analytics: events instead of current state, files by day, Parquet and DuckDB, a table format, a data lake and the cloud. Python examples."
 ---
 
-# Data for reports: Parquet, DuckDB and a data lake in Python
-
-Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"
+# DuckDB and Parquet in Python: Where to Keep Data for Reports
 
 **In short.** An application asks "what is the state now", a report asks "what happened". A report needs **events** that are only appended, and a **copy** apart from the working database. The copy grows in steps: files by day, then the columnar format Parquet and DuckDB on one machine, then a table format over the files, and only then a cloud platform. Every step has a reason you can name.
+
+Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on the standard library; two blocks with DuckDB need `pip install duckdb`.
 
@@ -362,7 +362,7 @@ A copy of `orders` has no history, and the report becomes tied to the internal s
 
 **Change one requirement.** An order was placed on 1 December at 23:58, and the event about it arrived on 2 December. Which day's file should it go into, and which job has to be run again?
 
-**What comes next.** Where the data lives is decided; how to arrange it in layers, and which layer is the source of truth, is shown in ["A data lake in Python: layers and the source of truth"](data_layers.md). Now to what stands between the data and a person: first the [framework](choose_framework.md), then the [frontend](choose_frontend.md).
+**What comes next.** Where the data lives is decided; how to arrange it in layers, and which layer is the source of truth, is shown in ["Data Lake in Python: Bronze, Silver and Gold Layers"](data_layers.md). Now to what stands between the data and a person: first the [framework](choose_framework.md), then the [frontend](choose_frontend.md).
 
 <!-- links -->
 

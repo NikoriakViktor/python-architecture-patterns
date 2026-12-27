@@ -79,40 +79,40 @@ You can copy and run every code example: the output shown under it comes from a 
 
 **Patterns**
 
-- [Architecture patterns in Python](architecture/index.md)
-- [DDD in Python: entity, value object and aggregate](architecture/ddd_building_blocks.md)
-- [Repository pattern in Python: the database behind a port](architecture/repository.md)
-- [Unit of Work in Python: all or nothing](architecture/unit_of_work.md)
-- [Service Layer in Python: one use case for every entrance](architecture/service_layer.md)
-- [Domain events in Python: a message bus and an outbox](architecture/domain_events.md)
-- [CQRS in Python: writing apart from reading](architecture/cqrs_and_events.md)
-- [Architecture patterns together: a complete Python example](architecture/all_together.md)
-- [Composition Root and bootstrap.py in Python](architecture/composition_root.md)
+- [Architecture Patterns in Python: Repository, DDD, CQRS and More](architecture/index.md)
+- [Domain-Driven Design in Python: Entity, Value Object, Aggregate](architecture/ddd_building_blocks.md)
+- [Repository Pattern in Python: Example with SQLite and Tests](architecture/repository.md)
+- [Unit of Work Pattern in Python: Example with commit and rollback](architecture/unit_of_work.md)
+- [Service Layer Pattern in Python: One Use Case, Many Entrances](architecture/service_layer.md)
+- [Domain Events and the Transactional Outbox Pattern in Python](architecture/domain_events.md)
+- [CQRS in Python: Example, Read Model and the N+1 Problem](architecture/cqrs_and_events.md)
+- [Python Architecture Example: All Patterns in One Program](architecture/all_together.md)
+- [Dependency Injection in Python: Composition Root Example](architecture/composition_root.md)
 
 **Designing the database and the classes**
 
-- [Database design in Python: from facts to tables](architecture/schema_design.md)
-- [Class design in Python: from a scenario to rules](architecture/class_design.md)
-- [Classes and tables in Python: Active Record or Data Mapper](architecture/classes_and_tables.md)
-- [Database migrations in Python: changing a live schema](architecture/schema_evolution.md)
+- [Database Schema Design: Steps, Normalization, Example](architecture/schema_design.md)
+- [Class Design in Python: Class Card, Value Object, Example](architecture/class_design.md)
+- [Active Record vs Data Mapper: Django ORM and SQLAlchemy](architecture/classes_and_tables.md)
+- [Zero-Downtime Database Migrations: Expand, Migrate, Contract](architecture/schema_evolution.md)
 
 **Choosing technologies**
 
-- [Which database to choose: SQL, documents, graph, vectors](architecture/choose_database.md)
-- [Data for reports: Parquet, DuckDB and a data lake in Python](architecture/analytics_data.md)
-- [Django, FastAPI or Flask: how to choose a framework](architecture/choose_framework.md)
-- [Django templates, HTMX, Vue or React: choosing a frontend](architecture/choose_frontend.md)
+- [Which Database to Choose: SQL vs NoSQL, Graph and Vector](architecture/choose_database.md)
+- [DuckDB and Parquet in Python: Where to Keep Data for Reports](architecture/analytics_data.md)
+- [Django vs FastAPI vs Flask: Which One to Choose](architecture/choose_framework.md)
+- [HTMX vs React vs Vue for Django: How to Choose a Frontend](architecture/choose_frontend.md)
 
 **The application and AI agents**
 
-- [LLM behind a port in Python: the model as a dependency](architecture/llm_port.md)
-- [The agent loop in Python: a model, tools and limits](architecture/agent_loop.md)
-- [Agent tools in Python: login, permissions, idempotency](architecture/agent_tools.md)
-- [Architecture for AI agents in Python: rules as tests](architecture/agent_codebase.md)
+- [LLM in a Python App: Port, Fake Model, Tests and First Eval](architecture/llm_port.md)
+- [AI Agent in Python from Scratch: the Agent Loop](architecture/agent_loop.md)
+- [AI Agent Tools in Python: Permissions and an MCP Server](architecture/agent_tools.md)
+- [AGENTS.md and import-linter: Architecture for AI Agents](architecture/agent_codebase.md)
 
 **Several services**
 
-- [Patterns of distributed systems, APIs and user interfaces](architecture/distributed_and_ui.md)
+- [Distributed System Patterns: Circuit Breaker, Saga, Retry](architecture/distributed_and_ui.md)
 
 ### Part VI. Refactoring to patterns
 
