@@ -378,7 +378,7 @@ With a module or a function with `@cache`. You need the classic `__new__` form m
 
 ## Related pages and links
 
-- **In this book:** [Factory Method vs Abstract Factory vs Builder in Python](comparison.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md) · [Flyweight Pattern in Python: Example That Saves Memory](../structural/flyweight.md)
+- **In this book:** [Factory Method vs Abstract Factory vs Builder in Python](comparison.md) · [Dependency Injection in Python: Composition Root Example](../architecture/composition_root.md) · [Flyweight Pattern in Python: Example That Saves Memory](../structural/flyweight.md)
 - **Python Fundamentals:** [Dependency injection — test an SMS gateway offline](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/) · [Threads — two cashiers and one last ticket](https://nikoriak.dev/python-fundamentals/en/07_concurrency/02_threading/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [`threading`](https://docs.python.org/3/library/threading.html) · [the Python data model](https://docs.python.org/3/reference/datamodel.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/singleton)

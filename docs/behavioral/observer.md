@@ -226,7 +226,7 @@ WeakSet тримає: 0
 | **Учасники** | `Subject` / видавець (список підписників, `attach`, `detach`, `notify`); `Observer` / підписник (`update`); конкретні видавці й підписники |
 | **Коли брати** | одна подія — багато незалежних реакцій, і список реакцій змінюється; UI, що оновлюється при зміні моделі; доменні події |
 | **Коли не брати** | реакція одна й постійна — просто виклич її; ланцюжки сповіщень, у яких важко зрозуміти, хто що змінив |
-| **Пітонічно** | список функцій зворотного виклику (callbacks); сигнали Django (`post_save`); Message Bus (розділ [«Архітектурні патерни на Python»](../architecture/index.md)) |
+| **Пітонічно** | список функцій зворотного виклику (callbacks); сигнали Django (`post_save`); Message Bus (розділ [«Архітектурні патерни на Python: Repository, DDD, CQRS та інші»](../architecture/index.md)) |
 | **Шар** | сутності генерують події, адаптери підписуються |
 
 **Канонічна структура GoF:**
@@ -304,7 +304,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Патерн Посередник (Mediator) на Python: приклад і UML](mediator.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
+- **У цій книзі:** [Патерн Посередник (Mediator) на Python: приклад і UML](mediator.md) · [Domain Events і Outbox на Python: події без втрат](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн 1: Callback (Зворотний виклик)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_callback/)
 - **Документація Python:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/observer)

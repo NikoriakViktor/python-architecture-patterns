@@ -79,40 +79,40 @@ description: "Відкрита книга про архітектуру й па�
 
 **Патерни**
 
-- [Архітектурні патерни на Python](architecture/index.md)
-- [DDD на Python: сутність, об'єкт-значення, агрегат](architecture/ddd_building_blocks.md)
-- [Патерн Repository на Python: база даних за портом](architecture/repository.md)
-- [Unit of Work на Python: усе або нічого](architecture/unit_of_work.md)
-- [Service Layer на Python: один сценарій для всіх входів](architecture/service_layer.md)
-- [Події предметної області на Python: шина й outbox](architecture/domain_events.md)
-- [CQRS на Python: запис окремо від читання](architecture/cqrs_and_events.md)
-- [Архітектурні патерни разом: повний приклад на Python](architecture/all_together.md)
-- [Composition Root і bootstrap.py на Python](architecture/composition_root.md)
+- [Архітектурні патерни на Python: Repository, DDD, CQRS та інші](architecture/index.md)
+- [DDD на Python: що це, сутність, об'єкт-значення, агрегат](architecture/ddd_building_blocks.md)
+- [Патерн Repository на Python: приклад із SQLite і тестами](architecture/repository.md)
+- [Патерн Unit of Work на Python: commit, rollback, приклад](architecture/unit_of_work.md)
+- [Service Layer на Python: сервісний шар із прикладом](architecture/service_layer.md)
+- [Domain Events і Outbox на Python: події без втрат](architecture/domain_events.md)
+- [CQRS на Python: що це, приклад і проблема N+1](architecture/cqrs_and_events.md)
+- [Приклад архітектури на Python: усі патерни в одній програмі](architecture/all_together.md)
+- [Dependency Injection на Python: Composition Root, приклад](architecture/composition_root.md)
 
 **Проєктування бази даних і класів**
 
-- [Проєктування бази даних на Python: від фактів до таблиць](architecture/schema_design.md)
-- [Проєктування класів на Python: від сценарію до правил](architecture/class_design.md)
-- [Класи і таблиці на Python: Active Record чи Data Mapper](architecture/classes_and_tables.md)
-- [Міграції бази даних на Python: зміна схеми без простою](architecture/schema_evolution.md)
+- [Проєктування бази даних: етапи, нормалізація, приклад](architecture/schema_design.md)
+- [Проєктування класів на Python: картка класу і приклад](architecture/class_design.md)
+- [Active Record чи Data Mapper: Django ORM і SQLAlchemy](architecture/classes_and_tables.md)
+- [Міграції бази даних без простою: приклад на Python](architecture/schema_evolution.md)
 
 **Вибір технологій**
 
-- [Яку базу даних обрати: SQL, документи, граф, вектори](architecture/choose_database.md)
-- [Дані для звітів: Parquet, DuckDB й озеро даних на Python](architecture/analytics_data.md)
-- [Django, FastAPI чи Flask: як обрати фреймворк](architecture/choose_framework.md)
-- [Шаблони Django, HTMX, Vue чи React: як обрати фронтенд](architecture/choose_frontend.md)
+- [SQL чи NoSQL: яку базу даних обрати для застосунку](architecture/choose_database.md)
+- [Parquet і DuckDB на Python: де тримати дані для звітів](architecture/analytics_data.md)
+- [Django, FastAPI чи Flask: що обрати і в чому різниця](architecture/choose_framework.md)
+- [HTMX, Vue чи React для Django: як обрати фронтенд](architecture/choose_frontend.md)
 
 **Застосунок і AI-агенти**
 
-- [LLM за портом на Python: модель як зовнішня залежність](architecture/llm_port.md)
-- [Цикл агента на Python: модель, інструменти й ліміти](architecture/agent_loop.md)
-- [Інструменти агента на Python: вхід, права, ідемпотентність](architecture/agent_tools.md)
-- [Архітектура для AI-агентів на Python: правила в тестах](architecture/agent_codebase.md)
+- [LLM у застосунку на Python: порт, тести, перевірка відповіді](architecture/llm_port.md)
+- [Як створити AI-агента на Python без фреймворка](architecture/agent_loop.md)
+- [Інструменти AI-агента на Python: права доступу і MCP-сервер](architecture/agent_tools.md)
+- [AGENTS.md і import-linter: архітектура для AI-агентів](architecture/agent_codebase.md)
 
 **Кілька сервісів**
 
-- [Патерни розподілених систем, API та інтерфейсу](architecture/distributed_and_ui.md)
+- [Патерни мікросервісів: Circuit Breaker, Saga, Retry, Outbox](architecture/distributed_and_ui.md)
 
 ### Частина VI. Рефакторинг до патернів
 

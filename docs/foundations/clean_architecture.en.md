@@ -439,7 +439,7 @@ Four circles have a price: more files, more interfaces and more "translation" of
 
 The minimal version, which almost always pays off: **move the business rules out of the handlers into ordinary functions or classes that import no framework**. That is already half of clean architecture.
 
-> **More detail:** the layers Layers → Service Layer → Repository → Unit of Work are explained in section [“Architecture patterns in Python”](../architecture/index.md).
+> **More detail:** the layers Layers → Service Layer → Repository → Unit of Work are explained in section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md).
 
 ## Check your understanding
 
@@ -472,7 +472,7 @@ Into the entities: it would work with a notebook too. Where to get the number of
 
 ## Related pages and links
 
-- **In this book:** [SOLID Principles in Python Explained with Examples](solid.md) · [Architecture patterns in Python](../architecture/index.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md)
+- **In this book:** [SOLID Principles in Python Explained with Examples](solid.md) · [Architecture Patterns in Python: Repository, DDD, CQRS and More](../architecture/index.md) · [Dependency Injection in Python: Composition Root Example](../architecture/composition_root.md)
 - **Python Fundamentals:** [Dependency injection — test an SMS gateway offline](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)

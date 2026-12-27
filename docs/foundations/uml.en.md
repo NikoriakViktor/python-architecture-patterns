@@ -384,15 +384,15 @@ flowchart TD
 |---|---|---|---|---|
 | Structural | **Class** | classes, attributes, relationships | `classDiagram` | yes, in every pattern |
 | Structural | **Object** | specific objects at one moment in time | with `classDiagram` or `flowchart` | Composite, Flyweight |
-| Structural | Component | the modules of a system and their interfaces | with `flowchart` | section [“Architecture patterns in Python”](../architecture/index.md) |
-| Structural | Package | classes grouped into packages | with `flowchart` and `subgraph` | section [“Architecture patterns in Python”](../architecture/index.md) |
+| Structural | Component | the modules of a system and their interfaces | with `flowchart` | section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md) |
+| Structural | Package | classes grouped into packages | with `flowchart` and `subgraph` | section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md) |
 | Structural | Deployment | servers, containers, nodes | with `flowchart` | — |
 | Structural | Composite structure | the internal structure of a class | — | — |
 | Structural | Profile | extensions of UML itself | — | — |
 | Behavioral | **Sequence** | calls between objects over time | `sequenceDiagram` | yes, most behavioral patterns |
 | Behavioral | **State machine** | the states of an object and the transitions | `stateDiagram-v2` | State, Memento |
 | Behavioral | **Activity** | the algorithm of a process | `flowchart` | Chain, Template Method, section [“Which Design Pattern to Use: a Table from Problem to Pattern”](../choosing/how_to_choose.md) |
-| Behavioral | Use case | who does what with the system | with `flowchart` | section [“Architecture patterns in Python”](../architecture/index.md) |
+| Behavioral | Use case | who does what with the system | with `flowchart` | section [“Architecture Patterns in Python: Repository, DDD, CQRS and More”](../architecture/index.md) |
 | Behavioral | Communication | the same calls as in a sequence diagram, but as a graph | with `flowchart` | Mediator |
 | Behavioral | Interaction overview | sequence fragments connected by an activity | — | — |
 | Behavioral | Timing | state changes on a time scale | — | — |

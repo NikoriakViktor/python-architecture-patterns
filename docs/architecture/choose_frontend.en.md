@@ -1,13 +1,13 @@
 ---
-title: "Django templates, HTMX, Vue or React: choosing a frontend"
+title: "HTMX vs React vs Vue for Django: How to Choose a Frontend"
 description: "When Django templates are no longer enough: fragments with HTMX, an event stream, a Vue island, a separate React app, and Tailwind or Bootstrap. With examples."
 ---
 
-# Django templates, HTMX, Vue or React: choosing a frontend
-
-The "Smachno" site is built with Django templates. Iryna asks for three things: to change a price without reloading the page; to see an order move from "cooking" to "ready"; and a coffee builder where the total changes with every extra. "Templates are over, let us rewrite it in React," says Anna. "All of it?" asks Maksym. "Tell me for each of the three: what exactly does the server not know when it draws the page?"
+# HTMX vs React vs Vue for Django: How to Choose a Frontend
 
 **In short.** A frontend is a ladder, not an "either-or" choice. At the bottom are pages from the server, then updates of separate fragments, then one interactive widget on an ordinary page, and at the top a separate application in the browser. Climb a step when **state that lives only in the browser** appears, not when you want an update without a reload.
+
+The "Smachno" site is built with Django templates. Iryna asks for three things: to change a price without reloading the page; to see an order move from "cooking" to "ready"; and a coffee builder where the total changes with every extra. "Templates are over, let us rewrite it in React," says Anna. "All of it?" asks Maksym. "Tell me for each of the three: what exactly does the server not know when it draws the page?"
 
 The standard library examples continue one another: run them from top to bottom. The Django block and the page with Vue were run separately, and the versions are given.
 

@@ -1,9 +1,11 @@
 ---
-title: "Domain events in Python: a message bus and an outbox"
-description: "Domain events in Python: keep a payment independent of the SMS, build a small message bus, add an outbox table and handle repeated delivery."
+title: "Domain Events and the Transactional Outbox Pattern in Python"
+description: "Domain events in Python: a payment that does not depend on SMS, a simple message bus, an outbox table against lost events and repeated delivery."
 ---
 
-# Domain events in Python: a message bus and an outbox
+# Domain Events and the Transactional Outbox Pattern in Python
+
+**In short.** A domain event is a fact that has already happened, for example “the order is paid”. The main action announces the fact, and the consequences are handled separately, so an SMS failure does not stop the payment. So that the event is not lost, it is written to an `outbox` table in the same transaction, and the handler is made safe to repeat.
 
 On Friday evening the SMS service did not answer, and payments stopped working together with it. "Why does the money depend on messages?" asks Iryna. Anna looks at the code: after a payment it also had to text the customer, add points and wake up the kitchen, and all of it is in one function.
 

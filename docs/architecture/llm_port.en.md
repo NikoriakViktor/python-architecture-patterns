@@ -1,13 +1,13 @@
 ---
-title: "LLM behind a port in Python: the model as a dependency"
+title: "LLM in a Python App: Port, Fake Model, Tests and First Eval"
 description: "Plug a language model into a Python application: a port, validation of the reply at the boundary, a scripted model in tests and a first eval without an API key."
 ---
 
-# LLM behind a port in Python: the model as a dependency
-
-Customers write to the support of "Smachno" any way they like: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"
+# LLM in a Python App: Port, Fake Model, Tests and First Eval
 
 **In short.** A language model is an external dependency like a database or Telegram, and a non-deterministic one. You hide it behind a port, validate its reply at the boundary, and leave the decisions to code.
+
+Customers write to the support of "Smachno" any way they like: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"
 
 The examples on this page continue one another: run them from top to bottom. They work without an API key and without a network.
 

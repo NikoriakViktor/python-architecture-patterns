@@ -1,9 +1,11 @@
 ---
-title: "Architecture patterns together: a complete Python example"
+title: "Python Architecture Example: All Patterns in One Program"
 description: "An aggregate, Repository, Unit of Work, a service, events with an outbox, CQRS and bootstrap in one Python and SQLite example that you can run."
 ---
 
-# Architecture patterns together: a complete Python example
+# Python Architecture Example: All Patterns in One Program
+
+**In short.** This is one program where an aggregate, Repository, Unit of Work, a service layer, events with an outbox, CQRS and a Composition Root work together. The Python standard library is enough for it, so you can run the example as it is. Treat it as a map: take only what your application really lacks.
 
 Last Friday everything failed at once: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."
 

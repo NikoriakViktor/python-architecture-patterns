@@ -1,9 +1,11 @@
 ---
-title: "Patterns of distributed systems, APIs and user interfaces"
-description: "A map of patterns for distributed systems, APIs and user interfaces: Retry, Circuit Breaker, Outbox and others, and when you need them."
+title: "Distributed System Patterns: Circuit Breaker, Saga, Retry"
+description: "Patterns of distributed systems and APIs: Circuit Breaker, Saga, Retry, Outbox, an idempotency key, API Gateway, pagination. Python examples."
 ---
 
-# Patterns of distributed systems, APIs and user interfaces
+# Distributed System Patterns: Circuit Breaker, Saga, Retry
+
+**In short.** These patterns live between programs, where the network can lose a request or a response. Retry repeats after a short failure, Circuit Breaker stops bothering a dead service, an idempotency key does not let you charge money twice, Saga cancels the steps already done. While there is one application, you do not need most of them.
 
 Olena pays for her borscht. The bank took the money, but the answer got lost in the network. The program thinks there was no payment and politely tries again.
 
@@ -165,5 +167,5 @@ The client, and before the first attempt. If the server creates the key, the sec
 
 ## Related pages and links
 
-- **In this book:** [Architecture patterns in Python](index.md) · [Proxy Pattern in Python: Cache and Access Control Example](../structural/proxy.md)
+- **In this book:** [Architecture Patterns in Python: Repository, DDD, CQRS and More](index.md) · [Proxy Pattern in Python: Cache and Access Control Example](../structural/proxy.md)
 - **News Hub (FastAPI):** [Rate limit: алгоритми й місце в системі](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/rate_limiting/) (in Ukrainian) · [Мікросервіси: коли варто](https://nikoriak.dev/news_hub/10_docker_and_ci/microservices/) (in Ukrainian)

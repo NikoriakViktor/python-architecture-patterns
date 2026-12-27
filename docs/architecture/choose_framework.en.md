@@ -1,13 +1,13 @@
 ---
-title: "Django, FastAPI or Flask: how to choose a framework"
-description: "A framework as a list of decisions: what Django, Django Ninja, FastAPI and Flask take over, one use case behind three entry points, the async trap and an ADR."
+title: "Django vs FastAPI vs Flask: Which One to Choose"
+description: "Django, FastAPI or Flask: what each framework decides for you, the same use case behind three entrances, Django Ninja, the async trap, a decision record."
 ---
 
-# Django, FastAPI or Flask: how to choose a framework
-
-"Smachno" is launching orders from the site. Anna has read three articles: one says FastAPI is the fastest, the second that Django is the most reliable, the third that Flask is the simplest. "Which is better?" she asks. "For what?" answers Maksym. "In a month Iryna will ask for a page to correct a price. Then a login for the staff. Then a new column in the database. Which of the three can already do that, and where will you be writing it yourself?"
+# Django vs FastAPI vs Flask: Which One to Choose
 
 **In short.** A framework is a list of decisions someone has already made for you. Django has decided almost everything: the database, migrations, login, the admin. FastAPI has decided only what happens at the HTTP entry. Flask has decided even less. Choose by **which decisions you do not want to make yourself**, and keep your rules in ordinary functions, so that a wrong choice does not cost a rewrite.
+
+"Smachno" is launching orders from the site. Anna has read three articles: one says FastAPI is the fastest, the second that Django is the most reliable, the third that Flask is the simplest. "Which is better?" she asks. "For what?" answers Maksym. "In a month Iryna will ask for a page to correct a price. Then a login for the staff. Then a new column in the database. Which of the three can already do that, and where will you be writing it yourself?"
 
 The first and the last examples run on the standard library. Three blocks in the middle need Flask, FastAPI and Django Ninja; their output comes from a real run, and the versions are given.
 

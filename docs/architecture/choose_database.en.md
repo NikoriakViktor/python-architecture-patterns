@@ -1,13 +1,13 @@
 ---
-title: "Which database to choose: SQL, documents, graph, vectors"
-description: "How to choose a database for a Python application: relational, document, graph or vector. Every data shape is first tried on SQLite before adding a new system."
+title: "Which Database to Choose: SQL vs NoSQL, Graph and Vector"
+description: "SQL or NoSQL: how to choose a database for a Python application. Relational, document, graph or vector, each shape of data checked on SQLite."
 ---
 
-# Which database to choose: SQL, documents, graph, vectors
-
-Iryna brings four wishes: store orders with arbitrary extras, see sales by dish, know which customer invited whom, and search dishes with words like "something warm and sweet". Anna draws a diagram with four databases: document, relational, graph, vector. "Each is the best at its own thing," she says. "And each has to be installed, updated, backed up and kept consistent with the others," answers Maksym. "Which of these questions can one database not handle? Have you checked?"
+# Which Database to Choose: SQL vs NoSQL, Graph and Vector
 
 **In short.** You choose a database by the **questions you ask of the data**, not by fashion and not by future scale. Start with one relational database: it can do documents, simple graphs and search. Add a second system when you can name a specific question the first one failed at, and when you agree to pay for keeping two copies consistent.
+
+Iryna brings four wishes: store orders with arbitrary extras, see sales by dish, know which customer invited whom, and search dishes with words like "something warm and sweet". Anna draws a diagram with four databases: document, relational, graph, vector. "Each is the best at its own thing," she says. "And each has to be installed, updated, backed up and kept consistent with the others," answers Maksym. "Which of these questions can one database not handle? Have you checked?"
 
 The examples on this page continue one another: run them from top to bottom. They run on SQLite without third-party libraries; one block shows a query to the Neo4j graph database.
 

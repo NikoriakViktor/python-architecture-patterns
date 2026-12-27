@@ -141,39 +141,39 @@ plugins:
             "Відвідувач (Visitor)": "Visitor"
             "Порівняння поведінкових патернів": "Behavioral patterns compared"
             "Частина V. Архітектура застосунку": "Part V. Application architecture"
-            "Архітектурні патерни на Python": "Architecture patterns in Python"
-            "DDD на Python: сутність, об'єкт-значення, агрегат": "DDD in Python: entity, value object and aggregate"
-            "Патерн Repository на Python: база даних за портом": "Repository pattern in Python: the database behind a port"
-            "Unit of Work на Python: усе або нічого": "Unit of Work in Python: all or nothing"
-            "Service Layer на Python: один сценарій для всіх входів": "Service Layer in Python: one use case for every entrance"
-            "Події предметної області на Python: шина й outbox": "Domain events in Python: a message bus and an outbox"
-            "CQRS на Python: запис окремо від читання": "CQRS in Python: writing apart from reading"
-            "Архітектурні патерни разом: повний приклад на Python": "Architecture patterns together: a complete Python example"
-            "Composition Root і bootstrap.py на Python": "Composition Root and bootstrap.py in Python"
+            "Архітектурні патерни: огляд": "Architecture patterns: overview"
+            "DDD: сутність, значення, агрегат": "DDD: entity, value object, aggregate"
+            "Repository": "Repository"
+            "Unit of Work": "Unit of Work"
+            "Service Layer": "Service Layer"
+            "Події та Outbox": "Domain events and Outbox"
+            "CQRS: запис і читання окремо": "CQRS: writing apart from reading"
+            "Усі патерни разом: приклад": "All patterns together: an example"
+            "Dependency Injection і Composition Root": "Dependency Injection and Composition Root"
             "Проєктування бази даних і класів": "Designing the database and the classes"
-            "Проєктування бази даних на Python: від фактів до таблиць": "Database design in Python: from facts to tables"
-            "Проєктування класів на Python: від сценарію до правил": "Class design in Python: from a scenario to rules"
-            "Класи і таблиці на Python: Active Record чи Data Mapper": "Classes and tables in Python: Active Record or Data Mapper"
-            "Міграції бази даних на Python: зміна схеми без простою": "Database migrations in Python: changing a live schema"
+            "Проєктування бази даних": "Database design"
+            "Проєктування класів": "Class design"
+            "Active Record чи Data Mapper": "Active Record vs Data Mapper"
+            "Міграції бази даних": "Database migrations"
             "Архітектура – це ще й вибір технологій": "Architecture is also a choice of technologies"
-            "Яку базу даних обрати: SQL, документи, граф, вектори": "Which database to choose: SQL, documents, graph, vectors"
-            "Дані для звітів: Parquet, DuckDB й озеро даних на Python": "Data for reports: Parquet, DuckDB and a data lake in Python"
-            "Django, FastAPI чи Flask: як обрати фреймворк": "Django, FastAPI or Flask: how to choose a framework"
-            "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": "Django templates, HTMX, Vue or React: choosing a frontend"
+            "Яку базу даних обрати": "Which database to choose"
+            "Дані для звітів: Parquet і DuckDB": "Data for reports: Parquet and DuckDB"
+            "Django, FastAPI чи Flask": "Django vs FastAPI vs Flask"
+            "HTMX, Vue чи React": "HTMX vs Vue vs React"
             "Хмарна архітектура": "Cloud architecture"
-            "Docker для Python: один образ від ноутбука до сервера": "Docker for Python: one image from laptop to server"
-            "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": "A monolith with workers or microservices: FastAPI, Celery, Redis"
-            "Celery і Redis: чому задача зникла або виконалася двічі": "Celery and Redis: why a task vanished or ran twice"
-            "Озеро даних на Python: шари й джерело правди": "A data lake in Python: layers and the source of truth"
-            "Де запускати Python-застосунок: VPS, PaaS, функції, Kubernetes": "Where to run a Python app: VPS, PaaS, functions, Kubernetes"
-            "Коли падає хмара: повтори, перевірки стану й резервні копії": "When the cloud goes down: retries, health checks and backups"
-            "Скільки коштує хмара і як записати рішення: розрахунок та ADR": "How much the cloud costs and how to record the decision (ADR)"
+            "Docker для Python": "Docker for Python"
+            "Моноліт чи мікросервіси": "Monolith vs microservices"
+            "Celery і Redis: збої задач": "Celery and Redis: task failures"
+            "Озеро даних: шари": "A data lake: layers"
+            "Де розмістити застосунок": "Where to host the application"
+            "Збої хмари: retry і резервні копії": "Cloud failures: retry and backups"
+            "Скільки коштує хмара і ADR": "Cloud cost and ADR"
             "Застосунок і AI-агенти": "The application and AI agents"
-            "LLM за портом на Python: модель як зовнішня залежність": "LLM behind a port in Python: the model as a dependency"
-            "Цикл агента на Python: модель, інструменти й ліміти": "The agent loop in Python: a model, tools and limits"
-            "Інструменти агента на Python: вхід, права, ідемпотентність": "Agent tools in Python: login, permissions, idempotency"
-            "Архітектура для AI-агентів на Python: правила в тестах": "Architecture for AI agents in Python: rules as tests"
-            "Патерни розподілених систем, API та інтерфейсу": "Patterns of distributed systems, APIs and user interfaces"
+            "LLM у застосунку": "LLM in an application"
+            "AI-агент без фреймворка": "An AI agent without a framework"
+            "Інструменти агента і MCP": "Agent tools and MCP"
+            "AGENTS.md і правила в тестах": "AGENTS.md and rules as tests"
+            "Патерни мікросервісів та інтерфейсу": "Microservice and UI patterns"
             "Частина VI. Рефакторинг до патернів": "Part VI. Refactoring to patterns"
             "Сервіс доставки крок за кроком": "A delivery service, step by step"
             "Фільтри «Титаніка» і Specification": "Titanic filters and Specification"
@@ -237,39 +237,39 @@ nav:
     - "Відвідувач (Visitor)": behavioral/visitor.md
     - "Порівняння поведінкових патернів": behavioral/comparison.md
   - "Частина V. Архітектура застосунку":
-    - "Архітектурні патерни на Python": architecture/index.md
-    - "DDD на Python: сутність, об'єкт-значення, агрегат": architecture/ddd_building_blocks.md
-    - "Патерн Repository на Python: база даних за портом": architecture/repository.md
-    - "Unit of Work на Python: усе або нічого": architecture/unit_of_work.md
-    - "Service Layer на Python: один сценарій для всіх входів": architecture/service_layer.md
-    - "Події предметної області на Python: шина й outbox": architecture/domain_events.md
-    - "CQRS на Python: запис окремо від читання": architecture/cqrs_and_events.md
-    - "Архітектурні патерни разом: повний приклад на Python": architecture/all_together.md
-    - "Composition Root і bootstrap.py на Python": architecture/composition_root.md
+    - "Архітектурні патерни: огляд": architecture/index.md
+    - "DDD: сутність, значення, агрегат": architecture/ddd_building_blocks.md
+    - "Repository": architecture/repository.md
+    - "Unit of Work": architecture/unit_of_work.md
+    - "Service Layer": architecture/service_layer.md
+    - "Події та Outbox": architecture/domain_events.md
+    - "CQRS: запис і читання окремо": architecture/cqrs_and_events.md
+    - "Усі патерни разом: приклад": architecture/all_together.md
+    - "Dependency Injection і Composition Root": architecture/composition_root.md
     - "Проєктування бази даних і класів":
-      - "Проєктування бази даних на Python: від фактів до таблиць": architecture/schema_design.md
-      - "Проєктування класів на Python: від сценарію до правил": architecture/class_design.md
-      - "Класи і таблиці на Python: Active Record чи Data Mapper": architecture/classes_and_tables.md
-      - "Міграції бази даних на Python: зміна схеми без простою": architecture/schema_evolution.md
+      - "Проєктування бази даних": architecture/schema_design.md
+      - "Проєктування класів": architecture/class_design.md
+      - "Active Record чи Data Mapper": architecture/classes_and_tables.md
+      - "Міграції бази даних": architecture/schema_evolution.md
     - "Архітектура – це ще й вибір технологій":
-      - "Яку базу даних обрати: SQL, документи, граф, вектори": architecture/choose_database.md
-      - "Дані для звітів: Parquet, DuckDB й озеро даних на Python": architecture/analytics_data.md
-      - "Django, FastAPI чи Flask: як обрати фреймворк": architecture/choose_framework.md
-      - "Шаблони Django, HTMX, Vue чи React: як обрати фронтенд": architecture/choose_frontend.md
+      - "Яку базу даних обрати": architecture/choose_database.md
+      - "Дані для звітів: Parquet і DuckDB": architecture/analytics_data.md
+      - "Django, FastAPI чи Flask": architecture/choose_framework.md
+      - "HTMX, Vue чи React": architecture/choose_frontend.md
     - "Хмарна архітектура":
-      - "Docker для Python: один образ від ноутбука до сервера": architecture/docker_image.md
-      - "Моноліт із воркерами чи мікросервіси: FastAPI, Celery, Redis": architecture/monolith_workers.md
-      - "Celery і Redis: чому задача зникла або виконалася двічі": architecture/worker_failures.md
-      - "Озеро даних на Python: шари й джерело правди": architecture/data_layers.md
-      - "Де запускати Python-застосунок: VPS, PaaS, функції, Kubernetes": architecture/where_to_run.md
-      - "Коли падає хмара: повтори, перевірки стану й резервні копії": architecture/cloud_failures.md
-      - "Скільки коштує хмара і як записати рішення: розрахунок та ADR": architecture/cloud_cost.md
+      - "Docker для Python": architecture/docker_image.md
+      - "Моноліт чи мікросервіси": architecture/monolith_workers.md
+      - "Celery і Redis: збої задач": architecture/worker_failures.md
+      - "Озеро даних: шари": architecture/data_layers.md
+      - "Де розмістити застосунок": architecture/where_to_run.md
+      - "Збої хмари: retry і резервні копії": architecture/cloud_failures.md
+      - "Скільки коштує хмара і ADR": architecture/cloud_cost.md
     - "Застосунок і AI-агенти":
-      - "LLM за портом на Python: модель як зовнішня залежність": architecture/llm_port.md
-      - "Цикл агента на Python: модель, інструменти й ліміти": architecture/agent_loop.md
-      - "Інструменти агента на Python: вхід, права, ідемпотентність": architecture/agent_tools.md
-      - "Архітектура для AI-агентів на Python: правила в тестах": architecture/agent_codebase.md
-    - "Патерни розподілених систем, API та інтерфейсу": architecture/distributed_and_ui.md
+      - "LLM у застосунку": architecture/llm_port.md
+      - "AI-агент без фреймворка": architecture/agent_loop.md
+      - "Інструменти агента і MCP": architecture/agent_tools.md
+      - "AGENTS.md і правила в тестах": architecture/agent_codebase.md
+    - "Патерни мікросервісів та інтерфейсу": architecture/distributed_and_ui.md
   - "Частина VI. Рефакторинг до патернів":
     - "Сервіс доставки крок за кроком": refactoring/smachno_taxi.md
     - "Фільтри «Титаніка» і Specification": refactoring/titanic.md

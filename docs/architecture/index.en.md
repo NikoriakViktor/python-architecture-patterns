@@ -1,9 +1,11 @@
 ---
-title: "Architecture patterns in Python"
-description: "Application architecture in Python: ports and adapters, Repository, Service Layer, database and class design, choosing technologies, AI agents."
+title: "Architecture Patterns in Python: Repository, DDD, CQRS and More"
+description: "Architecture patterns in Python: ports and adapters, Repository, Unit of Work, Service Layer, CQRS, plus choosing a database, framework and cloud."
 ---
 
-# Architecture patterns in Python
+# Architecture Patterns in Python: Repository, DDD, CQRS and More
+
+**In short.** Architecture patterns decide where the rules, the database and the entrances live in an application and who calls whom. Unlike the GoF patterns, they concern the whole program, not a few classes. Start with the table of problems below: most applications need only one or two of them.
 
 Section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
 
@@ -85,50 +87,50 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 
 | Question | Chapter |
 |---|---|
-| How do I test a rule without a database? | [Repository pattern in Python: the database behind a port](repository.md) |
-| Why was one half of the changes saved and the other not? | [Unit of Work in Python: all or nothing](unit_of_work.md) |
-| Why do the website and the bot behave differently? | [Service Layer in Python: one use case for every entrance](service_layer.md) |
-| Why did a payment fail because of an SMS? | [Domain events in Python: a message bus and an outbox](domain_events.md) |
-| Why does a page with a list make a hundred queries? | [CQRS in Python: writing apart from reading](cqrs_and_events.md) |
+| How do I test a rule without a database? | [Repository Pattern in Python: Example with SQLite and Tests](repository.md) |
+| Why was one half of the changes saved and the other not? | [Unit of Work Pattern in Python: Example with commit and rollback](unit_of_work.md) |
+| Why do the website and the bot behave differently? | [Service Layer Pattern in Python: One Use Case, Many Entrances](service_layer.md) |
+| Why did a payment fail because of an SMS? | [Domain Events and the Transactional Outbox Pattern in Python](domain_events.md) |
+| Why does a page with a list make a hundred queries? | [CQRS in Python: Example, Read Model and the N+1 Problem](cqrs_and_events.md) |
 
 ### The database and the classes
 
 | Question | Chapter |
 |---|---|
-| A customer has two phones in the database. How do I store each fact once? | [Database design in Python: from facts to tables](schema_design.md) |
-| The check is in one function and forgotten in another. Who owns the rule? | [Class design in Python: from a scenario to rules](class_design.md) |
-| Should classes mirror tables? | [Classes and tables in Python: Active Record or Data Mapper](classes_and_tables.md) |
-| How do I rename a column without stopping the application? | [Database migrations in Python: changing a live schema](schema_evolution.md) |
+| A customer has two phones in the database. How do I store each fact once? | [Database Schema Design: Steps, Normalization, Example](schema_design.md) |
+| The check is in one function and forgotten in another. Who owns the rule? | [Class Design in Python: Class Card, Value Object, Example](class_design.md) |
+| Should classes mirror tables? | [Active Record vs Data Mapper: Django ORM and SQLAlchemy](classes_and_tables.md) |
+| How do I rename a column without stopping the application? | [Zero-Downtime Database Migrations: Expand, Migrate, Contract](schema_evolution.md) |
 
 ### Technologies
 
 | Question | Chapter |
 |---|---|
-| One database or four: document, graph, vector? | [Which database to choose: SQL, documents, graph, vectors](choose_database.md) |
-| Where do I keep history for reports, and do I need a data lake? | [Data for reports: Parquet, DuckDB and a data lake in Python](analytics_data.md) |
-| Which decisions does a framework make for me, and which does it leave? | [Django, FastAPI or Flask: how to choose a framework](choose_framework.md) |
-| When are templates not enough, and when do I need Vue or React? | [Django templates, HTMX, Vue or React: choosing a frontend](choose_frontend.md) |
+| One database or four: document, graph, vector? | [Which Database to Choose: SQL vs NoSQL, Graph and Vector](choose_database.md) |
+| Where do I keep history for reports, and do I need a data lake? | [DuckDB and Parquet in Python: Where to Keep Data for Reports](analytics_data.md) |
+| Which decisions does a framework make for me, and which does it leave? | [Django vs FastAPI vs Flask: Which One to Choose](choose_framework.md) |
+| When are templates not enough, and when do I need Vue or React? | [HTMX vs React vs Vue for Django: How to Choose a Frontend](choose_frontend.md) |
 
 ### Cloud architecture
 
 | Question | Chapter |
 |---|---|
-| It works for me but not on the server. What exactly has to be delivered? | [Docker for Python: one image from laptop to server](docker_image.md) |
+| It works for me but not on the server. What exactly has to be delivered? | [Dockerfile for Python: Image, Layers and Secrets Explained](docker_image.md) |
 | A report takes a minute. Is that a reason for microservices? | [Monolith with workers or microservices](monolith_workers.md) |
 | Why was a task lost, or why did it run twice? | [Celery and Redis: worker failures](worker_failures.md) |
-| The report shows one number and the dashboard another. Where is the truth? | [A data lake in Python: layers and the source of truth](data_layers.md) |
-| A server, a PaaS, functions or Kubernetes? | [Where to run a Python app: VPS, PaaS, functions, Kubernetes](where_to_run.md) |
-| The cloud is down. What can we do ourselves? | [When the cloud goes down: retries, health checks and backups](cloud_failures.md) |
-| How much will it cost, and why did we decide so? | [How much the cloud costs and how to record the decision (ADR)](cloud_cost.md) |
+| The report shows one number and the dashboard another. Where is the truth? | [Data Lake in Python: Bronze, Silver and Gold Layers](data_layers.md) |
+| A server, a PaaS, functions or Kubernetes? | [Where to Host a Python App: VPS, PaaS, Functions, Kubernetes](where_to_run.md) |
+| The cloud is down. What can we do ourselves? | [Retry, Health Check and Backup in Python: Cloud Failures](cloud_failures.md) |
+| How much will it cost, and why did we decide so? | [Cloud Cost Estimate in Python and an ADR Example](cloud_cost.md) |
 
 ### A language model and agents
 
 | Question | Chapter |
 |---|---|
-| How do I plug in a language model and keep the tests independent of it? | [LLM behind a port in Python: the model as a dependency](llm_port.md) |
-| Why did the bot say "done" and do nothing? | [The agent loop in Python: a model, tools and limits](agent_loop.md) |
-| How do I stop the bot from refunding a stranger, or twice? | [Agent tools in Python: login, permissions, idempotency](agent_tools.md) |
-| An agent wrote working code but broke the layers. How do I stop that? | [Architecture for AI agents in Python: rules as tests](agent_codebase.md) |
+| How do I plug in a language model and keep the tests independent of it? | [LLM in a Python App: Port, Fake Model, Tests and First Eval](llm_port.md) |
+| Why did the bot say "done" and do nothing? | [AI Agent in Python from Scratch: the Agent Loop](agent_loop.md) |
+| How do I stop the bot from refunding a stranger, or twice? | [AI Agent Tools in Python: Permissions and an MCP Server](agent_tools.md) |
+| An agent wrote working code but broke the layers. How do I stop that? | [AGENTS.md and import-linter: Architecture for AI Agents](agent_codebase.md) |
 
 **What comes next.** Let us start with rules that know nothing about a database or a framework: [the entity, the value object and the aggregate](ddd_building_blocks.md).
 
@@ -136,7 +138,7 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 
 ## Related pages and links
 
-- **In this book:** [Clean Architecture in Python: Example with Ports and Adapters](../foundations/clean_architecture.md) · [DDD in Python: entity, value object and aggregate](ddd_building_blocks.md) · [Repository pattern in Python: the database behind a port](repository.md) · [Unit of Work in Python: all or nothing](unit_of_work.md) · [Service Layer in Python: one use case for every entrance](service_layer.md)
+- **In this book:** [Clean Architecture in Python: Example with Ports and Adapters](../foundations/clean_architecture.md) · [Domain-Driven Design in Python: Entity, Value Object, Aggregate](ddd_building_blocks.md) · [Repository Pattern in Python: Example with SQLite and Tests](repository.md) · [Unit of Work Pattern in Python: Example with commit and rollback](unit_of_work.md) · [Service Layer Pattern in Python: One Use Case, Many Entrances](service_layer.md)
 - **Notes Chat App (Django):** [Part VI. Application architecture](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)
 - **Read more:** [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html)

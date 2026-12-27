@@ -1,9 +1,11 @@
 ---
-title: "Патерни розподілених систем, API та інтерфейсу"
-description: "Орієнтир у патернах розподілених систем, API та інтерфейсу користувача: Retry, Circuit Breaker, Outbox та інші."
+title: "Патерни мікросервісів: Circuit Breaker, Saga, Retry, Outbox"
+description: "Патерни мікросервісів і API: Circuit Breaker, Saga, Retry, Outbox, ключ ідемпотентності, API Gateway, пагінація. Таблиця й приклади на Python."
 ---
 
-# Патерни розподілених систем, API та інтерфейсу
+# Патерни мікросервісів: Circuit Breaker, Saga, Retry, Outbox
+
+**Коротко.** Ці патерни живуть між програмами, де мережа може загубити запит або відповідь. Retry повторює короткий збій, Circuit Breaker перестає турбувати мертвий сервіс, ключ ідемпотентності не дає списати гроші двічі, Saga скасовує вже зроблені кроки. Поки застосунок один, більшість із них не потрібні.
 
 Олена платить за борщ. Банк списав гроші, але відповідь загубилася в мережі. Програма вважає, що оплати не було, і чемно пробує ще раз.
 
@@ -165,5 +167,5 @@ print("вимикач після 3 помилок:", waiting(100, limit=3), "с"
 
 ## Далі за темою
 
-- **У цій книзі:** [Архітектурні патерни на Python](index.md) · [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](../structural/proxy.md)
+- **У цій книзі:** [Архітектурні патерни на Python: Repository, DDD, CQRS та інші](index.md) · [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](../structural/proxy.md)
 - **News Hub (FastAPI):** [Rate limit: алгоритми й місце в системі](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/rate_limiting/) · [Мікросервіси: коли варто](https://nikoriak.dev/news_hub/10_docker_and_ci/microservices/)

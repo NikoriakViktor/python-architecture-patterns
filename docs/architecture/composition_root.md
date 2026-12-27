@@ -1,9 +1,11 @@
 ---
-title: "Composition Root і bootstrap.py на Python"
-description: "Composition Root на Python: одне місце, де збирають залежності. bootstrap.py, Protocol, підміна адаптера в тестах і пастка Service Locator."
+title: "Dependency Injection на Python: Composition Root, приклад"
+description: "Dependency Injection на Python без фреймворка: Composition Root у bootstrap.py, Protocol, підміна адаптера в тестах і пастка Service Locator."
 ---
 
-# Composition Root і bootstrap.py на Python
+# Dependency Injection на Python: Composition Root, приклад
+
+**Коротко.** Dependency Injection означає, що функція отримує залежності параметрами, а не створює їх сама. Composition Root – це одне місце, де справжні залежності створюють і передають, зазвичай файл `bootstrap.py`. Тести передають підставні, тому не надсилають справжніх повідомлень. Бібліотека для цього не потрібна.
 
 О третій ночі Олена отримує повідомлення: «T-1: вас везе тест». Це Анна запустила тести перед сном. «Тест перевіряв текст повідомлення», каже вона. «А надіслав його хто?» питає Максим. «І хто вирішив, що надсилати треба саме в Telegram?»
 

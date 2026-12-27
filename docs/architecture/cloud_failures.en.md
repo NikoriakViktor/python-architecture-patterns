@@ -1,13 +1,13 @@
 ---
-title: "When the cloud goes down: retries, health checks and backups"
+title: "Retry, Health Check and Backup in Python: Cloud Failures"
 description: "What to do when a database, a zone or a region is unavailable: timeouts and retries with jitter in Python, liveness and readiness, a tested PostgreSQL backup."
 ---
 
-# When the cloud goes down: retries, health checks and backups
-
-Friday evening, and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.
+# Retry, Health Check and Backup in Python: Cloud Failures
 
 **In short.** The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a **timeout** and a few **retries with a random pause**. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a **backup that somebody has already restored**.
+
+Friday evening, and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.
 
 The plain Python examples can be run. The backup experiment was done on PostgreSQL 18 in Docker, and its output is real.
 
