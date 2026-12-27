@@ -1682,7 +1682,7 @@
   <span class="md-ellipsis">
     
   
-  DDD на Python: сутність, об'єкт-значення, агрегат
+  DDD: сутність, значення, агрегат
 
     
   </span>
@@ -1709,7 +1709,7 @@
   <span class="md-ellipsis">
     
   
-  Патерн Repository на Python: база даних за портом
+  Repository
 
     
   </span>
@@ -1736,7 +1736,7 @@
   <span class="md-ellipsis">
     
   
-  Unit of Work на Python: усе або нічого
+  Unit of Work
 
     
   </span>
@@ -1763,7 +1763,7 @@
   <span class="md-ellipsis">
     
   
-  Service Layer на Python: один сценарій для всіх входів
+  Service Layer
 
     
   </span>
@@ -1790,7 +1790,7 @@
   <span class="md-ellipsis">
     
   
-  Події предметної області на Python: шина й outbox
+  Події та Outbox
 
     
   </span>
@@ -1817,7 +1817,7 @@
   <span class="md-ellipsis">
     
   
-  CQRS на Python: запис окремо від читання
+  CQRS: запис і читання окремо
 
     
   </span>
@@ -1844,7 +1844,7 @@
   <span class="md-ellipsis">
     
   
-  Архітектурні патерни разом: повний приклад на Python
+  Усі патерни разом: приклад
 
     
   </span>
@@ -1871,7 +1871,7 @@
   <span class="md-ellipsis">
     
   
-  Composition Root і bootstrap.py на Python
+  Dependency Injection і Composition Root
 
     
   </span>
@@ -2148,7 +2148,7 @@
   <span class="md-ellipsis">
     
   
-  Патерни розподілених систем, API та інтерфейсу
+  Патерни мікросервісів та інтерфейсу
 
     
   </span>
@@ -3153,7 +3153,7 @@
 </details>
 <p>Facade і Mediator — це закон Деметри на рівні підсистем.</p>
 <h3 id="розділення-команд-і-запитів-cqs">Розділення команд і запитів (CQS)<a class="headerlink" href="#розділення-команд-і-запитів-cqs" title="Permanent link">&para;</a></h3>
-<p>Метод або <strong>змінює</strong> стан (команда, повертає <code>None</code>), або <strong>відповідає</strong> на питання (запит, не змінює нічого). <code>list.sort()</code> — команда, <code>sorted()</code> — запит. Метод <code>set_status("x")</code>, що повертає <code>True</code>/<code>False</code>, змушує читача гадати: «це перевірка чи зміна?». На рівні архітектури CQS стає CQRS (розділ <a href="../../architecture/cqrs_and_events/">«CQRS на Python: запис окремо від читання»</a>).</p>
+<p>Метод або <strong>змінює</strong> стан (команда, повертає <code>None</code>), або <strong>відповідає</strong> на питання (запит, не змінює нічого). <code>list.sort()</code> — команда, <code>sorted()</code> — запит. Метод <code>set_status("x")</code>, що повертає <code>True</code>/<code>False</code>, змушує читача гадати: «це перевірка чи зміна?». На рівні архітектури CQS стає CQRS (розділ <a href="../../architecture/cqrs_and_events/">«CQRS на Python: що це, приклад і проблема N+1»</a>).</p>
 <h3 id="тимчасова-привязка-temporal-coupling">Тимчасова прив'язка (Temporal Coupling)<a class="headerlink" href="#тимчасова-привязка-temporal-coupling" title="Permanent link">&para;</a></h3>
 <p>Методи треба викликати в певному порядку, але код цього не показує: <code>builder.reset(); builder.load(); builder.run()</code>. Ліки — зробити порядок явним: результат одного кроку стає аргументом наступного, або Template Method фіксує порядок у одному методі.</p>
 <p>Ось як це ламається:</p>

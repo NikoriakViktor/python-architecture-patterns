@@ -1852,7 +1852,7 @@
   <span class="md-ellipsis">
     
   
-  DDD на Python: сутність, об'єкт-значення, агрегат
+  DDD: сутність, значення, агрегат
 
     
   </span>
@@ -1879,7 +1879,7 @@
   <span class="md-ellipsis">
     
   
-  Патерн Repository на Python: база даних за портом
+  Repository
 
     
   </span>
@@ -1906,7 +1906,7 @@
   <span class="md-ellipsis">
     
   
-  Unit of Work на Python: усе або нічого
+  Unit of Work
 
     
   </span>
@@ -1933,7 +1933,7 @@
   <span class="md-ellipsis">
     
   
-  Service Layer на Python: один сценарій для всіх входів
+  Service Layer
 
     
   </span>
@@ -1960,7 +1960,7 @@
   <span class="md-ellipsis">
     
   
-  Події предметної області на Python: шина й outbox
+  Події та Outbox
 
     
   </span>
@@ -1987,7 +1987,7 @@
   <span class="md-ellipsis">
     
   
-  CQRS на Python: запис окремо від читання
+  CQRS: запис і читання окремо
 
     
   </span>
@@ -2014,7 +2014,7 @@
   <span class="md-ellipsis">
     
   
-  Архітектурні патерни разом: повний приклад на Python
+  Усі патерни разом: приклад
 
     
   </span>
@@ -2041,7 +2041,7 @@
   <span class="md-ellipsis">
     
   
-  Composition Root і bootstrap.py на Python
+  Dependency Injection і Composition Root
 
     
   </span>
@@ -2318,7 +2318,7 @@
   <span class="md-ellipsis">
     
   
-  Патерни розподілених систем, API та інтерфейсу
+  Патерни мікросервісів та інтерфейсу
 
     
   </span>
@@ -3487,7 +3487,7 @@
 <p>Чотири кола — це ціна: більше файлів, інтерфейсів і «перекладу» даних між шарами. Для скрипта на 200 рядків, прототипу на вихідні чи простого CRUD-адмінки в Django вони не окупаються. Мартін і сам радить починати просто й <strong>проводити межі тоді, коли з'являється зміна, від якої треба захиститись</strong>: друга база, другий канал (бот + сайт), складні правила, які треба тестувати окремо.</p>
 <p>Мінімальна версія, яка окупається майже завжди: <strong>винести бізнес-правила з обробників у звичайні функції чи класи без імпортів фреймворку</strong>. Це вже половина чистої архітектури.</p>
 <blockquote>
-<p><strong>Детальніше:</strong> шари Layers → Service Layer → Repository → Unit of Work розібрано в розділі <a href="../../architecture/">«Архітектурні патерни на Python»</a>.</p>
+<p><strong>Детальніше:</strong> шари Layers → Service Layer → Repository → Unit of Work розібрано в розділі <a href="../../architecture/">«Архітектурні патерни на Python: Repository, DDD, CQRS та інші»</a>.</p>
 </blockquote>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
@@ -3508,7 +3508,7 @@
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>У цій книзі:</strong> <a href="../solid/">SOLID принципи на Python простими словами, з прикладами</a> · <a href="../../architecture/">Архітектурні патерни на Python</a> · <a href="../../architecture/composition_root/">Composition Root і bootstrap.py на Python</a></li>
+<li><strong>У цій книзі:</strong> <a href="../solid/">SOLID принципи на Python простими словами, з прикладами</a> · <a href="../../architecture/">Архітектурні патерни на Python: Repository, DDD, CQRS та інші</a> · <a href="../../architecture/composition_root/">Dependency Injection на Python: Composition Root, приклад</a></li>
 <li><strong>Python Fundamentals:</strong> <a href="https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/">Патерн: впровадження залежності і тестовий двійник — SmsGateway</a></li>
 <li><strong>Notes Chat App (Django):</strong> <a href="https://nikoriak.dev/notes_chat_app/06_application_architecture/services_selectors/">Services and Selectors</a></li>
 <li><strong>News Hub (FastAPI):</strong> <a href="https://nikoriak.dev/news_hub/05_databases/repository_pattern/">Патерн Repository</a></li>

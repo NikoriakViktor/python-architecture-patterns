@@ -1854,7 +1854,7 @@
   <span class="md-ellipsis">
     
   
-  DDD на Python: сутність, об'єкт-значення, агрегат
+  DDD: сутність, значення, агрегат
 
     
   </span>
@@ -1881,7 +1881,7 @@
   <span class="md-ellipsis">
     
   
-  Патерн Repository на Python: база даних за портом
+  Repository
 
     
   </span>
@@ -1908,7 +1908,7 @@
   <span class="md-ellipsis">
     
   
-  Unit of Work на Python: усе або нічого
+  Unit of Work
 
     
   </span>
@@ -1935,7 +1935,7 @@
   <span class="md-ellipsis">
     
   
-  Service Layer на Python: один сценарій для всіх входів
+  Service Layer
 
     
   </span>
@@ -1962,7 +1962,7 @@
   <span class="md-ellipsis">
     
   
-  Події предметної області на Python: шина й outbox
+  Події та Outbox
 
     
   </span>
@@ -1989,7 +1989,7 @@
   <span class="md-ellipsis">
     
   
-  CQRS на Python: запис окремо від читання
+  CQRS: запис і читання окремо
 
     
   </span>
@@ -2016,7 +2016,7 @@
   <span class="md-ellipsis">
     
   
-  Архітектурні патерни разом: повний приклад на Python
+  Усі патерни разом: приклад
 
     
   </span>
@@ -2043,7 +2043,7 @@
   <span class="md-ellipsis">
     
   
-  Composition Root і bootstrap.py на Python
+  Dependency Injection і Composition Root
 
     
   </span>
@@ -2320,7 +2320,7 @@
   <span class="md-ellipsis">
     
   
-  Патерни розподілених систем, API та інтерфейсу
+  Патерни мікросервісів та інтерфейсу
 
     
   </span>
@@ -3065,40 +3065,40 @@
 <h3 id="частина-v-архітектура-застосунку">Частина V. Архітектура застосунку<a class="headerlink" href="#частина-v-архітектура-застосунку" title="Permanent link">&para;</a></h3>
 <p><strong>Патерни</strong></p>
 <ul>
-<li><a href="architecture/">Архітектурні патерни на Python</a></li>
-<li><a href="architecture/ddd_building_blocks/">DDD на Python: сутність, об'єкт-значення, агрегат</a></li>
-<li><a href="architecture/repository/">Патерн Repository на Python: база даних за портом</a></li>
-<li><a href="architecture/unit_of_work/">Unit of Work на Python: усе або нічого</a></li>
-<li><a href="architecture/service_layer/">Service Layer на Python: один сценарій для всіх входів</a></li>
-<li><a href="architecture/domain_events/">Події предметної області на Python: шина й outbox</a></li>
-<li><a href="architecture/cqrs_and_events/">CQRS на Python: запис окремо від читання</a></li>
-<li><a href="architecture/all_together/">Архітектурні патерни разом: повний приклад на Python</a></li>
-<li><a href="architecture/composition_root/">Composition Root і bootstrap.py на Python</a></li>
+<li><a href="architecture/">Архітектурні патерни на Python: Repository, DDD, CQRS та інші</a></li>
+<li><a href="architecture/ddd_building_blocks/">DDD на Python: що це, сутність, об'єкт-значення, агрегат</a></li>
+<li><a href="architecture/repository/">Патерн Repository на Python: приклад із SQLite і тестами</a></li>
+<li><a href="architecture/unit_of_work/">Патерн Unit of Work на Python: commit, rollback, приклад</a></li>
+<li><a href="architecture/service_layer/">Service Layer на Python: сервісний шар із прикладом</a></li>
+<li><a href="architecture/domain_events/">Domain Events і Outbox на Python: події без втрат</a></li>
+<li><a href="architecture/cqrs_and_events/">CQRS на Python: що це, приклад і проблема N+1</a></li>
+<li><a href="architecture/all_together/">Приклад архітектури на Python: усі патерни в одній програмі</a></li>
+<li><a href="architecture/composition_root/">Dependency Injection на Python: Composition Root, приклад</a></li>
 </ul>
 <p><strong>Проєктування бази даних і класів</strong></p>
 <ul>
-<li><a href="architecture/schema_design/">Проєктування бази даних на Python: від фактів до таблиць</a></li>
-<li><a href="architecture/class_design/">Проєктування класів на Python: від сценарію до правил</a></li>
-<li><a href="architecture/classes_and_tables/">Класи і таблиці на Python: Active Record чи Data Mapper</a></li>
-<li><a href="architecture/schema_evolution/">Міграції бази даних на Python: зміна схеми без простою</a></li>
+<li><a href="architecture/schema_design/">Проєктування бази даних: етапи, нормалізація, приклад</a></li>
+<li><a href="architecture/class_design/">Проєктування класів на Python: картка класу і приклад</a></li>
+<li><a href="architecture/classes_and_tables/">Active Record чи Data Mapper: Django ORM і SQLAlchemy</a></li>
+<li><a href="architecture/schema_evolution/">Міграції бази даних без простою: приклад на Python</a></li>
 </ul>
 <p><strong>Вибір технологій</strong></p>
 <ul>
-<li><a href="architecture/choose_database/">Яку базу даних обрати: SQL, документи, граф, вектори</a></li>
-<li><a href="architecture/analytics_data/">Дані для звітів: Parquet, DuckDB й озеро даних на Python</a></li>
-<li><a href="architecture/choose_framework/">Django, FastAPI чи Flask: як обрати фреймворк</a></li>
-<li><a href="architecture/choose_frontend/">Шаблони Django, HTMX, Vue чи React: як обрати фронтенд</a></li>
+<li><a href="architecture/choose_database/">SQL чи NoSQL: яку базу даних обрати для застосунку</a></li>
+<li><a href="architecture/analytics_data/">Parquet і DuckDB на Python: де тримати дані для звітів</a></li>
+<li><a href="architecture/choose_framework/">Django, FastAPI чи Flask: що обрати і в чому різниця</a></li>
+<li><a href="architecture/choose_frontend/">HTMX, Vue чи React для Django: як обрати фронтенд</a></li>
 </ul>
 <p><strong>Застосунок і AI-агенти</strong></p>
 <ul>
-<li><a href="architecture/llm_port/">LLM за портом на Python: модель як зовнішня залежність</a></li>
-<li><a href="architecture/agent_loop/">Цикл агента на Python: модель, інструменти й ліміти</a></li>
-<li><a href="architecture/agent_tools/">Інструменти агента на Python: вхід, права, ідемпотентність</a></li>
-<li><a href="architecture/agent_codebase/">Архітектура для AI-агентів на Python: правила в тестах</a></li>
+<li><a href="architecture/llm_port/">LLM у застосунку на Python: порт, тести, перевірка відповіді</a></li>
+<li><a href="architecture/agent_loop/">Як створити AI-агента на Python без фреймворка</a></li>
+<li><a href="architecture/agent_tools/">Інструменти AI-агента на Python: права доступу і MCP-сервер</a></li>
+<li><a href="architecture/agent_codebase/">AGENTS.md і import-linter: архітектура для AI-агентів</a></li>
 </ul>
 <p><strong>Кілька сервісів</strong></p>
 <ul>
-<li><a href="architecture/distributed_and_ui/">Патерни розподілених систем, API та інтерфейсу</a></li>
+<li><a href="architecture/distributed_and_ui/">Патерни мікросервісів: Circuit Breaker, Saga, Retry, Outbox</a></li>
 </ul>
 <h3 id="частина-vi-рефакторинг-до-патернів">Частина VI. Рефакторинг до патернів<a class="headerlink" href="#частина-vi-рефакторинг-до-патернів" title="Permanent link">&para;</a></h3>
 <ul>
