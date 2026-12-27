@@ -1,9 +1,11 @@
 ---
-title: "Composite pattern in Python"
-description: "The Composite pattern in Python: a part-whole tree in which one object and a group share the same interface."
+title: "Composite Pattern in Python: a Tree Example with UML"
+description: "The Composite pattern in Python: a menu as a tree where one object and a group have the same interface. An example, UML and recursion."
 ---
 
-# Composite pattern in Python
+# Composite Pattern in Python: a Tree Example with UML
+
+**In short.** A composite gives a single object and a group of objects the same method. So a tree of any depth, such as a menu with subsections, is calculated with one call, without checking “is it an item or a group”. If there is one action, a recursive function is enough.
 
 Iryna asks how much the whole menu costs. The menu has sections, and the sections have dishes. Anna writes one line, and it works. Then "Drinks" gets a subsection, "Hot drinks".
 
@@ -199,7 +201,7 @@ So that a category can ask everyone in the same way and never check the type wit
 
 ## Related pages and links
 
-- **In this book:** [Visitor pattern in Python and singledispatch](../behavioral/visitor.md) · [Interpreter pattern in Python](../behavioral/interpreter.md) · [Iterator pattern in Python](../behavioral/iterator.md)
+- **In this book:** [Visitor Pattern in Python: Example with singledispatch](../behavioral/visitor.md) · [Interpreter Pattern in Python: a Small Rule Language](../behavioral/interpreter.md) · [Iterator Pattern in Python: Example with a Generator](../behavioral/iterator.md)
 - **Python Fundamentals:** [Recursion, merge sort and backtracking](https://nikoriak.dev/python-fundamentals/en/03_functions/10_recursion/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/composite)

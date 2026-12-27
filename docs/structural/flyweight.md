@@ -1,9 +1,11 @@
 ---
-title: "Легковаговик (Flyweight) на Python"
-description: "Патерн Flyweight на Python: спільний стан для багатьох об'єктів, економія пам'яті, cache і __slots__."
+title: "Патерн Легковаговик (Flyweight) на Python: економія пам'яті"
+description: "Патерн Легковаговик (Flyweight) на Python: спільний стан для багатьох об'єктів, functools.cache, __slots__, вимір пам'яті, UML."
 ---
 
-# Легковаговик (Flyweight) на Python
+# Патерн Легковаговик (Flyweight) на Python: економія пам'яті
+
+**Коротко.** Легковаговик заощаджує пам'ять, коли об'єктів дуже багато, а дані в них повторюються. Однакову незмінну частину зберігають один раз і ділять між усіма, а власну тримають окремо. У Python для цього вистачає функції з `functools.cache`. Для сотень об'єктів він не потрібен.
 
 Ірина хоче бачити на карті всі поїздки за день. Їх сто тисяч, і кожна точка має свою іконку й колір. Карта відкривається, але вкладка браузера з'їдає всю пам'ять ноутбука.
 
@@ -186,7 +188,7 @@ flowchart LR
 
 ## Далі за темою
 
-- **У цій книзі:** [Одинак (Singleton) на Python: п'ять способів](../creational/singleton.md) · [Заступник (Proxy) на Python](proxy.md)
+- **У цій книзі:** [Патерн Одинак (Singleton) на Python: п'ять способів](../creational/singleton.md) · [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](proxy.md)
 - **Python Fundamentals:** [@property, декоратори класів, dunder](https://nikoriak.dev/python-fundamentals/05_oop/07_property_dunder/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [`__slots__`](https://docs.python.org/3/reference/datamodel.html#slots)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/flyweight)

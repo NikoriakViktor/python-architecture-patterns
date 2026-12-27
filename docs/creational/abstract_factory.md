@@ -1,9 +1,11 @@
 ---
-title: "Абстрактна фабрика (Abstract Factory) на Python"
-description: "Патерн Abstract Factory на Python: як створювати сумісні набори об'єктів, UML, код і коротша версія зі словником."
+title: "Патерн Абстрактна фабрика (Abstract Factory) на Python"
+description: "Патерн Абстрактна фабрика (Abstract Factory) на Python: приклад з оплатою і чеками двох банків, UML, код і коротша версія зі словником."
 ---
 
-# Абстрактна фабрика (Abstract Factory) на Python
+# Патерн Абстрактна фабрика (Abstract Factory) на Python
+
+**Коротко.** Абстрактна фабрика створює цілу родину об'єктів, які мають підходити один до одного, наприклад оплату й чек одного банку. Обираєш фабрику один раз, і мішанина стає неможливою. Якщо об'єкт один, вистачить фабричного методу або простої фабрики.
 
 Оплата йде через monobank, і чек теж від monobank. Коли додали ПриватБанк, Анна дописала параметр із назвою банку. Стару поведінку вона зберегла значенням за замовчуванням.
 
@@ -221,7 +223,7 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Фабричний метод (Factory Method) на Python](factory_method.md) · [Будівельник (Builder) на Python](builder.md) · [Порівняння породжувальних патернів](comparison.md)
+- **У цій книзі:** [Патерн Фабричний метод (Factory Method) на Python: приклад](factory_method.md) · [Патерн Будівельник (Builder) на Python: приклад і UML](builder.md) · [Factory Method чи Abstract Factory: порівняння на Python](comparison.md)
 - **Python Fundamentals:** [Патерн 2: Function Factory (Фабрика функцій)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_factory/)
 - **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html) · [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/abstract-factory)

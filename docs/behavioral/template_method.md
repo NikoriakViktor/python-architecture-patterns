@@ -1,9 +1,11 @@
 ---
-title: "Шаблонний метод (Template Method) на Python"
-description: "Патерн Template Method на Python: спільний порядок кроків і різні деталі. Абстрактні класи та функція-каркас."
+title: "Патерн Шаблонний метод (Template Method) на Python: приклад"
+description: "Патерн Шаблонний метод (Template Method) на Python: спільний порядок кроків і різні деталі. Абстрактний клас, UML і функція-каркас."
 ---
 
-# Шаблонний метод (Template Method) на Python
+# Патерн Шаблонний метод (Template Method) на Python: приклад
+
+**Коротко.** Шаблонний метод тримає порядок кроків у базовому класі, а самі кроки перевизначають підкласи. Спільне правило змінюється в одному місці. Те саме без наслідування робить функція, яка приймає кроки аргументами.
 
 Щовечора ресторан отримує звіт про страви, а диспетчерська про водіїв. Другий звіт Анна скопіювала з першого й змінила дані. Потім Ірина попросила: «Якщо даних немає, так і напиши».
 
@@ -206,7 +208,7 @@ flowchart LR
 
 ## Далі за темою
 
-- **У цій книзі:** [Стратегія (Strategy) на Python](strategy.md) · [Фабричний метод (Factory Method) на Python](../creational/factory_method.md)
+- **У цій книзі:** [Патерн Стратегія (Strategy) на Python: приклад замість if/elif](strategy.md) · [Патерн Фабричний метод (Factory Method) на Python: приклад](../creational/factory_method.md)
 - **Python Fundamentals:** [Патерн: шаблонний метод і поліморфізм — Delivery](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_template_method/) · [Контекстні менеджери: архітектура гарантованого життєвого циклу](https://nikoriak.dev/python-fundamentals/04_program/07_context_managers/)
 - **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html) · [`contextlib`](https://docs.python.org/3/library/contextlib.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/template-method)

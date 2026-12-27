@@ -1,9 +1,11 @@
 ---
-title: "Спостерігач (Observer) на Python: події й підписки"
-description: "Патерн Observer на Python: одна подія, багато реакцій. Підписка, відписка, помилки підписників і список функцій."
+title: "Патерн Спостерігач (Observer) на Python: події і підписки"
+description: "Патерн Спостерігач (Observer) на Python: одна подія, багато реакцій. Підписка, відписка, помилки підписників, UML і список функцій."
 ---
 
-# Спостерігач (Observer) на Python: події й підписки
+# Патерн Спостерігач (Observer) на Python: події і підписки
+
+**Коротко.** Спостерігач сповіщає всіх підписників, коли щось сталося. Об'єкт оголошує подію й не знає, хто її слухає, тому нову реакцію додають без зміни його коду. У Python підписники найчастіше звичайні функції у списку.
 
 Коли замовлення виїжджає, клієнт має отримати SMS. Анна викликає відправку просто зі зміни статусу. За місяць туди ж дописали аналітику й табло ресторану.
 
@@ -302,7 +304,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Посередник (Mediator) на Python](mediator.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
+- **У цій книзі:** [Патерн Посередник (Mediator) на Python: приклад і UML](mediator.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн 1: Callback (Зворотний виклик)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_callback/)
 - **Документація Python:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/observer)

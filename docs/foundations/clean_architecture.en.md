@@ -1,9 +1,11 @@
 ---
-title: "Clean architecture in Python: layers, ports and adapters"
-description: "Clean architecture with one Python example: four circles, the dependency rule, ports and adapters, and the same code before and after."
+title: "Clean Architecture in Python: Example with Ports and Adapters"
+description: "Clean architecture on a delivery service: four circles, the dependency rule, ports and adapters, the same Python code before and after."
 ---
 
-# Clean architecture in Python: layers, ports and adapters
+# Clean Architecture in Python: Example with Ports and Adapters
+
+**In short.** Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.
 
 Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.
 
@@ -470,7 +472,7 @@ Into the entities: it would work with a notebook too. Where to get the number of
 
 ## Related pages and links
 
-- **In this book:** [SOLID principles in Python with examples](solid.md) · [Architecture patterns in Python](../architecture/index.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md)
+- **In this book:** [SOLID Principles in Python Explained with Examples](solid.md) · [Architecture patterns in Python](../architecture/index.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md)
 - **Python Fundamentals:** [Dependency injection — test an SMS gateway offline](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/)
 - **Notes Chat App (Django):** [Services and Selectors](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors/)
 - **News Hub (FastAPI):** [Патерн Repository](https://nikoriak.dev/news_hub/05_databases/repository_pattern/) (in Ukrainian)

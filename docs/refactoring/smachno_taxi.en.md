@@ -1,9 +1,11 @@
 ---
-title: "Refactoring to patterns in Python, step by step"
-description: "Refactoring in Python step by step: code smells, then Strategy, Decorator, Factory, State, Repository and Observer in one project."
+title: "Refactoring Python Code to Patterns: Step-by-Step Example"
+description: "Refactoring Python code step by step: code smells, Strategy, Decorator, Factory, State, Repository and Observer in one project."
 ---
 
-# Refactoring to patterns in Python, step by step
+# Refactoring Python Code to Patterns: Step-by-Step Example
+
+**In short.** Refactoring is a change in the structure of code without a change in its behavior. Do it in small steps: find a smell, fix one thing, run the check, compare the result. Here a whole delivery service goes through it, and each pattern appears only where there is a problem.
 
 People rarely write patterns "from scratch". Usually there is working code in which some pain has appeared, and the pattern removes exactly this pain. **Refactoring** is a change to the internal structure of code **without a change in its behavior**. So each step below ends with the same check: the output before and after is the same.
 
@@ -166,7 +168,7 @@ For a chapter on inheritance this is good code: it showed inheritance, `super()`
 | **A strengthened precondition** (LSP) | `CourierDelivery.__init__` raises `ValueError` for a district that `Delivery` accepts | a client of `Delivery` has to know about the courier | check the zone in the tariff or factory, not in the subclass constructor |
 | **Status as a string without rules** | (will appear with requirement 3) | `if status == …` in every method | **State** |
 | **SRP violation** | `DeliveryService` creates, stores, validates and sends SMS | Telegram = an edit in the service | **Repository**, **Observer** / events, **Service Layer** |
-| **Dependency on concrete details** (DIP) | `self.deliveries = {}` and `print` right in the service | a test without a database is impossible | ports + adapters (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)) |
+| **Dependency on concrete details** (DIP) | `self.deliveries = {}` and `print` right in the service | a test without a database is impossible | ports + adapters (section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md)) |
 
 <details markdown="1">
 <summary>Check yourself</summary>
@@ -205,7 +207,7 @@ classes for all the combinations: 12
 
 > 🤔 **Predict first:** the prices are right, but there are already twelve classes, and a drone will add four more. What does "night" really change: the delivery or only its price?
 
-The price is the thing that **varies** (section [“OOP principles behind design patterns”](../foundations/oop_principles.md)). We move it out of the hierarchy into a **strategy function**, and turn the extra charges into **decorators** of strategies. Now a delivery **has** a tariff; it **is** not a night taxi.
+The price is the thing that **varies** (section [“OOP Principles in Python: Examples, Composition or Inheritance”](../foundations/oop_principles.md)). We move it out of the hierarchy into a **strategy function**, and turn the extra charges into **decorators** of strategies. Now a delivery **has** a tariff; it **is** not a night taxi.
 
 ```python
 from dataclasses import dataclass
@@ -397,7 +399,7 @@ cancelled
 
 > 🤔 **Predict first:** the courier is already on the way, and the delivery is cancelled. The program made no mistake: nobody told it the rule. Where should this rule be written so that nobody can get around it?
 
-The new requirement: statuses and the rule "a delivery can be cancelled only before departure". Instead of `if self.status == …` in every method, we use a transition table (the Pythonic form of State from section [“State pattern in Python: a finite state machine”](../behavioral/state.md)), and we draw it as a state diagram **before** the code:
+The new requirement: statuses and the rule "a delivery can be cancelled only before departure". Instead of `if self.status == …` in every method, we use a transition table (the Pythonic form of State from section [“State Pattern in Python: State Machine Example”](../behavioral/state.md)), and we draw it as a state diagram **before** the code:
 
 ```mermaid
 stateDiagram-v2
@@ -483,7 +485,7 @@ Olena would, about a delivery that does not exist. The test cannot check the pri
 
 </details>
 
-`DeliveryService` did four things. We put them into the circles of clean architecture (section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md)):
+`DeliveryService` did four things. We put them into the circles of clean architecture (section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md)):
 
 | It was in `DeliveryService` | It becomes | Circle | Pattern |
 |---|---|---|---|
@@ -705,7 +707,7 @@ def test_assign_emits_event():
 
 !!! warning "Do not do everything at once"
 
-    In a real project these steps are spread over time: each one is done **when the matching requirement arrives**. If there will never be a drone or promo codes, `NightTaxi` from the chapter on inheritance is perfectly normal code. Refactoring for imaginary requirements is already an antipattern (section [“Clean code in Python: smells, antipatterns and needless patterns”](../choosing/clean_code.md), YAGNI).
+    In a real project these steps are spread over time: each one is done **when the matching requirement arrives**. If there will never be a drone or promo codes, `NightTaxi` from the chapter on inheritance is perfectly normal code. Refactoring for imaginary requirements is already an antipattern (section [“Clean Code in Python: Code Smells and Antipatterns”](../choosing/clean_code.md), YAGNI).
 
 ## Check your understanding
 
@@ -738,5 +740,5 @@ Only a part of the fourth: the event and the subscribers. The rest waits for its
 
 ## Related pages and links
 
-- **In this book:** [Clean code in Python: smells, antipatterns and needless patterns](../choosing/clean_code.md) · [How to choose a design pattern](../choosing/how_to_choose.md) · [Refactoring to patterns: the Titanic analysis](titanic.md)
+- **In this book:** [Clean Code in Python: Code Smells and Antipatterns](../choosing/clean_code.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md) · [Specification Pattern in Python: Filters You Can Combine](titanic.md)
 - **Python Fundamentals:** [Who owns the receipts? Classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/) · [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)

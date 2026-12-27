@@ -1,9 +1,11 @@
 ---
-title: "Bridge pattern in Python"
-description: "The Bridge pattern in Python: two independent directions of change without an explosion of subclasses. UML, code and composition."
+title: "Bridge Pattern in Python: Example and UML Diagram"
+description: "The Bridge pattern in Python: two independent directions of change without an explosion of subclasses. An example with messages, UML, composition."
 ---
 
-# Bridge pattern in Python
+# Bridge Pattern in Python: Example and UML Diagram
+
+**In short.** A bridge splits two things that change independently, for example the kind of message and the delivery channel, into two hierarchies and joins them with composition. Instead of a class for every combination you get addition: a new channel is one class. If there is one direction of change, a bridge is needless.
 
 "Smachno" writes to customers in Telegram and sends SMS. There is a class for every combination, because that was the fastest way.
 
@@ -196,7 +198,7 @@ In its purpose. A strategy replaces one algorithm, and a bridge separates two di
 
 ## Related pages and links
 
-- **In this book:** [Strategy pattern in Python](../behavioral/strategy.md) · [Adapter pattern in Python](adapter.md) · [OOP principles behind design patterns](../foundations/oop_principles.md)
+- **In this book:** [Strategy Pattern in Python: Example Instead of if/elif](../behavioral/strategy.md) · [Adapter Pattern in Python: Example and UML](adapter.md) · [OOP Principles in Python: Examples, Composition or Inheritance](../foundations/oop_principles.md)
 - **Python Fundamentals:** [Composition — combine delivery and discounts](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_composition/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/bridge)

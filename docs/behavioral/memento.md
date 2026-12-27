@@ -1,9 +1,11 @@
 ---
-title: "Знімок (Memento) на Python"
-description: "Патерн Memento на Python: зберегти стан об'єкта й повернутися до нього, frozen dataclass як знімок."
+title: "Патерн Знімок (Memento) на Python: undo через копію стану"
+description: "Патерн Знімок (Memento) на Python: зберегти стан об'єкта й повернутися до нього. Frozen dataclass як знімок, UML, Memento чи Command."
 ---
 
-# Знімок (Memento) на Python
+# Патерн Знімок (Memento) на Python: undo через копію стану
+
+**Коротко.** Знімок зберігає стан об'єкта, щоб потім до нього повернутися. Об'єкт сам робить знімок і сам із нього відновлюється, а історія лише зберігає знімки. У Python знімком зручно зробити незмінний `@dataclass(frozen=True)` або кортеж.
 
 Олена складає кошик, передумує й тисне «Назад». Анна щоразу запам'ятовує список страв перед зміною.
 
@@ -186,7 +188,7 @@ stateDiagram-v2
 
 ## Далі за темою
 
-- **У цій книзі:** [Команда (Command) на Python: undo і журнал дій](command.md) · [Прототип (Prototype) на Python: copy і deepcopy](../creational/prototype.md)
+- **У цій книзі:** [Патерн Команда (Command) на Python: undo і журнал дій](command.md) · [Патерн Прототип (Prototype) на Python: copy чи deepcopy](../creational/prototype.md)
 - **Python Fundamentals:** [Патерн: об'єкт-значення — Money](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_value_object/)
 - **Документація Python:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html) · [`copy`](https://docs.python.org/3/library/copy.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/memento)

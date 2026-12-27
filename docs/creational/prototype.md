@@ -1,9 +1,11 @@
 ---
-title: "Прототип (Prototype) на Python: copy і deepcopy"
-description: "Патерн Prototype на Python: копія готового об'єкта, різниця між copy і deepcopy, dataclasses.replace."
+title: "Патерн Прототип (Prototype) на Python: copy чи deepcopy"
+description: "Патерн Прототип (Prototype) на Python: копія готового об'єкта, різниця між copy і deepcopy, dataclasses.replace, приклад і UML."
 ---
 
-# Прототип (Prototype) на Python: copy і deepcopy
+# Патерн Прототип (Prototype) на Python: copy чи deepcopy
+
+**Коротко.** Прототип створює новий об'єкт копіюванням готового. `copy.copy` копіює лише верхній рівень, тому вкладений список лишається спільним, а `copy.deepcopy` копіює все всередині. Для dataclass зручний `dataclasses.replace`, який міняє одне поле.
 
 Олена тисне «Повторити замовлення». Анна пише найкоротше, що спадає на думку: сьогоднішнє замовлення дорівнює вчорашньому, лише день інший.
 
@@ -216,7 +218,7 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Будівельник (Builder) на Python](builder.md) · [Знімок (Memento) на Python](../behavioral/memento.md) · [Порівняння породжувальних патернів](comparison.md)
+- **У цій книзі:** [Патерн Будівельник (Builder) на Python: приклад і UML](builder.md) · [Патерн Знімок (Memento) на Python: undo через копію стану](../behavioral/memento.md) · [Factory Method чи Abstract Factory: порівняння на Python](comparison.md)
 - **Python Fundamentals:** [Класи, простір імен: сервіс доставки тримає свої правила](https://nikoriak.dev/python-fundamentals/05_oop/01_classes/)
 - **Документація Python:** [`copy`](https://docs.python.org/3/library/copy.html) · [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/prototype)

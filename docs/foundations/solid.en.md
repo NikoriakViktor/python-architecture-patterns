@@ -1,13 +1,15 @@
 ---
-title: "SOLID principles in Python with examples"
+title: "SOLID Principles in Python Explained with Examples"
 description: "The SOLID principles with Python code: SRP, OCP, LSP, ISP and DIP. What a violation looks like, what it breaks and how to fix it."
 ---
 
-# SOLID principles in Python with examples
+# SOLID Principles in Python Explained with Examples
+
+**In short.** SOLID is five principles that make classes easy to change: one reason to change (S), extension without edits (O), a child in place of its parent without surprises (L), narrow interfaces (I), dependence on abstractions (D).
 
 Iryna asks: "Write the currency in the SMS, people keep asking 360 of what." Half a minute of work. The next morning the revenue report does not open. Anna did not touch the report. She did not even touch the money.
 
-This chapter has five such stories. Each begins with code that works and one ordinary request that breaks it. We name the principle when it is already clear why it is needed. The summary table waits [at the end](#summary).
+This chapter has five such stories. Each begins with code that works and one ordinary request that breaks it. We come to each letter when it is already clear why it is needed. The summary table waits [at the end](#summary).
 
 ## S: one reason to change
 
@@ -276,7 +278,7 @@ TaxiDelivery → TypeError: TaxiDelivery.__init__() missing 1 required positiona
 TaxiDeliveryFixed → TaxiDeliveryFixed
 ```
 
-If the extra thing really is required, that is a signal that "is a Delivery" does not fit here. Composition is better (a delivery **has** a driver, section [“OOP principles behind design patterns”](oop_principles.md)), or a separate alternative constructor with `@classmethod`.
+If the extra thing really is required, that is a signal that "is a Delivery" does not fit here. Composition is better (a delivery **has** a driver, section [“OOP Principles in Python: Examples, Composition or Inheritance”](oop_principles.md)), or a separate alternative constructor with `@classmethod`.
 
 **2. The arguments are not narrower, the result is not wider.** A subclass method may accept **wider** types than the parent (contravariance of arguments) and return **narrower** ones (covariance of the result), but not the other way round:
 
@@ -432,7 +434,7 @@ FastFinder   ❌ AssertionError: not sorted
 LazyFinder   ✅ contract kept
 ```
 
-A contract test turns LSP from advice into a check: a new implementation (`PostgresFinder`, or `FakeFinder` for tests) is added to the list of classes and automatically goes through the same check. This is exactly how the adapters of ports are tested in clean architecture (section [“Clean architecture in Python: layers, ports and adapters”](clean_architecture.md)).
+A contract test turns LSP from advice into a check: a new implementation (`PostgresFinder`, or `FakeFinder` for tests) is added to the list of classes and automatically goes through the same check. This is exactly how the adapters of ports are tested in clean architecture (section [“Clean Architecture in Python: Example with Ports and Adapters”](clean_architecture.md)).
 
 **An LSP checklist for Python:**
 
@@ -585,7 +587,7 @@ print(OrderService(repo).place("Olena", 120, 2), repo.rows)
 240 [('Olena', 240)]
 ```
 
-High-level modules (business rules) do not depend on low-level modules (the database, SMS). Both depend on an abstraction that **the high level defines**. This is exactly what we did in clean architecture (section [“Clean architecture in Python: layers, ports and adapters”](clean_architecture.md)): `PlaceOrder` declares the port `OrderRepository`, and `SqliteOrderRepository` implements it.
+High-level modules (business rules) do not depend on low-level modules (the database, SMS). Both depend on an abstraction that **the high level defines**. This is exactly what we did in clean architecture (section [“Clean Architecture in Python: Example with Ports and Adapters”](clean_architecture.md)): `PlaceOrder` declares the port `OrderRepository`, and `SqliteOrderRepository` implements it.
 
 ```mermaid
 flowchart LR
@@ -657,6 +659,6 @@ No. The object is passed in, but the service still depends on a concrete class. 
 
 ## Related pages and links
 
-- **In this book:** [OOP principles behind design patterns](oop_principles.md) · [Clean architecture in Python: layers, ports and adapters](clean_architecture.md) · [Clean code in Python: smells, antipatterns and needless patterns](../choosing/clean_code.md)
+- **In this book:** [OOP Principles in Python: Examples, Composition or Inheritance](oop_principles.md) · [Clean Architecture in Python: Example with Ports and Adapters](clean_architecture.md) · [Clean Code in Python: Code Smells and Antipatterns](../choosing/clean_code.md)
 - **Python Fundamentals:** [SOLID — review a change request](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/solid_principles/) · [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html) · [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol)

@@ -1,9 +1,11 @@
 ---
-title: "UML for Python developers: class, sequence and state diagrams"
-description: "Read and draw UML with Python code: classes, six relationships, multiplicity, interfaces, sequence, state and activity diagrams in Mermaid."
+title: "UML Class and Sequence Diagrams with Python Examples"
+description: "How to read and draw UML: a class diagram, six relationships, multiplicity, sequence, state and activity diagrams in Mermaid with Python code."
 ---
 
-# UML for Python developers: class, sequence and state diagrams
+# UML Class and Sequence Diagrams with Python Examples
+
+**In short.** A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.
 
 Maksym explains the system to Anna: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.
 
@@ -389,7 +391,7 @@ flowchart TD
 | Structural | Profile | extensions of UML itself | — | — |
 | Behavioral | **Sequence** | calls between objects over time | `sequenceDiagram` | yes, most behavioral patterns |
 | Behavioral | **State machine** | the states of an object and the transitions | `stateDiagram-v2` | State, Memento |
-| Behavioral | **Activity** | the algorithm of a process | `flowchart` | Chain, Template Method, section [“How to choose a design pattern”](../choosing/how_to_choose.md) |
+| Behavioral | **Activity** | the algorithm of a process | `flowchart` | Chain, Template Method, section [“Which Design Pattern to Use: a Table from Problem to Pattern”](../choosing/how_to_choose.md) |
 | Behavioral | Use case | who does what with the system | with `flowchart` | section [“Architecture patterns in Python”](../architecture/index.md) |
 | Behavioral | Communication | the same calls as in a sequence diagram, but as a graph | with `flowchart` | Mediator |
 | Behavioral | Interaction overview | sequence fragments connected by an activity | — | — |
@@ -428,5 +430,5 @@ The diagram says there is no such transition, so the code must forbid it. If Iry
 
 ## Related pages and links
 
-- **In this book:** [What is a design pattern?](what_is_a_pattern.md) · [OOP principles behind design patterns](oop_principles.md) · [State pattern in Python: a finite state machine](../behavioral/state.md)
+- **In this book:** [What Is a Design Pattern? The 23 GoF Patterns Explained](what_is_a_pattern.md) · [OOP Principles in Python: Examples, Composition or Inheritance](oop_principles.md) · [State Pattern in Python: State Machine Example](../behavioral/state.md)
 - **Python Fundamentals:** [Who owns the receipts? Classes and instances](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/) · [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)

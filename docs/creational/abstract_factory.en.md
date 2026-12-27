@@ -1,9 +1,11 @@
 ---
-title: "Abstract Factory pattern in Python"
-description: "The Abstract Factory pattern in Python: create matching sets of objects, with a UML diagram, code and a shorter version."
+title: "Abstract Factory Pattern in Python: Example and UML"
+description: "The Abstract Factory pattern in Python: an example with payments and receipts of two banks, UML, code and a shorter version with a dictionary."
 ---
 
-# Abstract Factory pattern in Python
+# Abstract Factory Pattern in Python: Example and UML
+
+**In short.** An abstract factory creates a whole family of objects that must fit each other, for example a payment and a receipt of the same bank. You choose the factory once, and a mix becomes impossible. If there is one object, a factory method or a simple factory is enough.
 
 Payment goes through monobank, and the receipt comes from monobank too. When PrivatBank was added, Anna added a parameter with the name of the bank. She kept the old behaviour with a default value.
 
@@ -221,7 +223,7 @@ Factory Method creates one product and chooses it through inheritance. An abstra
 
 ## Related pages and links
 
-- **In this book:** [Factory Method pattern in Python](factory_method.md) · [Builder pattern in Python](builder.md) · [Creational patterns compared: which one to choose](comparison.md)
+- **In this book:** [Factory Method Pattern in Python: Example and UML](factory_method.md) · [Builder Pattern in Python: Example, UML and dataclass](builder.md) · [Factory Method vs Abstract Factory vs Builder in Python](comparison.md)
 - **Python Fundamentals:** [Function factory — configure a discount](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_factory/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html) · [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/abstract-factory)

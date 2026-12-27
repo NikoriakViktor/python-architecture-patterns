@@ -1,9 +1,11 @@
 ---
-title: "OOP principles behind design patterns"
-description: "The four pillars of OOP, encapsulating what changes, programming to an interface and composition over inheritance, with Python examples."
+title: "OOP Principles in Python: Examples, Composition or Inheritance"
+description: "The four OOP principles with Python examples: encapsulation, abstraction, inheritance and polymorphism, and composition instead of inheritance."
 ---
 
-# OOP principles behind design patterns
+# OOP Principles in Python: Examples, Composition or Inheritance
+
+**In short.** There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.
 
 Olena has 100 UAH in her "Smachno" wallet. Anna stores it in the simplest way, in a dictionary:
 
@@ -223,6 +225,6 @@ The function needs only the method `send`. In Python that is enough: what matter
 
 ## Related pages and links
 
-- **In this book:** [SOLID principles in Python with examples](solid.md) · [Functions instead of classes in Python patterns](functions_instead_of_classes.md) · [Strategy pattern in Python](../behavioral/strategy.md)
+- **In this book:** [SOLID Principles in Python Explained with Examples](solid.md) · [Functions Instead of Classes in Python: Callable and partial](functions_instead_of_classes.md) · [Strategy Pattern in Python: Example Instead of if/elif](../behavioral/strategy.md)
 - **Python Fundamentals:** [Composition — combine delivery and discounts](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_composition/) · [Encapsulation and valid order states](https://nikoriak.dev/python-fundamentals/en/05_oop/05_encapsulation/) · [Inheritance and polymorphism in delivery quotes](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html)

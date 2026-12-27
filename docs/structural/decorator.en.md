@@ -1,9 +1,11 @@
 ---
-title: "Decorator pattern in Python"
-description: "The Decorator pattern in Python: add behaviour with wrappers, why their order matters and how it differs from the @decorator syntax."
+title: "Decorator Pattern in Python: Example and @decorator"
+description: "The Decorator pattern in Python: add behavior with wrappers, the order of wrappers, UML and how it differs from the @decorator syntax."
 ---
 
-# Decorator pattern in Python
+# Decorator Pattern in Python: Example and @decorator
+
+**In short.** A decorator adds behavior to an object by wrapping it into another object with the same interface. Wrappers can be stacked, and the order matters. The `@decorator` syntax in Python is the same idea for functions: logging, a cache, retries.
 
 A night ride costs one and a half times more. A pet in the car costs 50 UAH extra. Anna made a subclass for each case, and combined them for both together.
 
@@ -258,7 +260,7 @@ No, you get `AttributeError`: `Extra` passes on only `cost` and `describe`. You 
 
 ## Related pages and links
 
-- **In this book:** [Proxy pattern in Python](proxy.md) · [Adapter vs Decorator vs Proxy vs Facade](comparison.md) · [Chain of Responsibility pattern in Python](../behavioral/chain_of_responsibility.md)
+- **In this book:** [Proxy Pattern in Python: Cache and Access Control Example](proxy.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md) · [Chain of Responsibility Pattern in Python: Example and UML](../behavioral/chain_of_responsibility.md)
 - **Python Fundamentals:** [Decorator — record a successful quote](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_decorator/) · [Decorators and the missing receipt](https://nikoriak.dev/python-fundamentals/en/03_functions/05_decorators/)
 - **News Hub (FastAPI):** [Middleware: Layers around the App](https://nikoriak.dev/news_hub/en/06_middleware_cache_jobs/middleware/)
 - **Python documentation:** [decorator](https://docs.python.org/3/glossary.html#term-decorator) · [`functools`](https://docs.python.org/3/library/functools.html)

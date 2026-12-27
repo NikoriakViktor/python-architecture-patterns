@@ -1,9 +1,11 @@
 ---
-title: "Facade pattern in Python"
-description: "The Facade pattern in Python: one simple entrance to a complex subsystem. UML, an example and the line between a facade and a god object."
+title: "Facade Pattern in Python: Example and UML"
+description: "The Facade pattern in Python: one simple entrance to a complex subsystem. An example with placing an order, UML and the limits of a facade."
 ---
 
-# Facade pattern in Python
+# Facade Pattern in Python: Example and UML
+
+**In short.** A facade gives one simple method instead of several calls in the right order. The site and the bot call the same `place_order`, and the steps live in one place. Make sure that the facade only directs the steps and does not become a class that does everything.
 
 You can order on the site and in the Telegram bot. The bot was written later, and Anna copied the steps of placing an order from memory.
 
@@ -168,7 +170,7 @@ People change it for different reasons: payments today, reports tomorrow, then t
 
 ## Related pages and links
 
-- **In this book:** [Adapter pattern in Python](adapter.md) · [Service Layer in Python: one use case for every entrance](../architecture/service_layer.md) · [Adapter vs Decorator vs Proxy vs Facade](comparison.md)
+- **In this book:** [Adapter Pattern in Python: Example and UML](adapter.md) · [Service Layer in Python: one use case for every entrance](../architecture/service_layer.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md)
 - **Python Fundamentals:** [Facade — one request to the dispatcher](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_facade/)
 - **Notes Chat App (Django):** [Django Services — the business logic layer](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_services_full/)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/facade)

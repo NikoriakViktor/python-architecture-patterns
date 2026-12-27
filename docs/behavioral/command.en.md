@@ -1,9 +1,11 @@
 ---
-title: "Command pattern in Python: undo and history"
-description: "The Command pattern in Python: an action as an object, undo, history and a queue. Classic and functional versions."
+title: "Command Pattern in Python: Undo and History Example"
+description: "The Command pattern in Python: an action as an object, undo, history and a queue. An example, UML, the classic and the short version."
 ---
 
-# Command pattern in Python: undo and history
+# Command Pattern in Python: Undo and History Example
+
+**In short.** A command turns an action into an object, so it can be stored, queued, logged and undone. For undo a command has two methods: do it and take it back. If you do not need undo, in Python a function or `functools.partial` is enough.
 
 The dispatcher added uzvar to the wrong order and asks for an "Undo" button. Anna writes down in a log what happened, as ordinary text.
 
@@ -231,7 +233,7 @@ Not always. `remove` deletes the first one, so the order of the dishes may chang
 
 ## Related pages and links
 
-- **In this book:** [Memento pattern in Python](memento.md) · [Strategy pattern in Python](strategy.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
+- **In this book:** [Memento Pattern in Python: Undo with Snapshots](memento.md) · [Strategy Pattern in Python: Example Instead of if/elif](strategy.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Callable object — a configurable surge fee](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_04_callable_object/)
 - **Notes Chat App (Django):** [Django Tasks — Celery and Asynchronous Tasks](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_tasks_full/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html)

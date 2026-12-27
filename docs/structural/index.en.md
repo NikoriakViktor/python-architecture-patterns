@@ -1,9 +1,11 @@
 ---
-title: "Structural patterns in Python"
-description: "The seven structural design patterns in Python: Adapter, Bridge, Composite, Decorator, Facade, Flyweight and Proxy, and when to use each."
+title: "Structural Design Patterns in Python: Which One to Use"
+description: "The seven structural design patterns in Python: Adapter, Bridge, Composite, Decorator, Facade, Flyweight and Proxy. What problem each one solves."
 ---
 
-# Structural patterns in Python
+# Structural Design Patterns in Python: Which One to Use
+
+**In short.** Structural patterns show how to put classes and objects together into a larger structure and not break it when parts change. Almost all of them rest on one technique: an object keeps another object and passes the work to it. Choose by the problem in the table below.
 
 Every class in "Smachno" works. It becomes awkward when you have to connect them: the map returns metres and we expect kilometres; the bot and the site repeat the same steps; there are so many surcharges that every combination has its own class.
 
@@ -44,5 +46,5 @@ Yes. Every layer has to be read, and it adds another line to a traceback. Wrap w
 
 ## Related pages and links
 
-- **In this book:** [Adapter pattern in Python](adapter.md) · [Decorator pattern in Python](decorator.md) · [Adapter vs Decorator vs Proxy vs Facade](comparison.md)
+- **In this book:** [Adapter Pattern in Python: Example and UML](adapter.md) · [Decorator Pattern in Python: Example and @decorator](decorator.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](comparison.md)
 - **Python Fundamentals:** [Composition — combine delivery and discounts](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_composition/)

@@ -1,9 +1,11 @@
 ---
-title: "Функція замість класу: функціональні інтерфейси в Python"
-description: "Коли клас з одним методом зайвий: функції, Callable, partial і замикання як патерни проєктування в Python."
+title: "Функція замість класу в Python: Callable, partial, замикання"
+description: "Коли клас з одним методом зайвий: функції як аргументи, Callable, partial і замикання замість класів у патернах проєктування на Python."
 ---
 
-# Функція замість класу: функціональні інтерфейси в Python
+# Функція замість класу в Python: Callable, partial, замикання
+
+**Коротко.** Якщо в класі лише один метод і немає стану, у Python його замінює звичайна функція: її можна передати аргументом і покласти в словник. Налаштування запам'ятає замикання або `functools.partial`. Клас потрібен, коли є стан або кілька пов'язаних дій.
 
 Знижок у «Смачно» три, і Анна пише їх «як у книжці про патерни»: інтерфейс і клас на кожну.
 
@@ -179,6 +181,6 @@ print(telegram("замовлення готове"))
 
 ## Далі за темою
 
-- **У цій книзі:** [Стратегія (Strategy) на Python](../behavioral/strategy.md) · [Команда (Command) на Python: undo і журнал дій](../behavioral/command.md) · [Принципи ООП, на яких стоять патерни](oop_principles.md)
+- **У цій книзі:** [Патерн Стратегія (Strategy) на Python: приклад замість if/elif](../behavioral/strategy.md) · [Патерн Команда (Command) на Python: undo і журнал дій](../behavioral/command.md) · [Принципи ООП у Python: приклади, композиція і наслідування](oop_principles.md)
 - **Python Fundamentals:** [Функції як об'єкти першого класу](https://nikoriak.dev/python-fundamentals/03_functions/04_function_objects/) · [Патерн 1: Callback (Зворотний виклик)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_callback/) · [Патерн 5: Pure Functions & Immutability (Чисті функції)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_05_pure_functions/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [функціональне програмування](https://docs.python.org/3/howto/functional.html)

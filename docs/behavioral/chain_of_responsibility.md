@@ -1,9 +1,11 @@
 ---
-title: "Ланцюжок обов'язків (Chain of Responsibility) на Python"
-description: "Патерн Chain of Responsibility на Python: незалежні перевірки по черзі, зупинка ланцюжка і список функцій замість класів."
+title: "Патерн Ланцюжок обов'язків (Chain of Responsibility) на Python"
+description: "Патерн Ланцюжок обов'язків (Chain of Responsibility) на Python: незалежні перевірки по черзі, зупинка ланцюжка, UML і список функцій."
 ---
 
-# Ланцюжок обов'язків (Chain of Responsibility) на Python
+# Патерн Ланцюжок обов'язків (Chain of Responsibility) на Python
+
+**Коротко.** Ланцюжок обов'язків передає запит від обробника до обробника. Кожен або відповідає сам, або передає далі, тому перевірки можна додавати й переставляти, не чіпаючи інших. У Python це часто просто список функцій і цикл, який зупиняється на першій помилці.
 
 Перш ніж прийняти замовлення, «Смачно» перевіряє, чи відчинено ресторан і чи недалеко адреса. Анна вклала перевірки одну в одну. Потім Ірина попросила додати оплату.
 
@@ -199,7 +201,7 @@ flowchart LR
 
 ## Далі за темою
 
-- **У цій книзі:** [Декоратор (Decorator) як патерн на Python](../structural/decorator.md) · [Команда (Command) на Python: undo і журнал дій](command.md)
+- **У цій книзі:** [Патерн Декоратор на Python: обгортки і різниця з @decorator](../structural/decorator.md) · [Патерн Команда (Command) на Python: undo і журнал дій](command.md)
 - **Python Fundamentals:** [Патерн 4: Pipeline (Пайплайн)](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_04_pipeline/)
 - **News Hub (FastAPI):** [Middleware: шари навколо застосунку](https://nikoriak.dev/news_hub/06_middleware_cache_jobs/middleware/)
 - **Документація Python:** [функціональне програмування](https://docs.python.org/3/howto/functional.html)

@@ -1,9 +1,11 @@
 ---
-title: "Mediator pattern in Python"
-description: "The Mediator pattern in Python: objects talk through one centre instead of all to all. UML, code and limits."
+title: "Mediator Pattern in Python: Example and UML"
+description: "The Mediator pattern in Python: objects talk through one center, not each with each. An example, a UML diagram and the limits of the pattern."
 ---
 
-# Mediator pattern in Python
+# Mediator Pattern in Python: Example and UML
+
+**In short.** A mediator gathers the communication between objects in one place. The restaurant, the driver and the customer do not know about each other, they turn to the dispatch office, and only it knows the order of actions. If the mediator keeps growing, move to events.
 
 The restaurant cooks, the driver delivers, the customer waits. At first they were simply introduced to each other: each one holds a reference to the one to call.
 
@@ -202,6 +204,6 @@ When `notify` grows a long `if/elif` and the reactions do not depend on each oth
 
 ## Related pages and links
 
-- **In this book:** [Observer pattern in Python: events and subscribers](observer.md) · [Facade pattern in Python](../structural/facade.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
+- **In this book:** [Observer Pattern in Python: Example with Events](observer.md) · [Facade Pattern in Python: Example and UML](../structural/facade.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Service and aggregate — dispatch a paid order](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_02_service_aggregate/)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/mediator)

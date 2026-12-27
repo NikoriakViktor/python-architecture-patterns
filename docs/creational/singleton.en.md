@@ -1,9 +1,11 @@
 ---
-title: "Singleton in Python: five ways and their problems"
-description: "Singleton in Python in five ways: a module, __new__, a decorator, a metaclass and a cache. Threads, tests and why it is often a mistake."
+title: "Singleton Pattern in Python: Five Ways and Their Problems"
+description: "Singleton in Python in five ways: a module, __new__, a decorator, a metaclass and a cache. Threads, tests and why it is often an antipattern."
 ---
 
-# Singleton in Python: five ways and their problems
+# Singleton Pattern in Python: Five Ways and Their Problems
+
+**In short.** A singleton guarantees that a class has exactly one object. In Python the simplest singleton is a module: it is imported once. The second simple way is a function with `functools.cache`. Classes with `__new__` or a metaclass are rarely needed, and hidden global state gets in the way of tests.
 
 The tariffs are in a file. Each part of "Smachno" reads them by itself when it needs them. Iryna raises the price of a kilometre to 14 UAH, and Olena calls at once: the basket shows one sum and the receipt shows another.
 
@@ -376,7 +378,7 @@ With a module or a function with `@cache`. You need the classic `__new__` form m
 
 ## Related pages and links
 
-- **In this book:** [Creational patterns compared: which one to choose](comparison.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md) · [Flyweight pattern in Python](../structural/flyweight.md)
+- **In this book:** [Factory Method vs Abstract Factory vs Builder in Python](comparison.md) · [Composition Root and bootstrap.py in Python](../architecture/composition_root.md) · [Flyweight Pattern in Python: Example That Saves Memory](../structural/flyweight.md)
 - **Python Fundamentals:** [Dependency injection — test an SMS gateway offline](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_dependency_injection/) · [Threads — two cashiers and one last ticket](https://nikoriak.dev/python-fundamentals/en/07_concurrency/02_threading/)
 - **Python documentation:** [`functools`](https://docs.python.org/3/library/functools.html) · [`threading`](https://docs.python.org/3/library/threading.html) · [the Python data model](https://docs.python.org/3/reference/datamodel.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/singleton)

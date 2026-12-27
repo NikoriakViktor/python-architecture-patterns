@@ -1,9 +1,11 @@
 ---
-title: "Behavioral patterns in Python"
-description: "The eleven behavioral design patterns in Python, from Strategy and Observer to Visitor, and the problem each one solves."
+title: "Behavioral Design Patterns in Python: Which One to Use"
+description: "The eleven behavioral design patterns in Python: Strategy, Observer, State, Command, Iterator and others. What problem each one solves."
 ---
 
-# Behavioral patterns in Python
+# Behavioral Design Patterns in Python: Which One to Use
+
+**In short.** Behavioral patterns divide work between objects: who decides, who does it, who learns about a change. In Python you meet Strategy, Observer and Iterator most often. Find your problem in the table below, and it will lead you to the right pattern.
 
 Every object in "Smachno" is created and connected. Now they have to agree: who checks the order, who tells the customer, who decides whether it can still be cancelled. While `if` conditions do all this, every new request from Iryna touches old code.
 
@@ -48,5 +50,5 @@ Iterator: every <code>for</code> loop. And <code>sorted(..., key=...)</code> is 
 
 ## Related pages and links
 
-- **In this book:** [Strategy pattern in Python](strategy.md) · [Observer pattern in Python: events and subscribers](observer.md) · [Behavioral patterns compared: Strategy vs State and others](comparison.md)
+- **In this book:** [Strategy Pattern in Python: Example Instead of if/elif](strategy.md) · [Observer Pattern in Python: Example with Events](observer.md) · [Strategy vs State Pattern, Observer vs Mediator in Python](comparison.md)
 - **Python Fundamentals:** [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/)

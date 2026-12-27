@@ -1,9 +1,11 @@
 ---
-title: "Chain of Responsibility pattern in Python"
-description: "The Chain of Responsibility pattern in Python: independent checks in a row, stopping the chain, and a list of functions instead of classes."
+title: "Chain of Responsibility Pattern in Python: Example and UML"
+description: "The Chain of Responsibility pattern in Python: independent checks one after another, stopping the chain, UML and a list of functions."
 ---
 
-# Chain of Responsibility pattern in Python
+# Chain of Responsibility Pattern in Python: Example and UML
+
+**In short.** A chain of responsibility passes a request from handler to handler. Each one either answers or passes it on, so checks can be added and reordered without touching the others. In Python it is often just a list of functions and a loop that stops at the first error.
 
 Before accepting an order, "Smachno" checks whether the restaurant is open and whether the address is close enough. Anna nested the checks one inside another. Then Iryna asked to add the payment.
 
@@ -199,7 +201,7 @@ So that the next `then` attaches to the last link. With `self` the third check w
 
 ## Related pages and links
 
-- **In this book:** [Decorator pattern in Python](../structural/decorator.md) · [Command pattern in Python: undo and history](command.md)
+- **In this book:** [Decorator Pattern in Python: Example and @decorator](../structural/decorator.md) · [Command Pattern in Python: Undo and History Example](command.md)
 - **Python Fundamentals:** [Pipeline — why step order matters](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_04_pipeline/)
 - **News Hub (FastAPI):** [Middleware: Layers around the App](https://nikoriak.dev/news_hub/en/06_middleware_cache_jobs/middleware/)
 - **Python documentation:** [functional programming](https://docs.python.org/3/howto/functional.html)

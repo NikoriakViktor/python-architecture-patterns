@@ -1,9 +1,11 @@
 ---
-title: "Template Method pattern in Python"
-description: "The Template Method pattern in Python: a shared order of steps with different details, abstract classes and a skeleton function."
+title: "Template Method Pattern in Python: Example and UML"
+description: "The Template Method pattern in Python: a shared order of steps and different details. An abstract class, UML and a function that takes the steps."
 ---
 
-# Template Method pattern in Python
+# Template Method Pattern in Python: Example and UML
+
+**In short.** A template method keeps the order of steps in the base class, and subclasses override the steps themselves. A shared rule changes in one place. A function that takes the steps as arguments does the same without inheritance.
 
 Every evening the restaurant gets a report on dishes, and the dispatch office a report on drivers. Anna copied the second report from the first and changed the data. Then Iryna asked: "If there is no data, say so."
 
@@ -206,7 +208,7 @@ Do not override `run`: then nothing is left of the template. Build that report f
 
 ## Related pages and links
 
-- **In this book:** [Strategy pattern in Python](strategy.md) · [Factory Method pattern in Python](../creational/factory_method.md)
+- **In this book:** [Strategy Pattern in Python: Example Instead of if/elif](strategy.md) · [Factory Method Pattern in Python: Example and UML](../creational/factory_method.md)
 - **Python Fundamentals:** [Template method — share the order of operations](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_template_method/) · [Context managers and cleanup](https://nikoriak.dev/python-fundamentals/en/04_program/07_context_managers/)
 - **Python documentation:** [`abc`](https://docs.python.org/3/library/abc.html) · [`contextlib`](https://docs.python.org/3/library/contextlib.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/template-method)

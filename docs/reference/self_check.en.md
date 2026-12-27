@@ -1,9 +1,11 @@
 ---
-title: "Design pattern questions and answers"
-description: "Self-check questions on design patterns, SOLID and clean architecture with answers, practical tasks and essay topics."
+title: "Design Patterns Interview Questions and Answers for Python"
+description: "Questions on design patterns, SOLID, UML and clean architecture with short answers: preparation for an interview and practical tasks in Python."
 ---
 
-# Design pattern questions and answers
+# Design Patterns Interview Questions and Answers for Python
+
+**In short.** Here are 16 questions on patterns, SOLID, UML and clean architecture with short answers. Answer yourself first, then open “Answers”. People most often confuse these pairs: State and Strategy, Factory Method and Abstract Factory, Decorator and Proxy.
 
 ## Short questions
 
@@ -19,7 +21,7 @@ description: "Self-check questions on design patterns, SOLID and clean architect
 10. Give an example that breaks the Liskov principle and explain how to fix it by splitting the contract.
 11. What is a Unit of Work, and why is it convenient to make it a context manager in Python?
 12. What is the smell "Feature Envy" (G14)? Which refactoring cures it?
-13. What does the rule "one switch" (G23) mean? Which refactoring step in section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) applies it?
+13. What does the rule "one switch" (G23) mean? Which refactoring step in section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) applies it?
 14. What does F.I.R.S.T. stand for? How does `FakeRepository` help with two of these letters?
 15. Name Kent Beck's four rules of simple design. Which of them holds back "patterns for the sake of patterns"?
 16. Which four conditions must hold at the same time for a deadlock? (hint: [Introduction to concurrency](https://nikoriak.dev/python-fundamentals/en/07_concurrency/01_concurrency_intro/))
@@ -39,7 +41,7 @@ description: "Self-check questions on design patterns, SOLID and clean architect
 10. `ArchivedReceipt(Receipt)` raises an exception in `save()`. The fix: a base `ReadableReceipt` (only `show`), with `Receipt` and `ArchivedReceipt` as separate classes; `save_all` accepts only `Receipt`.
 11. An atomic group of changes: either `commit` or `rollback`. `__exit__` is always called, even when there is an exception, so it is impossible to "forget the rollback".
 12. A method works with the data of another object more than with its own. The cure is to move the method into the class whose data it uses (Move Method).
-13. For each kind of choice, no more than one `switch`/`if-elif`, which creates polymorphic objects. In section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) this is step 2, the factory with a registry.
+13. For each kind of choice, no more than one `switch`/`if-elif`, which creates polymorphic objects. In section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) this is step 2, the factory with a registry.
 14. Fast, Independent, Repeatable, Self-validating, Timely. A fake makes tests fast (F) and repeatable (R): no database and no network.
 15. Passes the tests; no duplication; expresses intent; as few classes and methods as possible. The fourth one holds back unnecessary abstractions.
 16. Mutual exclusion; hold and wait; no preemption; circular wait. It is enough to break one of them, for example by always taking the locks in the same order.
@@ -49,17 +51,17 @@ description: "Self-check questions on design patterns, SOLID and clean architect
 ## Practical tasks
 
 1. **UML.** Draw a class diagram for `DeliveryService`, `Order` and `Delivery` from the chapter "Classes and instances", with multiplicities. Which relationships are composition, and which are association?
-2. **Strategy.** Add a "weekend" tariff (−10%, a decorator) to section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) and check that `promo(weekend(night(taxi)))` is calculated correctly.
-3. **State.** Add the state "returned" after "delivered" (the event `return`) to the transition table in section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md). Update the state diagram so that it matches the code again.
-4. **Observer.** Rewrite `Events` from section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) so that the subscribers are stored in a `weakref.WeakSet` (hint: lambda functions will then disappear at once. Why? How can you get around it?).
-5. **Clean architecture.** Split the code from section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) into the packages `domain/`, `application/`, `adapters/` and `main.py`, and check with a search that there is no `import sqlite3` in `domain/`.
+2. **Strategy.** Add a "weekend" tariff (−10%, a decorator) to section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) and check that `promo(weekend(night(taxi)))` is calculated correctly.
+3. **State.** Add the state "returned" after "delivered" (the event `return`) to the transition table in section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md). Update the state diagram so that it matches the code again.
+4. **Observer.** Rewrite `Events` from section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) so that the subscribers are stored in a `weakref.WeakSet` (hint: lambda functions will then disappear at once. Why? How can you get around it?).
+5. **Clean architecture.** Split the code from section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md) into the packages `domain/`, `application/`, `adapters/` and `main.py`, and check with a search that there is no `import sqlite3` in `domain/`.
 6. **Titanic.** Add a specification `Spec.between(attr, low, high)` and compute the survival of class 3 passengers aged from 18 to 40.
 
-## Essay topics (a longer answer)
+## Questions to think over
 
-1. **Quality debt.** How does neglecting code quality for the sake of fast releases make a team less productive? Describe the mechanism using `DeliveryService` from section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md): what will happen to it after ten new requirements without refactoring?
+1. **Quality debt.** How does neglecting code quality for the sake of fast releases make a team less productive? Describe the mechanism using `DeliveryService` from section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md): what will happen to it after ten new requirements without refactoring?
 2. **Objects or data structures.** Using the antisymmetry (10.2), describe a situation in "Smachno + Taxi" where the procedural approach (dataclass + functions) is better than a class hierarchy, and the other way around.
-3. **Tests as the freedom to change.** Argue for the claim "code without tests cannot be clean". How do the ports and fakes from section [“Clean architecture in Python: layers, ports and adapters”](../foundations/clean_architecture.md) make the refactoring from section [“Refactoring to patterns in Python, step by step”](../refactoring/smachno_taxi.md) safe?
+3. **Tests as the freedom to change.** Argue for the claim "code without tests cannot be clean". How do the ports and fakes from section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md) make the refactoring from section [“Refactoring Python Code to Patterns: Step-by-Step Example”](../refactoring/smachno_taxi.md) safe?
 4. **Concurrency.** Why is clean concurrent code harder to write? How are the thread-safe [singleton](../creational/singleton.md) and the readers–writers problem connected with the chapter on concurrency?
 5. **Creation separate from use.** How do the [composition root](../architecture/composition_root.md) and Dependency Injection let you avoid designing everything in advance (BDUF) and grow the architecture step by step?
 
@@ -67,5 +69,5 @@ description: "Self-check questions on design patterns, SOLID and clean architect
 
 ## Related pages and links
 
-- **In this book:** [Glossary of architecture and patterns](glossary.md) · [How to choose a design pattern](../choosing/how_to_choose.md)
+- **In this book:** [Software Architecture Glossary: Patterns and Terms](glossary.md) · [Which Design Pattern to Use: a Table from Problem to Pattern](../choosing/how_to_choose.md)
 - **Python Fundamentals:** [Practice — Design patterns](https://nikoriak.dev/python-fundamentals/en/practice/05_oop/07_patterns/)

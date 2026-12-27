@@ -1,9 +1,11 @@
 ---
-title: "Одинак (Singleton) на Python: п'ять способів"
+title: "Патерн Одинак (Singleton) на Python: п'ять способів"
 description: "Singleton на Python п'ятьма способами: модуль, __new__, декоратор, метаклас і кеш. Потоки, тести й чому це часто антипатерн."
 ---
 
-# Одинак (Singleton) на Python: п'ять способів
+# Патерн Одинак (Singleton) на Python: п'ять способів
+
+**Коротко.** Одинак гарантує, що в класу є рівно один об'єкт. У Python найпростіший одинак – це модуль: його імпортують один раз. Другий простий спосіб – функція з `functools.cache`. Класи з `__new__` чи метакласом потрібні рідко, а прихований глобальний стан заважає тестам.
 
 Тарифи лежать у файлі. Кожна частина «Смачно» читає їх сама, коли потрібно. Ірина піднімає ціну кілометра до 14 грн, і відразу дзвонить Олена: у кошику одна сума, а в чеку інша.
 
@@ -376,7 +378,7 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Порівняння породжувальних патернів](comparison.md) · [Composition Root і bootstrap.py на Python](../architecture/composition_root.md) · [Легковаговик (Flyweight) на Python](../structural/flyweight.md)
+- **У цій книзі:** [Factory Method чи Abstract Factory: порівняння на Python](comparison.md) · [Composition Root і bootstrap.py на Python](../architecture/composition_root.md) · [Патерн Легковаговик (Flyweight) на Python: економія пам'яті](../structural/flyweight.md)
 - **Python Fundamentals:** [Патерн: впровадження залежності і тестовий двійник — SmsGateway](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_01_dependency_injection/) · [Потоки і конкурентність: як Python керує потоками](https://nikoriak.dev/python-fundamentals/07_concurrency/02_threading/)
 - **Документація Python:** [`functools`](https://docs.python.org/3/library/functools.html) · [`threading`](https://docs.python.org/3/library/threading.html) · [модель даних Python](https://docs.python.org/3/reference/datamodel.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/singleton)

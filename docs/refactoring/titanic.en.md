@@ -1,9 +1,11 @@
 ---
-title: "Refactoring to patterns: the Titanic analysis"
-description: "A second refactoring example in Python: the classes for Titanic passengers and the patterns that simplify the analysis."
+title: "Specification Pattern in Python: Filters You Can Combine"
+description: "The Specification pattern in Python: conditions combined with &, | and ~ on Titanic data. Refactoring copied filters step by step."
 ---
 
-# Refactoring to patterns: the Titanic analysis
+# Specification Pattern in Python: Filters You Can Combine
+
+**In short.** Specification turns a condition into an object that can be combined with `&`, `|` and `~`. A rule such as “a child” is described once, and a complex filter is built from ready parts. When there are only two questions, a plain filter is shorter.
 
 In the chapter [OOP on real data: the Titanic passengers](https://nikoriak.dev/python-fundamentals/en/05_oop/02_classes_titanic_lab/) the class `Passenger` was built from the rows of a table and used to analyze survival. A typical result of the first attempt:
 
@@ -220,5 +222,5 @@ When there are two questions and no new ones will come. Then the first version i
 
 ## Related pages and links
 
-- **In this book:** [Refactoring to patterns in Python, step by step](smachno_taxi.md) · [Refactoring to patterns: car classes](cars.md)
+- **In this book:** [Refactoring Python Code to Patterns: Step-by-Step Example](smachno_taxi.md) · [Composition over Inheritance in Python: a Car Example](cars.md)
 - **Python Fundamentals:** [Titanic lab — from a row to a passenger](https://nikoriak.dev/python-fundamentals/en/05_oop/02_classes_titanic_lab/) · [Passenger objects and a manifest](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/titanic_uml_classes/)

@@ -1,9 +1,11 @@
 ---
-title: "Компонувальник (Composite) на Python"
-description: "Патерн Composite на Python: дерево «частина — ціле», у якому один об'єкт і група мають однаковий інтерфейс."
+title: "Патерн Компонувальник (Composite) на Python: дерево об'єктів"
+description: "Патерн Компонувальник (Composite) на Python: меню як дерево, де один об'єкт і група мають однаковий інтерфейс. Приклад, UML, рекурсія."
 ---
 
-# Компонувальник (Composite) на Python
+# Патерн Компонувальник (Composite) на Python: дерево об'єктів
+
+**Коротко.** Компонувальник дає окремому об'єкту й групі об'єктів однаковий метод. Тому дерево будь-якої глибини, як меню з підрозділами, рахується одним викликом, без перевірок «це елемент чи група». Якщо дія одна, вистачить рекурсивної функції.
 
 Ірина просить порахувати, скільки коштує все меню. У меню є розділи, у розділах страви. Анна пише один рядок, і він працює. Потім у «Напоях» з'являється підрозділ «Гарячі».
 
@@ -199,7 +201,7 @@ flowchart TD
 
 ## Далі за темою
 
-- **У цій книзі:** [Відвідувач (Visitor) на Python і singledispatch](../behavioral/visitor.md) · [Інтерпретатор (Interpreter) на Python](../behavioral/interpreter.md) · [Ітератор (Iterator) як патерн на Python](../behavioral/iterator.md)
+- **У цій книзі:** [Патерн Відвідувач (Visitor) на Python і singledispatch](../behavioral/visitor.md) · [Патерн Інтерпретатор (Interpreter) на Python: мова правил](../behavioral/interpreter.md) · [Патерн Ітератор (Iterator) на Python: генератор і yield](../behavioral/iterator.md)
 - **Python Fundamentals:** [Рекурсія, «розділяй і володарюй», перебір з поверненням](https://nikoriak.dev/python-fundamentals/03_functions/10_recursion/)
 - **Документація Python:** [`abc`](https://docs.python.org/3/library/abc.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/composite)

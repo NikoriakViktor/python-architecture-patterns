@@ -1,9 +1,11 @@
 ---
-title: "Refactoring to patterns: car classes"
-description: "Refactoring car classes in Python step by step: from repeated checks to descriptors and design patterns."
+title: "Composition over Inheritance in Python: a Car Example"
+description: "Composition over inheritance in Python: refactoring car classes so that the engine becomes a separate object, with a descriptor, Strategy, Adapter."
 ---
 
-# Refactoring to patterns: car classes
+# Composition over Inheritance in Python: a Car Example
+
+**In short.** If subclasses differ in only one detail, move this detail into a separate object. A car has an engine, it is not an engine, so the engine can be replaced without creating the car again. While the detail does not change, subclasses are fine too.
 
 In the chapters [Cars as objects](https://nikoriak.dev/python-fundamentals/en/05_oop/06_cars_lab/) and [Descriptors](https://nikoriak.dev/python-fundamentals/en/05_oop/08_descriptors_lab/) the class `Car` from the `mpg` dataset went all the way from `set_mpg()` to the descriptor `PositiveNumber`, and polymorphism was shown with subclasses for each type of engine. A shortened version:
 
@@ -275,6 +277,6 @@ Try it yourself: the state of a car (in service → at maintenance → under rep
 
 ## Related pages and links
 
-- **In this book:** [Refactoring to patterns in Python, step by step](smachno_taxi.md) · [Refactoring to patterns: the Titanic analysis](titanic.md)
+- **In this book:** [Refactoring Python Code to Patterns: Step-by-Step Example](smachno_taxi.md) · [Specification Pattern in Python: Filters You Can Combine](titanic.md)
 - **Python Fundamentals:** [Cars lab — protect a measurement](https://nikoriak.dev/python-fundamentals/en/05_oop/06_cars_lab/) · [Cars lab — from a property to a descriptor](https://nikoriak.dev/python-fundamentals/en/05_oop/08_descriptors_lab/)
 - **Python documentation:** [descriptor guide](https://docs.python.org/3/howto/descriptor.html)

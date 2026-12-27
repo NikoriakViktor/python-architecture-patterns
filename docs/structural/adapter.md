@@ -1,9 +1,11 @@
 ---
-title: "Адаптер (Adapter) на Python"
-description: "Патерн Adapter на Python: як під'єднати чужий інтерфейс, не змінюючи свого коду. UML, приклад і функція-обгортка."
+title: "Патерн Адаптер (Adapter) на Python: приклад і UML"
+description: "Патерн Адаптер (Adapter) на Python: як під'єднати чужий інтерфейс, не змінюючи свого коду. Приклад, UML і функція-обгортка."
 ---
 
-# Адаптер (Adapter) на Python
+# Патерн Адаптер (Adapter) на Python: приклад і UML
+
+**Коротко.** Адаптер перетворює інтерфейс чужого класу на той, якого чекає твій код: інші назви методів, інші одиниці, інший формат відповіді. Усі відмінності живуть в одному класі, а решта програми про них не знає. Для однієї функції досить функції-обгортки.
 
 Анна знайшла кращий картографічний сервіс. Метод у нього зветься інакше, тож у розрахунок ціни додали умову. Того ж вечора Олені показали ціну 88 800 грн.
 
@@ -186,7 +188,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Фасад (Facade) на Python](facade.md) · [Заступник (Proxy) на Python](proxy.md) · [Чиста архітектура на Python: шари, порти, адаптери](../foundations/clean_architecture.md)
+- **У цій книзі:** [Патерн Фасад (Facade) на Python: приклад і UML](facade.md) · [Патерн Проксі (Proxy, Заступник) на Python: кеш і доступ](proxy.md) · [Чиста архітектура на Python: шари, порти, адаптери](../foundations/clean_architecture.md)
 - **Python Fundamentals:** [Патерн: композиція замість успадкування — ComposedDelivery](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_03_composition/)
 - **Документація Python:** [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/adapter)

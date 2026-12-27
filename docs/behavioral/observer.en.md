@@ -1,9 +1,11 @@
 ---
-title: "Observer pattern in Python: events and subscribers"
-description: "The Observer pattern in Python: one event, many reactions. Subscribing, unsubscribing, failing subscribers and a list of functions."
+title: "Observer Pattern in Python: Example with Events"
+description: "The Observer pattern in Python: one event, many reactions. Subscribing, unsubscribing, errors in subscribers, UML and a list of functions."
 ---
 
-# Observer pattern in Python: events and subscribers
+# Observer Pattern in Python: Example with Events
+
+**In short.** An observer notifies all subscribers when something happens. The object announces an event and does not know who listens, so a new reaction is added without changing its code. In Python subscribers are most often plain functions in a list.
 
 When an order leaves, the customer must get an SMS. Anna calls the sending right from the status change. Within a month the analytics and the restaurant's board were added to the same place.
 
@@ -302,7 +304,7 @@ The list gets shorter in the middle of the loop, and the next subscriber is skip
 
 ## Related pages and links
 
-- **In this book:** [Mediator pattern in Python](mediator.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
+- **In this book:** [Mediator Pattern in Python: Example and UML](mediator.md) · [Domain events in Python: a message bus and an outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Callback — who decides what counts?](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_01_callback/)
 - **Python documentation:** [`weakref`](https://docs.python.org/3/library/weakref.html)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/observer)

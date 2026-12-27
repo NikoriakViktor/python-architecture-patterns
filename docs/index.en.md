@@ -5,6 +5,8 @@ description: "An open book on architecture and design patterns in Python: clean 
 
 # Architecture and Patterns in Python
 
+**In short.** The book explains the 23 design patterns and application architecture in Python: when a pattern is really needed and when one function is enough. Each chapter starts with a problem in the code, then come an example, a diagram and a shorter Python version. The book is free and open.
+
 Anna can write classes, but each one comes out "however it comes out". One day the dispatch office of "Smachno + Taxi" asks for a fourth way to calculate delivery, and that means opening a function with 40 lines of `if/elif` that everyone is afraid to touch. Maksym says: "It is not your mistake. There are known shapes of code for problems like this, and they have names."
 
 This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
@@ -16,7 +18,7 @@ For people who already write classes in Python and have a project that is gettin
 ## Where to start
 
 - **Reading in order:** [what a pattern is](foundations/what_is_a_pattern.md), then [clean architecture](foundations/clean_architecture.md) and [SOLID](foundations/solid.md).
-- **Something hurts in your code:** the table in [How to choose a design pattern](choosing/how_to_choose.md) leads from the problem to the pattern.
+- **Something hurts in your code:** the table in [Which Design Pattern to Use: a Table from Problem to Pattern](choosing/how_to_choose.md) leads from the problem to the pattern.
 - **You are starting a new application:** [from facts to tables](architecture/schema_design.md), then [choosing a database](architecture/choose_database.md) and a [framework](architecture/choose_framework.md).
 - **You are adding a language model or an agent:** [the model behind a port](architecture/llm_port.md).
 - **You want to see it all in one project:** [refactoring step by step](refactoring/smachno_taxi.md).
@@ -28,50 +30,50 @@ You can copy and run every code example: the output shown under it comes from a 
 
 ### Part I. Foundations: layers, UML, principles
 
-- [What is a design pattern?](foundations/what_is_a_pattern.md)
-- [Clean architecture in Python: layers, ports and adapters](foundations/clean_architecture.md)
-- [UML for Python developers: class, sequence and state diagrams](foundations/uml.md)
-- [OOP principles behind design patterns](foundations/oop_principles.md)
-- [SOLID principles in Python with examples](foundations/solid.md)
-- [Functions instead of classes in Python patterns](foundations/functions_instead_of_classes.md)
+- [What Is a Design Pattern? The 23 GoF Patterns Explained](foundations/what_is_a_pattern.md)
+- [Clean Architecture in Python: Example with Ports and Adapters](foundations/clean_architecture.md)
+- [UML Class and Sequence Diagrams with Python Examples](foundations/uml.md)
+- [OOP Principles in Python: Examples, Composition or Inheritance](foundations/oop_principles.md)
+- [SOLID Principles in Python Explained with Examples](foundations/solid.md)
+- [Functions Instead of Classes in Python: Callable and partial](foundations/functions_instead_of_classes.md)
 
 ### Part II. Creational patterns
 
-- [Creational patterns and Simple Factory in Python](creational/index.md)
-- [Factory Method pattern in Python](creational/factory_method.md)
-- [Abstract Factory pattern in Python](creational/abstract_factory.md)
-- [Builder pattern in Python](creational/builder.md)
-- [Prototype pattern in Python: copy and deepcopy](creational/prototype.md)
-- [Singleton in Python: five ways and their problems](creational/singleton.md)
-- [Creational patterns compared: which one to choose](creational/comparison.md)
+- [Creational Patterns in Python and the Simple Factory](creational/index.md)
+- [Factory Method Pattern in Python: Example and UML](creational/factory_method.md)
+- [Abstract Factory Pattern in Python: Example and UML](creational/abstract_factory.md)
+- [Builder Pattern in Python: Example, UML and dataclass](creational/builder.md)
+- [Prototype Pattern in Python: copy vs deepcopy](creational/prototype.md)
+- [Singleton Pattern in Python: Five Ways and Their Problems](creational/singleton.md)
+- [Factory Method vs Abstract Factory vs Builder in Python](creational/comparison.md)
 
 ### Part III. Structural patterns
 
-- [Structural patterns in Python](structural/index.md)
-- [Adapter pattern in Python](structural/adapter.md)
-- [Bridge pattern in Python](structural/bridge.md)
-- [Composite pattern in Python](structural/composite.md)
-- [Decorator pattern in Python](structural/decorator.md)
-- [Facade pattern in Python](structural/facade.md)
-- [Flyweight pattern in Python](structural/flyweight.md)
-- [Proxy pattern in Python](structural/proxy.md)
-- [Adapter vs Decorator vs Proxy vs Facade](structural/comparison.md)
+- [Structural Design Patterns in Python: Which One to Use](structural/index.md)
+- [Adapter Pattern in Python: Example and UML](structural/adapter.md)
+- [Bridge Pattern in Python: Example and UML Diagram](structural/bridge.md)
+- [Composite Pattern in Python: a Tree Example with UML](structural/composite.md)
+- [Decorator Pattern in Python: Example and @decorator](structural/decorator.md)
+- [Facade Pattern in Python: Example and UML](structural/facade.md)
+- [Flyweight Pattern in Python: Example That Saves Memory](structural/flyweight.md)
+- [Proxy Pattern in Python: Cache and Access Control Example](structural/proxy.md)
+- [Adapter vs Decorator vs Proxy vs Facade in Python](structural/comparison.md)
 
 ### Part IV. Behavioral patterns
 
-- [Behavioral patterns in Python](behavioral/index.md)
-- [Chain of Responsibility pattern in Python](behavioral/chain_of_responsibility.md)
-- [Command pattern in Python: undo and history](behavioral/command.md)
-- [Interpreter pattern in Python](behavioral/interpreter.md)
-- [Iterator pattern in Python](behavioral/iterator.md)
-- [Mediator pattern in Python](behavioral/mediator.md)
-- [Memento pattern in Python](behavioral/memento.md)
-- [Observer pattern in Python: events and subscribers](behavioral/observer.md)
-- [State pattern in Python: a finite state machine](behavioral/state.md)
-- [Strategy pattern in Python](behavioral/strategy.md)
-- [Template Method pattern in Python](behavioral/template_method.md)
-- [Visitor pattern in Python and singledispatch](behavioral/visitor.md)
-- [Behavioral patterns compared: Strategy vs State and others](behavioral/comparison.md)
+- [Behavioral Design Patterns in Python: Which One to Use](behavioral/index.md)
+- [Chain of Responsibility Pattern in Python: Example and UML](behavioral/chain_of_responsibility.md)
+- [Command Pattern in Python: Undo and History Example](behavioral/command.md)
+- [Interpreter Pattern in Python: a Small Rule Language](behavioral/interpreter.md)
+- [Iterator Pattern in Python: Example with a Generator](behavioral/iterator.md)
+- [Mediator Pattern in Python: Example and UML](behavioral/mediator.md)
+- [Memento Pattern in Python: Undo with Snapshots](behavioral/memento.md)
+- [Observer Pattern in Python: Example with Events](behavioral/observer.md)
+- [State Pattern in Python: State Machine Example](behavioral/state.md)
+- [Strategy Pattern in Python: Example Instead of if/elif](behavioral/strategy.md)
+- [Template Method Pattern in Python: Example and UML](behavioral/template_method.md)
+- [Visitor Pattern in Python: Example with singledispatch](behavioral/visitor.md)
+- [Strategy vs State Pattern, Observer vs Mediator in Python](behavioral/comparison.md)
 
 ### Part V. Application architecture
 
@@ -114,21 +116,21 @@ You can copy and run every code example: the output shown under it comes from a 
 
 ### Part VI. Refactoring to patterns
 
-- [Refactoring to patterns in Python, step by step](refactoring/smachno_taxi.md)
-- [Refactoring to patterns: the Titanic analysis](refactoring/titanic.md)
-- [Refactoring to patterns: car classes](refactoring/cars.md)
+- [Refactoring Python Code to Patterns: Step-by-Step Example](refactoring/smachno_taxi.md)
+- [Specification Pattern in Python: Filters You Can Combine](refactoring/titanic.md)
+- [Composition over Inheritance in Python: a Car Example](refactoring/cars.md)
 
 ### Part VII. How to choose
 
-- [How to choose a design pattern](choosing/how_to_choose.md)
-- [Clean code in Python: smells, antipatterns and needless patterns](choosing/clean_code.md)
-- [Design patterns in the Python standard library](choosing/standard_library.md)
+- [Which Design Pattern to Use: a Table from Problem to Pattern](choosing/how_to_choose.md)
+- [Clean Code in Python: Code Smells and Antipatterns](choosing/clean_code.md)
+- [Design Patterns in the Python Standard Library](choosing/standard_library.md)
 
 ### Reference
 
-- [Design pattern questions and answers](reference/self_check.md)
-- [Glossary of architecture and patterns](reference/glossary.md)
-- [Sources on patterns and architecture](reference/sources.md)
+- [Design Patterns Interview Questions and Answers for Python](reference/self_check.md)
+- [Software Architecture Glossary: Patterns and Terms](reference/glossary.md)
+- [Design Patterns and Software Architecture Books: Sources](reference/sources.md)
 
 ## Other books
 

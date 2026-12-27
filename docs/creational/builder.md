@@ -1,9 +1,11 @@
 ---
-title: "Будівельник (Builder) на Python"
-description: "Патерн Builder на Python: складний об'єкт крок за кроком, перевірка цілісності і чому часто вистачає dataclass."
+title: "Патерн Будівельник (Builder) на Python: приклад і UML"
+description: "Патерн Будівельник (Builder) на Python: складний об'єкт крок за кроком, перевірка цілісності, UML і випадки, коли досить dataclass."
 ---
 
-# Будівельник (Builder) на Python
+# Патерн Будівельник (Builder) на Python: приклад і UML
+
+**Коротко.** Будівельник збирає складний об'єкт крок за кроком і віддає його лише тоді, коли він цілісний. Він корисний, коли полів багато, а кроки справді розтягнуті в часі. Для трьох-п'яти полів у Python простіше взяти `@dataclass` з іменованими аргументами.
 
 Замовлення обростає полями: ресторан, страви, адреса, промокод, коментар, «без контакту». Анна додає їх у конструктор одне за одним.
 
@@ -277,7 +279,7 @@ sequenceDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Прототип (Prototype) на Python: copy і deepcopy](prototype.md) · [Порівняння породжувальних патернів](comparison.md)
+- **У цій книзі:** [Патерн Абстрактна фабрика (Abstract Factory) на Python](abstract_factory.md) · [Патерн Прототип (Prototype) на Python: copy чи deepcopy](prototype.md) · [Factory Method чи Abstract Factory: порівняння на Python](comparison.md)
 - **Python Fundamentals:** [@property, декоратори класів, dunder](https://nikoriak.dev/python-fundamentals/05_oop/07_property_dunder/)
 - **Документація Python:** [`dataclasses`](https://docs.python.org/3/library/dataclasses.html)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/builder)

@@ -1,9 +1,11 @@
 ---
-title: "Посередник (Mediator) на Python"
-description: "Патерн Mediator на Python: об'єкти спілкуються через один центр, а не кожен з кожним. UML, код і межі."
+title: "Патерн Посередник (Mediator) на Python: приклад і UML"
+description: "Патерн Посередник (Mediator) на Python: об'єкти спілкуються через один центр, а не кожен з кожним. Приклад, UML і межі патерну."
 ---
 
-# Посередник (Mediator) на Python
+# Патерн Посередник (Mediator) на Python: приклад і UML
+
+**Коротко.** Посередник збирає спілкування між об'єктами в одному місці. Ресторан, водій і клієнт не знають одне про одного, вони звертаються до диспетчерської, а порядок дій знає лише вона. Якщо посередник розростається, перейди на події.
 
 Ресторан готує, водій везе, клієнт чекає. Спершу їх просто познайомили одне з одним: кожен тримає посилання на того, кому дзвонити.
 
@@ -202,6 +204,6 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Спостерігач (Observer) на Python: події й підписки](observer.md) · [Фасад (Facade) на Python](../structural/facade.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
+- **У цій книзі:** [Патерн Спостерігач (Observer) на Python: події і підписки](observer.md) · [Патерн Фасад (Facade) на Python: приклад і UML](../structural/facade.md) · [Події предметної області на Python: шина й outbox](../architecture/domain_events.md)
 - **Python Fundamentals:** [Патерн: сервіс і агрегат — DeliveryService](https://nikoriak.dev/python-fundamentals/05_oop/patterns/pattern_02_service_aggregate/)
 - **Додатково:** [Refactoring Guru](https://refactoring.guru/uk/design-patterns/mediator)

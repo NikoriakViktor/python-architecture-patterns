@@ -1,9 +1,11 @@
 ---
-title: "Інтерпретатор (Interpreter) на Python"
-description: "Патерн Interpreter на Python: маленька мова правил, дерево виразів і обчислення без eval."
+title: "Патерн Інтерпретатор (Interpreter) на Python: мова правил"
+description: "Патерн Інтерпретатор (Interpreter) на Python: маленька мова правил, дерево виразів і обчислення без eval. Приклад і UML."
 ---
 
-# Інтерпретатор (Interpreter) на Python
+# Патерн Інтерпретатор (Interpreter) на Python: мова правил
+
+**Коротко.** Інтерпретатор описує маленьку мову класами: кожне правило – це вузол дерева з методом `evaluate`. Так умови акцій можна писати текстом і не випускати нову версію програми. Для великої граматики бери готовий парсер, а не цей патерн.
 
 Щотижня Ірина вигадує нову акцію: «уночі, якщо сума понад 500», «уночі для vip». Щоразу Анна дописує функцію й викочує нову версію.
 
@@ -195,6 +197,6 @@ classDiagram
 
 ## Далі за темою
 
-- **У цій книзі:** [Компонувальник (Composite) на Python](../structural/composite.md) · [Відвідувач (Visitor) на Python і singledispatch](visitor.md)
+- **У цій книзі:** [Патерн Компонувальник (Composite) на Python: дерево об'єктів](../structural/composite.md) · [Патерн Відвідувач (Visitor) на Python і singledispatch](visitor.md)
 - **Python Fundamentals:** [Рекурсія, «розділяй і володарюй», перебір з поверненням](https://nikoriak.dev/python-fundamentals/03_functions/10_recursion/)
 - **Документація Python:** [`ast`](https://docs.python.org/3/library/ast.html)

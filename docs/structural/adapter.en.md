@@ -1,9 +1,11 @@
 ---
-title: "Adapter pattern in Python"
-description: "The Adapter pattern in Python: connect someone else's interface without changing your code. UML, an example and a wrapper function."
+title: "Adapter Pattern in Python: Example and UML"
+description: "The Adapter pattern in Python: how to connect someone else's interface without changing your own code. An example, UML and a wrapper function."
 ---
 
-# Adapter pattern in Python
+# Adapter Pattern in Python: Example and UML
+
+**In short.** An adapter turns the interface of someone else's class into the one your code expects: other method names, other units, another response format. All the differences live in one class, and the rest of the program does not know about them. For one function a wrapper function is enough.
 
 Anna found a better map service. Its method has a different name, so a condition was added to the price calculation. That same evening Olena was shown a price of 88,800 UAH.
 
@@ -186,7 +188,7 @@ An adapter fits one object to an interface that is already expected. A facade in
 
 ## Related pages and links
 
-- **In this book:** [Facade pattern in Python](facade.md) · [Proxy pattern in Python](proxy.md) · [Clean architecture in Python: layers, ports and adapters](../foundations/clean_architecture.md)
+- **In this book:** [Facade Pattern in Python: Example and UML](facade.md) · [Proxy Pattern in Python: Cache and Access Control Example](proxy.md) · [Clean Architecture in Python: Example with Ports and Adapters](../foundations/clean_architecture.md)
 - **Python Fundamentals:** [Composition — combine delivery and discounts](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/pattern_03_composition/)
 - **Python documentation:** [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol)
 - **Read more:** [Refactoring Guru](https://refactoring.guru/design-patterns/adapter)

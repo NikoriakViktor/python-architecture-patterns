@@ -1,9 +1,11 @@
 ---
-title: "How to choose a design pattern"
-description: "Choose a design pattern from the problem in your code: a table of pain, pattern and Pythonic form, and a decision diagram."
+title: "Which Design Pattern to Use: a Table from Problem to Pattern"
+description: "How to choose a design pattern from the problem in your code: a table “problem, pattern, short Python form”, a decision scheme and an example."
 ---
 
-# How to choose a design pattern
+# Which Design Pattern to Use: a Table from Problem to Pattern
+
+**In short.** Choose a pattern from the problem, not from the name. Describe it in one sentence and find it in the table: ways to calculate lead to Strategy, behavior by status to State, creation by name to a factory. If there is only one variant so far, a function is enough.
 
 Anna shows Maksym three functions. Each has a long `if/elif`. "It is the same problem, isn't it? Which pattern do I take?"
 
@@ -153,5 +155,5 @@ Many patterns were invented for languages where a function cannot be passed as a
 
 ## Related pages and links
 
-- **In this book:** [Creational patterns compared: which one to choose](../creational/comparison.md) · [Adapter vs Decorator vs Proxy vs Facade](../structural/comparison.md) · [Behavioral patterns compared: Strategy vs State and others](../behavioral/comparison.md) · [Clean code in Python: smells, antipatterns and needless patterns](clean_code.md)
+- **In this book:** [Factory Method vs Abstract Factory vs Builder in Python](../creational/comparison.md) · [Adapter vs Decorator vs Proxy vs Facade in Python](../structural/comparison.md) · [Strategy vs State Pattern, Observer vs Mediator in Python](../behavioral/comparison.md) · [Clean Code in Python: Code Smells and Antipatterns](clean_code.md)
 - **Python Fundamentals:** [Patterns by problem](https://nikoriak.dev/python-fundamentals/en/05_oop/patterns/)
