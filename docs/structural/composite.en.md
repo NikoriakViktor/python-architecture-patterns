@@ -169,6 +169,31 @@ Borscht: dishes: 1, price: 120 UAH
 
 A dish is a leaf. A category is a group. Only the group needs children. Both answer `price()` and `count()`.
 
+### Did we actually test the count?
+
+“Two drinks,” Anna said. “What if I’d just taken the length of the list?”
+
+“Also two.”
+
+“Those envelopes again.”
+
+Add coffee at 50 UAH to Hot drinks. Before you run the code, give two numbers. How many immediate children does Drinks have? How many servings will Iryna get from that section?
+
+```python
+hot.children.append(Dish("Coffee", 50))
+assert len(drinks.children) == 2
+assert drinks.count() == 3
+assert drinks.price() == 125
+assert (menu.count(), menu.price()) == (5, 335)
+empty = Category("—")
+assert empty.count() == empty.price() == 0
+print(len(drinks.children), drinks.count(), drinks.price())
+```
+
+```text
+2 3 125
+```
+
 ## Shorter: recursion without classes
 
 If all you need from the tree is one sum, a function is enough. It also asks every node the same question:
@@ -273,25 +298,6 @@ So that a category can ask everyone in the same way and never check the type wit
 `price()` calls itself without end, and Python stops it with `RecursionError`. A tree must not contain cycles.
 
 </details>
-
-### Did we actually test the count?
-
-“Two drinks,” Anna said. “What if I’d just taken the length of the list?”
-
-“Also two.”
-
-“Those envelopes again.”
-
-Add coffee at 50 UAH to Hot drinks. Before you run the code, give two numbers. How many immediate children does Drinks have? How many servings will Iryna get from that section?
-
-```python
-hot.children.append(Dish("Coffee", 50))
-assert len(drinks.children) == 2
-assert drinks.count() == 3
-assert drinks.price() == 125
-assert (menu.count(), menu.price()) == (5, 335)
-assert Category("—").count() == Category("—").price() == 0
-```
 
 ### Try it without the menu
 
