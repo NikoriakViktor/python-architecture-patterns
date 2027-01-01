@@ -1,13 +1,192 @@
 ---
-title: "Factory Method vs Abstract Factory vs Builder in Python"
-description: "How Factory Method differs from Abstract Factory, Builder, Prototype and Singleton: one Python example that grows together with the requirements."
+title: "Five Creational Patterns in Python. How Anna chooses"
+description: "Compare Factory Method, Abstract Factory, Builder, Prototype and Singleton on one route sheet. Anna tests an AI agent’s solution and keeps one function."
 ---
 
-# Factory Method vs Abstract Factory vs Builder in Python
+# Five Creational Patterns in Python. How Anna chooses { #factory-method-vs-abstract-factory-vs-builder-in-python }
 
-**In short.** A factory method creates one object, and a subclass makes the choice. An abstract factory creates a family of compatible objects and is passed in ready. A builder assembles one object from parts, a prototype copies, a singleton does not let you create a second one. If you only need “name → class”, a dictionary is enough.
+## Tuesday. What does “same as yesterday” mean? { #repeat }
 
-Anna has read five chapters and asks: "I need to create a transport for a delivery. Which pattern do I take?" Maksym answers with a question: "And what exactly will change tomorrow?" Without it, any choice is a guess.
+“Anna, make me the same route for tomorrow, would you?” Marta Petrivna asked. “I want Solomiia to be able to sit down first thing and start making calls.”
+
+On the edge of the desk lay a sheet for the exercise. Stop B first, two kits. Then A, four. Marta Petrivna’s signature at the bottom.
+
+“Why B first?” Anna asked.
+
+“You can drive into the yard until ten,” Taras explained. “After that they shut the gate and you have to carry everything in from the street.”
+
+Anna underlined B. Good thing she’d asked. She’d almost sorted the stops alphabetically.
+
+While they were talking, the agent had drawn up a design. A printing subclass for each kind of trip. A factory for forms and labels. A route builder. A copy of the previous day’s plan. A single store holding the current route for the entire application.
+
+“I’d keep the lot,” Anna said. “Every one of those things has got us into trouble at some point.”
+
+“How many buttons do I get?” Solomiia asked.
+
+“One. Repeat.”
+
+“Let’s press it.”
+
+### Three checks passed
+
+The agent created a separate sheet, changed the day and checked the number of stops. Here’s the entire copying step. Run the Bread Basket blocks in order in one Python 3.10 or later session.
+
+**Before you read on**, write a fourth check. What would you ask Solomiia to show you before the first call?
+
+```python
+from dataclasses import dataclass, replace
+
+
+@dataclass(frozen=True)
+class Stop:
+    name: str
+    kits: int | None = None
+
+
+@dataclass(frozen=True)
+class Sheet:
+    day: str
+    stops: tuple[Stop, ...]
+    approved: bool = False
+
+
+tuesday = Sheet("Tue", (Stop("B", 2), Stop("A", 4)), approved=True)
+candidate = replace(tuesday, day="Wed")
+assert candidate is not tuesday
+assert candidate.day == "Wed"
+assert len(candidate.stops) == 2
+print(candidate.approved, [s.kits for s in candidate.stops])
+```
+
+```text
+True [2, 4]
+```
+
+Solomiia picked up the phone.
+
+“Good morning. You’ve already confirmed two kits for tomorrow. I just wanted to check…”
+
+She covered the microphone with her hand.
+
+“Who exactly did I speak to?”
+
+Anna looked at the date. Wednesday. Underneath it was Tuesday’s signature.
+
+“Marta Petrivna, you did ask for the same thing.”
+
+“I asked you to give her somewhere to start the conversation. You’ve already answered for both communities.”
+
+Solomiia put the phone down. She hadn’t dialled a number.
+
+Anna crossed out the copying step and tried a blank sheet. The quantities were gone. So was the reminder to go to B first.
+
+“If I repeat everything, it looks as though you’ve already approved Wednesday. If I start with a blank sheet, we’ll be hunting for Taras tomorrow morning to ask about the gate again.”
+
+She pulled the agent’s diagram towards her. Five boxes, five familiar names.
+
+“I can explain how each one works. Which one knows what Marta Petrivna meant by ‘the same’?”
+
+> Cover the next paragraph. You have Tuesday’s sheet and a pair of scissors. Which part would you cut out for Wednesday? How does a blank cell differ from a zero?
+
+Taras slid a ruler across the desk.
+
+“Cover the column on the right.”
+
+Two names showed beside the ruler. B. A.
+
+“And put your finger over the bottom,” Solomiia added.
+
+Anna covered the signature.
+
+“There. I want to repeat **where we go and in what order**. We’ll ask again how much to take. If B says ‘nothing today’, we enter zero. Until we ask, the cell stays blank. And only Marta Petrivna can sign it.”
+
+She took a clean sheet, wrote Wednesday at the top and copied the two names down the left in the same order.
+
+“That’s what I’ll ask the agent for. Make a second sheet from the first. I haven’t asked it to print anything, approve anything or assign a van.”
+
+### Five proposals for one button
+
+Anna put a note beside each box. Solomiia started reading from the bottom up.
+
+| The agent’s proposal | Anna’s question | Decision for Repeat |
+|---|---|---|
+| [Singleton](singleton.md#reserve) for the current route | Can I open independent drafts for Wednesday and Thursday? | Drop the global current route. Pass the sheet explicitly. A single store could hold two drafts, but this operation needs no store at all. |
+| [Prototype](prototype.md#week) based on an existing route | Will B stay ahead of A if we remove the replies and the signature? | Keep the idea. One function can express what carries over. |
+| [Builder](builder.md#route) to assemble a route in steps | What’s missing before I can give Solomiia a **draft** right now? | Nothing. Revisit the driver’s final route after the calls. |
+| [Abstract Factory](abstract_factory.md#b7) for matching forms and labels | Does this button create a single label? | No. Reconsider if we print kits in two incompatible formats. |
+| [Factory Method](factory_method.md#partner) so a subclass can select a form | Which existing workflow requires us to override a creation step? | There’s no such workflow. We have one kind of sheet. |
+
+“You kept Prototype but crossed out `deepcopy`?” Solomiia asked.
+
+“A deep copy will be very conscientious about copying the signature too. I need a good memory for the order of the stops and a very short one for everything else.”
+
+### What Anna approved
+
+This is selective copying in the spirit of **Prototype**. A plain function is enough here. It creates fresh stops from their names. If an invoice number is added to the old sheet later, it won’t slip onto the new one by accident.
+
+```python
+def repeat_route(source, day):
+    return Sheet(day, tuple(Stop(s.name) for s in source.stops))
+
+
+wednesday = repeat_route(tuesday, "Wed")
+assert wednesday.day == "Wed"
+assert [s.name for s in wednesday.stops] == ["B", "A"]
+assert all(s.kits is None for s in wednesday.stops)
+assert not wednesday.approved
+assert tuesday == Sheet("Tue", (Stop("B", 2), Stop("A", 4)), True)
+print(wednesday.approved, [s.kits for s in wednesday.stops])
+```
+
+```text
+False [None, None]
+```
+
+“Where’s the check that would have failed on the first version?” Anna asked.
+
+Solomiia slid the keyboard over to her.
+
+**Try it yourself.** Substitute `candidate` for `repeat_route(tuesday, "Wed")`. Which assertion fails first? Reset only the approval. Is that enough? Restore the function and change the input order to A, B. How can you tell whether the agent hard-coded B, A?
+
+<details markdown="1">
+<summary>What Solomiia checked</summary>
+
+The dated copy passes the day and order checks. The quantities fail first. Clearing the signature alone won’t fix them. For a different route, compare the names in the result with the names in the input. Check separately that even a confirmed zero becomes unknown on the new sheet.
+
+</details>
+
+```python
+other = Sheet("Tue", (Stop("A", 0), Stop("B", 6)), approved=True)
+next_day = repeat_route(other, "Wed")
+assert [s.name for s in next_day.stops] == [s.name for s in other.stops]
+assert next_day.stops[0].kits is None
+assert other.stops[0].kits == 0
+print(next_day.stops[0].name, next_day.stops[0].kits)
+```
+
+```text
+A None
+```
+
+Marta Petrivna picked up the new sheet.
+
+“Actually, B’s closed tomorrow. Didn’t I tell you?”
+
+Anna opened her mouth to call for the agent. Then she thought better of it.
+
+“Solomiia, who are you calling first?”
+
+“B. I’ll ask if it’s the whole building that’s closed or just that gate.”
+
+“That’s why I left the cell blank,” Anna said.
+
+Taras held the sheet down with the ruler while Solomiia wrote “Ask about the gate” in the margin.
+
+**Change one requirement.** Marta Petrivna now wants the driver to receive a final route only after every stop has replied. Which deferred idea would you revisit? Name the step that creates the draft and the step that checks readiness. Does printing need to change?
+
+## From Anna’s old notebook. Transport for Smachno
+
+Try the same reasoning with deliveries. Run the next four blocks in order in a separate session. Here we count travel time alone. In the [handover exercise](factory_method.md) we added another five minutes.
 
 ## One example that grows: from a function to Abstract Factory
 
@@ -68,7 +247,7 @@ print(BikeDelivery().plan(5), CarDelivery().plan(5))
 
 > 🤔 **Predict first:** now each kind of transport also needs a bag: a backpack for a bike, a box for a car. What breaks if two separate functions create them?
 
-**Requirement 3: the products must match each other.** Two separate functions allow a bike together with a box. One factory per family does not: this is Abstract Factory.
+**Requirement 3: the products must match each other.** Two separate functions allow a bike together with a box. Abstract Factory puts the pairing decision in one place. Test each factory’s pairing separately.
 
 ```python
 class BikeKit:
@@ -121,7 +300,7 @@ These two are confused most often. They differ in focus and in mechanism:
 | **Mechanism** | **inheritance**: a subclass of the creator overrides a method | **composition**: a factory object is passed to the client |
 | **GoF classification** | a **class** pattern | an **object** pattern |
 | **Factory interface** | one creation method | one method for each kind of product |
-| **Where the other logic lives** | the creator contains a business algorithm (`plan()`) that uses the product | the factory only creates; the logic is in the client (`checkout()`) |
+| **Where the other logic lives** | the creator contains a business algorithm (`plan()`) that uses the product | the factory only creates; the logic is in the client (`equip()`) |
 | **Easy to add** | a new product: a new subclass of the creator | a new **family**: a new factory |
 | **Hard to add** | — | a new **kind** of product: the interface and all the factories change |
 
@@ -139,7 +318,7 @@ flowchart LR
     end
     subgraph AF ["Abstract Factory: composition"]
         direction TB
-        CH["checkout(factory)"] -- "factory.create_payment()<br>factory.create_receipt()" --> MF["MonoFactory<br>the object passed in"]
+        CH["equip(kit)"] -- "kit.transport()<br>kit.bag()" --> MF["BikeKit<br>the object passed in"]
     end
     FM ~~~ AF
 
@@ -147,9 +326,9 @@ flowchart LR
     class BD,MF success
 ```
 
-The patterns do not exclude each other: most often the methods of an abstract factory **are** factory methods in its subclasses (less often, they clone prototypes).
+Both approaches can work together. A factory subclass can override the methods that create individual products.
 
-In real projects the design often evolves like this: **simple factory → Factory Method** (when a shared algorithm appears) **→ Abstract Factory** (when there are several products and they must fit together). An Abstract Factory is often implemented with factory methods, and the factories themselves are often singletons.
+These are independent choices. A shared algorithm alone does not justify a class hierarchy if passing a function already handles the variation.
 
 ## When Python does not need the pattern
 
@@ -180,21 +359,21 @@ print(plan(5, Bike), plan(5, Car))
 <details markdown="1">
 <summary>How does Abstract Factory differ from several factory functions side by side?</summary>
 
-It guarantees that the products match. Having chosen a factory, the client gets the whole family and cannot take a bike with a box.
+The client chooses the family once. Check compatibility in each concrete factory.
 
 </details>
 
 <details markdown="1">
 <summary>There is one product and no shared algorithm. Which pattern should you take?</summary>
 
-A simple factory: a dictionary or a function. Factory Method pays off when there is a shared algorithm into which the creation is inserted.
+Call the constructor directly if there is no choice to make. For selection by name, try a dictionary or function.
 
 </details>
 
 <details markdown="1">
 <summary>An object is being put together for five minutes while the customer chooses. Why does a factory not help here?</summary>
 
-A factory returns the result at once. While the parts are being gathered, somebody has to hold them and check them at the end, and that is a builder.
+Elapsed time alone tells us little. A builder is useful for accumulating parts and checking completeness before handing over the result.
 
 </details>
 
