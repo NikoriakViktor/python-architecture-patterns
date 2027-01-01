@@ -1927,6 +1927,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#olena" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wednesday. What belongs together?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wednesday. What belongs together?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-counts-as-the-same-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What counts as the same message?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#in-real-projects" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2945,6 +2973,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#olena" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wednesday. What belongs together?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wednesday. What belongs together?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-counts-as-the-same-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What counts as the same message?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#in-real-projects" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3384,6 +3440,95 @@
 </code></pre></div>
 <p>The customer received a message about a delivery that the database does not know. Do things outside <strong>after</strong> <code>commit</code>. How not to lose them if the program crashes right after it is the subject of <a href="../domain_events/">domain events</a>.</p>
 <p>The second limit: do not call the network inside <code>with uow</code>. While you wait for the bank, the transaction holds the table rows, and the other customers stand in line.</p>
+<h2 id="olena">Wednesday. What belongs together?<a class="headerlink" href="#olena" title="Permanent link">&para;</a></h2>
+<p><a href="https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#two-workers">In News Hub, Dmytro and Maksym sent the same correction twice to a test inbox.</a> They’ve learnt to claim the job once. Now they need to survive a failure.</p>
+<p>“If you pull the plug now, I want the next worker to find either an available job or a message ready to go,” Dmytro said.</p>
+<p>“Which parts can you keep in one database?”</p>
+<p>Dmytro wrote two lines. The first changed the job status to “queued”. The second put the text in an outgoing message table called <code>outbox</code>. He drew one oval round both lines.</p>
+<p>“This is where my part ends. Half an hour ago I was trying to fit Mum’s phone inside that oval too.”</p>
+<p>That’s the <strong>Unit of Work</strong> boundary. Here the SQLite connection’s context manager implements it. With the default settings the first <code>UPDATE</code> starts a transaction. Leaving <code>with db</code> successfully commits the changes. An exception triggers a rollback. The message waits in the same database. This pattern is called a <strong>Transactional Outbox</strong>.</p>
+<p>Run this separately. Two connections share a temporary file. We control the order of attempts to reproduce a failure between writes. A fails, B checks the result and claims the job, then A tries again.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">closing</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">fail</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="k">with</span> <span class="n">db</span><span class="p">:</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>            <span class="s2">"UPDATE jobs SET state='queued' WHERE id=1 AND state='ready'"</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="k">if</span> <span class="n">changed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">if</span> <span class="n">fail</span><span class="p">:</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"interrupted"</span><span class="p">)</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>        <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO outbox VALUES (1, '17: 08:00')"</span><span class="p">)</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"queue.db"</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>    <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">path</span><span class="p">))</span> <span class="k">as</span> <span class="n">a</span><span class="p">,</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">path</span><span class="p">))</span> <span class="k">as</span> <span class="n">b</span><span class="p">:</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>        <span class="n">a</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="s2">            CREATE TABLE jobs(id INTEGER PRIMARY KEY, state TEXT);</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="s2">            CREATE TABLE outbox(job_id INTEGER PRIMARY KEY, body TEXT);</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="s2">            INSERT INTO jobs VALUES (1, 'ready');</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="s2">        """</span><span class="p">)</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>            <span class="n">prepare</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">fail</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>        <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>            <span class="k">pass</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>        <span class="k">assert</span> <span class="n">b</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT state FROM jobs"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"ready"</span><span class="p">,)</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>        <span class="k">assert</span> <span class="n">b</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT COUNT(*) FROM outbox"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">prepare</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">prepare</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>        <span class="n">rows</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM outbox"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>        <span class="k">assert</span> <span class="n">rows</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"17: 08:00"</span><span class="p">)]</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>True False
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>[(1, '17: 08:00')]
+</code></pre></div>
+<p>“One row,” Dmytro said, turning the screen towards Maksym. “Mum gets one message now.”</p>
+<p>Maksym picked up his phone and called Dmytro. Dmytro answered.</p>
+<p>“Departure at eight,” Maksym said and hung up.</p>
+<p>“Hear that?”</p>
+<p>“Yes.”</p>
+<p>“What if I’d been at home and couldn’t see you nod?”</p>
+<p>Dmytro looked at the single row in the table.</p>
+<p>“I could deliver the message and lose the acknowledgement. Then I’d send that very same row again.”</p>
+<h3 id="what-counts-as-the-same-message">What counts as the same message?<a class="headerlink" href="#what-counts-as-the-same-message" title="Permanent link">&para;</a></h3>
+<p>For this exercise a notification is identified by the reader, subscription ID, dated trip ID and revision. A retry keeps the same key. A genuine correction changes the revision.</p>
+<p>Our simulated receiver remembers keys. We deliberately ignore the response to the first call.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">body</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">accepted</span><span class="p">:</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="k">return</span> <span class="s2">"already accepted"</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">accepted</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">body</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="s2">"accepted"</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">accepted</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="n">receive</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"08:00"</span><span class="p">)</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">receive</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"08:00"</span><span class="p">))</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">accepted</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="k">assert</span> <span class="n">receive</span><span class="p">((</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"08:15"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"accepted"</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">accepted</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>already accepted
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>2
+</code></pre></div>
+<p>This is <strong>idempotency</strong> at the receiver. A second attempt with the same key creates no second message. Revision 4 gets through. A real service needs to persist the key and the result together, even under concurrent requests. A dictionary illustrates sequential calls in a single process only. Without receiver support, the outbox alone cannot guarantee exactly-once delivery.</p>
+<p><strong>Your turn.</strong> Another correction arrives while the previous row waits in the outbox. What will you <a href="../../foundations/clean_architecture/#preview">check before sending</a>? Remove the revision from both keys. Which message now gets lost? What breaks if you use the attempt number instead of the revision?</p>
+<p>The alarm on Maksym’s phone lit up. Five minutes to noon.</p>
+<p>“I’ll take it from here,” Dmytro said and started packing.</p>
+<p>“Dima, stay.”</p>
+<p>He stopped with the cable in his hand.</p>
+<p>“I thought you said till noon.”</p>
+<p>“I work till noon. I’ve got enough borshch for four.”</p>
+<p>Dmytro sat back down.</p>
+<p>“Why didn’t you say so when I bought both those buns?”</p>
+<p>“You’ve owed me a poppy seed bun since first year.”</p>
 <h2 id="in-real-projects">In real projects<a class="headerlink" href="#in-real-projects" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Django.</strong> <code>with transaction.atomic():</code> plays the role of the UoW, and actions after saving are registered with <code>transaction.on_commit(...)</code>. The services of <a href="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_services_full/">Notes Chat App</a> work this way.</li>
