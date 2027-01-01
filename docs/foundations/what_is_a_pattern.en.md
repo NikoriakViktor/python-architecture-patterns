@@ -11,13 +11,15 @@ description: "What a design pattern is in simple words: a Python example, the th
 
 [On Tuesday](../tuesday.md) Solomiia had asked Anna how she knew the price of a kilometre. On Wednesday morning Anna wrote another question in the margin of her notebook. “How much will the driver get?”
 
-At half past eight Iryna sent her two screenshots and a phone number.
+At half past eight Marta Petrivna put the Bread Basket report in front of Anna and showed her two screenshots.
 
-“Order seventy-three. The receipt says ninety for delivery. The driver’s phone says sixty. Could you call him? I promised we’d sort it out by lunchtime.”
+“Yesterday’s food parcel run, number seventy-three. The receipt says ninety. The driver sees sixty. I have to approve the charity’s expenses by noon. What did we promise him?”
 
 “Has he been paid yet?”
 
-“I’ll check with the accountant.”
+“I’ll check with our partner’s accounts team. Could you call the driver? Solomiia’s got his number.”
+
+On her way to breakfast at Smachno, Anna put together an example without names, addresses or phone numbers. She kept the distance, the rate and the two amounts.
 
 Maksym was just setting two coffees on the table. He had to move one. Anna’s laptop took up almost the whole of their little table.
 
@@ -29,11 +31,11 @@ Maksym was just setting two coffees on the table. He had to move one. Anna’s l
 
 Anna smiled.
 
-“Forty minutes will do. Yesterday I told Iryna it was a five-minute job.”
+“Forty minutes will do. Yesterday I told Marta Petrivna it was a five-minute job.”
 
 ### Three green ticks
 
-Smachno + Taxi already had three delivery rates. Iryna had added a fourth to the dispatch menu. A daytime delivery in the rain on this route earned the driver twelve hryvnias per kilometre plus thirty per trip. For this order the full delivery charge was due to the driver.
+The charity’s agreement with the carrier now included a fourth rate. A daytime delivery in the rain on this route earned the driver twelve hryvnias per kilometre plus thirty per trip. Anna reproduced yesterday’s change in a practice example.
 
 Here’s how the receipt calculated the charge before the agent’s edit.
 
@@ -48,7 +50,7 @@ def cost(kind, km):
 
 
 print([cost(kind, 5) for kind in ("distance", "partner", "night")])
-# yesterday Iryna added a "rain" tariff
+# Dispatch gained a new rate on Tuesday
 print(cost("rain", 5))
 ```
 
@@ -96,11 +98,11 @@ She covered the last line with her finger.
 
 “I’ll pass the rate into the app. Copy the extra thirty over there.”
 
-Ihor from dispatch sent the file for payroll. Anna opened order seventy-three. Five kilometres. Amount due, sixty hryvnias.
+Ihor sent an extract for reconciliation with the carrier’s accounts team. Anna found order 73. Five kilometres. Amount due, sixty hryvnias.
 
 “And copy it here too,” she said, more quietly.
 
-A message from Iryna lit up her phone. The payments hadn’t gone out yet. The accountant had set this line aside until they could confirm the amount.
+A message from Marta Petrivna lit up her phone. The payments hadn’t gone out yet. The accountant had set this line aside until they could confirm the amount.
 
 Anna started typing “Found all three…” and deleted it.
 
@@ -120,7 +122,7 @@ She turned back to the laptop.
 
 Anna drew a small rectangle on a napkin and wrote “Confirmed · No. 73 · UAH 90” inside it. She drew three arrows leading out.
 
-“I was going to give all three the same function. But once we’ve confirmed the price, what they need is the amount. Iryna could change the rate today. If I reprint yesterday’s receipt tomorrow, it still has to be yesterday’s receipt.”
+“I was going to give all three the same function. But once we’ve confirmed the price, what they need is the amount. The carrier could change the rate today. If I reprint yesterday’s receipt tomorrow, it still has to be yesterday’s receipt.”
 
 “Where does your function go, then?”
 
@@ -193,7 +195,7 @@ print(receipt(rain), driver_app(rain), report([rain]), sep=" | ")
 
 “What if all three say sixty?” Maksym asked. “They’d still agree.”
 
-“That’s why I kept ninety in the test. Iryna and I agreed on that amount before the agent wrote any code.”
+“That’s why I kept ninety in the test. Solomiia checked the amount against the agreement before I gave the agent the task.”
 
 **Try breaking it.** Remove the surcharge in `in_rain`. Will the three results still agree? Which test catches the mistake first? Put the surcharge back. Now, after creating `second`, add a new rule, `def new_partner(km): return 65`, and confirm another order with it. Check that `second.amount` is still 60.
 
@@ -207,7 +209,7 @@ Changing the wording on a receipt means editing `receipt`. Changing the surcharg
 
 Anna dialled the driver.
 
-“Hello, this is Anna from Smachno. Could you tell me when you first saw sixty?”
+“Hello, this is Anna from Bread Basket. Could you tell me when you first saw sixty?”
 
 “When I marked it delivered. It said ninety when I took the job. That’s why I took it. I’ve got an empty van all the way back.”
 
@@ -239,11 +241,11 @@ She wrote 72 on the napkin and 30 beside it. Below that she put 60 and 30 in bra
 
 Once Maksym had left, Anna called Ihor.
 
-Ihor checked the amount in the log of accepted orders. The accountant corrected the line and sent Anna the final pay sheet. Beside seventy-three it said UAH 90. Anna called the driver back to tell him the amount on the final pay sheet.
+Ihor checked the accepted order log. The carrier’s accountant corrected the entry and confirmed the driver was due UAH 90. Anna called him back. Solomiia checked the corrected extract against the receipt and Marta Petrivna approved the charity’s expense.
 
 She sent Ihor the example separately and asked him to trace a copy of the order all the way from the driver’s acceptance to payroll. The one-off correction had bought them time to do that.
 
-**Your turn.** Work out both totals. What decision is Anna missing? Write down one question for Iryna before you open [Strategy](../behavioral/strategy.md).
+**Your turn.** Work out both totals. What decision is Anna missing? Write down one question for Marta Petrivna about the agreement before you open [Strategy](../behavioral/strategy.md).
 
 [Thursday. Show me what it’ll look like](solid.md#thursday)
 
@@ -364,7 +366,7 @@ No branch matched, so the function reached the end without a `return`. Validate 
 
 </details>
 
-**Change one requirement.** Iryna wants both surcharges to apply on a rainy night. Is one more function enough? And if there are five surcharges? [Decorator](../structural/decorator.md) comes back to this.
+**Change one requirement.** Marta Petrivna wants both surcharges to apply on a rainy night. Is one more function enough? And if there are five surcharges? [Decorator](../structural/decorator.md) comes back to this.
 
 **What comes next.** Before arranging a few classes, let us decide where in the program each of them lives: [clean architecture](clean_architecture.md).
 

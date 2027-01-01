@@ -197,9 +197,9 @@ Maksym checked his calendar. Tuesday was empty.
 
 He put the phone on the windowsill, took the pan off the stove and sat down to lunch while it was hot.
 
-### Back at Smachno
+### Anna’s old notebook
 
-Anna wrote down one more question for herself. “If Iryna changes the minimum order amount, can I check the new threshold on the back of a paper bag?”
+After the call with Maksym, Anna returned to the charity’s report. “Can I check the amount in the agreement without Ihor’s dispatch system?” She remembered her first attempt to isolate a rule back at the café. Here is that old Smachno exercise.
 
 Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.
 
