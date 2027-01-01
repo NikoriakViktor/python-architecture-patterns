@@ -1213,6 +1213,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#two-coffees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saturday. Two coffees and one reservation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-door-to-several-subsystems" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1220,6 +1231,45 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="One door to several subsystems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-request-two-callers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One request, two callers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-miss-lunch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two ways to miss lunch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-both-sides-of-the-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try both sides of the counter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2922,6 +2972,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#two-coffees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saturday. Two coffees and one reservation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-door-to-several-subsystems" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2929,6 +2990,45 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="One door to several subsystems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-request-two-callers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One request, two callers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-miss-lunch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two ways to miss lunch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-both-sides-of-the-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try both sides of the counter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3062,79 +3162,184 @@
 
 <h1 id="facade-pattern-in-python-example-and-uml">Facade Pattern in Python: Example and UML<a class="headerlink" href="#facade-pattern-in-python-example-and-uml" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A facade gives one simple method instead of several calls in the right order. The site and the bot call the same <code>place_order</code>, and the steps live in one place. Make sure that the facade only directs the steps and does not become a class that does everything.</p>
-<p>You can order on the site and in the Telegram bot. The bot was written later, and Anna copied the steps of placing an order from memory.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">order_from_site</span><span class="p">(</span><span class="n">log</span><span class="p">):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"stock: reserve"</span><span class="p">)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"payment: charge"</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"kitchen: cook"</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">order_from_bot</span><span class="p">(</span><span class="n">log</span><span class="p">):</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"payment: charge"</span><span class="p">)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"kitchen: cook"</span><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">site</span><span class="p">,</span> <span class="n">bot</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">order_from_site</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">order_from_bot</span><span class="p">(</span><span class="n">bot</span><span class="p">)</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"the bot skipped:"</span><span class="p">,</span> <span class="nb">set</span><span class="p">(</span><span class="n">site</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
+<h2 id="two-coffees">Saturday. Two coffees and one reservation<a class="headerlink" href="#two-coffees" title="Permanent link">&para;</a></h2>
+<p>“Did you zoom in on the <a href="../decorator/#night-fare">photo</a>?” Solomiia asked the next morning.</p>
+<p>“Yes. Two coffees. You got both of them, didn’t you?”</p>
+<p>“Because Taras gave me his. He got a black coffee for himself. He never drinks it black.”</p>
+<p>Anna looked again. One of the cups was sitting on three unopened sugar packets.</p>
+<p>“If the bot gave you a number, it got to the end. They must have run out of milk after they reserved it.”</p>
+<p>“How can we see when they reserved it?”</p>
+<p>Anna asked Iryna for the records of both orders. She found the times when the two numbers were issued. She found both requests to the barista. Only Taras’s number appeared in the stock log.</p>
+<p>“Maybe the log dropped a line,” she said. “Let’s replay both paths without taking any money.”</p>
+<p>Anna borrowed three steps from an old Smachno exercise about ordering borscht. She traced the calls on paper. Look for two mistakes. One happened with the coffee. Anna is about to make the other herself.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">site</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"reserve"</span><span class="p">,</span> <span class="s2">"charge"</span><span class="p">,</span> <span class="s2">"cook"</span><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">bot</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"charge"</span><span class="p">,</span> <span class="s2">"cook"</span><span class="p">]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">site</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">patched</span> <span class="o">=</span> <span class="n">bot</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"reserve"</span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">site</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">patched</span><span class="p">),</span> <span class="n">site</span> <span class="o">==</span> <span class="n">patched</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>the bot skipped: {'stock: reserve'}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{'reserve'}
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>True False
 </code></pre></div>
+<p>The replay showed no stock request from the bot. On the second line, the first value compares sets of steps. The second compares sequences.</p>
+<p>“I skipped the reservation in the bot. I’ll copy it from the website.”</p>
+<p>She added “reserve” below the last line. The two lists now had the same set of steps.</p>
+<p>“When the stockroom says there’s no milk,” Solomiia asked, “what am I supposed to do about the coffee I’ve already paid for?”</p>
+<p>Anna crossed out her fix.</p>
+<p>“Fine. I’ll give everyone a numbered checklist. The website team, the bot team, whoever builds the app.”</p>
+<p>“We had a checklist yesterday. It’s still hanging behind the counter.”</p>
+<p>Anna put down the phone. Three times she wrote “reserve first.” Then she remembered that a pickup order didn’t need a driver and began adding exceptions. Halfway through the third copy she stopped.</p>
+<p>“If I spell out every detail, whoever draws the button has to know how the entire café works. If all I leave on the button is ‘Order’, who makes sure anything actually happens behind it?”</p>
 <blockquote>
-<p>🤔 <strong>Predict first:</strong> the bot takes money for borscht that has run out. The mobile app comes next. Who should know the right order of the steps?</p>
+<p>Cover one of the three lists with your hand. How much of the rest does the person building the button need to know? Where should the other work happen?</p>
 </blockquote>
-<p>Neither the site nor the bot. They need one action: "place an order". Let one object know the order of the steps, and let everybody else ask it.</p>
+<p>The doorbell rang. Maksym had brought his neighbour’s dog. The blue pencil stuck out of his shirt pocket.</p>
+<p>“Hold this for me?” He handed her the lead and bent down to tie his shoe.</p>
+<p>On their walk they stopped at a photo shop. Maksym handed over a claim ticket.</p>
+<p>“I’m here for my prints.”</p>
+<p>The woman behind the counter checked the number, took an envelope from a drawer, counted the prints and marked the order as collected. Maksym couldn’t even see the printer.</p>
+<p>“What if you’d come yesterday while they were still printing?” Anna asked outside.</p>
+<p>“They’d have told me when to come back. Why?”</p>
+<p>Anna borrowed his pencil. On the back of the ticket she wrote “collect prints” and underneath it “place order.”</p>
+<p>“I’ve spent all morning telling people how to work behind the counter. All they need to do on this side is say what they want and get an answer. The website and the bot can make the same request. Someone behind the counter checks the reservation, waits for payment and only then passes the order on.”</p>
+<p>“And makes the coffee too?”</p>
+<p>“Why? We already have a barista.”</p>
+<p>Anna circled the second line. The book she and Maksym had studied together called this simpler way into several subsystems a <strong>Facade</strong>.</p>
 <h2 id="one-door-to-several-subsystems">One door to several subsystems<a class="headerlink" href="#one-door-to-several-subsystems" title="Permanent link">&para;</a></h2>
+<p>Back home Anna returned to the exercise about delivering borscht and uzvar for 155 UAH. She kept the website and the bot on the customer’s side of the counter. Behind it were stock, payments, the kitchen, driver dispatch and notifications.</p>
+<p>Read just <code>place_order</code> and the last few lines first. Where does the order stop if there are no ingredients? What if the ingredients are available but the bank declines the payment?</p>
+<p>This model handles one order per run. Each run has its own stock and log. The exercise uses a fixed price. No money changes hands and no messages go out.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Stock</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reserve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dishes</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"stock: reserved"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dishes</span><span class="p">))</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Payments</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">charge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"payment: </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2"> −</span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> UAH"</span><span class="p">)</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dishes</span><span class="p">):</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"kitchen: cooking"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dishes</span><span class="p">),</span> <span class="s2">"dishes"</span><span class="p">)</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">available</span><span class="p">,</span> <span class="n">log</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">available</span> <span class="o">=</span> <span class="n">available</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reserve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dishes</span><span class="p">):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"reserve"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">dish</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">available</span> <span class="k">for</span> <span class="n">dish</span> <span class="ow">in</span> <span class="n">dishes</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">Drivers</span><span class="p">:</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">assign</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="k">return</span> <span class="s2">"Taras"</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderFacade</span><span class="p">:</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">stock</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">payments</span> <span class="o">=</span> <span class="n">Stock</span><span class="p">(),</span> <span class="n">Payments</span><span class="p">()</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">(),</span> <span class="n">Drivers</span><span class="p">()</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Payments</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">approved</span><span class="p">,</span> <span class="n">log</span><span class="p">):</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">approved</span> <span class="o">=</span> <span class="n">approved</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">charge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"charge </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">approved</span>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">place_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">dishes</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>   <span class="c1"># one entrance</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">stock</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">dishes</span><span class="p">)</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">payments</span><span class="o">.</span><span class="n">charge</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dishes</span><span class="p">)</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        <span class="n">driver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="o">.</span><span class="n">assign</span><span class="p">()</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"order accepted, your driver is </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">):</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dishes</span><span class="p">):</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cook </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dishes</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderFacade</span><span class="p">()</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">],</span> <span class="mi">155</span><span class="p">))</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="k">class</span><span class="w"> </span><span class="nc">Drivers</span><span class="p">:</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">):</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">assign</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"assign"</span><span class="p">)</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>        <span class="k">return</span> <span class="s2">"D1"</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notices</span><span class="p">:</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">):</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">confirm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">driver</span><span class="p">):</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"notify </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderFacade</span><span class="p">:</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stock</span><span class="p">,</span> <span class="n">payments</span><span class="p">,</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">drivers</span><span class="p">,</span> <span class="n">notices</span><span class="p">):</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">stock</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">payments</span> <span class="o">=</span> <span class="n">stock</span><span class="p">,</span> <span class="n">payments</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">notices</span> <span class="o">=</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">drivers</span><span class="p">,</span> <span class="n">notices</span>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>
+<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">place_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">dishes</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">stock</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">dishes</span><span class="p">):</span>
+<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>            <span class="k">return</span> <span class="s2">"unavailable"</span>
+<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">payments</span><span class="o">.</span><span class="n">charge</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">stock</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>            <span class="k">return</span> <span class="s2">"declined"</span>
+<a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dishes</span><span class="p">)</span>
+<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a>        <span class="n">driver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="o">.</span><span class="n">assign</span><span class="p">()</span>
+<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">notices</span><span class="o">.</span><span class="n">confirm</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">driver</span><span class="p">)</span>
+<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a>        <span class="k">return</span> <span class="s2">"accepted"</span>
+<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a>
+<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>
+<a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="n">menu</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>
+<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a>
+<a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a><span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="n">available</span><span class="o">=</span><span class="n">menu</span><span class="p">,</span> <span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-2-73" name="__codelineno-2-73" href="#__codelineno-2-73"></a>    <span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-74" name="__codelineno-2-74" href="#__codelineno-2-74"></a>    <span class="n">orders</span> <span class="o">=</span> <span class="n">OrderFacade</span><span class="p">(</span><span class="n">Stock</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">log</span><span class="p">),</span> <span class="n">Payments</span><span class="p">(</span><span class="n">approved</span><span class="p">,</span> <span class="n">log</span><span class="p">),</span>
+<a id="__codelineno-2-75" name="__codelineno-2-75" href="#__codelineno-2-75"></a>                         <span class="n">Kitchen</span><span class="p">(</span><span class="n">log</span><span class="p">),</span> <span class="n">Drivers</span><span class="p">(</span><span class="n">log</span><span class="p">),</span> <span class="n">Notices</span><span class="p">(</span><span class="n">log</span><span class="p">))</span>
+<a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a>    <span class="k">return</span> <span class="n">orders</span><span class="p">,</span> <span class="n">log</span>
+<a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a>
+<a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a>
+<a id="__codelineno-2-79" name="__codelineno-2-79" href="#__codelineno-2-79"></a><span class="n">orders</span><span class="p">,</span> <span class="n">log</span> <span class="o">=</span> <span class="n">setup</span><span class="p">()</span>
+<a id="__codelineno-2-80" name="__codelineno-2-80" href="#__codelineno-2-80"></a><span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="mi">155</span><span class="p">))</span>
+<a id="__codelineno-2-81" name="__codelineno-2-81" href="#__codelineno-2-81"></a><span class="nb">print</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> the bank declines the payment and <code>charge</code> raises an exception. What has already happened by then?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>stock: reserved borscht, uzvar
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>payment: Olena −155 UAH
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>kitchen: cooking 2 dishes
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>order accepted, your driver is Taras
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>accepted
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>['reserve', 'charge 155', 'cook 2', 'assign', 'notify Olena D1']
 </code></pre></div>
+<h3 id="one-request-two-callers">One request, two callers<a class="headerlink" href="#one-request-two-callers" title="Permanent link">&para;</a></h3>
+<p>The website reads a form and the bot gets a name from the chat. Run the same fixed lunch through two fresh simulations. The logs should match.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_site</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">return</span> <span class="n">orders</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">form</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">menu</span><span class="p">,</span> <span class="mi">155</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_bot</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">return</span> <span class="n">orders</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="mi">155</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">web</span><span class="p">,</span> <span class="n">web_log</span> <span class="o">=</span> <span class="n">setup</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">chat</span><span class="p">,</span> <span class="n">chat_log</span> <span class="o">=</span> <span class="n">setup</span><span class="p">()</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">from_site</span><span class="p">(</span><span class="n">web</span><span class="p">,</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Olena"</span><span class="p">})</span> <span class="o">==</span> <span class="s2">"accepted"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">from_bot</span><span class="p">(</span><span class="n">chat</span><span class="p">,</span> <span class="s2">"Olena"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"accepted"</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="n">web_log</span> <span class="o">==</span> <span class="n">chat_log</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">web_log</span> <span class="o">==</span> <span class="n">chat_log</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True
+</code></pre></div>
+<p>“Why check every line when the last one says the order was accepted?” Solomiia asked when Anna called back.</p>
+<p>“Because yesterday we already had a number.”</p>
+<h3 id="two-ways-to-miss-lunch">Two ways to miss lunch<a class="headerlink" href="#two-ways-to-miss-lunch" title="Permanent link">&para;</a></h3>
+<p>Predict both logs. Which should show a reservation being released? In which would even attempting payment be a mistake?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">for</span> <span class="n">available</span><span class="p">,</span> <span class="n">approved</span> <span class="ow">in</span> <span class="p">[((</span><span class="s2">"uzvar"</span><span class="p">,),</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="n">menu</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">orders</span><span class="p">,</span> <span class="n">log</span> <span class="o">=</span> <span class="n">setup</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">approved</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="o">.</span><span class="n">place_order</span><span class="p">(</span><span class="s2">"Olena"</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="mi">155</span><span class="p">),</span> <span class="n">log</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="n">orders</span><span class="o">.</span><span class="n">stock</span><span class="o">.</span><span class="n">reserved</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>unavailable ['reserve']
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>declined ['reserve', 'charge 155', 'release']
+</code></pre></div>
+<p>Stock knows whether the ingredients are available. Payments knows whether the bank approved the charge. The facade knows when to stop and whom to ask to release the reservation. The website and the bot display the result.</p>
+<p><strong>Limits of the example.</strong> Here the bank gives a definite refusal. If the connection drops after the request, the outcome is unknown. Check the payment status using the transaction ID. A facade alone cannot guarantee that all steps succeed or roll back together. A failed notification after cooking is no reason to run the whole order again either.</p>
+<h3 id="try-both-sides-of-the-counter">Try both sides of the counter<a class="headerlink" href="#try-both-sides-of-the-counter" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Library.</strong> A reader wants to renew a book. Find the active loan, check for holds on that copy and update the due date. What do the librarian and the mobile app call? Which step must they skip if someone is waiting?</li>
+<li><strong>Flood map.</strong> A report needs a map for a specific hour. Find a raster, check its observation time, clip it to the basin and add a legend. What should happen if only yesterday’s image is available?</li>
+<li><strong>Desk lamp.</strong> The button already calls <code>lamp.turn_on()</code>. What complexity would another class with that same method hide?</li>
+</ol>
 <details>
-<summary>Check yourself</summary>
-<p>The dishes are reserved in stock, and the kitchen has not started cooking. The reservation stays unless the facade releases it.</p>
+<summary>How Anna worked it out</summary>
+<p>The librarian and the app call <code>renew(loan_id)</code>. If there’s a hold, the service explains the refusal and leaves the due date alone. The library system owns the rules for holds.</p>
+<p>Anna proposed <code>make_map(basin, observed_at)</code>. If that hour is missing, return “no data for this time” and the timestamp of the latest available image. Yesterday’s map can be requested separately. Clipping it and labelling it with today’s date would mislead the reader.</p>
+<p>There’s nothing to simplify with the lamp yet. Revisit the idea when one button also needs to lower the blinds and turn on a projector.</p>
 </details>
-<p>A simple entrance to a complex system is called a <strong>facade</strong>. It can do nothing by itself, but it knows whom to call and when.</p>
 <h2 id="facade-roles-and-diagram">Facade: roles and diagram<a class="headerlink" href="#facade-roles-and-diagram" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3183,25 +3388,37 @@
     Facade --&gt; SubsystemC</code></pre>
 <p><strong>In "Smachno + Taxi":</strong></p>
 <pre class="mermaid"><code>sequenceDiagram
-    actor C as Client
+    participant C as Client
     participant F as OrderFacade
     participant S as Stock
     participant P as Payments
+    C-&gt;&gt;F: place_order(...)
+    F-&gt;&gt;S: reserve(dishes)
+    alt unavailable
+        F--&gt;&gt;C: unavailable
+    else reserved
+        F-&gt;&gt;P: charge(Olena, 155)
+        alt declined
+            F-&gt;&gt;S: release()
+            F--&gt;&gt;C: declined
+        else approved
+            Note over F: Fulfilment (diagram 2)
+            F--&gt;&gt;C: accepted
+        end
+    end</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant F as OrderFacade
     participant K as Kitchen
     participant D as Drivers
-    C-&gt;&gt;F: place_order("Olena", ["borscht"], 120)
-    activate F
-    F-&gt;&gt;S: reserve(["borscht"])
-    F-&gt;&gt;P: charge("Olena", 120)
-    F-&gt;&gt;K: cook(["borscht"])
+    participant N as Notices
+    F-&gt;&gt;K: cook(dishes)
     F-&gt;&gt;D: assign()
-    D--&gt;&gt;F: "Taras"
-    F--&gt;&gt;C: "order accepted, your driver is Taras"
-    deactivate F</code></pre>
+    D--&gt;&gt;F: D1
+    F-&gt;&gt;N: confirm(Olena, D1)</code></pre>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
-<summary>After the payment you also have to send an SMS. How many places change if people order through the site, a bot and an API?</summary>
-<p>One: <code>place_order</code>. All three clients call the facade.</p>
+<summary>Where would you change the wording of the SMS confirmation?</summary>
+<p>In <code>Notices.confirm</code>. It already gets the driver ID. The facade and clients need no changes.</p>
 </details>
 <details>
 <summary>Is it forbidden to call <code>Kitchen</code> directly?</summary>
@@ -3211,8 +3428,13 @@
 <summary>How do you notice that a facade has become a god object?</summary>
 <p>People change it for different reasons: payments today, reports tomorrow, then the driver schedule. Split it by use case.</p>
 </details>
-<p><strong>Change one requirement.</strong> The bank rejected the payment. Add the cancellation of the reservation to <code>place_order</code>. Will you have to change the bot?</p>
-<p><strong>What comes next.</strong> A facade hides complexity. The next pattern hides repetition in memory: <a href="../flyweight/">flyweight</a>.</p>
+<p><strong>Change one requirement.</strong> Add pickup. Skip driver assignment but keep the acceptance notice. Check the log. Did the bot have to learn how to find a driver?</p>
+<p>That evening Maksym sent two shots of a print from the envelope. It was the bench they’d once photographed twice. On the back, in blue pencil, he’d written “You pick the third angle.”</p>
+<p>“You’ve taken it again,” he wrote.</p>
+<p>Anna felt the pencil in her pocket.</p>
+<p>“Guess we’ll have to meet again.”</p>
+<p>Solomiia sent a photo too. Three sugar packets and a note from Taras. “You order next time. I already know how you take yours.”</p>
+<p><strong>Next.</strong> Iryna wants to see a hundred thousand rides on a map of the day. How many copies of the same car icon do we need? <a href="../flyweight/">Flyweight</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
