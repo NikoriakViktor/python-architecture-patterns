@@ -2976,7 +2976,15 @@
 <blockquote>
 <p><strong>Predict first:</strong> the fourth way is not written yet, and the price came out as <code>None</code>. What in this code <strong>changes</strong> with every new tariff, and what stays the same?</p>
 </blockquote>
-<p>The question is always the same: "how much does the delivery cost?" Only the answer changes. Anna left the question where it was and moved each answer out:</p>
+<p>“The agent fixed it,” Anna said. “Ninety hryvnias for five kilometres in the rain. The test passes.”</p>
+<p>“And how much will the driver see?”</p>
+<p>“Sixty. The app still uses the distance rate. I can copy the new branch over there too.”</p>
+<p>She opened the monthly report. A third copy of the calculation.</p>
+<p>“If I copy it again, the figures will agree today. But next time I’ll need to remember every place I put it. How do I test that I haven’t forgotten a place I don’t know about?”</p>
+<p>Maksym waited while she searched for <code>rain</code>. The report didn’t contain that word.</p>
+<p>“What does the receipt need from you before it can print the price?”</p>
+<p>“Kilometres. And… it needs somebody to tell it how to price them.” Anna drew a line around the calculation. “I could pass it the function. Then the receipt, the app and the report can all use the same rule.”</p>
+<p>Try drawing that boundary yourself before reading on. This example shows just the receipt. The other two callers still need to use the shared rule.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -3001,7 +3009,11 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>delivery: 72 UAH | delivery: 90 UAH
 </code></pre></div>
-<p>Maksym took one look and said: "Ah, that is a Strategy." He had not read the code line by line, but he already knew how to add a fifth tariff. Anna did not know the word, she had simply separated the part that changes.</p>
+<p>“I know this one,” Anna said. “At the café we could swap cash for a card without rewriting the checkout. Here we swap the tariff. Strategy?”</p>
+<p>Maksym nodded and wrote <strong>five kilometres, at night, in the rain</strong>.</p>
+<p>“Which function will you pass in?”</p>
+<p>Anna looked at 72 and 90. Neither told her whether to apply the night surcharge to the extra 30.</p>
+<p><strong>Your turn.</strong> Work out both totals. Who can tell Anna which one belongs on the receipt? Keep that question for <a href="../../behavioral/strategy/">Strategy</a>.</p>
 <h2 id="a-solution-with-a-name">A solution with a name<a class="headerlink" href="#a-solution-with-a-name" title="Permanent link">&para;</a></h2>
 <p>A <strong>pattern</strong> is a name for a solution that keeps coming back: "a problem of this type is solved by code of this shape". It is not a library and not ready-made code. It is a <strong>scheme of roles</strong>: who knows what, who calls whom, and what can be replaced.</p>
 <p>The name gives you two things:</p>
@@ -3176,8 +3188,8 @@
 <p>If there were one tariff that did not change for years, a single function would be better: it is shorter to read. A pattern pays off when a change <strong>repeats</strong>. That is why the order in this book is always the same: first the pain, then the shape, and only then the name.</p>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
-<summary>Why did Maksym understand the second version faster than the first?</summary>
-<p>He recognised the roles: there is a context (<code>receipt</code>) and interchangeable ways (<code>by_distance</code>, <code>in_rain</code>). The name squeezed the explanation into one word.</p>
+<summary>What did Anna recognise in the second version?</summary>
+<p>She recognised the roles. The context (<code>receipt</code>) calls a pricing function (<code>by_distance</code> or <code>in_rain</code>) through the same interface.</p>
 </details>
 <details>
 <summary>A project has no named pattern at all. Is that bad architecture?</summary>
