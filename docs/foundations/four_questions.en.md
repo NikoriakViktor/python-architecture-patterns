@@ -260,3 +260,5 @@ Anna moved her hand. Now only the last function was visible.
 For a loan decision we need the instrument type and the number available. The varnish colour can stay in the catalogue. A stock reader supplies the count. A web form and a person on the phone can use the same loan procedure. Try the rule alone with two violins, then one, requesting one each time. Only the first loan leaves a violin for class. Changing the catalogue software should leave those two tests intact.
 
 [Return to the layer diagram and find a place for each function.](clean_architecture.md#packages)
+
+[Wednesday. Why did the box come back?](../creational/index.md#labels)

@@ -5,9 +5,93 @@ description: "The Factory Method pattern in Python: a delivery example, UML, the
 
 # Factory Method Pattern in Python: Example and UML
 
-**In short.** A factory method is a method that creates an object and that a subclass can override. The shared algorithm stays in the base class, and the child decides which object to create. In Python it is often enough to pass a class as a parameter.
+## Wednesday afternoon. Where does the stamp go? { #partner }
 
-"Smachno" delivers food by bicycle and by car. The time is counted almost the same way, so Anna wrote two similar functions. Then Iryna asked: "Add five minutes, so that the courier has time to hand the order over."
+[Box B7 was finally on its way.](index.md#labels) Over lunch Solomiia sent Anna an exercise from a partner’s printing manual.
+
+“You said one function would do. Can you show me where it goes here?”
+
+“Sure. Where do they take the batch ID?”
+
+In the exercise the partner supplied a program that checked the ID, created a label and added a page number. You could plug in a subclass of your own. The program itself was off limits.
+
+“I’ll pass in our function, like I passed in the door measurement yesterday.”
+
+Where Anna expected another argument she found just `run(batch)`.
+
+“I’ll write my own `run`, then. Three lines of work.”
+
+Solomiia quietly handed her a blank slip. Anna wrote VAN on it and reached for the stamp.
+
+“Where’s the batch ID?” Solomiia asked.
+
+Anna stopped. She’d left out the check.
+
+“So much for three lines. Copy the whole thing and I’ll have to track every change they make in the next version. Keep their procedure and how will it ever get hold of my label?”
+
+> Imagine you can stop time just once during printing. At what instant would you hand over your stamp?
+
+Solomiia laid out three slips. “Check the ID.” “Get a label.” “Add the page number.” She turned the middle one face down.
+
+“What’s on their second line?”
+
+“`self.create_label()`. Hang on. Who’s `self` at that point?”
+
+Anna wrote “My version” on the middle slip. She slid the other two back to Solomiia.
+
+“If I run their procedure on my object, that’s the very object it’ll ask for a label. I can answer just that one question. And if the ID is blank, I won’t even get asked.”
+
+That’s **Factory Method**. The base class decides when an object is needed. A subclass overrides the method that creates it. Here `PrintJob` stands in for the partner’s code. Run this example on its own.
+
+```python
+class PrintJob:
+    def run(self, batch):
+        if not batch.strip():
+            raise ValueError("missing batch")
+        label = self.create_label()
+        return label.render(batch.strip()) + " | 1/1"
+
+    def create_label(self):
+        raise NotImplementedError
+
+
+class VanLabel:
+    def render(self, batch):
+        return f"VAN {batch}"
+
+
+class VanJob(PrintJob):
+    def create_label(self):
+        return VanLabel()
+
+
+first = VanJob().run(" B7 ")
+assert first == "VAN B7 | 1/1"
+try:
+    VanJob().run(" ")
+except ValueError:
+    print("rejected")
+else:
+    raise AssertionError("blank batch accepted")
+print(VanJob().run("B7"))
+```
+
+```text
+rejected
+VAN B7 | 1/1
+```
+
+**Challenge Anna’s prediction.** Add `print("created")` at the start of `VanJob.create_label`. How many times will you see it across the three calls? Add a shelf subclass. Does it reject an empty ID without a check of its own?
+
+“Shall we change our morning version too?” Solomiia asked.
+
+“Who’s stopping us from passing a function there? At this rate I’ll build a whole printing works just to get one stamp.”
+
+**Try another setting.** A photo lab controls its own processing software and can pass in a function to create a frame. A museum’s software fixes the sequence and lets you override one method to create the frame. Where would you keep the function? What change would make you reconsider?
+
+## From Anna’s old notebook. Where did the five minutes go?
+
+Smachno delivered by bicycle and car. Anna’s notebook still held two functions and Iryna’s request to allow five minutes for the handover. Work out the times for six kilometres yourself first. Did both couriers get those five minutes?
 
 ```python
 def plan_bike(km):
@@ -48,7 +132,7 @@ class Car:
 class Delivery(ABC):
     def plan(self, km):                       # the shared algorithm, the same for all
         transport = self.create_transport()   # factory method
-        minutes = round(km / transport.speed * 60)
+        minutes = round(km / transport.speed * 60) + 5
         return f"{transport.name}: {km} km in {minutes} min"
 
     @abstractmethod
@@ -72,8 +156,8 @@ for service in (BikeDelivery(), CityDelivery()):
 > 🤔 **Predict first:** the method `plan` mentions neither `Bike` nor `Car`. How does it learn which transport to use?
 
 ```text
-bicycle: 6 km in 24 min
-car: 6 km in 9 min
+bicycle: 6 km in 29 min
+car: 6 km in 14 min
 ```
 
 <details markdown="1">
@@ -89,7 +173,7 @@ The method `create_transport`, which every subclass defines in its own way, is c
 
 ## Do you need the subclasses
 
-> 🤔 **Predict first:** every subclass has one method, and all it does is return a class. Can you not pass that class directly?
+> 🤔 **Predict first:** every subclass has one method, and all it does is create an object. Can you not pass that class directly?
 
 **The Pythonic way** gives the same flexibility without a hierarchy of services:
 
@@ -104,14 +188,14 @@ class Delivery:
 
     def plan(self, km):
         transport = self.transport_factory()
-        return f"{transport.name}: {round(km / transport.speed * 60)} min"
+        return f"{transport.name}: {round(km / transport.speed * 60) + 5} min"
 
 
 print(Delivery(Bike).plan(6))
 ```
 
 ```text
-bicycle: 24 min
+bicycle: 29 min
 ```
 
 ## Factory Method: roles and diagram
@@ -188,7 +272,7 @@ sequenceDiagram
     D->>D: create_transport()
     D->>B: Bike()
     B-->>D: bicycle
-    D-->>C: "bicycle: 6 km in 24 min"
+    D-->>C: "bicycle: 6 km in 29 min"
     deactivate D
 ```
 
