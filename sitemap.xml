@@ -320,7 +320,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/foundations/clean_architecture/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/foundations/clean_architecture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/clean_architecture/" />
   </url>
@@ -353,6 +353,12 @@
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/foundations/what_is_a_pattern/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/what_is_a_pattern/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/friday/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/friday/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/friday/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/monday/</loc>
