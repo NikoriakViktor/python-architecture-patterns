@@ -138,6 +138,176 @@ Anna slid her chair over to her.
 
 “Will you show me how you keep these notes? I’d like to try it myself tomorrow.”
 
+## Friday. One more { #friday }
+
+At nine Anna came over to Solomiia’s desk with her mug, a pencil and a notebook.
+
+“Where do you want me?”
+
+Solomiia lifted her bag off the chair beside her.
+
+“I thought you were just saying that yesterday.”
+
+“Saying what?”
+
+“That you wanted me to show you. You know, to make me feel good.”
+
+Anna opened her notebook to a fresh page.
+
+“Did it work?”
+
+“Oh, yes. Come sit closer to the phone.”
+
+The first call was from a woman at the bakery. Solomiia asked if she could put her on speaker so her colleague could listen in.
+
+“Of course. It’s about those crates we left at your place yesterday. If our Petro’s going your way after lunch, he’ll pick them up. I’ll have to ask him.”
+
+Anna wrote down the time, the name of the bakery and “Petro will collect the crates after lunch.”
+
+Solomiia pulled the notebook towards her.
+
+“Say I’m off today. You’re here on your own. It’s half past three and the crates are still by the door. Who do you call?”
+
+“Petro.”
+
+“And what do you say?”
+
+“That he promised…”
+
+Solomiia waited.
+
+“He doesn’t even know about the crates yet,” Anna said. “And here I am getting cross with him.”
+
+She crossed out the line.
+
+“How do you get it all down word for word?”
+
+“I don’t. Before we hang up I read them what I’ve written. They put me right. Sometimes that takes another five minutes.”
+
+“And if they’ve already hung up?”
+
+“Is there a rule against calling back?”
+
+Anna called back.
+
+“I think I got ahead of myself. Am I waiting for Petro or for a call from you?”
+
+“A call from me, love. How late are you there, though? Knowing me, I might not remember till six.”
+
+They agreed she’d ring by one. Anna read her note aloud and waited for a yes before hanging up.
+
+“Well?” she asked.
+
+“Now I can go to lunch.”
+
+At twelve minutes to one the bakery rang back. Petro was going the other way. They arranged to have the crates picked up on Monday.
+
+Anna was reaching for her eraser when she caught Solomiia watching her over the rim of her mug.
+
+“I remember, I remember.”
+
+She started a new line.
+
+### That evening
+
+At half past five Anna left Bread Basket, stopped under the archway and called Maksym.
+
+“I’m taking you to the cinema. Seven tonight. It’s a musical.”
+
+Something rustled at the other end.
+
+“What are you doing?”
+
+“Seeing if I’ve got a clean shirt.”
+
+“Maks, you told me you can’t stand it when people burst into song in the middle of a conversation.”
+
+“Still can’t. What are you wearing?”
+
+“My green dress.”
+
+“Right. I need the iron. See you there.”
+
+He was waiting outside the cinema in a white shirt, his jacket unzipped. A second, shorter crease ran alongside the one he’d pressed into his left sleeve.
+
+Anna traced it with a finger.
+
+“The sleeve got away from me,” Maksym explained.
+
+“You look lovely.”
+
+He bent to kiss her. Someone behind him said a rather pointed “Excuse me,” and they finally moved out of the doorway.
+
+Anna had booked seats at the end of a row. Maksym took the aisle. The moment a young woman on screen flung open a window and drew a deep breath, he whispered, “Please don’t.”
+
+Anna clapped a hand over her mouth. She missed the first verse.
+
+About halfway through the film Maksym took his hand off her knee and reached for his jacket.
+
+“Anna, I need to step outside. Will you come with me?”
+
+“Yes. Just let me find my bag.”
+
+The foyer still smelled of coffee, though there was already a chair turned upside down by the coffee machine. They sat on a wide windowsill. Maksym undid the top button of his shirt. Anna settled her bag between her feet.
+
+They sat there a while. On the other side of the doors the violins came in.
+
+“How long have you wanted to come out?” she asked.
+
+“Since they got on the train.”
+
+That was a good ten minutes ago.
+
+“I was so busy wishing you’d ask me to come with you I couldn’t tell you why they got on the train.”
+
+Maksym turned to her.
+
+“You could’ve asked me.”
+
+“I could’ve.”
+
+Someone began to sing behind the doors. Very softly, Anna joined in.
+
+“Hang on. How do you know the words?”
+
+“I’ve seen this film about eight times.”
+
+“And you brought me here, a man who’s never done you any harm…”
+
+“Ever since I was sixteen I’ve wanted someone to ask me to dance to this song.”
+
+Maksym looked around the empty foyer. Then he looked at her.
+
+“When you were sixteen, did you sit there like this and wait for someone to guess?”
+
+“Mm-hmm.”
+
+She slipped off the sill and held out her hand.
+
+“Maks, will you dance with me?”
+
+He put his hand in hers.
+
+“Let’s take it slow.”
+
+They could barely hear the music. Whenever the doors swung open, they had a whole orchestra for a few seconds. Then it was just Anna’s voice again. She sang the same line twice.
+
+“Eight times, you said?”
+
+“The next bit goes awfully high.”
+
+He laughed. She felt it against her cheek through the thin cotton of his shirt.
+
+The song ended. Behind the doors the talking started up again. Anna drew back a little to look at him.
+
+“Shall we go?”
+
+“One more,” Maksym said.
+
+“They’re going to talk for a good five minutes now.”
+
+“Then start again from the beginning.”
+
 ## From Anna’s old notebook. Payments at Smachno
 
 In her notebook Anna found a question Iryna had asked long ago. “Why does taking payment depend on sending a text?” The café’s SMS service had stopped responding and payments had ground to a halt. See if you can identify the event and who needs to hear about it.
