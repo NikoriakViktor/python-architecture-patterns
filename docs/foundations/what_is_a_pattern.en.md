@@ -7,7 +7,35 @@ description: "What a design pattern is in simple words: a Python example, the th
 
 **In short.** A design pattern is a name and a scheme for a solution that repeats in different programs. It is not a library or ready code but roles: who knows what and who calls whom. There are 23 classic patterns: creational, structural and behavioral.
 
-The dispatch office of "Smachno + Taxi" calculates the delivery cost in three ways. Anna wrote it the way everyone would:
+## Wednesday. Who’s thirty hryvnias short? { #wednesday }
+
+[On Tuesday](../tuesday.md) Solomiia had asked Anna how she knew the price of a kilometre. On Wednesday morning Anna wrote another question in the margin of her notebook. “How much will the driver get?”
+
+At half past eight Iryna sent her two screenshots and a phone number.
+
+“Order seventy-three. The receipt says ninety for delivery. The driver’s phone says sixty. Could you call him? I promised we’d sort it out by lunchtime.”
+
+“Has he been paid yet?”
+
+“I’ll check with the accountant.”
+
+Maksym was just setting two coffees on the table. He had to move one. Anna’s laptop took up almost the whole of their little table.
+
+“I’ve got about forty minutes today,” he said. “Then I’m off to buy a frame.”
+
+“I thought you hadn’t decided where to hang it.”
+
+“The kitchen. Twice over breakfast I turned round to look at a blank wall.”
+
+Anna smiled.
+
+“Forty minutes will do. Yesterday I told Iryna it was a five-minute job.”
+
+### Three green ticks
+
+Smachno + Taxi already had three delivery rates. Iryna had added a fourth to the dispatch menu. A daytime delivery in the rain on this route earned the driver twelve hryvnias per kilometre plus thirty per trip. For this order the full delivery charge was due to the driver.
+
+Here’s how the receipt calculated the charge before the agent’s edit.
 
 ```python
 def cost(kind, km):
@@ -29,27 +57,85 @@ print(cost("rain", 5))
 None
 ```
 
-> **Predict first:** the fourth way is not written yet, and the price came out as `None`. What in this code **changes** with every new tariff, and what stays the same?
+The old function has no answer for rain. Anna showed Maksym what she’d asked the agent to do.
 
-“The agent fixed the receipt,” Anna said. “Ninety hryvnias for five kilometres in the rain. The test passes.”
+*Add the rain rate to the receipt. Check that five kilometres comes to ninety hryvnias and the old tests still pass.*
 
-“And how much will the driver see?”
+“Look. Ninety. Both old checks are green too. Maybe the driver’s still running yesterday’s version of the app?”
 
-“Sixty. The app still uses the distance rate. I can copy the new branch over there too.”
+Maksym opened the agent’s changes.
 
-She opened the monthly report. A third copy of the calculation.
+“What will the driver get on our laptop?”
 
-“If I copy it again, the figures will agree today. But next time I’ll need to remember every place I put it. How do I test that I haven’t forgotten a place I don’t know about?”
-
-Maksym waited while she searched for `rain`. The report didn’t contain that word.
-
-“What does the receipt need from you before it can print the price?”
-
-“Kilometres. And… it needs somebody to tell it how to price them.” Anna drew a line around the calculation. “I could pass it the function. Then the receipt, the app and the report can all use the same rule.”
-
-Try drawing that boundary yourself before reading on. This example shows just the receipt. The other two callers still need to use the shared rule.
+For now we’ll keep just the daytime distance and rain rates. This example runs on its own. Before running it, predict which of the three tests will fail.
 
 ```python
+def receipt(km, kind):
+    if kind == "rain":
+        return km * 12 + 30
+    return km * 12
+
+
+def driver_app(km):
+    return km * 12
+
+
+assert receipt(5, "rain") == 90
+assert receipt(5, "distance") == 60
+assert driver_app(5) == 60
+print(receipt(5, "rain"), driver_app(5))
+```
+
+```text
+90 60
+```
+
+“None of them,” Anna said. “I wrote that driver test myself ages ago. Five kilometres on a dry day. Where does it say it was dry?”
+
+She covered the last line with her finger.
+
+“I’ll pass the rate into the app. Copy the extra thirty over there.”
+
+Ihor from dispatch sent the file for payroll. Anna opened order seventy-three. Five kilometres. Amount due, sixty hryvnias.
+
+“And copy it here too,” she said, more quietly.
+
+A message from Iryna lit up her phone. The payments hadn’t gone out yet. The accountant had set this line aside until they could confirm the amount.
+
+Anna started typing “Found all three…” and deleted it.
+
+“Maksym, I can show you three places where we work out the price. How can I prove there isn’t a fourth? I didn’t even know about this file until Ihor sent it.”
+
+He pushed her coffee towards her. This time she got through several sips.
+
+> You have a receipt, a driver’s screen and a line in a payroll file. What could you give all three so they won’t have to agree on the price all over again tomorrow?
+
+“What did the dispatcher tell you yesterday about order forty-two?” Maksym asked.
+
+“That they’d picked the partner rate. I told you. If we’d divided sixty by five…”
+
+She turned back to the laptop.
+
+“Hang on. They’d already picked the rate. By the time the order was confirmed they knew the price. Why does the accountant need to know whether it rained yesterday?”
+
+Anna drew a small rectangle on a napkin and wrote “Confirmed · No. 73 · UAH 90” inside it. She drew three arrows leading out.
+
+“I was going to give all three the same function. But once we’ve confirmed the price, what they need is the amount. Iryna could change the rate today. If I reprint yesterday’s receipt tomorrow, it still has to be yesterday’s receipt.”
+
+“Where does your function go, then?”
+
+“Where we agree on the price. Remember taking a card instead of cash at the café? We passed the checkout a payment method. Here I’ll pass in a way to calculate the charge.”
+
+### One calculation per order
+
+Anna recognised **Strategy**. All four functions take a distance and return an amount in whole hryvnias. The dispatcher selects the rule. The `confirm` function applies it once and returns a record of the agreed amount. The receipt displays it, the app passes it on to the driver and the report adds it to the other charges.
+
+Run this example separately. Here a single `Charge` object lives in memory. A real system needs to store the confirmed amount with the order so it can still be retrieved after a restart.
+
+```python
+from dataclasses import dataclass
+
+
 def by_distance(km):
     return km * 12
 
@@ -62,30 +148,102 @@ def at_night(km):
     return round(by_distance(km) * 1.2)
 
 
-def in_rain(km):                                # a new tariff, nothing else was touched
+def in_rain(km):
     return by_distance(km) + 30
 
 
-def receipt(km, tariff):
-    return f"delivery: {tariff(km)} UAH"
+@dataclass(frozen=True)
+class Charge:
+    order_id: int
+    amount: int
 
 
-print(receipt(5, at_night), "|", receipt(5, in_rain))
+def confirm(order_id, km, tariff):
+    return Charge(order_id, tariff(km))
+
+
+def receipt(charge):
+    return f"{charge.order_id}: {charge.amount} UAH"
+
+
+def driver_app(charge):
+    return charge.amount
+
+
+def report(charges):
+    return sum(charge.amount for charge in charges)
+
+
+rain = confirm(73, 5, in_rain)
+assert receipt(rain) == "73: 90 UAH"
+assert driver_app(rain) == 90
+assert report([rain]) == 90
+
+first = confirm(41, 5, by_distance)
+second = confirm(42, 5, for_partner)
+assert first.amount == second.amount == 60
+assert report([confirm(43, 6, by_distance), confirm(44, 6, for_partner)]) == 132
+assert confirm(45, 5, at_night).amount == 72
+print(receipt(rain), driver_app(rain), report([rain]), sep=" | ")
 ```
 
 ```text
-delivery: 72 UAH | delivery: 90 UAH
+73: 90 UAH | 90 | 90
 ```
 
-“I know this one,” Anna said. “At the café we could swap cash for a card without rewriting the checkout. Here we swap the tariff. Strategy?”
+“What if all three say sixty?” Maksym asked. “They’d still agree.”
 
-Maksym nodded and wrote **five kilometres, at night, in the rain**.
+“That’s why I kept ninety in the test. Iryna and I agreed on that amount before the agent wrote any code.”
 
-“Which function will you pass in?”
+**Try breaking it.** Remove the surcharge in `in_rain`. Will the three results still agree? Which test catches the mistake first? Put the surcharge back. Now, after creating `second`, add a new rule, `def new_partner(km): return 65`, and confirm another order with it. Check that `second.amount` is still 60.
 
-Anna looked at 72 and 90. Neither told her whether to apply the night surcharge to the extra 30.
+Changing the wording on a receipt means editing `receipt`. Changing the surcharge means editing the pricing rule. Those are two different reasons to change. Anna will meet them again in [SOLID](solid.md). We can pass a new rate function into `confirm` without editing it. We’ll still need to add the option to the dispatch menu.
 
-**Your turn.** Work out both totals. Who can tell Anna which one belongs on the receipt? Keep that question for [Strategy](../behavioral/strategy.md).
+### Before lunch
+
+“I’d send it to Ihor now,” Maksym said, checking his watch.
+
+“I’ve still got one call to make.”
+
+Anna dialled the driver.
+
+“Hello, this is Anna from Smachno. Could you tell me when you first saw sixty?”
+
+“When I marked it delivered. It said ninety when I took the job. That’s why I took it. I’ve got an empty van all the way back.”
+
+Anna circled the word “confirmed” on the napkin. Now she knew when the driver had made his decision.
+
+Maksym was already putting on his jacket.
+
+“I’d have skipped that call too, you know.”
+
+“I know. You just gave me permission to send the whole thing off.”
+
+“Permission?”
+
+“Old habit,” Anna said. “I used to want you to tell me I could go ahead.”
+
+“And now?”
+
+“Now I want you to save me at least one nail for Friday. I did promise to bring the spirit level.”
+
+“I’ll buy the frame today. The nail can wait.”
+
+He stopped at the door.
+
+“Anna, what about those same five kilometres at night in the rain?”
+
+She wrote 72 on the napkin and 30 beside it. Below that she put 60 and 30 in brackets and multiplied their sum by 1.2.
+
+“Now I’ve got two perfectly good calculations and no answer for the driver.”
+
+Once Maksym had left, Anna called Ihor.
+
+Ihor checked the amount in the log of accepted orders. The accountant corrected the line and sent Anna the final pay sheet. Beside seventy-three it said UAH 90. Anna called the driver back to tell him the amount on the final pay sheet.
+
+She sent Ihor the example separately and asked him to trace a copy of the order all the way from the driver’s acceptance to payroll. The one-off correction had bought them time to do that.
+
+**Your turn.** Work out both totals. What decision is Anna missing? Write down one question for Iryna before you open [Strategy](../behavioral/strategy.md).
 
 ## A solution with a name
 
@@ -184,9 +342,9 @@ If there were one tariff that did not change for years, a single function would 
 ## Check your understanding
 
 <details markdown="1">
-<summary>What did Anna recognise in the second version?</summary>
+<summary>What did Anna recognise in the version using strategies?</summary>
 
-She recognised the roles. The context (`receipt`) calls a pricing function (`by_distance` or `in_rain`) through the same interface.
+She recognised the roles. The context (`confirm`) calls a pricing function (`by_distance` or `in_rain`) through the same interface.
 
 </details>
 
@@ -200,7 +358,7 @@ Not necessarily. Code can separate what changes well without the word Strategy. 
 <details markdown="1">
 <summary>Why did the first version return <code>None</code> and not an error?</summary>
 
-No branch matched, and the function reached its end without a `return`. In the second version there simply is no such tariff: you cannot even name it, you get a `NameError`.
+No branch matched, so the function reached the end without a `return`. Validate the rate before selecting a strategy. Never silently fall back to the distance rate.
 
 </details>
 

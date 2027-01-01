@@ -359,11 +359,13 @@ Anna typed *I could take the afternoon off work…* and deleted it.
 
 [Maksym’s Monday. The boy in the oversized cap](monday.md)
 
+[Tuesday at Bread Basket. One more kilometre](tuesday.md)
+
 ## The fourth tariff { #fourth-tariff }
 
-A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
+On Wednesday morning Iryna sent Anna two screenshots of order 73. The receipt showed ninety hryvnias. The driver saw sixty. The agent’s tests were all green.
 
-How many places would she have to find next time? How would she know she’d found them all?
+[Wednesday. Who’s thirty hryvnias short?](foundations/what_is_a_pattern.md#wednesday)
 
 In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
 
