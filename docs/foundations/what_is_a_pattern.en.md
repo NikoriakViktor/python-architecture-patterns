@@ -245,6 +245,8 @@ She sent Ihor the example separately and asked him to trace a copy of the order 
 
 **Your turn.** Work out both totals. What decision is Anna missing? Write down one question for Iryna before you open [Strategy](../behavioral/strategy.md).
 
+[Thursday. Show me what it’ll look like](solid.md#thursday)
+
 ## A solution with a name
 
 A **pattern** is a name for a solution that keeps coming back: "a problem of this type is solved by code of this shape". It is not a library and not ready-made code. It is a **scheme of roles**: who knows what, who calls whom, and what can be replaced.
