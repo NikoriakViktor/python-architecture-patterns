@@ -389,7 +389,7 @@ An adapter fits one object to an interface that is already expected. A facade in
 
 **Change one requirement.** Sometimes the new service does not know the route and returns an empty dictionary. Who should turn this into a clear error: the adapter or the calculator?
 
-**What comes next.** An adapter helps when classes already do not fit. And if you can see in advance that things will grow in two directions: [bridge](bridge.md).
+[Thursday. How many times do we have to move the gate?](bridge.md#gate-notices)
 
 <!-- links -->
 
