@@ -1132,6 +1132,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#gate-notices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Четвер. Скільки разів пересувати хвіртку?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Четвер. Скільки разів пересувати хвіртку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#що-анна-залишила-від-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що Анна залишила від таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#куди-поділися-девять-варіантів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Куди поділися дев’ять варіантів?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#перевір-себе-без-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевір себе без таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-дві-версії-одного-замовлення" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Дві версії одного замовлення
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#дві-осі-один-звязок-між-ними" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2922,6 +2983,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#gate-notices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Четвер. Скільки разів пересувати хвіртку?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Четвер. Скільки разів пересувати хвіртку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#що-анна-залишила-від-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що Анна залишила від таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#куди-поділися-девять-варіантів" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Куди поділися дев’ять варіантів?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#перевір-себе-без-таблиці" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевір себе без таблиці
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-дві-версії-одного-замовлення" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Дві версії одного замовлення
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#дві-осі-один-звязок-між-ними" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3062,76 +3184,258 @@
 
 <h1 id="патерн-міст-bridge-на-python-дві-осі-без-зайвих-класів">Патерн Міст (Bridge) на Python: дві осі без зайвих класів<a class="headerlink" href="#патерн-міст-bridge-на-python-дві-осі-без-зайвих-класів" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Міст розділяє дві речі, які змінюються незалежно, наприклад вид повідомлення й канал доставки, на дві ієрархії та з'єднує їх композицією. Замість класу на кожне поєднання маєш додавання: новий канал – один клас. Якщо напрям змін один, міст зайвий.</p>
-<p>«Смачно» пише клієнтам у Telegram і надсилає SMS. На кожне сполучення є свій клас, так було найшвидше.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReadyTelegram</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram @</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: замовлення вже їде"</span>
+<h2 id="gate-notices">Четвер. Скільки разів пересувати хвіртку?<a class="headerlink" href="#gate-notices" title="Permanent link">&para;</a></h2>
+<p>У четвер зранку Соломія витягла з кишені дві картонні манжети від кави. На одній Тарас намалював <a href="../adapter/#gate">учорашню хвіртку</a>. На другій написав «А без карти знайдеш?».</p>
+<p>— І що ти йому відповіла? — спитала Анна.</p>
+<p>— Що знайду. Але нехай у п’ятницю покаже ще раз.</p>
+<p>Першу манжету Соломія розрівняла долонею й поклала поряд із роздруківкою для водія.</p>
+<p>— Ось чому я її принесла. Дивись, куди ми посилаємо людину.</p>
+<p>На папері стояло «Зустрінуть біля воріт». У попередньому перегляді чату — «Зустрінуть біля хвіртки з боку аптеки».</p>
+<p>Анна впізнала свою вчорашню правку. Вона просила агента уточнити місце зустрічі. Перевірила чат і закрила завдання.</p>
+<p>— Зараз виправимо в паперовій версії. Я сама просила зробити для кожного випадку окремий клас. Щоб ніхто, змінюючи друк, випадково не зіпсував чат.</p>
+<p>Соломія повернула до неї екран. На ньому було чотири назви.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Чат</th>
+<th>Аркуш водія</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Де зустрітися</td>
+<td><code>AccessChat</code></td>
+<td><code>AccessSlip</code></td>
+</tr>
+<tr>
+<td>Коли забрати</td>
+<td><code>PickupChat</code></td>
+<td><code>PickupSlip</code></td>
+</tr>
+</tbody>
+</table>
+<p>— А можна те саме на табло в диспетчерській? — спитала Марта Петрівна з порога.</p>
+<p>Анна дописала два класи.</p>
+<p>— І ще нехай буде видно, скільки наборів підтвердили. Хоч би де я дивилась.</p>
+<p>Анна дописала ще три. Останній уже не вмістився на аркуші.</p>
+<p>— Тепер покажи, де виправити хвіртку, — попросила Соломія.</p>
+<p>Анна торкнулася першої клітинки. Другої. Третьої.</p>
+<p>— Можна зробити спільного батька для всього про під’їзд. Тоді я виправлю це один раз.</p>
+<p>— А якщо на всіх паперових аркушах треба збільшити шрифт?</p>
+<p>Анна обвела стовпчик. Спробувала намалювати дерево, почавши з паперу. Тепер місце зустрічі знову розійшлося по трьох гілках.</p>
+<p>— Чому щоразу, як я рятую рядок, у мене розсипається стовпчик?</p>
+<p>Вона перевернула аркуш і ще раз намалювала те саме дерево. Цього разу навіть не дописала назв.</p>
+<blockquote>
+<p>Зупинись. Яку зміну можна пояснити людині, що нічого не знає про принтер? А яку зрозуміє друкар, навіть якщо ніколи не був біля аптеки?</p>
+</blockquote>
+<p>Соломія взяла манжету з малюнком.</p>
+<p>— Прочитай мені це вголос.</p>
+<p>— Зустрінуть біля хвіртки з боку аптеки.</p>
+<p>Соломія простягнула їй телефон.</p>
+<p>— А тепер напиши мені те саме.</p>
+<p>Анна набрала три слова й зупинилася.</p>
+<p>— Я ж не дзвонила Тарасові вдруге, щоб він мені ще й для телефона пояснив, де хвіртка.</p>
+<p>Вона вирізала з таблиці ліву смужку з назвами повідомлень. Потім верхню — з назвами каналів. Приклала «Де зустрітися» до «Чат». Пересунула до «Аркуш водія».</p>
+<p>— Оце в мене рухається окремо. Я можу поміняти місце зустрічі й залишити папір. А можу лишити те саме місце й замість паперу дати Тарасові повідомлення в чаті. Навіщо я взагалі дала ім’я кожній клітинці?</p>
+<h3 id="що-анна-залишила-від-таблиці">Що Анна залишила від таблиці<a class="headerlink" href="#що-анна-залишила-від-таблиці" title="Permanent link">&para;</a></h3>
+<p>Анна знайшла <strong>дві незалежні осі змін</strong>. Вид повідомлення визначає, що сказати. Канал визначає, як це показати. <strong>Міст (Bridge)</strong> з’єднує їх через посилання. Об’єкт повідомлення отримує канал і передає йому підготовлений текст.</p>
+<p>— Тоді я викидаю таблицю? — спитала Соломія.</p>
+<p>— Дай сюди. Я за нею перевірю, чи ми нічого не загубили.</p>
+<p><strong>Спочатку передбач.</strong> У якому методі має опинитися слово <code>meet</code>? Хто має знати, що це аркуш? Два блоки запускай по черзі. У вправі показуємо лише попередній перегляд. Час умовний, нічого не надсилаємо й не друкуємо.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Chat</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[chat] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReadySMS</span><span class="p">:</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"sms </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: замовлення готове"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Slip</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[paper] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReadyTelegram</span><span class="p">()</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"olena"</span><span class="p">))</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReadySMS</span><span class="p">()</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"олена"</span><span class="p">))</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># готове, промо, водій прибув</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">kinds</span><span class="p">,</span> <span class="n">channels</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"класів:"</span><span class="p">,</span> <span class="n">kinds</span> <span class="o">*</span> <span class="n">channels</span><span class="p">,</span> <span class="s2">"| разом з Viber:"</span><span class="p">,</span> <span class="n">kinds</span> <span class="o">*</span> <span class="p">(</span><span class="n">channels</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notice</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">):</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">channel</span> <span class="o">=</span> <span class="n">channel</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">preview</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">channel</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">class</span><span class="w"> </span><span class="nc">Access</span><span class="p">(</span><span class="n">Notice</span><span class="p">):</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stop</span><span class="si">}</span><span class="s2">: meet at </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pickup</span><span class="p">(</span><span class="n">Notice</span><span class="p">):</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stop</span><span class="si">}</span><span class="s2">: pickup at </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="nb">print</span><span class="p">(</span><span class="n">Access</span><span class="p">(</span><span class="n">Slip</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"side gate by pharmacy"</span><span class="p">))</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">Access</span><span class="p">(</span><span class="n">Chat</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"side gate by pharmacy"</span><span class="p">))</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="nb">print</span><span class="p">(</span><span class="n">Pickup</span><span class="p">(</span><span class="n">Chat</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"10:30"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>telegram @olena: замовлення вже їде
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sms олена: замовлення готове
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>класів: 9 | разом з Viber: 12
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[paper] B: meet at side gate by pharmacy
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[chat] B: meet at side gate by pharmacy
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[chat] B: pickup at 10:30
+</code></pre></div>
+<p>Тепер виконай обидва прохання Марти Петрівни. Додай табло й кількість. <strong>Не змінюй жодного класу вище.</strong> Згадай, чому вчора не можна було замінити відсутню відповідь нулем.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Board</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"[board] </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Quantity</span><span class="p">(</span><span class="n">Notice</span><span class="p">):</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stop</span><span class="si">}</span><span class="s2">: confirm quantity"</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stop</span><span class="si">}</span><span class="s2">: kits = </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">cases</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="p">(</span><span class="n">Access</span><span class="p">,</span> <span class="s2">"side gate by pharmacy"</span><span class="p">,</span> <span class="s2">"B: meet at side gate by pharmacy"</span><span class="p">),</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="p">(</span><span class="n">Pickup</span><span class="p">,</span> <span class="s2">"10:30"</span><span class="p">,</span> <span class="s2">"B: pickup at 10:30"</span><span class="p">),</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="p">(</span><span class="n">Quantity</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"B: kits = 2"</span><span class="p">),</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">]</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">channels</span> <span class="o">=</span> <span class="p">[(</span><span class="n">Chat</span><span class="p">,</span> <span class="s2">"[chat]"</span><span class="p">),</span> <span class="p">(</span><span class="n">Slip</span><span class="p">,</span> <span class="s2">"[paper]"</span><span class="p">),</span> <span class="p">(</span><span class="n">Board</span><span class="p">,</span> <span class="s2">"[board]"</span><span class="p">)]</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">checked</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">for</span> <span class="n">channel</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">:</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">kind</span><span class="p">(</span><span class="n">channel</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="n">checked</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">checked</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">Quantity</span><span class="p">(</span><span class="n">Board</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">Quantity</span><span class="p">(</span><span class="n">Board</span><span class="p">())</span><span class="o">.</span><span class="n">preview</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>9
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[board] B: confirm quantity
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>[board] B: kits = 0
+</code></pre></div>
+<h3 id="куди-поділися-девять-варіантів">Куди поділися дев’ять варіантів?<a class="headerlink" href="#куди-поділися-девять-варіантів" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th style="text-align: right;">Окремий клас на пару</th>
+<th style="text-align: right;">Конкретні класи в обох групах із Мостом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 види повідомлень і 2 канали</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2 + 2 = 4</td>
+</tr>
+<tr>
+<td>Додали табло</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2 + 3 = 5</td>
+</tr>
+<tr>
+<td>Додали кількість</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3 + 3 = 6</td>
+</tr>
+<tr>
+<td>Якщо додати ще й електронну пошту</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3 + 4 = 7</td>
+</tr>
+</tbody>
+</table>
+<p>Праворуч окремо врахуй спільний базовий клас <code>Notice</code>. На першому кроці з ним маємо навіть більше класів. Виграш видно, коли змінюємо правило в одному місці або додаємо новий канал. Дев’ять поєднань залишилися дев’ятьма перевірками.</p>
+<p><strong>Спробуй зламати рішення.</strong> Нехай табло показує лише перші 12 символів. Яка перевірка це помітить? Чи дізнається водій про аптеку? Якщо канал не вміщує текст, домовтеся, як зберегти зміст або відмовити в показі. Мовчки відрізати адресу не можна.</p>
+<p>— А на дошці в коридорі це теж висітиме? — спитала Марта Петрівна.</p>
+<p>— Це інше табло. Хто його бачить?</p>
+<p>— Усі, хто заходить.</p>
+<p>Анна поклала ножиці.</p>
+<p>— Тоді спочатку вирішимо, що там узагалі дозволено показувати.</p>
+<p>Можливість скласти пару ще не дає дозволу нею користуватись. У вправі всі три канали внутрішні. Для відкритого табло треба окремо перевіряти дозволені поєднання.</p>
+<h3 id="перевір-себе-без-таблиці">Перевір себе без таблиці<a class="headerlink" href="#перевір-себе-без-таблиці" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Фотостудія.</strong> Портрет і колаж можна показати на екрані або надрукувати. Завтра додають календар, а потім проєктор. Що має знати про розташування фотографій, а що — про виведення зображення?</li>
+<li><strong>Карта басейну.</strong> Межі водозборів і рівні води на постах треба показати у браузері й у звіті PDF. Де визначиш, що означає колір точки, а де — як намалювати коло? Що зміниться, якщо PDF не підтримує підказку при наведенні?</li>
+<li><strong>Одна записка.</strong> Треба один раз надрукувати «Ключ у чергового». Яку другу вісь змін ти справді бачиш?</li>
+</ol>
+<details>
+<summary>Звір хід думки</summary>
+<p>Макет визначає розташування фотографій, пристрій виводить готову композицію. На карті зміст кольору належить тематичному шару, малювання — засобу відображення. Якщо значення доступне в браузері лише при наведенні, у звіті потрібні підпис або таблиця. Коли канали істотно різняться за можливостями, перевір, чи достатньо спільних операцій. Для однієї записки досить прямого друку.</p>
+</details>
+<p>Учора <strong>Адаптер</strong> узгоджував уже наявні інтерфейси. Сьогодні Анна сама провела межу між двома речами, які хоче змінювати незалежно. Якщо сервіс чату має незручний інтерфейс, адаптер може стояти на одному кінці мосту.</p>
+<p>Соломія склала другу манжету й сховала в кишеню.</p>
+<p>— А ти таки пам’ятаєш дорогу до тієї кав’ярні? — спитала Анна.</p>
+<p>— Та я там пів року на пари чекала.</p>
+<h2 id="зі-старого-зошита-анни-дві-версії-одного-замовлення">Зі старого зошита Анни. Дві версії одного замовлення<a class="headerlink" href="#зі-старого-зошита-анни-дві-версії-одного-замовлення" title="Permanent link">&para;</a></h2>
+<p>У «Смачно» сповіщали клієнтів у Telegram і через SMS. Порівняй два тексти. Який із них може змусити Олену вийти з дому завчасно? Це окремі навчальні приклади без реальної розсилки.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReadyTelegram</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram @</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: замовлення вже їде"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReadySMS</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"sms </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: замовлення готове"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReadyTelegram</span><span class="p">()</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"olena"</span><span class="p">))</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReadySMS</span><span class="p">()</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"олена"</span><span class="p">))</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1"># готове, промо, водій прибув × Telegram, SMS, email</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">kinds</span><span class="p">,</span> <span class="n">channels</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"класів:"</span><span class="p">,</span> <span class="n">kinds</span> <span class="o">*</span> <span class="n">channels</span><span class="p">,</span> <span class="s2">"| разом з Viber:"</span><span class="p">,</span> <span class="n">kinds</span> <span class="o">*</span> <span class="p">(</span><span class="n">channels</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>telegram @olena: замовлення вже їде
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sms олена: замовлення готове
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>класів: 9 | разом з Viber: 12
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> Ірина змінила текст у Telegram, а в SMS лишився старий. Додали Viber, і треба ще три класи. Скільки в назві <code>OrderReadyTelegram</code> окремих думок?</p>
 </blockquote>
 <p>Дві: <strong>що</strong> сказати і <strong>чим</strong> доставити. Вони міняються незалежно, тож нехай і живуть окремо, а з'єднає їх одне посилання.</p>
 <h2 id="дві-осі-один-звязок-між-ними">Дві осі, один зв'язок між ними<a class="headerlink" href="#дві-осі-один-звязок-між-ними" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Telegram</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram @</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">SMS</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"sms </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="p">[:</span><span class="mi">20</span><span class="p">]</span><span class="si">}</span><span class="s2">…"</span>      <span class="c1"># SMS коротші</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notification</span><span class="p">:</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">):</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">channel</span> <span class="o">=</span> <span class="n">channel</span>                      <span class="c1"># міст до другої ієрархії</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">channel</span><span class="o">.</span><span class="n">deliver</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">customer</span><span class="p">))</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReady</span><span class="p">(</span><span class="n">Notification</span><span class="p">):</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">, ваше замовлення вже їде до вас!"</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">class</span><span class="w"> </span><span class="nc">Promo</span><span class="p">(</span><span class="n">Notification</span><span class="p">):</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="k">return</span> <span class="s2">"−20% на піцу до неділі"</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReady</span><span class="p">(</span><span class="n">Telegram</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"olena"</span><span class="p">))</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReady</span><span class="p">(</span><span class="n">SMS</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"олена"</span><span class="p">))</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">Promo</span><span class="p">(</span><span class="n">Telegram</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"taras"</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Telegram</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"telegram @</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">SMS</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"sms </span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Notification</span><span class="p">:</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">channel</span> <span class="o">=</span> <span class="n">channel</span>                      <span class="c1"># міст до другої ієрархії</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">channel</span><span class="o">.</span><span class="n">deliver</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">customer</span><span class="p">))</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderReady</span><span class="p">(</span><span class="n">Notification</span><span class="p">):</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">, ваше замовлення готове!"</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="k">class</span><span class="w"> </span><span class="nc">Promo</span><span class="p">(</span><span class="n">Notification</span><span class="p">):</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">):</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>        <span class="k">return</span> <span class="s2">"−20% на піцу до неділі"</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReady</span><span class="p">(</span><span class="n">Telegram</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"olena"</span><span class="p">))</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="nb">print</span><span class="p">(</span><span class="n">OrderReady</span><span class="p">(</span><span class="n">SMS</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"олена"</span><span class="p">))</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">Promo</span><span class="p">(</span><span class="n">Telegram</span><span class="p">())</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"taras"</span><span class="p">))</span>
 </code></pre></div>
 <blockquote>
-<p>🤔 <strong>Як думаєш:</strong> є 3 види сповіщень і 4 канали. Скільки класів треба через наслідування, а скільки через міст?</p>
+<p>🤔 <strong>Як думаєш:</strong> є 3 види сповіщень і 4 канали. Скільки конкретних класів потрібно, якщо виділити клас на пару? А з мостом?</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>telegram @olena: olena, ваше замовлення вже їде до вас!
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sms олена: олена, ваше замовлен…
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>telegram @taras: −20% на піцу до неділі
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>telegram @olena: olena, ваше замовлення готове!
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sms олена: олена, ваше замовлення готове!
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>telegram @taras: −20% на піцу до неділі
 </code></pre></div>
 <details>
 <summary>Перевір себе</summary>
-<p>Через наслідування 3 × 4 = 12. Через міст 3 + 4 = 7 і спільний <code>Notification</code>.</p>
+<p>По класу на пару 3 × 4 = 12. Через міст 3 + 4 = 7 і спільний <code>Notification</code>.</p>
 </details>
 <p>Посилання <code>self.channel</code> і є <strong>мостом</strong>. Замість множення <code>3 × 4</code> тепер додавання <code>3 + 4</code>.</p>
 <h2 id="міст-ролі-й-схема">Міст: ролі й схема<a class="headerlink" href="#міст-ролі-й-схема" title="Permanent link">&para;</a></h2>
@@ -3149,7 +3453,7 @@
 </tr>
 <tr>
 <td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Сповіщення бувають різних видів (замовлення готове, промо, водій прибув) і йдуть різними каналами (Telegram, SMS, e-mail). Через наслідування треба 3 × 3 = 9 класів, а кожен новий канал додає ще 3</td>
+<td>Сповіщення бувають різних видів (замовлення готове, промо, водій прибув) і йдуть різними каналами (Telegram, SMS, e-mail). По класу на пару треба 3 × 3 = 9 класів, а кожен новий канал додає ще 3</td>
 </tr>
 <tr>
 <td><strong>Учасники</strong></td>
@@ -3176,18 +3480,19 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    subgraph BAD ["наслідування: 3 × 3 = 9 класів"]
+    subgraph BAD ["клас на пару: 3 × 3 = 9"]
         direction LR
         A1["ReadyTelegram"] ~~~ A2["ReadySMS"] ~~~ A3["ReadyEmail"]
         B1["PromoTelegram"] ~~~ B2["PromoSMS"] ~~~ B3["PromoEmail"]
+        D1["ArrivedTelegram"] ~~~ D2["ArrivedSMS"] ~~~ D3["ArrivedEmail"]
     end
-    subgraph GOOD ["міст: 3 + 3 = 6 класів"]
+    subgraph GOOD ["міст: 3 + 3 конкретні класи та спільна основа"]
         direction LR
         N["види сповіщень&lt;br&gt;Ready · Promo · Arrived"] -- "має канал" --&gt; C["канали&lt;br&gt;Telegram · SMS · Email"]
     end
     BAD ~~~ GOOD
 
-    class A1,A2,A3,B1,B2,B3 error
+    class A1,A2,A3,B1,B2,B3,D1,D2,D3 error
     class N,C success</code></pre>
 <p><strong>Канонічна структура GoF:</strong></p>
 <pre class="mermaid"><code>classDiagram
@@ -3229,8 +3534,8 @@
 <p>Жоден. Потрібен один клас <code>Email</code> з методом <code>deliver</code>.</p>
 </details>
 <details>
-<summary>Чому текст обрізає <code>SMS</code>, а не <code>OrderReady</code>?</summary>
-<p>Обмеження довжини належить каналу. Якби його знав вид сповіщення, перевірка повторилася б у кожному виді.</p>
+<summary>Де перевірити, чи вміщується текст у повідомлення?</summary>
+<p>Обмеження знає канал. У вправі він повертає повний текст. Якщо коротша версія змінює зміст, її має погодити автор повідомлення.</p>
 </details>
 <details>
 <summary>Чим міст відрізняється від стратегії, якщо код схожий?</summary>
