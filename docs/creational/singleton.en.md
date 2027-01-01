@@ -560,7 +560,7 @@ With a module or a function with `@cache`. You need the classic `__new__` form m
 
 **Change one requirement.** "Smachno" opens in Lviv with its own tariffs, and one process serves both cities. What happens to the singleton, and what happens to the `settings` parameter?
 
-**What comes next.** Five patterns, and all of them "create something". How not to mix them up: [a comparison on one example](comparison.md).
+[Tuesday. Five patterns for one Repeat button](comparison.md#repeat)
 
 <!-- links -->
 
