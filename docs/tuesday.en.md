@@ -185,4 +185,4 @@ She typed *I could bring a spirit level.*
 
 This time she read it over and pressed send.
 
-[Next. The fourth tariff](index.md#fourth-tariff)
+[Wednesday. Who’s thirty hryvnias short?](foundations/what_is_a_pattern.md#wednesday)

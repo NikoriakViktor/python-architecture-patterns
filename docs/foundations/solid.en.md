@@ -11,6 +11,8 @@ Iryna asks: "Write the currency in the SMS, people keep asking 360 of what." Hal
 
 This chapter has five such stories. Each begins with code that works and one ordinary request that breaks it. We come to each letter when it is already clear why it is needed. The summary table waits [at the end](#summary).
 
+[On Wednesday](what_is_a_pattern.md#wednesday) Anna could change the wording on the receipt without changing the amount due to the driver. Keep order 73 in mind. If someone asks you to replace “90 UAH” with “UAH 90”, which test should change? Which two must still pass untouched?
+
 ## S: one reason to change
 
 ```python
