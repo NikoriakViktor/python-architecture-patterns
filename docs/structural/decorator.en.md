@@ -359,7 +359,7 @@ No, you get `AttributeError`: `Pet` implements only `cost` and `describe`. You c
 
 After the call Anna opened a message from Solomiia. The photo showed two coffees and a receipt. “Taras ordered on the website. I repeated the order in the bot. How come I have an order number but no milk was reserved for my coffee?”
 
-**Next.** Anna will compare the checkout steps on the website and in the bot in [Facade](facade.md).
+**Next.** Anna will compare the checkout steps on the website and in the bot in [Facade](facade.md#two-coffees).
 
 <!-- links -->
 
