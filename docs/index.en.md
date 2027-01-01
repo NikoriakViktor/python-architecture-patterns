@@ -359,9 +359,11 @@ Anna typed *I could take the afternoon off work…* and deleted it.
 
 [Maksym’s Monday. The boy in the oversized cap](monday.md)
 
+[Tuesday at Bread Basket. One more kilometre](tuesday.md)
+
 ## The fourth tariff { #fourth-tariff }
 
-A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
+The next day Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
 
 How many places would she have to find next time? How would she know she’d found them all?
 
