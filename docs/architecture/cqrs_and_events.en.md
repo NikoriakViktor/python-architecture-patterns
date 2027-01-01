@@ -103,6 +103,8 @@ assert summary(records) == {"approved": 150, "pending": 0}
 
 **Switch domains.** A map shows the daily mean water level. Can you correct one faulty reading from that mean? Name the data you need for the display and the data you need to locate the original record. If one simple form will do, keep it simple.
 
+[Tuesday. Four decisions Anna can explain without naming a pattern](../foundations/four_questions.md)
+
 ## From Anna’s old notebook. A hundred orders at Smachno
 
 Once Iryna had to wait for the café’s order list to load. Anna thought opening one page meant one database query. Test her assumption below. Extra database calls can also be eliminated without CQRS.
