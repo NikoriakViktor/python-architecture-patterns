@@ -355,6 +355,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/what_is_a_pattern/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/monday/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/monday/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/monday/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/refactoring/cars/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/refactoring/cars/" />
