@@ -5,9 +5,144 @@ description: "Domain events in Python: a payment that does not depend on SMS, a 
 
 # Domain Events and the Transactional Outbox Pattern in Python
 
-**In short.** A domain event is a fact that has already happened, for example “the order is paid”. The main action announces the fact, and the consequences are handled separately, so an SMS failure does not stop the payment. So that the event is not lost, it is written to an `outbox` table in the same transaction, and the handler is made safe to repeat.
+## Thursday. What was I supposed to tell him at a quarter past nine? { #correction }
 
-On Friday evening the SMS service did not answer, and payments stopped working together with it. "Why does the money depend on messages?" asks Iryna. Anna looks at the code: after a payment it also had to text the customer, add points and wake up the kitchen, and all of it is in one function.
+At ten the internet came back at Bread Basket. Two messages for Taras were waiting in the queue.
+
+> 09:04 · The van will pick up the bread at 11:00.
+>
+> 09:37 · The van will pick up the bread at 12:00.
+
+“Good thing we haven’t sent anything yet,” Anna said. “Solomiia, have you called him?”
+
+“He called me. Five to nine. I said ten, like we agreed yesterday. Then he rang again at a quarter past nine.”
+
+“And what did you tell him?”
+
+“Eleven. He swapped shifts with one of the guys for us.”
+
+Anna called Taras herself. While she explained that the van wouldn’t be there until noon, Solomiia took the schedule down from the noticeboard.
+
+“There’s a job for your agent,” Anna said as she hung up. “Have it drop everything except the latest correction. That’ll clear the queue and give us a single time in the report.”
+
+She had the agent try it on a copy. All the log showed was “12:00”.
+
+“Anna, what was I supposed to tell Taras at a quarter past nine?”
+
+“Eleven, of course.”
+
+“Show me how I knew that.”
+
+Anna opened the log. Then she closed it and opened it again.
+
+“Marta Petrivna, you heard the carrier call, didn’t you?”
+
+“Today I did. In a month, when we sit down with them to count how many times we had to rearrange shifts, am I supposed to remember every call?”
+
+Anna restored the first entry and ran the sender against a test inbox. Two messages. She removed the entry. One.
+
+“I need the van to turn up at eleven and not turn up at eleven,” she said at last. “I don’t even know what I’m trying to keep anymore.”
+
+> Pause here. What actually happened at 09:04 if the van hadn’t even set off yet?
+
+Solomiia stood holding the old schedule over the recycling bin.
+
+“Marta Petrivna, do you want this in the folder or back on the board?”
+
+“In the folder. Put the new one on the board.”
+
+“Let me have both for a second,” Anna said.
+
+On the back of the old sheet she wrote “The van arrived at eleven.” She crossed it out.
+
+“At four minutes past nine the carrier **moved the pickup to eleven**. That’s what happened. Half an hour later they moved it again. Solomiia, you told Taras exactly the right thing.”
+
+“Which sheet do I take, then?”
+
+“Both go in the folder. Only the latest goes on the board. And before we text Taras we check the current schedule again. Oh, and when you change the sheet on the board, you don’t need to call him again. I got through.”
+
+Anna took a fresh sheet of paper.
+
+“You know what tripped me up? I wrote ‘Notify Taras’. I should have started by writing down what changed. That alone is enough to make an entry in the log. To make a call we still need to know whether it’s worth making.”
+
+“The pickup time changed” is a **domain event**. “Notify Taras” is a **command**. When several **handlers** each decide how to respond to the same event, we have a simple example of **event-driven architecture**.
+
+### Predict what will survive
+
+[On Wednesday Dmytro and Maksym retried the same correction.](unit_of_work.md#olena) Anna made the test harder. What if revision three arrives before revision two, then arrives again? Will checking for duplicates be enough?
+
+Run this example separately. It replays the morning on a copy before Anna’s call. There’s one trip and one recipient. Both changes have been committed. Imagine a worker reading them from the outbox. `current` holds the current schedule. `inbox` simulates the recipient’s inbox.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class PickupTimeChanged:
+    trip: str
+    revision: int
+    changed_at: str
+    time: str
+
+
+first = PickupTimeChanged("K", 2, "09:04", "11:00")
+second = PickupTimeChanged("K", 3, "09:37", "12:00")
+current = {"K": second}  # committed schedule
+history = {}
+inbox = {}
+
+
+def record(event):
+    history[event.trip, event.revision] = (event.changed_at, event.time)
+
+
+def notify(event):
+    if current[event.trip] == event:
+        inbox.setdefault((event.trip, event.revision), event.time)
+
+
+def dispatch(event):
+    for handler in (record, notify):
+        handler(event)
+
+
+for item in [second, first, second]:
+    dispatch(item)
+
+print(sorted(history.items()))
+print(list(inbox.values()))
+assert history == {("K", 2): ("09:04", "11:00"), ("K", 3): ("09:37", "12:00")}
+assert inbox == {("K", 3): "12:00"}
+```
+
+```text
+[(('K', 2), ('09:04', '11:00')), (('K', 3), ('09:37', '12:00'))]
+['12:00']
+```
+
+“What if the agent puts the check at the top of `dispatch`?” Solomiia asked.
+
+“The inbox will pass the test. And once again you won’t be able to prove where you got eleven from. Move over. I want to see that first assertion fail.”
+
+**Try it.** Move the condition from `notify` to `dispatch` before the loop so that it skips stale revisions. Which entry disappears? Put the condition back. Now process revision two while it’s still current, then update the schedule and process revision three. Why should there be two messages in the inbox this time?
+
+The calls here run in sequence. Each trip and revision pair has a fixed message. In a service, the schedule change and the event go into one transaction. Time can still pass between the freshness check and actual delivery. If the schedule changes in that interval, another message may be necessary. Rolling back the database cannot recall a message someone has received.
+
+Solomiia pinned the new sheet to the board. Beside eleven on the old one, in tiny letters, she’d written “Taras, 9:15”.
+
+“Why didn’t you tell me you’d written it down?”
+
+“You asked me what I’d told him.”
+
+Anna slid her chair over to her.
+
+“Will you show me how you keep these notes? I’d like to try it myself tomorrow.”
+
+## From Anna’s old notebook. Payments at Smachno
+
+In her notebook Anna found a question Iryna had asked long ago. “Why does taking payment depend on sending a text?” The café’s SMS service had stopped responding and payments had ground to a halt. See if you can identify the event and who needs to hear about it.
+
+**In short.** A domain event is a fact that has already happened, for example “the order is paid”. The main action announces the fact, and the consequences are handled separately, so an SMS failure does not stop the payment. So that the event is not lost, it is written to an `outbox` table in the same transaction, and the handler is made safe to repeat.
 
 | Card | |
 |---|---|
@@ -17,7 +152,7 @@ On Friday evening the SMS service did not answer, and payments stopped working t
 | **Problem** | the main action should not know about all its consequences and fail together with them |
 | **Related pattern** | [Observer](../behavioral/observer.md), raised to the level of the application |
 
-The examples on this page continue one another: run them from top to bottom.
+The examples below continue one another: run them from top to bottom.
 
 ## The naive attempt: everything in one use case
 

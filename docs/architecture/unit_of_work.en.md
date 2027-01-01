@@ -423,6 +423,8 @@ Dmytro sat back down.
 
 “You’ve owed me a poppy seed bun since first year.”
 
+[Thursday at Bread Basket. Which correction should Taras receive?](domain_events.md#correction)
+
 ## In real projects
 
 - **Django.** `with transaction.atomic():` plays the role of the UoW, and actions after saving are registered with `transaction.on_commit(...)`. The services of [Notes Chat App](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_services_full/) work this way.
