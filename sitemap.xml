@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/architecture/cqrs_and_events/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/architecture/cqrs_and_events/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/architecture/cqrs_and_events/" />
   </url>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/behavioral/observer/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/behavioral/observer/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/behavioral/observer/" />
   </url>
@@ -461,6 +461,12 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/structural/proxy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/structural/proxy/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/sunday/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/sunday/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/sunday/" />
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/tuesday/</loc>

@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../../saturday/">
+        <link rel="prev" href="../../sunday/">
       
       
         <link rel="next" href="../all_together/">
@@ -1699,6 +1699,8 @@
       
         
       
+        
+      
     
     
     
@@ -1920,6 +1922,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sunday/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Неділя. Я вже тут
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1980,6 +2009,45 @@
       Зміст
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Понеділок після обіду. Котрі дев’яносто?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Понеділок після обіду. Котрі дев’яносто?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#пройди-одну-дію-крізь-шари" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пройди одну дію крізь шари
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-сто-замовлень-у-смачно" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Сто замовлень у «Смачно»
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#наївна-спроба-сторінка-з-агрегатів" class="md-nav__link">
@@ -2897,6 +2965,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Понеділок після обіду. Котрі дев’яносто?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Понеділок після обіду. Котрі дев’яносто?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#пройди-одну-дію-крізь-шари" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Пройди одну дію крізь шари
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-сто-замовлень-у-смачно" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Сто замовлень у «Смачно»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#наївна-спроба-сторінка-з-агрегатів" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3049,6 +3156,8 @@
       
         
       
+        
+      
     
     
     
@@ -3082,8 +3191,105 @@
 
 <h1 id="cqrs-на-python-що-це-приклад-і-проблема-n1">CQRS на Python: що це, приклад і проблема N+1<a class="headerlink" href="#cqrs-на-python-що-це-приклад-і-проблема-n1" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> CQRS розділяє запис і читання. Зміни йдуть через модель із правилами, а сторінка читає дані окремою функцією, одним запитом. Для цього не потрібні ні друга база, ні черга. Окрему таблицю для читання додають лише тоді, коли вимір показав, що запит повільний.</p>
-<p>Ірина відкриває сторінку «Замовлення за сьогодні» й чекає. Анна зробила все правильно: взяла замовлення з репозиторію, порахувала суми методом <code>total()</code>. «Скільки запитів робить ця сторінка?» питає Максим. Анна думає, що один.</p>
+<h2 id="summary">Понеділок після обіду. Котрі дев’яносто?<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p><a href="../../behavioral/observer/#crates">Зі списком підписників</a> Анна впоралася до обіду. Тепер Марта Петрівна хотіла бачити дві суми. Скільки гривень уже погоджено і скільки ще чекає на її рішення.</p>
+<p>Агент запропонував зробити підсумок редагованим. Анна взяла для перевірки дві вигадані заявки. A на 60 грн уже погоджена, B на 90 очікує.</p>
+<p>— Натискаєте на дев’яносто, вони переходять у сусідню колонку. У вас нуль у черзі й сто п’ятдесят погоджено.</p>
+<p>Соломія перевернула картку B. Зі зворотного боку написала дві заявки, на 40 і 50.</p>
+<p>— А тепер погодьте тільки ту, що на сорок.</p>
+<p>На екрані нічого не змінилося. Ті самі 60 і 90.</p>
+<p>— Додам кількість заявок, — сказала Анна.</p>
+<p>Соломія замінила 40 і 50 на 30 і 60. Анна забрала в неї олівець.</p>
+<p>— Почекай. Якщо я додам усі номери й суми, то знову отримаю повний реєстр. А ви ж просили, щоб на телефоні було видно два числа. Як я маю з двох чисел дістати назад конкретну заявку?</p>
+<blockquote>
+<p>Які два різні набори записів дають однаковий підсумок навіть з кількістю? Чого саме бракує для рішення?</p>
+</blockquote>
+<p>Марта Петрівна підняла аркуш із підсумками.</p>
+<p>— Анно, де я зазвичай ставлю підпис?</p>
+<p>— На заявці. Ой. А я вам принесла підписувати нижній рядок звіту.</p>
+<p>Анна повернула картку B.</p>
+<p>— Для огляду я порахую дві суми. Звідти можна відкрити список. Коли виберете B, передам її номер і ще раз перевірю, чи її можна погодити. Навіть якщо ви вже годину дивитеся на стару сторінку.</p>
+<p>Вона дала агенту дві різні задачі. <strong>Запит</strong> повертає зручне для читання зведення. <strong>Команда</strong> називає конкретну заявку й проходить через правила зміни. Коли для читання й запису будують окремі моделі, це називають <strong>CQRS</strong>. Тут вони працюють з одними записами. Розмежування прав — окрема вимога, яку перевіряємо незалежно від вигляду сторінки.</p>
+<h3 id="пройди-одну-дію-крізь-шари">Пройди одну дію крізь шари<a class="headerlink" href="#пройди-одну-дію-крізь-шари" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Запитання</th>
+<th>Хто відповідає у вправі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Яку заявку обрали на екрані?</td>
+<td>Інтерфейс передає номер</td>
+</tr>
+<tr>
+<td>Чи має ця людина право погоджувати?</td>
+<td>Прикладний сценарій перевіряє повноваження</td>
+</tr>
+<tr>
+<td>Чи можна погодити вже погоджену заявку?</td>
+<td>Об’єкт предметної області відхиляє повтор</td>
+</tr>
+<tr>
+<td>Де збережено рішення?</td>
+<td>Поки що у словнику. Реальне сховище можна під’єднати через <a href="../repository/">Repository</a></td>
+</tr>
+<tr>
+<td>Що побачить правління?</td>
+<td>Модель читання повертає дві суми</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Перед запуском</strong> передбач, що побачить Анна після власної спроби погодження. Де зупиниться друга спроба Марти Петрівни? У вправі імена позначають уже встановлену особу. У застосунку її отримують із перевіреної сесії.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Expense</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">approved</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">approve</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approved</span><span class="p">:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"already approved"</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="k">return</span> <span class="n">Expense</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">approve_expense</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">actor</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="k">if</span> <span class="n">actor</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">approvers</span><span class="p">:</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="k">raise</span> <span class="ne">PermissionError</span><span class="p">(</span><span class="n">actor</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">store</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">store</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">approve</span><span class="p">()</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="n">store</span><span class="p">):</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="s2">"approved"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">amount</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">approved</span><span class="p">),</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="s2">"pending"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">amount</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">e</span><span class="o">.</span><span class="n">approved</span><span class="p">),</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="p">}</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="n">approvers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Marta"</span><span class="p">}</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="n">records</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">:</span> <span class="n">Expense</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">"B"</span><span class="p">:</span> <span class="n">Expense</span><span class="p">(</span><span class="mi">90</span><span class="p">)}</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="n">before</span> <span class="o">=</span> <span class="n">records</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">(</span><span class="n">records</span><span class="p">))</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">assert</span> <span class="n">records</span> <span class="o">==</span> <span class="n">before</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">approve_expense</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Anna"</span><span class="p">)</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="k">pass</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="k">assert</span> <span class="n">records</span> <span class="o">==</span> <span class="n">before</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="n">approve_expense</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Marta"</span><span class="p">)</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">(</span><span class="n">records</span><span class="p">))</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="k">assert</span> <span class="n">summary</span><span class="p">(</span><span class="n">records</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"approved"</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="s2">"pending"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{'approved': 60, 'pending': 90}
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>{'approved': 150, 'pending': 0}
+</code></pre></div>
+<p><strong>Перевір рішення агента.</strong> Заміни B на дві заявки C і D на 40 і 50 грн. Погодь лише C. Якщо бачиш 100 і 50, спробуй погодити C вдруге. Яка перевірка має спрацювати, навіть коли кнопку ще видно?</p>
+<p><strong>Зміни предметну область.</strong> На карті видно середній рівень води за добу. Чи можна за ним виправити одне помилкове вимірювання? Назви дані для перегляду й окремо ті, які дозволять знайти потрібний запис. Якщо достатньо однієї простої форми, не ускладнюй її заради назви патерна.</p>
+<h2 id="зі-старого-зошита-анни-сто-замовлень-у-смачно">Зі старого зошита Анни. Сто замовлень у «Смачно»<a class="headerlink" href="#зі-старого-зошита-анни-сто-замовлень-у-смачно" title="Permanent link">&para;</a></h2>
+<p>Колись Ірина чекала, поки відкриється список замовлень кафе. Анна думала, що одне відкриття сторінки означає один запит до бази. Нижче можна перевірити це припущення. Зайві звернення до бази можна прибрати й без CQRS.</p>
 <p><strong>CQS</strong> (Бертран Меєр): метод або <strong>змінює</strong> стан (команда), або <strong>повертає</strong> дані (запит), але не обидва. <strong>CQRS</strong> (Command-Query Responsibility Segregation, Грег Янг) переносить цю ідею на архітектуру. Шлях запису йде через агрегати, <a href="../unit_of_work/">Unit of Work</a> і правила. Шлях читання прямий: запит повертає рівно те, що показує сторінка, без об'єктів моделі.</p>
 <pre class="mermaid"><code>flowchart LR
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3104,73 +3310,73 @@
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу.</p>
 <h2 id="наївна-спроба-сторінка-з-агрегатів">Наївна спроба: сторінка з агрегатів<a class="headerlink" href="#наївна-спроба-сторінка-з-агрегатів" title="Permanent link">&para;</a></h2>
 <p>Сто замовлень, у кожному дві позиції. SQLite вміє повідомляти про кожен запит, тож рахуватимемо, а не вгадуватимемо.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">db</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s2">    CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, status TEXT);</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s2">    CREATE TABLE items (order_id INTEGER, dish TEXT, price INTEGER);</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s2">"""</span><span class="p">)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO orders VALUES (?, ?, 'new')"</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"клієнт </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">db</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO items VALUES (?, ?, ?)"</span><span class="p">,</span> <span class="p">[(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">)])</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">db</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">queries</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">db</span><span class="o">.</span><span class="n">set_trace_callback</span><span class="p">(</span><span class="n">queries</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nd">@dataclass</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                    <span class="c1"># агрегат: потрібен, щоб змінювати замовлення</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">prices</span><span class="p">:</span> <span class="nb">list</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prices</span><span class="p">)</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderRepository</span><span class="p">:</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_</span><span class="p">):</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="n">customer</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT customer, status FROM orders WHERE id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build</span><span class="p">(</span><span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_build</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT id, customer, status FROM orders"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()]</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="p">(</span><span class="n">p</span><span class="p">,)</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT price FROM items WHERE order_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))]</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>        <span class="k">return</span> <span class="n">Order</span><span class="p">(</span><span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">prices</span><span class="p">)</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="n">page</span> <span class="o">=</span> <span class="p">[(</span><span class="n">o</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">total</span><span class="p">())</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">OrderRepository</span><span class="p">()</span><span class="o">.</span><span class="n">list</span><span class="p">()]</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">page</span><span class="p">))</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"запитів:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">db</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s2">    CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, status TEXT);</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">    CREATE TABLE items (order_id INTEGER, dish TEXT, price INTEGER);</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="s2">"""</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO orders VALUES (?, ?, 'new')"</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"клієнт </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">db</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO items VALUES (?, ?, ?)"</span><span class="p">,</span> <span class="p">[(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">)])</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">db</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">queries</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">db</span><span class="o">.</span><span class="n">set_trace_callback</span><span class="p">(</span><span class="n">queries</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                    <span class="c1"># агрегат: потрібен, щоб змінювати замовлення</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">prices</span><span class="p">:</span> <span class="nb">list</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prices</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderRepository</span><span class="p">:</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_</span><span class="p">):</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="n">customer</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT customer, status FROM orders WHERE id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build</span><span class="p">(</span><span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_build</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT id, customer, status FROM orders"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()]</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>        <span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="p">(</span><span class="n">p</span><span class="p">,)</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT price FROM items WHERE order_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))]</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>        <span class="k">return</span> <span class="n">Order</span><span class="p">(</span><span class="n">id_</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">prices</span><span class="p">)</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="n">page</span> <span class="o">=</span> <span class="p">[(</span><span class="n">o</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">total</span><span class="p">())</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">OrderRepository</span><span class="p">()</span><span class="o">.</span><span class="n">list</span><span class="p">()]</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">page</span><span class="p">))</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"запитів:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(1, 'клієнт 1', 155) 100
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>запитів: 101
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(1, 'клієнт 1', 155) 100
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>запитів: 101
 </code></pre></div>
 <p>Один запит на список і ще по одному на кожне замовлення. Це відома проблема <strong>N+1</strong>. На сторінці три стовпці, а програма зібрала сто повних агрегатів із правилами, яких ніхто не питав.</p>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> чи потрібен сторінці клас <code>Order</code>? Що вона робить із ним, окрім читання?</p>
 </blockquote>
 <h2 id="рішення-окрема-функція-для-читання">Рішення: окрема функція для читання<a class="headerlink" href="#рішення-окрема-функція-для-читання" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">orders_page</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>                     <span class="c1"># запит: нічого не змінює</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">        SELECT o.id, o.customer, sum(i.price)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="s2">        FROM orders o JOIN items i ON i.order_id = o.id</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="s2">        GROUP BY o.id ORDER BY o.id LIMIT ?"""</span><span class="p">,</span> <span class="p">(</span><span class="n">limit</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">queries</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">fast</span> <span class="o">=</span> <span class="n">orders_page</span><span class="p">()</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">fast</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">fast</span><span class="p">),</span> <span class="s2">"| запитів:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"той самий результат:"</span><span class="p">,</span> <span class="n">fast</span> <span class="o">==</span> <span class="n">page</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">orders_page</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>                     <span class="c1"># запит: нічого не змінює</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">        SELECT o.id, o.customer, sum(i.price)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s2">        FROM orders o JOIN items i ON i.order_id = o.id</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s2">        GROUP BY o.id ORDER BY o.id LIMIT ?"""</span><span class="p">,</span> <span class="p">(</span><span class="n">limit</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">queries</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">fast</span> <span class="o">=</span> <span class="n">orders_page</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">fast</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">fast</span><span class="p">),</span> <span class="s2">"| запитів:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"той самий результат:"</span><span class="p">,</span> <span class="n">fast</span> <span class="o">==</span> <span class="n">page</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(1, 'клієнт 1', 155) 100 | запитів: 1
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>той самий результат: True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>(1, 'клієнт 1', 155) 100 | запитів: 1
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>той самий результат: True
 </code></pre></div>
 <p>Той самий результат одним запитом. Правила лишилися в <code>Order</code> і працюють там, де замовлення змінюють:</p>
 <table>
@@ -3212,33 +3418,33 @@
 <p>Це вже CQRS. Ні другої бази, ні черги для нього не потрібно.</p>
 <h2 id="наступний-крок-таблиця-для-читання">Наступний крок: таблиця для читання<a class="headerlink" href="#наступний-крок-таблиця-для-читання" title="Permanent link">&para;</a></h2>
 <p>Якщо сторінку відкривають тисячі разів, а суми рахуються довго, результат можна зберігати готовим. Таку таблицю звуть <strong>проєкцією</strong> (read model). Її оновлює обробник <a href="../domain_events/">події</a>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE revenue (customer TEXT PRIMARY KEY, total INTEGER)"</span><span class="p">)</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">waiting</span> <span class="o">=</span> <span class="p">[]</span>                                    <span class="c1"># події, які ще не оброблено</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">pay_order</span><span class="p">(</span><span class="n">id_</span><span class="p">):</span>                             <span class="c1"># команда</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">OrderRepository</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">id_</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE orders SET status = 'paid' WHERE id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">waiting</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">order</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">()))</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_revenue</span><span class="p">():</span>                           <span class="c1"># обробник подій</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">while</span> <span class="n">waiting</span><span class="p">:</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO revenue VALUES (?, ?) ON CONFLICT (customer) "</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>                   <span class="s2">"DO UPDATE SET total = total + excluded.total"</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_page</span><span class="p">():</span>                             <span class="c1"># запит</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM revenue"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">pay_order</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"одразу:"</span><span class="p">,</span> <span class="n">revenue_page</span><span class="p">())</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="n">update_revenue</span><span class="p">()</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"згодом: "</span><span class="p">,</span> <span class="n">revenue_page</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE revenue (customer TEXT PRIMARY KEY, total INTEGER)"</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">waiting</span> <span class="o">=</span> <span class="p">[]</span>                                    <span class="c1"># події, які ще не оброблено</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">pay_order</span><span class="p">(</span><span class="n">id_</span><span class="p">):</span>                             <span class="c1"># команда</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">OrderRepository</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">id_</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE orders SET status = 'paid' WHERE id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_</span><span class="p">,))</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">waiting</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">order</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">()))</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_revenue</span><span class="p">():</span>                           <span class="c1"># обробник подій</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">while</span> <span class="n">waiting</span><span class="p">:</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO revenue VALUES (?, ?) ON CONFLICT (customer) "</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>                   <span class="s2">"DO UPDATE SET total = total + excluded.total"</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_page</span><span class="p">():</span>                             <span class="c1"># запит</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM revenue"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">pay_order</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"одразу:"</span><span class="p">,</span> <span class="n">revenue_page</span><span class="p">())</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="n">update_revenue</span><span class="p">()</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"згодом: "</span><span class="p">,</span> <span class="n">revenue_page</span><span class="p">())</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>одразу: []
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>згодом:  [('клієнт 7', 155)]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>одразу: []
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>згодом:  [('клієнт 7', 155)]
 </code></pre></div>
 <p>Ось ціна: між командою й оновленням проєкції сторінка показує вчорашню правду. Це зветься <strong>узгодженість згодом</strong> (eventual consistency). Для звіту про виручку це дрібниця. Для напису «оплачено» одразу після оплати — ні: клієнт натисне кнопку вдруге.</p>
 <h2 id="три-рівні-від-простого">Три рівні, від простого<a class="headerlink" href="#три-рівні-від-простого" title="Permanent link">&para;</a></h2>
@@ -3354,7 +3560,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../../saturday/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Субота. Як ти мене впізнаєш">
+          <a href="../../sunday/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Неділя. Я вже тут">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3364,7 +3570,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Субота. Як ти мене впізнаєш
+                Неділя. Я вже тут
               </div>
             </div>
           </a>
