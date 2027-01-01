@@ -197,6 +197,8 @@ Maksym checked his calendar. Tuesday was empty.
 
 He put the phone on the windowsill, took the pan off the stove and sat down to lunch while it was hot.
 
+[Wednesday in News Hub. Why did Olena see the same correction twice?](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#two-workers)
+
 ### Anna’s old notebook
 
 After the call with Maksym, Anna returned to the charity’s report. “Can I check the amount in the agreement without Ihor’s dispatch system?” She remembered her first attempt to isolate a rule back at the café. Here is that old Smachno exercise.

@@ -296,6 +296,133 @@ The customer received a message about a delivery that the database does not know
 
 The second limit: do not call the network inside `with uow`. While you wait for the bank, the transaction holds the table rows, and the other customers stand in line.
 
+## Wednesday. What belongs together? { #olena }
+
+[In News Hub, Dmytro and Maksym sent the same correction twice to a test inbox.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#two-workers) They’ve learnt to claim the job once. Now they need to survive a failure.
+
+“If you pull the plug now, I want the next worker to find either an available job or a message ready to go,” Dmytro said.
+
+“Which parts can you keep in one database?”
+
+Dmytro wrote two lines. The first changed the job status to “queued”. The second put the text in an outgoing message table called `outbox`. He drew one oval round both lines.
+
+“This is where my part ends. Half an hour ago I was trying to fit Mum’s phone inside that oval too.”
+
+That’s the **Unit of Work** boundary. Here the SQLite connection’s context manager implements it. With the default settings the first `UPDATE` starts a transaction. Leaving `with db` successfully commits the changes. An exception triggers a rollback. The message waits in the same database. This pattern is called a **Transactional Outbox**.
+
+Run this separately. Two connections share a temporary file. We control the order of attempts to reproduce a failure between writes. A fails, B checks the result and claims the job, then A tries again.
+
+```python
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def prepare(db, fail=False):
+    with db:
+        changed = db.execute(
+            "UPDATE jobs SET state='queued' WHERE id=1 AND state='ready'"
+        ).rowcount
+        if changed == 0:
+            return False
+        if fail:
+            raise RuntimeError("interrupted")
+        db.execute("INSERT INTO outbox VALUES (1, '17: 08:00')")
+    return True
+
+
+with TemporaryDirectory() as tmp:
+    path = Path(tmp) / "queue.db"
+    with closing(sqlite3.connect(path)) as a, closing(sqlite3.connect(path)) as b:
+        a.executescript("""
+            CREATE TABLE jobs(id INTEGER PRIMARY KEY, state TEXT);
+            CREATE TABLE outbox(job_id INTEGER PRIMARY KEY, body TEXT);
+            INSERT INTO jobs VALUES (1, 'ready');
+        """)
+        try:
+            prepare(a, fail=True)
+        except RuntimeError:
+            pass
+        assert b.execute("SELECT state FROM jobs").fetchone() == ("ready",)
+        assert b.execute("SELECT COUNT(*) FROM outbox").fetchone() == (0,)
+        print(prepare(b), prepare(a))
+        rows = a.execute("SELECT * FROM outbox").fetchall()
+        assert rows == [(1, "17: 08:00")]
+        print(rows)
+```
+
+```text
+True False
+[(1, '17: 08:00')]
+```
+
+“One row,” Dmytro said, turning the screen towards Maksym. “Mum gets one message now.”
+
+Maksym picked up his phone and called Dmytro. Dmytro answered.
+
+“Departure at eight,” Maksym said and hung up.
+
+“Hear that?”
+
+“Yes.”
+
+“What if I’d been at home and couldn’t see you nod?”
+
+Dmytro looked at the single row in the table.
+
+“I could deliver the message and lose the acknowledgement. Then I’d send that very same row again.”
+
+### What counts as the same message?
+
+For this exercise a notification is identified by the reader, subscription ID, dated trip ID and revision. A retry keeps the same key. A genuine correction changes the revision.
+
+Our simulated receiver remembers keys. We deliberately ignore the response to the first call.
+
+```python
+def receive(key, body):
+    if key in accepted:
+        return "already accepted"
+    accepted[key] = body
+    return "accepted"
+
+
+accepted = {}
+key = ("Olena", 42, 17, 3)
+receive(key, "08:00")
+print(receive(key, "08:00"))
+assert len(accepted) == 1
+assert receive(("Olena", 42, 17, 4), "08:15") == "accepted"
+print(len(accepted))
+```
+
+```text
+already accepted
+2
+```
+
+This is **idempotency** at the receiver. A second attempt with the same key creates no second message. Revision 4 gets through. A real service needs to persist the key and the result together, even under concurrent requests. A dictionary illustrates sequential calls in a single process only. Without receiver support, the outbox alone cannot guarantee exactly-once delivery.
+
+**Your turn.** Another correction arrives while the previous row waits in the outbox. What will you [check before sending](../foundations/clean_architecture.md#preview)? Remove the revision from both keys. Which message now gets lost? What breaks if you use the attempt number instead of the revision?
+
+The alarm on Maksym’s phone lit up. Five minutes to noon.
+
+“I’ll take it from here,” Dmytro said and started packing.
+
+“Dima, stay.”
+
+He stopped with the cable in his hand.
+
+“I thought you said till noon.”
+
+“I work till noon. I’ve got enough borshch for four.”
+
+Dmytro sat back down.
+
+“Why didn’t you say so when I bought both those buns?”
+
+“You’ve owed me a poppy seed bun since first year.”
+
 ## In real projects
 
 - **Django.** `with transaction.atomic():` plays the role of the UoW, and actions after saving are registered with `transaction.on_commit(...)`. The services of [Notes Chat App](https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_services_full/) work this way.
