@@ -7,6 +7,200 @@ description: "Clean architecture on a delivery service: four circles, the depend
 
 **In short.** Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.
 
+## Monday. What happens if I just look? { #preview }
+
+[On Saturday Dmytro offered Maksym his first paid job since coming home from the front.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer) Three hours to review one change to News Hub. At nine Maksym sat down at the kitchen table. Above him, the young man on the steps of Smachno smiled down from the frame.
+
+He and Anna had arranged a fifteen-minute call at ten, just after her morning meeting at the charity.
+
+“I think I’m done already,” Maksym said by way of hello. “How about you?”
+
+“I think I’ve missed your first day at work. At least show me what you’ve been doing.”
+
+Dmytro wanted the admin page to show what would happen to a queued job **if a worker picked it up right now**. They used Olena’s imaginary bus trip. She’d cancelled subscription 41 and taken out a new one, 42. A job from the old subscription was still in the queue.
+
+“The agent used the same function the worker calls. I like that. No chance of two rules drifting apart. I opened the old job, got ‘old subscription’, checked the outgoing messages. Empty.”
+
+“Who picked forty-one for the test?”
+
+“The agent. I asked it to write the tests too.”
+
+“Give it one more job. Ask it to find a case where its change breaks your promise to Dmytro. Tell it to leave the code alone for now.”
+
+A minute later the agent suggested opening the current job. Maksym was already reaching for the mouse.
+
+“On a copy,” Anna added.
+
+### Two clicks
+
+In this shortened example we supply fixed answers in place of `decide` and use a list instead of a messaging service. Predict what will be in the list after previewing the job for subscription 42.
+
+```python
+def process(job, decide, send):
+    result = decide(job)
+    if result == "send":
+        send(job)
+    return result
+
+
+def preview(job, decide, send):
+    return process(job, decide, send)
+
+
+outbox = []
+assert preview("41", lambda job: "old_subscription", outbox.append) == "old_subscription"
+assert outbox == []
+print(preview("42", lambda job: "send", outbox.append))
+print(outbox)
+```
+
+```text
+send
+['42']
+```
+
+“Did I just send Dmytro’s mum a bus?” Maksym asked.
+
+“Luckily for you, Dmytro’s mum is a list today.”
+
+He read the first test again.
+
+“When there was nothing to send, I checked that nothing went out. When there was something to send, I didn’t even look.”
+
+“We could copy the conditions into a separate function for the page,” Anna suggested. “Leave out the sending part.”
+
+“On Wednesday you wanted to copy those extra thirty hryvnias for the driver too.”
+
+Anna leaned back in her chair.
+
+“All right. Call the worker and I might send something. Copy the conditions and a month from now the admin page could say one thing and the worker do another. Where do I get the worker’s answer if I don’t want it to start work at all?”
+
+Maksym disappeared from the screen. She heard his chair scrape back.
+
+> Pause here. What facts would you put in front of Anna so she could explain why a job would be skipped even without access to News Hub?
+
+Maksym came back with a paper bag.
+
+“You still have the station plan?” Anna laughed.
+
+“I do. Here, under the clock, I’ve written the subscription ID from the job. Forty-one. And on the right, where you drew the platform, the active subscription. Forty-two. What would you do?”
+
+“Skip it. That job belongs to the old subscription.”
+
+“What’s the name of the table in Dmytro’s database where I got forty-two?”
+
+“How would I know? I’ve never even seen…”
+
+She leaned closer to the screen.
+
+“I’ve already answered you. It makes no difference to me where you got the numbers. Give me the revision from the job and the operator’s latest revision too. I can work out the rest.”
+
+Anna drew two arrows on a sheet of paper. One from the preview page, one from the worker. Both pointed to `decide`.
+
+“Let the worker handle delivery once it gets the answer. The page doesn’t even need a phone number.”
+
+“Write down what you need from the database.”
+
+“I told you I don’t know your tables.”
+
+“Good.”
+
+She wrote, “I give you a reader and a trip. Give me the active subscription ID or tell me there isn’t one, and give me the current revision for the trip.”
+
+### Whose requirement is it?
+
+Anna expressed that requirement in the language of the task. That’s a **port**. Maksym can fetch the data from a database or a dictionary as long as he honours that agreement. An implementation like that is an **adapter**. In clean architecture the rule imports nothing from FastAPI, Telegram or the database layer.
+
+Run the example separately in Python 3.10 or later. For a known trip, `read` returns a pair of values. The checks run in sequence. For an old subscription with an outdated revision, the subscription is the first reason reported.
+
+```python
+from typing import Protocol
+
+
+class Snapshot(Protocol):
+    def read(self, reader: str, trip: int) -> tuple[int | None, int]: ...
+
+
+def decide(job, active_id, current_revision):
+    reader, trip, subscription_id, revision = job
+    if active_id is None:
+        return "cancelled"
+    if active_id != subscription_id:
+        return "old_subscription"
+    if revision != current_revision:
+        return "old_revision"
+    return "send"
+
+
+def preview(job, source: Snapshot):
+    reader, trip, _, _ = job
+    active_id, revision = source.read(reader, trip)
+    return decide(job, active_id, revision)
+
+
+class Memory:
+    def __init__(self):
+        self.rows = {("Olena", 17): (42, 3)}
+
+    def read(self, reader, trip):
+        return self.rows[reader, trip]
+
+
+source = Memory()
+old = ("Olena", 17, 41, 2)
+current = ("Olena", 17, 42, 3)
+assert preview(old, source) == "old_subscription"
+assert preview(("Olena", 17, 42, 2), source) == "old_revision"
+print(preview(current, source))
+
+source.rows["Olena", 17] = (None, 3)
+print(preview(current, source))
+assert preview(current, source) == "cancelled"
+```
+
+```text
+send
+cancelled
+```
+
+“First it says ‘send’, then ‘cancelled’,” Anna said. “Which one are you showing Dmytro?”
+
+“Both. I was going to label it ‘Will be sent’. Now I’ll put ‘If checked now’ and show the time of the check.”
+
+The preview reads the state and returns a decision. It neither claims the job nor authorises future delivery. Before actual delivery the worker needs to get fresh data and apply the same rule again. Here the adapter only reads a dictionary. Writing `Protocol` doesn’t prevent another adapter from changing data. That property needs a separate test.
+
+**Your turn.** After the first preview, keep subscription 42 active but change revision 3 to 4. What reason should Dmytro see for the revision 3 job? How would you check that ten previews left both the queue and the outgoing messages untouched? Which test can’t you run with just a dictionary?
+
+“Anna, I thought you only had fifteen minutes.”
+
+“I’ve still got two. Why didn’t you tell me yesterday you were nervous?”
+
+Maksym turned the bag over.
+
+“I was up till two last night trying to work out how to tell Dima I wouldn’t finish in time. And at ten this morning I nearly handed it over with that bug.”
+
+“Can I tell you something too? If you hadn’t reminded me about those thirty hryvnias, I’d have two copies of the rule by now.”
+
+He picked up a pen.
+
+“Are you writing this down?”
+
+“Where you went wrong? Of course. I’ve still got half a station free on the back.”
+
+At 11:52 Dmytro received the example, both test results and a short explanation of why Maksym recommended rejecting the agent’s change. The admin page was still to be built.
+
+*How’s tomorrow for you?* Dmytro wrote.
+
+Maksym checked his calendar. Tuesday was empty.
+
+*I’d like to sleep in tomorrow. I can do Wednesday from nine. Will you show me how your worker picks up a job first?*
+
+He put the phone on the windowsill, took the pan off the stove and sat down to lunch while it was hot.
+
+### Back at Smachno
+
+Anna wrote down one more question for herself. “If Iryna changes the minimum order amount, can I check the new threshold on the back of a paper bag?”
+
 Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.
 
 ## The problem: everything in one function

@@ -266,3 +266,5 @@ Anna remembered him standing outside this very door on Saturday, two bags of cab
 She took him by the collar of his white shirt and pulled him close.
 
 This time they didn’t talk about the pipes.
+
+[Saturday. Dmytro’s offer](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer)
