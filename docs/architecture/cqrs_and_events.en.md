@@ -5,9 +5,107 @@ description: "CQRS in Python with SQLite: why an orders page makes 101 queries, 
 
 # CQRS in Python: Example, Read Model and the N+1 Problem
 
-**In short.** CQRS separates writing from reading. Changes go through the model with its rules, and a page reads data with a separate function, in one query. This needs neither a second database nor a queue. A separate table for reading is added only when a measurement has shown that the query is slow.
+## Monday afternoon. Which ninety? { #summary }
 
-Iryna opens the page "Today's orders" and waits. Anna did everything right: she took the orders from the repository and calculated the sums with the method `total()`. "How many queries does this page make?" asks Maksym. Anna thinks it is one.
+Anna had sorted out [the subscriber list](../behavioral/observer.md#crates) before lunch. Now Marta Petrivna wanted two figures. How much had she approved and how much still needed a decision?
+
+The agent suggested making the totals editable. Anna tried two fictional requests. A for UAH 60 was approved, B for UAH 90 was pending.
+
+“Tap the ninety and it moves into the next column. Nothing pending, a hundred and fifty approved.”
+
+Solomiia turned card B over. On the back she wrote two requests for 40 and 50.
+
+“Now approve just the one for forty.”
+
+Nothing on the screen had changed. The same 60 and 90.
+
+“I’ll add the number of requests,” Anna said.
+
+Solomiia replaced 40 and 50 with 30 and 60. Anna took the pencil from her.
+
+“Wait. If I add every number and amount, I’ll have the whole register back. You wanted two figures you could read on your phone. How am I supposed to get an individual request back out of two figures?”
+
+> Which two sets of records give the same totals even with a count? What exactly is missing for a decision?
+
+Marta Petrivna held up the summary sheet.
+
+“Anna, where do I usually sign?”
+
+“On the request. Oh. I’ve brought you the bottom line of the report to sign.”
+
+Anna turned card B back over.
+
+“I’ll calculate two totals for the overview. From there you can open a list. When you choose B, I’ll pass its ID and check again whether it can be approved. Even if you’ve had an old page open for an hour.”
+
+She gave the agent two different jobs. A **query** returns a summary designed for reading. A **command** identifies a specific request and goes through the rules for changing it. Building separate read and write models is called **CQRS**. Here they share the same records. Permission checks are a separate requirement and apply regardless of what the screen shows.
+
+### Follow one decision through the layers
+
+| Question | Who answers it in this exercise? |
+|---|---|
+| Which request did the user select? | The interface supplies an ID |
+| May this person approve expenses? | The application use case checks permissions |
+| Can an approved request be approved again? | The domain object rejects a repeat |
+| Where is the decision stored? | In a dictionary for now. Real storage can sit behind a [Repository](repository.md) |
+| What will the board see? | The read model returns two totals |
+
+**Before running it**, predict what Anna will see after trying to approve a request herself. Where will Marta Petrivna’s second attempt stop? Names stand for already established identities here. An application would get the identity from a verified session.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Expense:
+    amount: int
+    approved: bool = False
+
+    def approve(self):
+        if self.approved:
+            raise ValueError("already approved")
+        return Expense(self.amount, True)
+
+
+def approve_expense(store, key, actor):
+    if actor not in approvers:
+        raise PermissionError(actor)
+    store[key] = store[key].approve()
+
+
+def summary(store):
+    return {
+        "approved": sum(e.amount for e in store.values() if e.approved),
+        "pending": sum(e.amount for e in store.values() if not e.approved),
+    }
+
+
+approvers = {"Marta"}
+records = {"A": Expense(60, True), "B": Expense(90)}
+before = records.copy()
+print(summary(records))
+assert records == before
+try:
+    approve_expense(records, "B", "Anna")
+except PermissionError:
+    pass
+assert records == before
+approve_expense(records, "B", "Marta")
+print(summary(records))
+assert summary(records) == {"approved": 150, "pending": 0}
+```
+
+```text
+{'approved': 60, 'pending': 90}
+{'approved': 150, 'pending': 0}
+```
+
+**Test the agent’s design.** Replace B with requests C and D for UAH 40 and 50. Approve only C. If you see 100 and 50, try approving C again. Which check must still run even if the button is still visible?
+
+**Switch domains.** A map shows the daily mean water level. Can you correct one faulty reading from that mean? Name the data you need for the display and the data you need to locate the original record. If one simple form will do, keep it simple.
+
+## From Anna’s old notebook. A hundred orders at Smachno
+
+Once Iryna had to wait for the café’s order list to load. Anna thought opening one page meant one database query. Test her assumption below. Extra database calls can also be eliminated without CQRS.
 
 **CQS** (Bertrand Meyer): a method either **changes** state (a command) or **returns** data (a query), but not both. **CQRS** (Command-Query Responsibility Segregation, Greg Young) applies this idea to architecture. The path for writing goes through aggregates, the [Unit of Work](unit_of_work.md) and the rules. The path for reading is direct: a query returns exactly what the page shows, without objects of the model.
 

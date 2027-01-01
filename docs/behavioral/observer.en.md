@@ -5,9 +5,106 @@ description: "The Observer pattern in Python: one event, many reactions. Subscri
 
 # Observer Pattern in Python: Example with Events
 
-**In short.** An observer notifies all subscribers when something happens. The object announces an event and does not know who listens, so a new reaction is added without changing its code. In Python subscribers are most often plain functions in a list.
+## Monday. Who needs to know? { #crates }
 
-When an order leaves, the customer must get an SMS. Anna calls the sending right from the status change. Within a month the analytics and the restaurant's board were added to the same place.
+[After Sunday](../sunday.md) Anna was first to arrive at Bread Basket. [Friday’s crates](../architecture/domain_events.md#friday) still stood in the passage. At ten they were collected. Solomiia counted the empties with the driver and took the note off the board.
+
+“On Thursday we worked out how to record what happened,” Anna said. “I’ll have the agent add two things to the confirmation. Make a log entry and clear the board.”
+
+“Could I see every return until lunch?” Marta Petrivna asked. “I’ll check our figures with the bakery. I won’t need them after that.”
+
+“A third action, then. We’ll switch it off at noon.”
+
+“Who will?” Solomiia asked.
+
+Anna was typing ‘if it’s before noon’ when Marta Petrivna called from the doorway that the bakery would ring her back. She’d let them know when she was done.
+
+Anna deleted the condition. They’d already had two handlers on Thursday. Here she was editing the same list in the code just to add a third for an hour.
+
+“I could move the list to another function. Then I’d be rewriting that other function every time. How can you tell somebody something if you don’t know who they are?”
+
+> Pause here. If Marta Petrivna finished an hour early, what would change in this room? Would the driver have to count the crates again?
+
+Solomiia pointed to a sheet by the kettle.
+
+“Are you having lunch with us?”
+
+“Yes.”
+
+“Put your name down, then. I rubbed yesterday’s names out.”
+
+Anna added hers. Then she went back and wrote in the margin, “Who wants to hear about returns?”
+
+“When Marta Petrivna finishes, she can cross her name off. Each time we’ll take whoever’s on the list at that moment. That’s what I missed on Thursday. I knew what to do with the news, but I’d decided once and for all who’d be listening.”
+
+This is **Observer**. A publisher notifies registered listeners. Listeners can subscribe and unsubscribe. An event answers “What happened?” A subscription answers “Who wants to hear about it?”
+
+### Where each responsibility ends
+
+Anna spread the agent’s suggestions across the table. One card proposed making the count check a fourth subscriber.
+
+“Imagine I unsubscribe it,” Solomiia said.
+
+“Then we could confirm six crates when the driver took five. No. That check belongs where we decide whether the handover is **complete**.”
+
+| What might change? | Where would you look? |
+|---|---|
+| What counts as a complete handover | Domain layer. In this exercise the counts must match |
+| When to announce the result | Application layer. Confirm first, then notify |
+| Where to display the result | Adapter. A screen can replace the board |
+| Who is listening now | The subscriber list can change at runtime |
+
+**Make a prediction.** There are two listeners. The board unsubscribes after batch A. How many entries will each have after B? Will C appear anywhere? The numbers are illustrative.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Collected:
+    batch: str
+    count: int
+
+
+def confirm(batch, expected, counted):
+    if counted != expected:
+        raise ValueError("count mismatch")
+    return Collected(batch, counted)
+
+
+def announce(event, listeners):
+    for listen in tuple(listeners):
+        listen(event)
+
+
+log, board = [], []
+listeners = [log.append, board.append]
+announce(confirm("A", 6, 6), listeners)
+listeners.remove(board.append)
+announce(confirm("B", 2, 2), listeners)
+assert [e.batch for e in log] == ["A", "B"]
+assert [e.batch for e in board] == ["A"]
+try:
+    announce(confirm("C", 6, 5), listeners)
+except ValueError:
+    pass
+assert len(log) == 2
+print(len(log), len(board))
+```
+
+```text
+2 1
+```
+
+This is a standalone in-memory experiment. An exception from a listener stops the loop. A mandatory log that must survive a crash needs more than this list. Recall [the transaction and the outbox](../architecture/unit_of_work.md#olena).
+
+**Try another field.** A river gauge feeds a chart and an archive. Should unsubscribing the chart disable the check on measurement units? Where would you switch from reading a file to reading an instrument? Explain it without pattern names first.
+
+[After lunch. Can a total tell you which request to approve?](../architecture/cqrs_and_events.md#summary)
+
+## From Anna’s old notebook. The board at Smachno
+
+When an order went out, the customer was supposed to get a text. In Anna’s first version the status change sent it directly. Then they added the board. Before running the example, find the action that can stop another from running.
 
 ```python
 def send_sms(order):
