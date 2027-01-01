@@ -932,6 +932,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#week" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ятниця перед кіно. Хто дописав третю зупинку?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="П’ятниця перед кіно. Хто дописав третю зупинку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#що-саме-розділили" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що саме розділили?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#чи-можна-скопіювати-підпис" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи можна скопіювати підпис?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#перенеси-відкриття" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перенеси відкриття
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-повторити-замовлення" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Повторити замовлення
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#замовлення-копіює-себе-саме" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2933,6 +2994,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#week" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ятниця перед кіно. Хто дописав третю зупинку?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="П’ятниця перед кіно. Хто дописав третю зупинку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#що-саме-розділили" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що саме розділили?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#чи-можна-скопіювати-підпис" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи можна скопіювати підпис?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#перенеси-відкриття" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перенеси відкриття
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-повторити-замовлення" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Повторити замовлення
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#замовлення-копіює-себе-саме" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3080,68 +3202,193 @@
 
 <h1 id="патерн-прототип-prototype-на-python-copy-чи-deepcopy">Патерн Прототип (Prototype) на Python: copy чи deepcopy<a class="headerlink" href="#патерн-прототип-prototype-на-python-copy-чи-deepcopy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Прототип створює новий об'єкт копіюванням готового. <code>copy.copy</code> копіює лише верхній рівень, тому вкладений список лишається спільним, а <code>copy.deepcopy</code> копіює все всередині. Для dataclass зручний <code>dataclasses.replace</code>, який міняє одне поле.</p>
-<p>Олена тисне «Повторити замовлення». Анна пише найкоротше, що спадає на думку: сьогоднішнє замовлення дорівнює вчорашньому, лише день інший.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleOrder</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">note</span> <span class="o">=</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">],</span> <span class="s2">"пн"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"алергія на горіхи"</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"вт"</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"учорашнє замовлення було у"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<h2 id="week">П’ятниця перед кіно. Хто дописав третю зупинку?<a class="headerlink" href="#week" title="Permanent link">&para;</a></h2>
+<p>Анна вже вдягла пальто, коли Соломія гукнула з-за монітора.</p>
+<p>— А ти пам’ятаєш, куди минулої п’ятниці їздив Тарас?</p>
+<p>— Спитай у нього. Я зараз вгадаю, а ти запишеш.</p>
+<p>— Та я якраз у нього й спитала. Каже, у два пункти. А в мене тут три.</p>
+<p>Анна зняла пальто.</p>
+<p><a href="../builder/#route">Аркуш із ранкової вправи з Тарасом</a>, лежав на столі. На ньому нічого не змінилося. Соломія показувала зовсім інше — тестову версію тижневого плану, у якій під кожним днем був свій список зупинок.</p>
+<p>— Я взяла минулий тиждень за зразок, — сказала Анна. — Поміняла номер. Додала третій пункт на наступну п’ятницю. Агент навіть перевірив, що в нас тепер два різні плани. Дивись, номери ж різні.</p>
+<p>Соломія відкрила їх поруч. У кожному навпроти п’ятниці стояли А, Б і В.</p>
+<p>— А якщо я приберу В зі старого, куди ми поїдемо наступної п’ятниці?</p>
+<p>— Не чіпай поки.</p>
+<p>Анна відтворила свої дії на вигаданих даних. Тижні позначила числами 1 і 2, пункти — літерами A, B, C. Кожен блок нижче можна запускати окремо.</p>
+<p><strong>Спочатку передбач останній рядок.</strong> Оператор <code>is</code> перевіряє, чи перед нами той самий об’єкт. Що саме перевірив агент, коли порівняв <code>new</code> з <code>old</code>?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">old</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"week"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fri"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]}}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">alias</span> <span class="o">=</span> <span class="n">old</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">new</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">new</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">alias</span> <span class="ow">is</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">is</span> <span class="n">old</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="s2">"week"</span><span class="p">],</span> <span class="n">new</span><span class="p">[</span><span class="s2">"week"</span><span class="p">])</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"days"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">])</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">new</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>учорашнє замовлення було у вт
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True False
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>1 2
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>True
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>['A', 'B', 'C']
+</code></pre></div>
+<p>— Якби я просто дала одному плану дві назви, номер теж змінився б в обох. Якби я зробила дві незалежні копії, ця третя зупинка не могла б сюди потрапити. То скільки в мене врешті тих планів?</p>
+<p>Анна закрила один план долонею. Потім другий.</p>
+<p>— Два, — сказала вона. — А п’ятниць?</p>
+<blockquote>
+<p>Намалюй два тижні. Скільки окремих списків зупинок треба намалювати, щоб пояснити весь результат, включно з різними номерами?</p>
+</blockquote>
+<p>Соломія зняла зі стіни ключ від комірчини й поклала його на стіл.</p>
+<p>— Зараз знову буде <a href="../abstract_factory/#b7">про ключі</a>? — спитала Анна.</p>
+<p>— Зроби мені дублікат.</p>
+<p>— Тримай, — Анна поклала поруч олівець.</p>
+<p>— Чудово. Я своїм ключем відчинила комірчину й поставила там стілець. Ти своїм відчинила. Що бачиш?</p>
+<p>— Стілець. Ти ж мені другу комірчину не… Ой.</p>
+<p>Анна повернулася до свого малюнка. Стерла одну п’ятницю. До тієї, що лишилася, провела другу стрілку.</p>
+<p>— У кожного тижня своя обкладинка. Я можу на своїй написати інший номер. А коли я додаю зупинку, я йду за стрілкою. І ми із Соломією приходимо до того самого списку.</p>
+<p>— А якби ми скопіювали ще й перелік днів?</p>
+<p>Анна намалювала два календарі. Зупинилася на п’ятниці.</p>
+<p>— З кожного календаря все одно можна потрапити до того самого списку. Мені потрібен власний аркуш там, де я збираюся писати.</p>
+<h3 id="що-саме-розділили">Що саме розділили?<a class="headerlink" href="#що-саме-розділили" title="Permanent link">&para;</a></h3>
+<p><code>alias = old</code> дає ще одне ім’я тому самому плану. <strong>Поверхнева копія</strong> через <code>copy(old)</code> створює новий зовнішній словник. Значення в обох словниках спочатку посилаються на ті самі об’єкти. Присвоєння нового номера замінює одне посилання. Виклик <code>append</code> змінює сам список.</p>
+<p><strong>Глибока копія</strong> через <code>deepcopy(old)</code> у цьому прикладі створює також окремий словник днів і окремі списки зупинок. Порівняй перші два рядки результату. На якому рівні зупинилася ручна спроба Анни?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span><span class="p">,</span> <span class="n">deepcopy</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">old</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"week"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fri"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]}}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">half</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">half</span><span class="p">[</span><span class="s2">"days"</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">])</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">half</span><span class="p">[</span><span class="s2">"days"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">])</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">half</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">])</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">new</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">assert</span> <span class="n">new</span> <span class="o">==</span> <span class="n">old</span> <span class="ow">and</span> <span class="n">new</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">old</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">assert</span> <span class="n">new</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">]</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">new</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">new</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">])</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"days"</span><span class="p">][</span><span class="s2">"fri"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>False
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>True
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>['A', 'B']
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>['A', 'B', 'C']
+</code></pre></div>
+<p>— То я зараз зроблю глибоку копію того, що в нас на екрані, — почала Соломія.</p>
+<p>— І матимеш третю зупинку в обох. Зачекай. Спочатку звіримо минулу п’ятницю з підписаним аркушем.</p>
+<p>Копіювання не відновлює попереднього стану. Другий дослід починається з чистого зразка.</p>
+<h3 id="чи-можна-скопіювати-підпис">Чи можна скопіювати підпис?<a class="headerlink" href="#чи-можна-скопіювати-підпис" title="Permanent link">&para;</a></h3>
+<p>Марта Петрівна вже стояла у дверях.</p>
+<p>— Анно, а коли це я встигла погодити наступний тиждень?</p>
+<p>На тестовій копії горіла зелена позначка.</p>
+<p>— Коли я скопіювала ваше «так», — сказала Анна. — А я ще думала, що тепер точно все зробила правильно.</p>
+<p>Вона написала на полях три слова. <strong>Залишити. Відокремити. Скинути.</strong></p>
+<p>Так Анна дійшла до <strong>Прототипу (Prototype)</strong>. Готовий план слугує зразком. Метод <code>for_week</code> визначає, як із нього отримати новий план. Зупинки спершу ті самі, редагувати їх можна незалежно, номер задаємо заново, погодження треба отримати ще раз. Вибір між <code>copy</code> і <code>deepcopy</code> — лише частина цього рішення.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">Plan</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">week</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">days</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">approved</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">for_week</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">week</span><span class="p">):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">week</span><span class="o">=</span><span class="n">week</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">days</span><span class="p">),</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                       <span class="n">approved</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">old</span> <span class="o">=</span> <span class="n">Plan</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">{</span><span class="s2">"fri"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]},</span> <span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">new</span> <span class="o">=</span> <span class="n">old</span><span class="o">.</span><span class="n">for_week</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">new</span><span class="o">.</span><span class="n">days</span><span class="p">[</span><span class="s2">"fri"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">assert</span> <span class="n">old</span><span class="o">.</span><span class="n">days</span><span class="p">[</span><span class="s2">"fri"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="k">assert</span> <span class="n">old</span><span class="o">.</span><span class="n">approved</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">new</span><span class="o">.</span><span class="n">approved</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">old</span><span class="o">.</span><span class="n">week</span><span class="p">,</span> <span class="n">old</span><span class="o">.</span><span class="n">approved</span><span class="p">,</span> <span class="n">old</span><span class="o">.</span><span class="n">days</span><span class="p">[</span><span class="s2">"fri"</span><span class="p">])</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="o">.</span><span class="n">week</span><span class="p">,</span> <span class="n">new</span><span class="o">.</span><span class="n">approved</span><span class="p">,</span> <span class="n">new</span><span class="o">.</span><span class="n">days</span><span class="p">[</span><span class="s2">"fri"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1 True ['A', 'B']
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2 False ['A', 'B', 'C']
+</code></pre></div>
+<p>— А куди подівся <a href="../builder/#route">Будівельник</a>? — спитала Соломія.</p>
+<p>— Нікуди. Якщо завтра подзвонять із нового пункту, я ще не знатиму, що їм везти. Почати можу з готового плану, а остаточний маршрут зберу, коли матиму всі відповіді.</p>
+<h3 id="перенеси-відкриття">Перенеси відкриття<a class="headerlink" href="#перенеси-відкриття" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Карта басейну.</strong> Дві карти мають спільну модель рельєфу, яку тільки читають, і різні кольори висот. Що станеться, якщо змінити список кольорів на одній карті? Чи треба заради цього копіювати весь растр?</li>
+<li><strong>Фотокнига.</strong> На двох сторінках навмисне використано той самий список підписів. Почни з <code>from copy import deepcopy</code>. Задай <code>captions = ["Львів"]</code>, а потім <code>book = [captions, captions]</code>. Після <code>other = deepcopy(book)</code> допиши рядок в <code>other[0]</code>. Що побачиш в <code>other[1]</code> і в <code>book[0]</code>?</li>
+<li><strong>Квиток.</strong> Хочеш повторити вчорашній вибір місць на новий сеанс. Що можна запропонувати за зразком, а що доведеться перевірити або отримати заново?</li>
+</ol>
+<details>
+<summary>Звір відповіді</summary>
+<p>Для карт досить окремих палітр і спільного джерела висот, якщо його не змінюють. У фотокнизі обидві нові сторінки побачать допис, вихідна книга — ні. За один виклик <code>deepcopy</code> запам’ятовує вже скопійовані об’єкти. Зв’язок між двома сторінками зберігся всередині копії. У кіно можна запропонувати ті самі місця, але їхню доступність треба перевірити на новий сеанс. Номер квитка й підтвердження оплати належать попередній покупці.</p>
+</details>
+<p>У кишені пальта завібрував телефон. Писав Максим.</p>
+<p><em>Я вже тут. Тобі взяти чай?</em></p>
+<p>Анна набрала «як минулого разу» й усміхнулася.</p>
+<p><em>Так. Тільки цього разу без лимона.</em></p>
+<h2 id="зі-старого-зошита-анни-повторити-замовлення">Зі старого зошита Анни. Повторити замовлення<a class="headerlink" href="#зі-старого-зошита-анни-повторити-замовлення" title="Permanent link">&para;</a></h2>
+<p>У вправі зі «Смачно» Олена хоче повторити вчорашнє замовлення. Перші два блоки запускай разом. Пошукай дві різні помилки — що змінилося в історії й що загубилося в новому замовленні.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleOrder</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">note</span> <span class="o">=</span> <span class="n">day</span><span class="p">,</span> <span class="n">note</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">],</span> <span class="s2">"пн"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"алергія на горіхи"</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"вт"</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"учорашнє замовлення було у"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>учорашнє замовлення було у вт
 </code></pre></div>
 <p>Присвоєння не створило другого замовлення, лише друге ім'я для того самого. Історія зіпсована. Друга спроба: створити нове й перенести поля вручну.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">today</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="n">yesterday</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"вт"</span><span class="p">)</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"примітка:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">note</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">today</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="n">yesterday</span><span class="o">.</span><span class="n">customer</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"вт"</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"примітка:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">today</span><span class="o">.</span><span class="n">note</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>примітка: ''
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>примітка: ''
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> поле з алергією загубилося, бо його додали пізніше, а про кнопку «Повторити» забули. Хто знає повний список полів замовлення: кнопка чи саме замовлення?</p>
 </blockquote>
 <p>Саме замовлення. Отже, просити копію треба в нього. Такий прийом зветься <strong>прототипом</strong>: новий об'єкт народжується копіюванням готового зразка.</p>
 <h2 id="замовлення-копіює-себе-саме">Замовлення копіює себе саме<a class="headerlink" href="#замовлення-копіює-себе-саме" title="Permanent link">&para;</a></h2>
-<p>Головна пастка прототипу — <strong>поверхнева копія</strong>: вкладений список спільний для оригіналу й копії.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">customer</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>                 <span class="c1"># вкладений список</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="n">day</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>         <span class="c1"># глибока копія — свої списки</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">],</span> <span class="s2">"пн"</span><span class="p">)</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">yesterday</span><span class="p">)</span>             <span class="c1"># ❌ поверхнева</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">shallow</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"пампушки"</span><span class="p">)</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"оригінал після shallow:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>                  <span class="c1"># ✅ глибока</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"вт"</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"вареники"</span><span class="p">)</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"оригінал:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"копія:   "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<p>У наступному досліді спочатку навмисне змінимо спільний список. Передбач, чи залишаться пампушки у глибокій копії. Зверни увагу, коли саме викликають <code>clone()</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">customer</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">customer</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>                 <span class="c1"># вкладений список</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="n">day</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>         <span class="c1"># глибока копія — свої списки</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="n">yesterday</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">],</span> <span class="s2">"пн"</span><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="n">shallow</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">yesterday</span><span class="p">)</span>             <span class="c1"># поверхнева</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="n">shallow</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"пампушки"</span><span class="p">)</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"оригінал після shallow:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="n">today</span> <span class="o">=</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>                  <span class="c1"># глибока</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="n">today</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="s2">"вт"</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"вареники"</span><span class="p">)</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"оригінал:"</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">yesterday</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"копія:   "</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">today</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> ми додаємо пампушки лише в <code>shallow.items</code>. Що побачимо в <code>yesterday.items</code>?</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>оригінал після shallow: ['борщ', 'узвар', 'пампушки']
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>оригінал: ['борщ', 'узвар', 'пампушки'] пн
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>копія:    ['борщ', 'узвар', 'пампушки', 'вареники'] вт
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>оригінал після shallow: ['борщ', 'узвар', 'пампушки']
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>оригінал: ['борщ', 'узвар', 'пампушки'] пн
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>копія:    ['борщ', 'узвар', 'пампушки', 'вареники'] вт
 </code></pre></div>
 <details>
 <summary>Перевір себе</summary>
-<p>Пампушки з'являться й там. <code>copy.copy</code> скопіював замовлення, але список страв у них спільний.</p>
+<p>Пампушки з'являться й там. Вони потраплять і до глибокої копії, яку створили вже після зміни. <code>copy.copy</code> скопіював замовлення, але список страв у них спільний.</p>
 </details>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
@@ -3167,25 +3414,25 @@
     class Y2,T2,L2 step
     class L3 success</code></pre>
 <h2 id="коротше-dataclassesreplace">Коротше: dataclasses.replace<a class="headerlink" href="#коротше-dataclassesreplace" title="Permanent link">&para;</a></h2>
-<p>Якщо замовлення незмінне, а страви лежать у кортежі, глибока копія взагалі не потрібна. Спільне ніхто не зіпсує:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">FrozenOrder</span><span class="p">:</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">day</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">monday</span> <span class="o">=</span> <span class="n">FrozenOrder</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">),</span> <span class="s2">"пн"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"алергія на горіхи"</span><span class="p">)</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">tuesday</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">monday</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="s2">"вт"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="n">monday</span><span class="o">.</span><span class="n">items</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"вареники"</span><span class="p">,))</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuesday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">note</span><span class="p">)</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">monday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">monday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+<p>Тут страви — кортеж рядків. І кортеж, і самі рядки незмінні, тому їх безпечно використовувати спільно.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">FrozenOrder</span><span class="p">:</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">day</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="n">monday</span> <span class="o">=</span> <span class="n">FrozenOrder</span><span class="p">(</span><span class="s2">"Олена"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"борщ"</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">),</span> <span class="s2">"пн"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"алергія на горіхи"</span><span class="p">)</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">tuesday</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">monday</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="s2">"вт"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="n">monday</span><span class="o">.</span><span class="n">items</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"вареники"</span><span class="p">,))</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuesday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">tuesday</span><span class="o">.</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">monday</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">monday</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>вт ('борщ', 'узвар', 'вареники') | алергія на горіхи
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>пн ('борщ', 'узвар')
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>вт ('борщ', 'узвар', 'вареники') | алергія на горіхи
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>пн ('борщ', 'узвар')
 </code></pre></div>
 <h2 id="прототип-ролі-й-схема">Прототип: ролі й схема<a class="headerlink" href="#прототип-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
@@ -3253,18 +3500,18 @@
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Якби ми змінили <code>shallow.day</code>, чи змінився б день в оригіналі?</summary>
-<p>Ні. Присвоєння дає копії нове значення поля. Спільним лишається лише те, що змінюють на місці, як список через <code>append</code>.</p>
+<p>Ні. Присвоєння дає копії нове значення поля. До присвоєння навіть рядок дня може бути спільним. Заміна поля в одному об’єкті не зачіпає іншого. А зміни спільного списку через <code>append</code> видно з обох.</p>
 </details>
 <details>
 <summary>Чи робить <code>dataclasses.replace</code> глибоку копію?</summary>
-<p>Ні. Поля, які ти не вказав, переходять у новий об'єкт як є, тож вкладений список буде спільним. Кортеж замість списку знімає проблему.</p>
+<p>Ні. Поля, які ти не вказав, переходять у новий об'єкт як є, тож вкладений список буде спільним. Кортеж може містити змінні списки. Перевір також його вміст.</p>
 </details>
 <details>
 <summary>Замовлення тримає замок <code>threading.Lock</code>. Що зробить <code>deepcopy</code>?</summary>
 <p>Впаде з <code>TypeError</code>: замок не можна скопіювати. Тоді пишуть власний <code>__deepcopy__</code> або не зберігають такі ресурси в об'єкті.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> У замовленні з'явився номер оплати. Чи має копія успадкувати і його? Де записати це правило?</p>
-<p><strong>Далі.</strong> Прототип робить другий об'єкт із першого. А якщо другого не має бути взагалі: <a href="../singleton/">одинак</a>.</p>
+<p><a href="../singleton/#reserve">Понеділок. Чому зник шостий набір?</a></p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
