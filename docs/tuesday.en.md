@@ -51,7 +51,7 @@ So she did.
 
 ## Twelve hryvnias
 
-At nine Marta Petrivna brought in two receipts from the Smachno delivery service.
+At nine Marta Petrivna brought in two receipts for deliveries of food parcels. Smachno, the delivery partner of Bread Basket, had made both trips.
 
 “Same two addresses on Thursday. They’ve dug up the road by the warehouse, so both drivers will have to go the long way round. Taras checked the distances. An extra kilometre each. Will 132 hryvnias cover it?”
 
@@ -70,7 +70,7 @@ Marta Petrivna already had her hand on the door handle.
 
 She found a photo of her receipt on her phone. In small print at the bottom it said “Partner rate”.
 
-“Of course, I arranged that with Iryna,” Marta Petrivna said. “Some trips cost us sixty however far we go within the city. Both addresses are in town.”
+“Of course, I arranged that with the delivery service,” Marta Petrivna said. “Some trips cost us sixty however far we go within the city. Both addresses are in town.”
 
 “Which trips?”
 
@@ -98,7 +98,7 @@ Anna recognised that pause. For some reason it lasted a lot longer when Solomiia
 
 Anna reached for the calculator and caught herself laughing.
 
-“We can. I doubt Iryna will agree to make deliveries tomorrow at eight hryvnias and fifty-seven kopecks a kilometre, though.”
+“We can. I doubt the delivery service will agree to make deliveries tomorrow at eight hryvnias and fifty-seven kopecks a kilometre, though.”
 
 She looked back at the receipts.
 
@@ -133,17 +133,17 @@ When she came back, Solomiia was looking at the clock.
 
 ## What to keep with the order
 
-After lunch Iryna called.
+After lunch Solomiia brought Anna a blank copy of the charity’s report.
 
-“Anna, I can get them to print the name of the rate at the bottom of each receipt. Would that do?”
+“Marta Petrivna wants us to be able to check the budget ourselves next time. Shall we add the name of the rate here?”
 
-“It would’ve helped this morning. Where will you get the name?”
+“Where will you get it?”
 
-“The dispatcher picks it from a list when the order comes in.”
+“The dispatcher picks a rate from a list. I wrote down what he selected this morning.”
 
-“And do we keep a record of what they picked?”
+“What if there are a hundred trips tomorrow?”
 
-Iryna called somebody over. Anna recognised the voice of Ihor, the delivery service’s technical director.
+Solomiia was already calling Ihor, the delivery service’s technical director. She put him on speaker and asked whether the dispatcher’s choice was recorded.
 
 “It’s in the dispatch log. The file we send the charity only has the distance and the amount. Why?”
 
@@ -153,7 +153,7 @@ Iryna called somebody over. Anna recognised the voice of Ihor, the delivery serv
 
 “I’ve got three budgets for you. Which one do you like best?”
 
-Ihor asked her to send him both order numbers.
+Ihor asked for both order numbers. Solomiia would check the file against the log. Anna would trace where the choice of rate got lost between dispatch and the report.
 
 Anna wrote in her notebook **“Somebody has already chosen the rate.”** Underneath she added “Where do we lose that choice?”
 

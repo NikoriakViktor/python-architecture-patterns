@@ -363,7 +363,7 @@ Anna typed *I could take the afternoon off work…* and deleted it.
 
 ## The fourth tariff { #fourth-tariff }
 
-On Wednesday morning Iryna sent Anna two screenshots of order 73. The receipt showed ninety hryvnias. The driver saw sixty. The agent’s tests were all green.
+On Wednesday morning Marta Petrivna put the charity’s report for order 73 in front of Anna. The receipt showed ninety hryvnias. The driver saw sixty. The agent’s tests were all green.
 
 [Wednesday. Who’s thirty hryvnias short?](foundations/what_is_a_pattern.md#wednesday)
 
@@ -373,7 +373,7 @@ On Wednesday morning Iryna sent Anna two screenshots of order 73. The receipt sh
 
 [Saturday. Dmytro’s offer](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer) · [Monday. What happens if I just look?](foundations/clean_architecture.md#preview)
 
-In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
+In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. At Bread Basket, Anna and Solomiia work out how to check delivery charges and notify communities. Smachno is the charity’s delivery partner. Anna revisits her old café exercises and joins Maksym to review examples from Dmytro’s News Hub.
 
 ## Who it is for
 
