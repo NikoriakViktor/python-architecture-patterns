@@ -403,6 +403,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/reference/sources/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/saturday/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/saturday/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/saturday/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/en/structural/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/structural/" />
