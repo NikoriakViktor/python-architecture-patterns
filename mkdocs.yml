@@ -154,6 +154,7 @@ plugins:
             "Service Layer": "Service Layer"
             "Події та Outbox": "Domain events and Outbox"
             "Субота. Як ти мене впізнаєш": "Saturday. How do you know it’s me?"
+            "Неділя. Я вже тут": "Sunday. I’m already here"
             "CQRS: запис і читання окремо": "CQRS: writing apart from reading"
             "Усі патерни разом: приклад": "All patterns together: an example"
             "Dependency Injection і Composition Root": "Dependency Injection and Composition Root"
@@ -254,6 +255,7 @@ nav:
     - "Service Layer": architecture/service_layer.md
     - "Події та Outbox": architecture/domain_events.md
     - "Субота. Як ти мене впізнаєш": saturday.md
+    - "Неділя. Я вже тут": sunday.md
     - "CQRS: запис і читання окремо": architecture/cqrs_and_events.md
     - "Усі патерни разом: приклад": architecture/all_together.md
     - "Dependency Injection і Composition Root": architecture/composition_root.md
