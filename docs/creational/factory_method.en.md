@@ -301,7 +301,7 @@ When the services differ only in the transport. Separate subclasses pay off if e
 
 **Change one requirement.** A bicycle also needs a backpack and a car needs a box, and they must not be mixed up. How many factory methods will the service have?
 
-**What comes next.** When there are several things that must fit together, an [abstract factory](abstract_factory.md) creates them.
+[Thursday. Both checks are green. Why does B7 lead to the wrong shelf?](abstract_factory.md#b7)
 
 <!-- links -->
 
