@@ -108,6 +108,7 @@ plugins:
             "Вівторок у фонді": "Tuesday at Bread Basket"
             "П’ятниця. Сьомий ряд": "Friday. Row seven"
             "Частина I. Основа: шари, UML, принципи": "Part I. Foundations: layers, UML, principles"
+            "Вівторок. Чотири рішення Анни": "Tuesday. Four decisions for Anna"
             "Що таке патерн проєктування": "What is a design pattern?"
             "Чиста архітектура": "Clean architecture"
             "UML: класи, послідовності, стани": "UML: classes, sequences, states"
@@ -209,6 +210,7 @@ nav:
   - "Вівторок у фонді": tuesday.md
   - "П’ятниця. Сьомий ряд": friday.md
   - "Частина I. Основа: шари, UML, принципи":
+    - "Вівторок. Чотири рішення Анни": foundations/four_questions.md
     - "Що таке патерн проєктування": foundations/what_is_a_pattern.md
     - "Чиста архітектура": foundations/clean_architecture.md
     - "UML: класи, послідовності, стани": foundations/uml.md
