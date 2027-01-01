@@ -2831,6 +2831,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wednesday. Why did the box come back?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-labels-to-vehicles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From labels to vehicles
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idiom-simple-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2956,21 +2978,81 @@
 
 <h1 id="creational-patterns-in-python-and-the-simple-factory">Creational Patterns in Python and the Simple Factory<a class="headerlink" href="#creational-patterns-in-python-and-the-simple-factory" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Creational patterns answer the question of who creates objects and how. The code that uses an object should not know its exact class. Start with a simple factory: a function with a dictionary “name → class”. Take the more complex patterns when it is not enough.</p>
-<p>The dispatch office chooses a vehicle for a delivery:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"bicycle"</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">elif</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"car"</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"truck"</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_km</span><span class="si">}</span><span class="s2"> km: </span><span class="si">{</span><span class="n">transport</span><span class="si">}</span><span class="s2">"</span>
+<h2 id="labels">Wednesday. Why did the box come back?<a class="headerlink" href="#labels" title="Permanent link">&para;</a></h2>
+<p><a href="../foundations/four_questions/#abstraction">Yesterday Anna measured trolleys.</a> Today Taras wheeled the smaller one up to her desk with a box marked SHELF in large letters.</p>
+<p>“Put it on the second shelf,” Anna said.</p>
+<p>“That’s where I got it from. You asked me to load it into the van.”</p>
+<p>Anna’s screen said VAN B7. The box also said B7, just below SHELF.</p>
+<p>“I spilt tea on the first label,” Taras explained. “I hit Reprint. This is what came out.”</p>
+<p>Yesterday the agent had added a new label type to the preview window. Reprint still used the old selection. Anna opened both places.</p>
+<p>“I’ll copy these three lines over. You’ll be off in a minute.”</p>
+<p>“Can I still print from the log?” Solomiia asked.</p>
+<p>Anna opened the log. A third place. She closed it without changing a thing.</p>
+<p>“I know exactly which three lines to put where. How will I know I’ve found <strong>all</strong> the places? I was sure I had yesterday.”</p>
+<blockquote>
+<p>Leave just the box and the two labels on the table. Which decision was made twice? Should Taras have to make it again?</p>
+</blockquote>
+<p>Solomiia picked up a wooden stamp.</p>
+<p>“When we moved, how many new address stamps did we order?”</p>
+<p>“One. We passed it around from room to room until… Here, let me have that.”</p>
+<p>Anna wrote “preview”, “reprint” and “log” on three scraps of paper. She stood the stamp in the middle.</p>
+<p>“That’s what I kept copying. All three already know where the box is going. Let them ask for a van label and get one ready to use. They can each decide where to display it.”</p>
+<p>The agent suggested a class for each of the three windows. Anna tried to explain to Solomiia how making a label in the log differed from making one in the preview. She couldn’t think of a single difference. She kept one function.</p>
+<p>This function is a <strong>simple factory</strong>. It chooses which object to create and returns it. Here <code>render</code> turns a batch ID into text. Both windows just display text. No printer is required.</p>
+<p><strong>Predict first.</strong> What happens if an unfamiliar <code>train</code> arrives instead of <code>van</code>? Why would silently choosing a shelf be dangerous?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ShelfLabel</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"SHELF </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">VanLabel</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"VAN </span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s2">"</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">deliver</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">deliver</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_label</span><span class="p">(</span><span class="n">destination</span><span class="p">):</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">types</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"shelf"</span><span class="p">:</span> <span class="n">ShelfLabel</span><span class="p">,</span> <span class="s2">"van"</span><span class="p">:</span> <span class="n">VanLabel</span><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">if</span> <span class="n">destination</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">types</span><span class="p">:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">return</span> <span class="n">types</span><span class="p">[</span><span class="n">destination</span><span class="p">]()</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">preview</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">return</span> <span class="n">make_label</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">reprint</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">label</span> <span class="o">=</span> <span class="n">make_label</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="k">return</span> <span class="n">label</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">assert</span> <span class="n">preview</span><span class="p">(</span><span class="s2">"van"</span><span class="p">,</span> <span class="s2">"B7"</span><span class="p">)</span> <span class="o">==</span> <span class="n">reprint</span><span class="p">(</span><span class="s2">"van"</span><span class="p">,</span> <span class="s2">"B7"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"VAN B7"</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">assert</span> <span class="n">preview</span><span class="p">(</span><span class="s2">"shelf"</span><span class="p">,</span> <span class="s2">"B7"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"SHELF B7"</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">reprint</span><span class="p">(</span><span class="s2">"van"</span><span class="p">,</span> <span class="s2">"B7"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2 km: bicycle | 9 km: car
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>VAN B7
+</code></pre></div>
+<p><strong>Try it.</strong> Add a third entry point from the log. Then add a train label. Which of the two existing callers did you need to rewrite? If only one word varies, try a simpler solution still. Use a dictionary of prefixes and one formatting function. Separate classes earn their keep when behaviour itself varies.</p>
+<p>“If we move again tomorrow, will a reprint of an old label show the new address too?” Solomiia asked.</p>
+<p>Anna turned the stamp over in her hand.</p>
+<p>“Good thing you asked before I touched the log.”</p>
+<p>An exact historical copy needs the original text or the template version and its data. A factory alone won’t preserve that. Taras needed a current label for today’s batch.</p>
+<p><a href="factory_method/#partner">After lunch. Who decides when to make the label?</a></p>
+<h2 id="from-labels-to-vehicles">From labels to vehicles<a class="headerlink" href="#from-labels-to-vehicles" title="Permanent link">&para;</a></h2>
+<p>The dispatch office first has to choose a type of transport based on distance. That’s a selection rule. Does the first function actually create a bicycle object?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">order_km</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">if</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"bicycle"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">elif</span> <span class="n">order_km</span> <span class="o">&lt;=</span> <span class="mi">15</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"car"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">transport</span> <span class="o">=</span> <span class="s2">"truck"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">order_km</span><span class="si">}</span><span class="s2"> km: </span><span class="si">{</span><span class="n">transport</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">deliver</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">deliver</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>2 km: bicycle | 9 km: car
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> the same choice is also needed in the price calculation and in the report. What happens when the limit of "3 km" becomes "4 km"?</p>
@@ -2979,37 +3061,38 @@
 <p><strong>The shared idea:</strong> the code that <em>uses</em> an object should not have to know <em>how</em> the object is created or <em>which exact class</em> it belongs to. Then you add a new class in one place, not in every <code>if</code> across the project.</p>
 <h2 id="idiom-simple-factory">Idiom: Simple Factory<a class="headerlink" href="#idiom-simple-factory" title="Permanent link">&para;</a></h2>
 <p>This is not a GoF pattern, but it is the most common first step: <strong>one function that knows what to create</strong>. Head First starts with exactly this idiom.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"bicycle, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">speed</span><span class="si">}</span><span class="s2"> km/h"</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"car, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">speed</span><span class="si">}</span><span class="s2"> km/h"</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">TRANSPORTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>       <span class="c1"># registry: name → class</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>                     <span class="c1"># simple factory</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="k">return</span> <span class="n">TRANSPORTS</span><span class="p">[</span><span class="n">kind</span><span class="p">]()</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown transport: </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">make_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">make_transport</span><span class="p">(</span><span class="s2">"car"</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"bicycle, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">speed</span><span class="si">}</span><span class="s2"> km/h"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"car, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">speed</span><span class="si">}</span><span class="s2"> km/h"</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">TRANSPORTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>       <span class="c1"># registry: name → class</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>                     <span class="c1"># simple factory</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        <span class="n">factory</span> <span class="o">=</span> <span class="n">TRANSPORTS</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown transport: </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="k">return</span> <span class="n">factory</span><span class="p">()</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">make_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">make_transport</span><span class="p">(</span><span class="s2">"car"</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bicycle, 15 km/h
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>car, 40 km/h
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>bicycle, 15 km/h
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>car, 40 km/h
 </code></pre></div>
-<p>A new vehicle is one line in the dictionary. In Python, a simple factory with a registry dictionary covers most of the tasks for which people write a Factory Method in Java.</p>
+<p>Once you define a new class, register it here. Decide separately which distances it covers. Choosing by distance and constructing by name are two distinct decisions.</p>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Why is a dictionary <code>name → class</code> better than a chain of <code>if</code>?</summary>
@@ -3017,7 +3100,7 @@
 </details>
 <details>
 <summary>When is a simple factory no longer enough?</summary>
-<p>When a shared algorithm grows around the creation, when things must fit together, or when an object is put together gradually.</p>
+<p>A shared algorithm alone does not require subclasses. Check whether you can pass a function or the existing system expects a method override.</p>
 </details>
 <details>
 <summary>Should every constructor call be hidden behind a factory?</summary>
