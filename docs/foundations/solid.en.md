@@ -7,11 +7,221 @@ description: "The SOLID principles with Python code: SRP, OCP, LSP, ISP and DIP.
 
 **In short.** SOLID is five principles that make classes easy to change: one reason to change (S), extension without edits (O), a child in place of its parent without surprises (L), narrow interfaces (I), dependence on abstractions (D).
 
-Iryna asks: "Write the currency in the SMS, people keep asking 360 of what." Half a minute of work. The next morning the revenue report does not open. Anna did not touch the report. She did not even touch the money.
+## Thursday. Show me what it’ll look like { #thursday }
 
-This chapter has five such stories. Each begins with code that works and one ordinary request that breaks it. We come to each letter when it is already clear why it is needed. The summary table waits [at the end](#summary).
+At nine Solomiia sent Anna a photo of that morning’s two receipts. Sixty and seventy-two hryvnias. Both vans were back at the warehouse. It started raining as Taras shut the gate behind the second one.
 
-[On Wednesday](what_is_a_pattern.md#wednesday) Anna could change the wording on the receipt without changing the amount due to the driver. Keep order 73 in mind. If someone asks you to replace “90 UAH” with “UAH 90”, which test should change? Which two must still pass untouched?
+*Tell Marta Petrivna we came in on budget,* Anna wrote.
+
+*She knows. She was holding the receipts while I took the photo.*
+
+Anna looked closer. There was the familiar blue ink stain on Marta Petrivna’s thumb.
+
+Iryna called.
+
+“Anna, people keep asking me, three hundred and sixty what? Could you add ‘UAH’ to the text message? And show me what it’ll look like before we send anybody anything.”
+
+“Give me a minute.”
+
+Anna glanced at the clock. [Yesterday](what_is_a_pattern.md#wednesday) she’d promised to do something in five minutes.
+
+“Iryna, I’ll call you back when I’ve got something to show you.”
+
+### The agent’s proposal
+
+She’d added a sentence to her request to the agent. “Allow for other ways of sending notifications in the future.”
+
+The agent proposed a shared notification service. It would retrieve an order from storage, prepare the text and pass it to the selected channel. One class for SMS, another for previews. A separate factory would decide which class to instantiate based on the channel name.
+
+Anna liked having the wording in one place. After yesterday’s three separate calculations that struck her as particularly sensible. Her cursor was already on the Accept button when another message arrived from Iryna.
+
+*Could you also show me what it’ll look like with a zero when we cover delivery?*
+
+Anna typed zero into the order number field. Then she stopped.
+
+*Where am I going to find an order for zero hryvnias?*
+
+Here’s a shortened version of the proposal. We’ve left out the factory so you can see the calls directly. The sample store contains only yesterday’s order 73. The contract says that every channel used for delivery must be capable of passing the message on to its recipient.
+
+```python
+class PreviewChannel:
+    def send(self, phone, text):
+        raise NotImplementedError("preview")
+
+
+class NotificationService:
+    def __init__(self, repository, channel):
+        self.repository = repository
+        self.channel = channel
+
+    def preview(self, order_id):
+        amount = self.repository.load(order_id)
+        return f"{amount} UAH"
+
+    def deliver(self, order_id, phone):
+        return self.channel.send(phone, self.preview(order_id))
+
+
+class Orders:
+    def load(self, order_id):
+        return {73: 90}[order_id]
+
+
+service = NotificationService(Orders(), PreviewChannel())
+print(service.preview(73))
+try:
+    service.deliver(73, "demo")
+except NotImplementedError as error:
+    print(type(error).__name__, error)
+```
+
+```text
+90 UAH
+NotImplementedError preview
+```
+
+“Maksym, have you got a minute?”
+
+“While they’re cutting the glass for me at the framing shop. What’s up?”
+
+“I need to show Iryna how we write zero hryvnias. I’m already looking for somewhere to create a fake order. Then I’ll have to replace the real sender with something that doesn’t send anything.”
+
+“How’s that going?”
+
+“I’ve got a class whose only method raises an exception. Everything works as long as I never call it.”
+
+Maksym laughed. So did Anna, but a minute later it didn’t seem quite so funny.
+
+“I asked for more channels myself. If I throw out everything the agent added, tomorrow Iryna will want chat messages and I’ll be copying the wording all over again. If I keep it, why can’t I show her three letters without an order number? I don’t know what’s worth keeping any more.”
+
+Wrapping paper rustled at the other end of the line.
+
+> Put the code aside for a minute. Iryna’s right beside you. You have a pen and two blank slips of paper. What do you need to know to answer both her requests?
+
+“How did you show me what the driver was getting yesterday?” Maksym asked.
+
+“On a napkin. Number seventy-three, ninety hryvnias.”
+
+“Still got it?”
+
+Anna pulled it out of her notebook. On the back she wrote “360 UAH” and below it “0 UAH”. She took a photo and sent it to Iryna.
+
+The reply came almost immediately.
+
+*Yes. Better make the second one say “Delivery paid for”. Even I’d ring up to ask what that zero meant.*
+
+“Maksym, she’s just changed the requirement.”
+
+“Can I go and pick up my frame now?”
+
+“Go ahead. It’s Iryna I need now.”
+
+Anna dialled.
+
+“Iryna, if it’s zero because the customer used a voucher, do we still say we paid for it?”
+
+“No, say they used a voucher. If we’re paying, put ‘Delivery paid for’. I’ll find you some examples.”
+
+Anna circled the zero and wrote another beside it. Yesterday she’d seen two identical amounts in Solomiia’s notebook. No, Tuesday. Funny how long ago that seemed.
+
+“Thanks, Iryna. I don’t need the orders, though. Just tell me where you mark who’s paying when you take the order.”
+
+### What Anna kept
+
+She copied one line from the diagram. “Same wording for preview and delivery.” She crossed out the rest.
+
+The amount was enough for the first request. After Iryna’s clarification they also needed the reason for a zero charge. Whoever knows the terms of the order needs to supply that information. Guessing from the amount alone could mislead the customer.
+
+Run Anna’s version on its own. The `outbox` list records calls in place of a real messaging service.
+
+```python
+def sms_text(amount, reason):
+    if amount > 0 and reason == "customer":
+        return f"{amount} UAH"
+    if amount == 0 and reason == "cafe":
+        return "Delivery paid for"
+    if amount == 0 and reason == "coupon":
+        return "Voucher used"
+    raise ValueError("Check amount and reason")
+
+
+def deliver(phone, text, send):
+    send(phone, text)
+
+
+outbox = []
+
+
+def record(phone, text):
+    outbox.append((phone, text))
+
+
+amount = 360
+preview = sms_text(amount, "customer")
+assert preview == "360 UAH"
+assert sms_text(0, "cafe") == "Delivery paid for"
+assert sms_text(0, "coupon") == "Voucher used"
+assert outbox == []
+assert sum([amount, 90]) == 450
+
+deliver("demo", preview, record)
+assert outbox == [("demo", "360 UAH")]
+print(preview, sms_text(0, "cafe"), sms_text(0, "coupon"), sep=" | ")
+```
+
+```text
+360 UAH | Delivery paid for | Voucher used
+```
+
+Amounts here are whole hryvnias. The example covers just the three cases shown. Try `sms_text(0, "customer")`. What else would you need to establish before telling a customer everything’s paid for?
+
+### Anna’s review of the proposal
+
+Ihor asked her to leave an explanation in the review thread. Anna typed “Too complicated”. Read it back. Deleted it.
+
+> I’m rejecting the proposed design. A preview requires looking up an order that might not exist yet. And the preview channel can’t fulfil the one obligation of a channel, to deliver a message.
+>
+> I’m keeping the shared wording. Iryna can check three versions without a database or a phone number. For delivery we pass in the finished text and a sender function. If we add chat with the same wording, we can swap the sender. If chat needs buttons and pictures, let’s first see what it really has in common with SMS.
+
+“Why have you got three `if` statements in the text function?” Ihor wrote. “Weren’t we trying to get rid of those yesterday?”
+
+“Yesterday I had to hunt for one rule in three places. Today three different phrases sit side by side. Iryna just checked all three.”
+
+**Where does SOLID come in?**
+
+| Principle | How Anna checked the design |
+|---|---|
+| S · Single responsibility | Changing a word in the SMS leaves the report total alone. |
+| O · Open/closed | We can pass another compatible sender into `deliver`. New wording rules still require edits to `sms_text`. |
+| L · Liskov substitution | `PreviewChannel` promises delivery and always refuses. It can’t stand in for a working channel. |
+| I · Interface segregation | A preview needs an amount and a reason. It has no use for `send`. |
+| D · Dependency inversion | Delivery code expects the operation `send(phone, text)`. The caller of `deliver` supplies the actual SMS service. |
+
+**Your change.** Iryna wants the till to display the same text and send it to a chat only after separate confirmation. What should `outbox` contain after ten previews and one confirmation, starting with an empty list? Replace `record` with your own chat function. Did you have to edit `sms_text`? If the chat needs a “Show receipt” button, where does the shared wording end?
+
+---
+
+That evening Maksym sent a photo of an empty frame on the kitchen table. A lamp was reflected in the glass.
+
+*Are you in the glass again?* Anna asked.
+
+*This time I ducked under the table to stay out of the picture.*
+
+She zoomed in. The toe of a boot stuck out from under the table.
+
+*Friday at six?*
+
+*Half past five if you can. I’d like time to have dinner with you before the film.*
+
+Anna put “17:30” in her calendar. A minute later another message came in.
+
+*And I’ve bought a lemon. A whole one. For those two slices of yours.*
+
+[Friday. Row seven](../friday.md)
+
+### How a word in a text can break a report
+
+Back to Iryna’s first request. In the separate example below, find the line where the price stops being a number. There’s a [summary of all five principles](#summary) at the end of the chapter.
 
 ## S: one reason to change
 

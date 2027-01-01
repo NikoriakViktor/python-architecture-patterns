@@ -367,6 +367,12 @@ On Wednesday morning Iryna sent Anna two screenshots of order 73. The receipt sh
 
 [Wednesday. Who’s thirty hryvnias short?](foundations/what_is_a_pattern.md#wednesday)
 
+[Thursday. Show me what it’ll look like](foundations/solid.md#thursday)
+
+[Friday. Row seven](friday.md)
+
+[Saturday. Dmytro’s offer](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer) · [Monday. What happens if I just look?](foundations/clean_architecture.md#preview)
+
 In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
 
 ## Who it is for
