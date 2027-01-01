@@ -1186,6 +1186,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#night-fare" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Friday evening. Does the dog cost more after ten?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wrappers-that-can-be-stacked" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1193,6 +1204,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Wrappers that can be stacked">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-passenger-sees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the passenger sees
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-the-idea-somewhere-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try the idea somewhere else
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2933,6 +2972,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#night-fare" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Friday evening. Does the dog cost more after ten?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wrappers-that-can-be-stacked" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2940,6 +2990,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Wrappers that can be stacked">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-passenger-sees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the passenger sees
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#try-the-idea-somewhere-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try the idea somewhere else
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3084,8 +3162,19 @@
 
 <h1 id="decorator-pattern-in-python-example-and-decorator">Decorator Pattern in Python: Example and @decorator<a class="headerlink" href="#decorator-pattern-in-python-example-and-decorator" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A decorator adds behavior to an object by wrapping it into another object with the same interface. Wrappers can be stacked, and the order matters. The <code>@decorator</code> syntax in Python is the same idea for functions: logging, a cache, retries.</p>
-<p>A night ride costs one and a half times more. A pet in the car costs 50 UAH extra. Anna made a subclass for each case, and combined them for both together.</p>
+<h2 id="night-fare">Friday evening. Does the dog cost more after ten?<a class="headerlink" href="#night-fare" title="Permanent link">&para;</a></h2>
+<p>“Go ahead,” <a href="../composite/#bookmarks">Anna texted back</a>.</p>
+<p>Her phone rang straight away.</p>
+<p>“Do you like dogs?”</p>
+<p>“Love them. Why did you write yourself a reminder in the margin?”</p>
+<p>“Because the first time I tried to ask, you spent half an hour convincing me that dogs get more expensive after ten at night.”</p>
+<p>Anna opened the notebook. Under a large “255” she’d written “definitely right” and underlined it twice.</p>
+<p>“Hang on. Let me remember why.”</p>
+<p>In Iryna’s old exercise, a kilometre cost 12 UAH. After ten the distance charge went up by half. A pet cost an extra 50 UAH at any hour.</p>
+<p>“I figured every fare deserved a class of its own. For a night ride with a dog I’d inherit from both. I’d tested them both, after all.”</p>
+<blockquote>
+<p>Take three imaginary ten-kilometre rides. Travel at night without a dog, by day with one, then at night together. Write down the three fares before running the code.</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Ride</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">km</span> <span class="o">=</span> <span class="n">km</span>
@@ -3112,109 +3201,151 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>180 170 255
 </code></pre></div>
+<p>“180 and 170 check out. Where did the extra 25 come from?”</p>
+<p>Anna ran her pencil from <code>NightRide</code> to <code>super()</code>. She stopped.</p>
+<p>“I thought I’d go straight to <code>Ride</code> here. What if I don’t?”</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">([</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">NightPetRide</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>['NightPetRide', 'NightRide', 'PetRide', 'Ride', 'object']
+</code></pre></div>
+<p>“There’s the dog. For this object, the next class after <code>NightRide</code> is <code>PetRide</code>. On the way back out, I get 120 + 50 first, then 170 × 1.5. Half of fifty is my missing twenty-five.”</p>
+<p>She reversed the order of the base classes. The fare came to 230.</p>
+<p>“All sorted?” Maksym asked.</p>
+<p>“There’s a child seat for thirty on the next page.”</p>
+<p>The page held four new names. A seat on its own, a seat at night, a seat with a dog, a seat at night with a dog.</p>
+<p>“I’ve fixed one ride. Now I have to work out the order all over again for every new name. What if I just change the price on the ride itself?”</p>
+<p>She wrote 120, rubbed it out and wrote 180. Further down the page Iryna had asked to show the passenger both quotes side by side.</p>
+<p>“How do I get my 120 back now? If I save every combination as a class, I’ll be writing them forever. If I keep changing the same price, I lose the very thing I wanted to compare it with.”</p>
+<p>Maksym could hear her blowing eraser crumbs off the page.</p>
 <blockquote>
-<p>🤔 <strong>Predict first:</strong> Iryna expected 180 + 50 = 230, and got 255. Where is the order of the surcharges written? And how many classes will there be when a child seat is added?</p>
+<p>Leave the original quote on the table. What could you hand the next rule so it can change both the amount and the caption beneath it?</p>
 </blockquote>
-<details>
-<summary>Check yourself</summary>
-<p>The order is hidden in the line <code>class NightPetRide(NightRide, PetRide)</code>. Three surcharges give seven combinations, that is, seven classes, and four give fifteen.</p>
-</details>
-<p>A surcharge is not really a ride. It is <strong>put on top of</strong> a ride. So let each one hold a ride inside, ask for its price and add its own part.</p>
+<p>“What did you cover my note with that day?” Maksym asked.</p>
+<p>“Tracing paper. I was drawing the route.”</p>
+<p>Anna found a thin sheet between the pages. She’d outlined a city block in blue pencil. A street name showed through.</p>
+<p>“Look. I can add a stop and still see the original route. And I can lay another sheet over both. The driver still sees one map.”</p>
+<p>She held the sheet up to the light.</p>
+<p>“I can do that with the quote. The night rule asks the ride for a price and description. It returns its own price and adds ‘night’ to the description. Then I hand the night quote to the pet rule. It doesn’t care what’s inside as long as it can ask for <code>cost()</code> and <code>describe()</code> again.”</p>
+<p>“And the daytime quote?”</p>
+<p>“Still under the tracing paper. I never touched it.”</p>
+<p>Now Anna recognised <strong>Decorator</strong>. A wrapper takes one object and offers the same operations itself. That lets the result of one step stand in for the original object at the next step.</p>
 <h2 id="wrappers-that-can-be-stacked">Wrappers that can be stacked<a class="headerlink" href="#wrappers-that-can-be-stacked" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BaseRide</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">km</span> <span class="o">=</span> <span class="n">km</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"ride </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="si">}</span><span class="s2"> km"</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Extra</span><span class="p">:</span>                                    <span class="c1"># base decorator</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ride</span><span class="p">):</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="o">=</span> <span class="n">ride</span>                        <span class="c1"># the same interface inside</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + night"</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">class</span><span class="w"> </span><span class="nc">ChildSeat</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">+</span> <span class="mi">30</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + seat"</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pet</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">+</span> <span class="mi">50</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + pet"</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># the order of wrappers affects the price</span>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
-<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">ChildSeat</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BaseRide</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">km</span> <span class="o">=</span> <span class="n">km</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"ride </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">km</span><span class="si">}</span><span class="s2"> km"</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Extra</span><span class="p">:</span>                                    <span class="c1"># base decorator</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ride</span><span class="p">):</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="o">=</span> <span class="n">ride</span>                        <span class="c1"># the same interface inside</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + night"</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="k">class</span><span class="w"> </span><span class="nc">ChildSeat</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">+</span> <span class="mi">30</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + seat"</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pet</span><span class="p">(</span><span class="n">Extra</span><span class="p">):</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">+</span> <span class="mi">50</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" + pet"</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="n">ride</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">Night</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>                 <span class="c1"># the order of wrappers affects the price</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">ride</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">ride</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">ChildSeat</span><span class="p">(</span><span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> <code>Pet(Night(BaseRide(10)))</code> costs 230. How much does <code>Night(Pet(BaseRide(10)))</code> cost?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ride 10 km + night + pet = 230
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>150
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ride 10 km + night + pet = 230
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>150
 </code></pre></div>
+<h3 id="what-the-passenger-sees">What the passenger sees<a class="headerlink" href="#what-the-passenger-sees" title="Permanent link">&para;</a></h3>
+<p>Build three quotes from one object. For the third, add a seat to a night ride with a dog. Then swap the night and pet rules. Which order breaks Iryna’s rule?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">day</span> <span class="o">=</span> <span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">night</span> <span class="o">=</span> <span class="n">Night</span><span class="p">(</span><span class="n">day</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">with_dog</span> <span class="o">=</span> <span class="n">Pet</span><span class="p">(</span><span class="n">night</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">with_seat</span> <span class="o">=</span> <span class="n">ChildSeat</span><span class="p">(</span><span class="n">with_dog</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">assert</span> <span class="n">Night</span><span class="p">(</span><span class="n">Pet</span><span class="p">(</span><span class="n">day</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">==</span> <span class="mi">255</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">assert</span> <span class="n">Pet</span><span class="p">(</span><span class="n">ChildSeat</span><span class="p">(</span><span class="n">night</span><span class="p">))</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span> <span class="o">==</span> <span class="n">with_seat</span><span class="o">.</span><span class="n">cost</span><span class="p">()</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">assert</span> <span class="n">day</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span> <span class="o">==</span> <span class="n">BaseRide</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">day</span><span class="o">.</span><span class="n">cost</span><span class="p">(),</span> <span class="n">with_dog</span><span class="o">.</span><span class="n">cost</span><span class="p">(),</span> <span class="n">with_seat</span><span class="o">.</span><span class="n">cost</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>120 230 260
+</code></pre></div>
+<p>“So I can still put together a bad fare,” Anna said. “At least now I can point to the line where I did it.”</p>
+<p>Three independent yes-or-no options give eight selections including the basic ride. Anna’s original plan of naming every selection separately would take seven subclasses. Here three concrete wrappers suffice. There are still just as many selections to test.</p>
+<p>With the <a href="../composite/#bookmarks">box of books</a>, Anna combined answers from several items. Here she changes the answer from a single ride. All <code>Extra</code> does is store a reference. Each concrete wrapper implements the ride methods.</p>
+<h3 id="try-the-idea-somewhere-else">Try the idea somewhere else<a class="headerlink" href="#try-the-idea-somewhere-else" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Photo printing.</strong> Add a white border 1 cm wide on every side of a 10 × 15 cm print. Another operation doubles both dimensions. What size do you get in each order? Where should the border go if it must be exactly 1 cm wide on the finished print?</li>
+<li><strong>Café.</strong> Solomiia orders a coffee for 60 UAH. Syrup costs 10 and oat milk 15. Taras wants the same coffee without syrup. Do you have to remove anything from Solomiia’s order? Would you even write classes if the till only needed to total fixed extras?</li>
+<li><strong>Taxi.</strong> A voucher takes 20 UAH off. The fare must be at least 60 after all discounts. Try both orders on a six-kilometre ride with no extras.</li>
+</ol>
 <details>
-<summary>Check yourself</summary>
-<p>255. Now the night rate multiplies the pet fee too: (120 + 50) × 1.5. You can swap the wrappers, but the order changes the price.</p>
+<summary>Open after working it out</summary>
+<p>Border then enlargement gives a 24 × 34 cm print with a 2 cm border. Enlargement then border gives 22 × 32 cm with the required 1 cm border. The outermost wrapper performs the last operation.</p>
+<p>One base can give you two independent quotes of 85 and 75 UAH. A list of extras and <code>sum</code> will do for fixed prices. Wrappers become useful when each option also changes the description or preparation in its own way.</p>
+<p>Six kilometres cost 72 UAH. Discount then minimum gives 60. Reverse them and you get 52. If the minimum applies even without a voucher, it makes sense as a separate outer wrapper.</p>
 </details>
-<p>Every wrapper has the same methods as the ride, so the next one does not notice the difference. This is a <strong>decorator</strong>. The order is now visible at the place of the call.</p>
 <h2 id="the-same-idea-for-functions">The same idea for functions<a class="headerlink" href="#the-same-idea-for-functions" title="Permanent link">&para;</a></h2>
 <p><strong>The Pythonic way:</strong> a decorator function adds behavior to a <strong>function</strong>. Here it retries when an external API fails:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">retry</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>                            <span class="c1"># keep the name and the docstring</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>            <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>                <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>                    <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>                <span class="k">except</span> <span class="ne">ConnectionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"attempt </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"no attempts left"</span><span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="n">wrapper</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="k">return</span> <span class="n">decorator</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">calls</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([</span><span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">),</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">),</span> <span class="s2">"7 drivers nearby"</span><span class="p">])</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nd">@retry</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">free_drivers</span><span class="p">():</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">result</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        <span class="k">raise</span> <span class="n">result</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="k">return</span> <span class="n">result</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">free_drivers</span><span class="p">(),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">free_drivers</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">retry</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>                            <span class="c1"># keep the name and the docstring</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>                <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>                    <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>                <span class="k">except</span> <span class="ne">ConnectionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"attempt </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"no attempts left"</span><span class="p">)</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>        <span class="k">return</span> <span class="n">wrapper</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="k">return</span> <span class="n">decorator</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="n">calls</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([</span><span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">),</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">),</span> <span class="s2">"7 drivers nearby"</span><span class="p">])</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="nd">@retry</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">free_drivers</span><span class="p">():</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="n">result</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>        <span class="k">raise</span> <span class="n">result</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>    <span class="k">return</span> <span class="n">result</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">free_drivers</span><span class="p">(),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">free_drivers</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>attempt 1: timeout
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>attempt 2: timeout
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>7 drivers nearby | free_drivers
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>attempt 1: timeout
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>attempt 2: timeout
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>7 drivers nearby | free_drivers
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">Two kinds of &quot;decorators&quot;</p>
-<p>The Decorator pattern wraps an <strong>object</strong> in an object with the same interface. The <code>@decorator</code> syntax in Python wraps a <strong>function</strong> in a function. The idea is the same (a wrapper that adds behavior and delegates the rest), but these are different mechanisms. You can also apply <code>@</code> to a class, and you can implement the pattern without <code>@</code>.</p>
+<p class="admonition-title">What @ does</p>
+<p>Here <code>@retry(times=3)</code> is equivalent to writing <code>free_drivers = retry(times=3)(free_drivers)</code> after the undecorated function definition. The wrapper retries a read of the driver list. Retrying a payment after a timeout could charge someone twice if the first payment went through.</p>
+<p>Python’s <code>@</code> syntax applies a decorator to a function or class. The result need not be a wrapper. The ride example implements the pattern without <code>@</code>.</p>
 </div>
 <h2 id="decorator-roles-and-diagram">Decorator: roles and diagram<a class="headerlink" href="#decorator-roles-and-diagram" title="Permanent link">&para;</a></h2>
 <table>
@@ -3282,7 +3413,9 @@
         -Ride ride
     }
     Ride &lt;|.. BaseRide
-    Ride &lt;|.. Extra
+    Ride &lt;|.. Pet
+    Ride &lt;|.. Night
+    Ride &lt;|.. ChildSeat
     Extra o-- Ride
     Extra &lt;|-- Night
     Extra &lt;|-- ChildSeat
@@ -3301,18 +3434,23 @@
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Why does <code>Night</code> hold a ride instead of inheriting from <code>BaseRide</code>?</summary>
-<p>This way it wraps anything with <code>cost</code> and <code>describe</code>: a base ride or one that is already wrapped. Inheritance would need a class for every combination.</p>
+<p>This way it wraps anything with <code>cost</code> and <code>describe</code>: a base ride or one that is already wrapped. This avoids naming every combination separately.</p>
 </details>
 <details>
 <summary>Can you read <code>ride.km</code> on a wrapped ride?</summary>
-<p>No, you get <code>AttributeError</code>: <code>Extra</code> passes on only <code>cost</code> and <code>describe</code>. You can delegate the rest with <code>__getattr__</code>.</p>
+<p>No, you get <code>AttributeError</code>: <code>Pet</code> implements only <code>cost</code> and <code>describe</code>. You can delegate the rest with <code>__getattr__</code>.</p>
 </details>
 <details>
 <summary>What about <code>Night(Night(BaseRide(10)))</code>?</summary>
 <p>270: the surcharge is applied twice. The pattern itself does not protect you. Check such a rule where the wrappers are put together.</p>
 </details>
-<p><strong>Change one requirement.</strong> A promo code takes off 20 UAH, but the price cannot go below 60. One wrapper or two, and in which order?</p>
-<p><strong>What comes next.</strong> A decorator wraps one object. And if you need to hide five at once: <a href="../facade/">facade</a>.</p>
+<p>“By the way, whose dog is it?” Anna asked.</p>
+<p>“My neighbour’s. I promised I’d walk him tomorrow. I wanted to ask if you’d come along.”</p>
+<p>“What if I’d said I didn’t like dogs?”</p>
+<p>“I’d have walked him earlier.”</p>
+<p>“Bring him, then. And bring that pencil.”</p>
+<p>After the call Anna opened a message from Solomiia. The photo showed two coffees and a receipt. “Taras ordered on the website. I repeated the order in the bot. How come I have an order number but no milk was reserved for my coffee?”</p>
+<p><strong>Next.</strong> Anna will compare the checkout steps on the website and in the bot in <a href="../facade/">Facade</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
