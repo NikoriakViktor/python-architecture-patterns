@@ -104,6 +104,7 @@ plugins:
           site_description: "An open book on architecture and design patterns in Python: clean architecture, SOLID, the 23 GoF patterns, choosing a database and framework, AI agents."
           nav_translations:
             "Головна": "Home"
+            "Понеділок Максима": "Maksym’s Monday"
             "Частина I. Основа: шари, UML, принципи": "Part I. Foundations: layers, UML, principles"
             "Що таке патерн проєктування": "What is a design pattern?"
             "Чиста архітектура": "Clean architecture"
@@ -200,6 +201,7 @@ validation:
 
 nav:
   - "Головна": index.md
+  - "Понеділок Максима": monday.md
   - "Частина I. Основа: шари, UML, принципи":
     - "Що таке патерн проєктування": foundations/what_is_a_pattern.md
     - "Чиста архітектура": foundations/clean_architecture.md

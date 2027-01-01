@@ -357,7 +357,9 @@ Anna typed *I could take the afternoon off work…* and deleted it.
 
 *Will do. And get that sock out from under the sofa. I saw it too.*
 
-## The fourth tariff
+[Maksym’s Monday. The boy in the oversized cap](monday.md)
+
+## The fourth tariff { #fourth-tariff }
 
 A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
 
