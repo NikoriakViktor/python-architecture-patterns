@@ -426,7 +426,7 @@ It silently gives no discount: `PROMOS.get(self._promo, 0)` returns 0. It is kin
 
 **Change one requirement.** The minimum order is now 150 UAH. Into which method do you put the check, so that the customer does not see an error after the very first dish?
 
-**What comes next.** Every Tuesday Olena orders the same thing. Why assemble the order again if last week's one already exists: [prototype](prototype.md).
+[Friday before the cinema. Who added the third stop?](prototype.md#week)
 
 <!-- links -->
 
