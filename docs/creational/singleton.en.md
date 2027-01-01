@@ -5,9 +5,198 @@ description: "Singleton in Python in five ways: a module, __new__, a decorator, 
 
 # Singleton Pattern in Python: Five Ways and Their Problems
 
-**In short.** A singleton guarantees that a class has exactly one object. In Python the simplest singleton is a module: it is imported once. The second simple way is a function with `functools.cache`. Classes with `__new__` or a metaclass are rarely needed, and hidden global state gets in the way of tests.
+## Monday. Where did the sixth kit go? { #reserve }
 
-The tariffs are in a file. Each part of "Smachno" reads them by itself when it needs them. Iryna raises the price of a kilometre to 14 UAH, and Olena calls at once: the basket shows one sum and the receipt shows another.
+[On Friday Maksym got her tea without lemon.](prototype.md#week) They watched two short films. After the second Anna leaned over.
+
+“Shall we go?”
+
+“What about the third one?”
+
+“I want to talk to you about the second while I can still remember it.”
+
+They talked all the way to Anna’s gate. On Monday morning Maksym sent her a photograph of a bench on their street.
+
+*That’s how she was sitting in the film. She could see who came out of the building after all.*
+
+Anna was about to argue when Solomiia pulled up a chair.
+
+“Can I run a test on your machine? For some reason it only works when it’s alone.”
+
+They went back to [the six kits and the one to keep in reserve](../foundations/four_questions.md#layers). Marta Petrivna wanted to compare two options using the same figures. Release the lot and six were available. Keep one at the warehouse and five were available. Both options were still on paper.
+
+“I asked the agent on Friday to give everyone the same settings,” Anna said. “That way the screen and the printout would always agree. Why should I have to say how many to keep back twice?”
+
+Solomiia ran the regular case. Six. She tried the reserve case. Five. Back to the regular case.
+
+Five.
+
+“You’ve deducted a kit somewhere.”
+
+“Look at the number I’m passing in.”
+
+Six every time. Anna ran the regular test in a fresh process. It passed. She ran both, regular first, then reserve. Both passed. She reversed the order. The second test failed.
+
+“We could always run the regular one first,” Solomiia suggested.
+
+Anna looked at her closely.
+
+“Are you serious?”
+
+“I want to hear why we shouldn’t.”
+
+Anna underlined both calls to `available(6)`.
+
+“Suppose I give you this line on a slip of paper. Can you tell me what you’ll get?”
+
+“Can you?”
+
+Anna turned the slip over.
+
+“I’d need to know what somebody did earlier. Where on this slip does it say I have to know who was here before me?”
+
+> Pause here. The stock count hasn’t changed. What could the previous test have left behind? How could you prove it without changing the order of the tests?
+
+Solomiia fetched the kitchen scales. She set an empty mug on them and pressed Tare. The display read zero. She lifted the mug off and handed it to Anna.
+
+“Weigh it.”
+
+Anna put it back. Zero.
+
+“You’ve already allowed for my mug. Give me a second.”
+
+She took the mug off, zeroed the empty scales and put it back on.
+
+“Two hundred and forty grams. Same mug both times. Where did you press Tare in the program?”
+
+### Find the line whose effect outlived its test
+
+Run this in normal Python mode with assertions enabled. We catch the last failure deliberately so you can also see the result of the identity check with `is`. In this exercise stock is six and the reserve is either zero or one.
+
+```python
+class Policy:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.reserve = 0
+        return cls._instance
+
+
+def available(stock):
+    return stock - Policy().reserve
+
+
+def test_regular():
+    assert available(6) == 6
+
+
+def test_reserve():
+    Policy().reserve = 1
+    assert available(6) == 5
+
+
+test_regular()
+test_reserve()
+try:
+    test_regular()
+except AssertionError:
+    print("expected 6, got", available(6))
+
+print(Policy() is Policy())
+```
+
+```text
+expected 6, got 5
+True
+```
+
+“There.” Anna put her finger on `Policy().reserve = 1`. “I thought those parentheses got me fresh settings every time. But here the second call gives me the very same object. The test finished. The one stayed behind.”
+
+“Shall we set it back to zero at the end?”
+
+“What if the assertion fails before we get there? And why should the next test have to trust me to tidy up?”
+
+She wrote `available(6, policy)` on the slip.
+
+“For one report I want the screen and the printer to use the same rule. For two experiments I want two different rules. I said ‘one for everyone’ and never stopped to ask who everyone was.”
+
+### Putting a name to it
+
+**Singleton** limits the number of instances to one and provides a shared access point. Here the class stores its first instance in `_instance`. This sequential example runs in one interpreter. Another process can have its own instance.
+
+Anna found two separate problems.
+
+- **Hidden dependency.** The signature `available(stock)` gives no clue that the reserve rule also affects the answer. Even an immutable rule can be hidden this way.
+- **Shared mutable state.** One test can change the conditions of the next. An ordinary dictionary can have the same effect if both tests receive the same dictionary and one mutates it.
+
+### Will it work in both orders?
+
+Run this block separately. Anna supplies the rule from outside. That’s [dependency injection](../foundations/four_questions.md#dependency). Each test sets up its own conditions.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Policy:
+    reserve: int = 0
+
+
+def available(stock, policy):
+    return stock - policy.reserve
+
+
+def test_regular():
+    assert available(6, Policy()) == 6
+
+
+def test_reserve():
+    assert available(6, Policy(reserve=1)) == 5
+
+
+for run in [(test_regular, test_reserve), (test_reserve, test_regular)]:
+    for test in run:
+        test()
+    print("OK")
+```
+
+```text
+OK
+OK
+```
+
+**Test the idea.** Create one `policy = Policy(1)` and pass it to both calculations for the screen and the printout. Do you need to forbid all other instances for these two calls to share a rule? Now ask the agent to restore the old signature `available(stock)`. What would you ask before accepting the change?
+
+### Try other settings
+
+| Situation | What would you want to know? |
+|---|---|
+| Two photographers share a printer. The first printed in black and white | How would you print in colour regardless of the previous job? |
+| Two communities view a rainfall map. One selects the last hour, the other the last day | What can everyone share? What belongs to each view? |
+| Two cashiers on different computers sell the last seat at a short film | Will one object in each program help? Where should the booking decision happen? |
+
+<details markdown="1">
+<summary>Check your reasoning</summary>
+
+The printer can be shared while each job specifies its own colour mode. Both maps can use the same observations while each view selects its own time window. The cashiers need an [atomic operation](../architecture/unit_of_work.md#olena) shared across both tills, such as inserting a booking with a unique constraint on the screening and seat together. Two local singletons cannot enforce that.
+
+</details>
+
+Anna handed the scales back to Solomiia. Maksym’s bench was still on her screen.
+
+*Were you standing or sitting when you took that?*
+
+A minute later a second photo arrived. From the bench a parked van blocked the doorway.
+
+*Anna, I’m going to miss my tram now.*
+
+*At least I know who I want to watch the second film with again.*
+
+## From Anna’s old notebook. Two rates at Smachno
+
+In an earlier exercise Iryna changed the rate from 12 to 14 UAH per kilometre. The basket already sees the new rate. The receipt calculation still uses the old one. Both are quoting the same unconfirmed purchase here. An issued receipt should keep the amount agreed at the time, even if today’s rate changes.
 
 ```python
 class PlainSettings:
@@ -29,9 +218,9 @@ reading the file…
 basket: 70 | receipt: 60
 ```
 
-> 🤔 **Predict first:** the file was read twice, and now there are two sets of tariffs. Where do you make sure that there is one object: in the basket, in the receipt, or in the class itself?
+> How could the basket and receipt calculation share an agreed rate while still letting us compare it with another?
 
-The basket and the receipt know nothing about each other, so the first answer is usually this: let the class itself see to it that it has one instance. This is a **singleton**. Below we will see that it works, and why you have to pay for it.
+Create the settings once when preparing a quote and pass them to both functions. Below we examine the alternative where the class itself limits how many instances exist.
 
 ## A class that does not create a second object
 
@@ -105,7 +294,7 @@ from functools import cache
 
 
 @cache
-def get_settings():                       # the body runs once
+def get_settings():                       # sequential calls reuse the cached result
     print("reading settings from the file…")
     return {"km": 12, "night": 1.5}
 
@@ -220,18 +409,20 @@ The check `if cls._instance is None` followed by the creation is **check-then-ac
 
 > 🤔 **Predict first:** five threads ask at the same moment: "Is there an instance yet?" How many of them hear "no"?
 
+In this experiment a barrier holds all five workers just after they see an empty slot in `Pool`. This forces a particular race so we can reproduce it. `SafePool` uses a lock for creation. We keep the objects alive while comparing their identities.
+
 ```python
 import threading
-import time
+from concurrent.futures import ThreadPoolExecutor
 
 
 class Pool:
     _instance = None
-    _lock = threading.Lock()
+    _gate = threading.Barrier(5)
 
     def __new__(cls):
         if cls._instance is None:
-            time.sleep(0.05)                  # opening a database connection
+            cls._gate.wait(timeout=10)
             cls._instance = super().__new__(cls)
         return cls._instance
 
@@ -244,18 +435,15 @@ class SafePool:
         if cls._instance is None:             # quick check without the lock
             with cls._lock:
                 if cls._instance is None:     # second check, now under the lock
-                    time.sleep(0.05)
                     cls._instance = super().__new__(cls)
         return cls._instance
 
 
 for cls in (Pool, SafePool):
-    ids = set()
-    threads = [threading.Thread(target=lambda: ids.add(id(cls()))) for _ in range(5)]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join()
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        futures = [executor.submit(cls) for _ in range(5)]
+        instances = [job.result() for job in futures]
+    ids = {id(obj) for obj in instances}
     print(f"{cls.__name__}: {'one instance' if len(ids) == 1 else 'SEVERAL instances'}")
 ```
 
@@ -319,7 +507,7 @@ print(delivery_price(5, {"km": 20}))          # in a test, without any mocks
 | **Participants** | `Singleton` (stores the only instance and returns it instead of creating a new one) |
 | **When to use it** | there really is one such resource per process: settings, a connection pool, a logger |
 | **When not to use it** | almost every time you just want "to reach it easily from anywhere": this is a global variable that hides dependencies and breaks tests (the state survives between tests) |
-| **The Pythonic way** | a **module** is already a singleton: Python imports it once and caches it in `sys.modules`. Or put `functools.cache` on a factory function |
+| **The Pythonic way** | Ordinary imports under the same name reuse the module in the interpreter’s `sys.modules`. `@cache` stores a result per call key. |
 
 **The canonical GoF structure**, with the roles named as in the books:
 

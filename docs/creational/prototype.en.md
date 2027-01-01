@@ -397,7 +397,7 @@ It fails with `TypeError`: a lock cannot be copied. Then you write your own `__d
 
 **Change one requirement.** The order now has a payment number. Should the copy inherit it too? Where do you write this rule?
 
-**What comes next.** A prototype makes a second object out of the first. And if there must be no second one at all: [singleton](singleton.md).
+[Monday. Where did the sixth kit go?](singleton.md#reserve)
 
 <!-- links -->
 
