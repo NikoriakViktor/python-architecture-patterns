@@ -5,13 +5,11 @@ description: "The seven structural design patterns in Python: Adapter, Bridge, C
 
 # Structural Design Patterns in Python: Which One to Use
 
-**In short.** Structural patterns show how to put classes and objects together into a larger structure and not break it when parts change. Almost all of them rest on one technique: an object keeps another object and passes the work to it. Choose by the problem in the table below.
+[On Tuesday Anna decided what to copy.](../creational/comparison.md#repeat) By Wednesday morning the call sheet is ready. The partner sends one word, `closed`. What can Solomiia write down without picking up the phone?
 
-Every class in "Smachno" works. It becomes awkward when you have to connect them: the map returns metres and we expect kilometres; the bot and the site repeat the same steps; there are so many surcharges that every combination has its own class.
+[Start with the call to stop B.](adapter.md#gate)
 
-**The shared idea:** how to combine classes and objects into a larger structure so that its parts can be replaced and recombined. Almost all structural patterns are a **wrapper** or a **composition**: one object holds another and forwards calls to it. The difference is *why* you wrap.
-
-Find your pain in the table, and you will learn the name afterwards:
+**Structural patterns** help us connect parts that already exist. In the Smachno exercises a map gives metres where a calculator expects kilometres, the bot and the website repeat a sequence of steps, and each combination of surcharges seems to need a new class. The same technique of delegating work to another object can serve different purposes. What needs to change independently?
 
 | What hurts | Pattern |
 |---|---|

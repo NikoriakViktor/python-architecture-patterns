@@ -379,7 +379,7 @@ Elapsed time alone tells us little. A builder is useful for accumulating parts a
 
 **Change one requirement.** A drone, which needs no bag, joins the bicycle and the car. Which of the three versions accepts it without extra code?
 
-**What comes next.** The objects are created. Now let us connect them so that they fit together: [structural patterns](../structural/index.md).
+[Wednesday. Did B answer?](../structural/adapter.md#gate) · [Seven structural patterns](../structural/index.md)
 
 <!-- links -->
 
