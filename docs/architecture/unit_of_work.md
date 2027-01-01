@@ -423,6 +423,8 @@ already accepted
 
 — Ти мені ще з першого курсу винен булочку з маком.
 
+[Четвер у «Хлібному кошику». Яке виправлення має отримати Тарас?](domain_events.md#correction)
+
 ## У справжніх проєктах
 
 - **Django.** Роль UoW грає `with transaction.atomic():`, а дії після збереження реєструють через `transaction.on_commit(...)`. Так зроблено в сервісах [Notes Chat App](https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/).
