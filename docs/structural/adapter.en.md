@@ -5,9 +5,216 @@ description: "The Adapter pattern in Python: how to connect someone else's inter
 
 # Adapter Pattern in Python: Example and UML
 
-**In short.** An adapter turns the interface of someone else's class into the one your code expects: other method names, other units, another response format. All the differences live in one class, and the rest of the program does not know about them. For one function a wrapper function is enough.
+## Wednesday. What exactly is closed? { #gate }
 
-Anna found a better map service. Its method has a different name, so a condition was added to the price calculation. That same evening Olena was shown a price of 88,800 UAH.
+At eight forty Solomiia put [yesterday’s sheet](../creational/comparison.md#repeat) in front of Anna. Stop B came first. In the margin she’d written “Ask about the gate”.
+
+“You can cross that one off,” Anna said. “We’ve heard from the partner.”
+
+There was a zero beside B on the screen. Solomiia dialled anyway.
+
+“Good morning. It’s Bread Basket. We’re coming over today and… Yes, hang on, let me write that down. On the pharmacy side? How many should we bring, then?”
+
+Solomiia put a two in the empty box. Underneath, in tiny letters, she added “They’ll meet us at the side gate.”
+
+“They’re replacing the hinges on the main gate. The people are there. They’re asking for two kits.”
+
+Anna leaned closer to the monitor.
+
+“Who sent the zero, then?”
+
+### Where the zero came from
+
+The agent had connected the partner’s data to a practice copy of the sheet. There was just one entry for B.
+
+```json
+{"gate": "closed"}
+```
+
+“I wrote the instruction myself,” Anna remembered. “‘If closed, put zero.’ I thought it meant the distribution point. All right. I’ll take that condition out and keep the quantity from their table.”
+
+She opened the record again.
+
+“Solomiia, where’s the quantity?”
+
+“Under my pencil.”
+
+“Then I’ll take yesterday’s. It was two as well.”
+
+Solomiia covered the two with her thumb.
+
+“I haven’t got through to them yet. How many have they asked for?”
+
+Anna crossed out yesterday’s figure so hard the pencil tip broke.
+
+“Look, I even guessed right. If we’d only checked the result after the call, I’d have signed off on the agent’s work.”
+
+In the margin she wrote “gate closed” three times. Beside the first she put zero, beside the second a two. She left the third blank.
+
+“I’ve got one answer on their side. On ours all three are possible. What am I supposed to write in the program to make it pick the right one?”
+
+> Pause before the hint. Which question could you cross off the sheet **before the call**? Which one must stay, even if you know exactly what every word in the reply means?
+
+Taras, who’d been rummaging through a drawer for a pencil sharpener, put the van keys on the desk.
+
+“Just tell me one thing. Can I drive through that gate?”
+
+“No,” Anna said at once.
+
+“Thanks. That’s all I needed.”
+
+Anna watched him go.
+
+“I answered him without a second thought. And I can’t answer Solomiia from the very same line. Because he asked about the gate.”
+
+She ruled two columns on the sheet. “Is the gate open?” No. “How many kits?” We don’t know yet.
+
+“The partner can keep sending `closed`. Where their data enters our program, I’ll translate it as ‘gate closed’. If they send a quantity, I’ll read that too. We’ll decide here who to call first and what to tell Taras.”
+
+### Where translation ends
+
+Anna has just described **Adapter**. The charity’s program expects to call `reply(stop)` and get a reply with two fields. The partner offers `lookup(code=...)` and returns a dictionary. The adapter translates the call and the values. It has no grounds for turning a missing reply into a refusal.
+
+In this exercise the partner sends quantities as strings of digits from 0 to 9. An absent field or `None` means unknown. The string `"0"` means a confirmed zero. An unfamiliar gate status stays unknown. Only vehicle access through this gate is described here.
+
+**Before running the code**, predict the next step for each row. B is the record before the call. X, Y and Z are fictional test cases. Run the two blocks in order in Python 3.10 or later.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Reply:
+    gate_open: bool | None
+    kits: int | None
+
+
+class Partner:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def lookup(self, code):
+        return self.rows[code]
+
+
+class PartnerAdapter:
+    def __init__(self, partner):
+        self.partner = partner
+
+    def reply(self, stop):
+        row = self.partner.lookup(code=stop)
+        gate = {"open": True, "closed": False}.get(row.get("gate"))
+        raw = row.get("requested")
+        if raw is None:
+            return Reply(gate, None)
+        if not isinstance(raw, str) or not raw.isascii() or not raw.isdecimal():
+            raise ValueError("invalid quantity")
+        return Reply(gate, int(raw))
+
+
+def next_step(source, stop):
+    answer = source.reply(stop)
+    if answer.kits is None:
+        return "ask quantity"
+    if answer.kits == 0:
+        return "no kits"
+    if answer.gate_open is not True:
+        return "check access"
+    return "review route"
+
+
+source = PartnerAdapter(Partner({
+    "B": {"gate": "closed"},
+    "X": {"gate": "closed", "requested": "0"},
+    "Y": {"gate": "closed", "requested": "2"},
+    "Z": {"gate": "open", "requested": "2"},
+}))
+
+for stop in ("B", "X", "Y", "Z"):
+    print(stop, next_step(source, stop))
+```
+
+```text
+B ask quantity
+X no kits
+Y check access
+Z review route
+```
+
+“Once we enter two for B, it’ll look just like Y. Why check access again?” Solomiia asked. “I’ve already written down the bit about the side gate.”
+
+“On paper. Show me where in those two fields it says where the pharmacy is and who’ll meet Taras.”
+
+Solomiia ran a fingernail under her note.
+
+“We need to keep that too, then.”
+
+“Yes. And until we have somewhere to put it, I won’t say the route’s ready.”
+
+### Can we swap sources?
+
+Imagine a dispatcher entering confirmed information directly. Here `Desk` gives one fixed reply for test case Y. Try substituting it for the partner service without touching `next_step`.
+
+```python
+class Desk:
+    def reply(self, stop):
+        return Reply(False, 2)
+
+
+assert source.reply("B") == Reply(False, None)
+assert source.reply("X") == Reply(False, 0)
+assert source.reply("Y") == Desk().reply("Y")
+assert next_step(source, "Y") == next_step(Desk(), "Y") == "check access"
+
+bad = PartnerAdapter(Partner({"X": {"requested": "-1"}}))
+try:
+    bad.reply("X")
+except ValueError as error:
+    print(error)
+else:
+    raise AssertionError("invalid quantity accepted")
+```
+
+```text
+invalid quantity
+```
+
+“So we can change the rule about who to call even if the partner hasn’t changed a thing?” Solomiia asked.
+
+“And if they rename `requested` to `pieces` tomorrow, I’ll only have to change the translation. I want the confirmed-zero test to fail when they do that. Otherwise we’ll start ringing back everyone who’s already answered.”
+
+**Test Anna’s claim.** In row X only, rename `requested` to `pieces`. Run both blocks again. Which line of output changed? Which assertion caught it? If you change the whole source format, update the other examples to match.
+
+### The same trap elsewhere
+
+- **Cinema.** The box office says online sales have ended. Can you tell Maksym there are no seats left? What should you ask the cashier?
+- **River gauge.** One instrument reports 125 cm, another 1.25 m. What can you convert if they share a gauge zero? What else do you need if their zeros differ?
+- **Map.** A new service returns route lengths in metres. The old calculator expects kilometres. Does the pricing formula have to change? If the service can’t find a route, is the distance zero?
+
+<details markdown="1">
+<summary>Check your answers</summary>
+
+Ask about seat availability separately. Divide centimetres by a hundred to get metres. To compare water surface elevations when gauge zeros differ, you need the elevations of both zeros in a common vertical datum. Divide the route length in metres by a thousand. If no route is returned, report that separately to the code that decides whether to quote a price.
+
+</details>
+
+Taras came back with the sharpener. He sharpened Anna’s pencil and slid the sheet over to Solomiia.
+
+“Will you draw me a map to that side gate?”
+
+Solomiia drew the pharmacy, the side gate and two arrows. Then a third arrow pointing the other way.
+
+“What’s that one?”
+
+“That’s for the way back. They do good coffee there.”
+
+“What would you like?”
+
+Beside the third arrow Solomiia wrote “For two.”
+
+## From Anna’s old notebook. How did it come to 88,800 hryvnias?
+
+In an old Smachno exercise Anna connected a different mapping service. Olena saw two prices for the same journey. Try to spot the mistake before running the code. The next two examples run independently.
 
 ```python
 class OwnMap:
