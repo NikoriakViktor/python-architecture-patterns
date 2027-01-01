@@ -115,9 +115,251 @@ On the way out Maksym paused at the door.
 
 [That evening Maksym called Dmytro. Read their conversation in News Hub](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#six-and-two)
 
+## What the test counted
+
+[At breakfast the next morning Maksym showed Anna News Hub. Try spotting the missing correction before she does.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#correction)
+
+On their way out Anna slipped the receipt into her pocket.
+
+“Can I have that?” Maksym asked.
+
+“I thought you wanted to keep the news down to one copy.”
+
+“I want the bit in your handwriting.”
+
+She gave him the receipt. He took a photo of the back and handed it back.
+
+On the tram Anna opened the photo he’d sent her. There were two lines about bread, a bus number and an arrow between two times. Something still bothered her.
+
+*What exactly did the agent’s first test check?* she wrote.
+
+*That I got one message.*
+
+*Would it have passed if the message had been blank?*
+
+Three dots appeared, vanished, then appeared again.
+
+*Just tried it. Yes.*
+
+Anna opened her notebook. Beside “one message” she wrote “Can I still catch the bus?”
+
+**Before you look at the next change**, decide what evidence you’d ask the agent for. Who can tell you whether the result is right?
+
+## Two bags by the door
+
+[On Saturday Olena tried switching off an alert while the message was still in the queue.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#saturday)
+
+By the time the shelf was level, Dmytro had drawn three boxes on the back of the instructions. The first held the timetable. The second held Olena’s choices. The third was the queue.
+
+“Where does the decision go?” he asked.
+
+Anna started to draw a fourth box.
+
+“Another service?” Maksym asked.
+
+“I was going to say yes.” She put the cap back on the pen. “What would I need to answer your mum if the internet went down right now?”
+
+Dmytro covered the drawing with his hand.
+
+“The job. Her current subscription. The latest version of the timetable,” Anna said. “Give me those three things on paper and I can tell you whether to send it.”
+
+“Then what’s the fourth box for?”
+
+Anna wrote `decide(job, active, timetable)` inside it.
+
+“One function. The worker gets the current facts, asks the function and hands the message over only if the answer is yes. Now I can check the rule without sending your mum anything.”
+
+**Change one fact.** Olena still wants her alert. While the job waits, the operator moves the departure again. Which part knows the new time? Which part should reject the old job? What would have to happen for the new time to reach Olena?
+
+At the door Maksym picked up both bags.
+
+“You could drop mine off tomorrow,” Anna said.
+
+He put her bag down.
+
+“Are you asking me to come over tomorrow?”
+
+“Yes.”
+
+“Good. I was running out of excuses to walk past your place.”
+
+He picked up the bag again.
+
+“And now?” she asked.
+
+“Now I’m walking you home.”
+
+## Sunday. Until the credits roll { #sunday }
+
+When Maksym finally rang the doorbell, Anna was watching him through the peephole. She opened the door so fast he still had his finger on the button.
+
+“Been there long?” he asked.
+
+“Just come in.”
+
+On the paper bag, in Olena’s handwriting, were the words “For Anna. 2.” Underneath, in Maksym’s, “Hands off.”
+
+“Did it work?”
+
+“Count them.”
+
+There were two. Once they were warm, Anna broke one in half and gave him the bigger piece.
+
+“I knew you’d do that. I knew it on the tram yesterday.”
+
+In the kitchen he hung his jacket over the back of a chair. While the kettle boiled, he opened and closed the cupboard under the sink twice.
+
+“How long’s that door been hanging like that?”
+
+“Ever since I moved in.”
+
+“Have you got a screwdriver?”
+
+“Somewhere.”
+
+She pulled out the junk drawer. Maksym looked over her shoulder.
+
+“Anna, close it.”
+
+“Hang on, there’s a yellow one in here…”
+
+“Downstairs I told myself I’d go just one day without fixing anything for you.”
+
+She turned round. He was smiling, but he had a firm grip on the edge of the drawer. Anna let go of the handle and he slid it shut himself.
+
+“What did you have in mind instead?” she asked.
+
+“I knew on the way over.”
+
+Anna took the kettle off the hob. She cut two thin slices of lemon. The third took off nearly half the lemon.
+
+“I wanted you to kiss me,” she said, looking down at the slice. “Yesterday, outside my building.”
+
+“Then why did you show me where they’d replaced the pipes?”
+
+“Because you weren’t saying anything. And for some reason I thought that meant I had to.”
+
+“They replaced an awful lot of pipe,” Maksym said.
+
+She laughed and finally looked up at him.
+
+“What about today?” he asked.
+
+Anna nodded.
+
+His lips brushed the corner of her mouth. She was still smiling. The second time, Anna kissed him.
+
+By the time they remembered the tea, they had to put the kettle on again.
+
+---
+
+Maksym picked the film. Anna had one condition. If he’d seen it before, just this once he had to let her work out who the murderer was.
+
+Twenty-three minutes in, he asked if they could turn it off.
+
+Anna paused the film. A man in a hat hung there on the screen, one foot poised over a puddle.
+
+“Do you want to go home?”
+
+“I don’t know. Can I sit here for a bit?”
+
+“Of course.”
+
+She started folding the laundry. She found a match for one sock and set another aside. She wanted to ask what he was thinking. More than that, she wanted him to tell her without her having to ask.
+
+“You know those long voice messages you used to send me? Sometimes I’d just listen to the very end.”
+
+“The bit where I say goodbye for the third time?”
+
+“After that. Once you forgot to stop recording. You were walking around the kitchen, the tap was running. A spoon hit the floor. Then you let out the most magnificent string of swear words.”
+
+“Oh God. I was hoping you hadn’t heard that.”
+
+“I had my headphones on. It was like sitting right here while you pottered about. I even knew when you’d pick up the spoon.”
+
+“When?”
+
+“Once you’d finished the dishes. You wouldn’t pick it up with wet hands.”
+
+Anna laid a towel across her knees.
+
+“And some days I’d spend all day thinking up things to tell you.”
+
+“I know. I liked hearing about Solomiia too.”
+
+“Thank you very much.”
+
+He held out his hand. She slipped hers into it.
+
+“I thought once I got home I’d know what to do with a whole day. It’s still easier if somebody rings in the morning and tells me where to go and what to bring. Like yesterday with that shelf.”
+
+“And today?”
+
+“Today I’ve spent the last ten minutes wishing you’d lie down here beside me. Trying to think how to say it.”
+
+Anna put the towel aside.
+
+“That was pretty good just then.”
+
+For a while they lay there quietly. From where she was, she could see the missing sock under the sofa. She decided it could wait till tomorrow.
+
+---
+
+That evening, as Maksym was putting on his shoes, Anna heard a familiar question.
+
+“Anna, what’s playing at our film club on Friday?”
+
+Back at the charity she’d played those eight seconds three times before replying. Now it took one step to put her arms round him from behind.
+
+“I haven’t looked yet.”
+
+“I have. It’s the film we started today.”
+
+“You didn’t even make it halfway through.”
+
+“I miss arguing with you after a film. Remember when we missed the bus outside the café because you were trying to prove the doctor never even went into the house?”
+
+“He didn’t.”
+
+“See? Will you come with me?”
+
+“On a date?”
+
+He turned round.
+
+“Yes, Anna. On a date.”
+
+“I’d love to.”
+
+“I might want to leave early.”
+
+“Tell me if you do. I might want to stay till the end, though.”
+
+Maksym thought for a moment.
+
+“There’s a bakery across the road. I’ll wait for you there. Then you can tell me how it ends.”
+
+She kissed his cheek.
+
+“Want the long version?”
+
+“You know I do.”
+
+Half an hour later he sent her a photo of two tickets for Friday. Anna zoomed in. Two seats together, row seven.
+
+Another message followed.
+
+*Got myself one for tomorrow too. The matinée. I’ve been wanting to see what they’ve done with that old footage of Lviv they restored.*
+
+Anna typed *I could take the afternoon off work…* and deleted it.
+
+*If you spot our street, remember what was there before Smachno.*
+
+*Will do. And get that sock out from under the sofa. I saw it too.*
+
 ## The fourth tariff
 
-A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna was about to accept the change when she noticed the courier app still showed the old amounts.
+A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
 
 How many places would she have to find next time? How would she know she’d found them all?
 
