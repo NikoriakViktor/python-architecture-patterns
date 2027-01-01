@@ -7,9 +7,121 @@ description: "An open book on architecture and design patterns in Python: clean 
 
 **In short.** The book explains the 23 design patterns and application architecture in Python: when a pattern is really needed and when one function is enough. Each chapter starts with a problem in the code, then come an example, a diagram and a shorter Python version. The book is free and open.
 
-Anna can write classes, but each one comes out "however it comes out". One day the dispatch office of "Smachno + Taxi" asks for a fourth way to calculate delivery, and that means opening a function with 40 lines of `if/elif` that everyone is afraid to touch. Maksym says: "It is not your mistake. There are known shapes of code for problems like this, and they have names."
+## Table seven
 
-This book is about those shapes: how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
+“Anna, don’t tell him I told you. He’s on his second breakfast.”
+
+Iryna stepped away from the door and Anna saw Maksym.
+
+In the few days since he’d come home wounded from the front, Anna had pictured their reunion three times. In every version she walked across the café to meet him. Now she stood in the doorway, blocking a waiter carrying two plates of syrnyky.
+
+Maksym stood up.
+
+“Can I hug you?” she asked.
+
+“Yes. Just let me put my tea down.”
+
+He held her for a long time with one arm. The cup stayed in his other hand.
+
+“Maksym, weren’t you going to put your tea down?”
+
+“Yeah.”
+
+At table seven he slid along the bench. This time he was the one making room beside him.
+
+“We did say ten, didn’t we?” Anna asked.
+
+“Ten.”
+
+“When did you get here?”
+
+“Iryna was unlocking the door.”
+
+He broke off a piece of syrnyk.
+
+“Last night I made a list for today. Pharmacy, pick up a parcel, meet you. The pharmacy’s open round the clock. I picked up the parcel yesterday because I was passing anyway. And there I was at half past six this morning, standing in the hall with my shoes on and my keys in my hand.”
+
+Anna waited.
+
+“I wanted to come home so badly, Anna. Now every day I have to think of somewhere to go just to get out of the house.”
+
+She very nearly told him they could use somebody at the charity. She even knew which desk she’d give him. It embarrassed her how quickly she’d planned his morning for him.
+
+“What if I hadn’t turned up today?”
+
+“I’d have ordered a third breakfast.”
+
+“Then slide the second one over here. I haven’t eaten.”
+
+He handed her the plate and took one syrnyk for himself.
+
+While they ate, his phone buzzed three times. Maksym glanced at the screen, scrolled through a few messages and put it down. A minute later he picked it up again.
+
+“Six times they’ve sent me the same story. And I keep checking in case something’s changed.”
+
+Below the headlines Anna spotted three unplayed voice messages from Dmytro.
+
+“The Dmytro from university? The two of you handed in one term paper between you?”
+
+“Two term papers. One disc. He still says I never gave him the disc back.”
+
+Maksym played the last message.
+
+“Max, I’m taking a shelf over to Mum’s on Saturday. She wants to know if you still like her cabbage buns. I said I’d ask, but she’s already made the dough.”
+
+“We’ve been friends since our first year,” Maksym said. “I’ve been meaning to call him all week. I know he’ll ask how I am. What do I say then?”
+
+“Well, do you still like them?”
+
+Maksym smiled. He pressed record.
+
+“Dima, six. And I’ve got your disc.”
+
+The reply came while Anna was wiping sour cream off her sleeve.
+
+“Mum wants to know how many for Anna.”
+
+“Two,” she said straight into his phone.
+
+“Funny,” Maksym said. “I used to help his mum set up her email. Now she reads the news once a day and I can’t put my phone down. Dima built her something with FastAPI. I’d like to see how it works.”
+
+“Will you show me too?”
+
+“What, have you finished telling me about your spreadsheets? You only got as far as the five hundred loaves that time.”
+
+Anna turned all the way round to face him.
+
+“You remember where you interrupted me?”
+
+“I still don’t know if you had enough money.”
+
+“Listen. If we bought them individually we’d have three hryvnias left. But we hadn’t even asked…”
+
+“Hang on. Who agreed to sell you five hundred at the retail price?”
+
+Anna laughed.
+
+“There you are.”
+
+She told him about Solomiia’s notebook. Then about Saturday and why she’d opened the same drawer twice. By the time Iryna came to clear the plates, both cups of tea had long gone cold.
+
+On the way out Maksym paused at the door.
+
+“Anna, what time do you have breakfast tomorrow?”
+
+“Eight. I can make it earlier.”
+
+“Eight’s good. I’ll try to get here at eight.”
+
+[That evening Maksym called Dmytro. Read their conversation in News Hub](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#six-and-two)
+
+## The fourth tariff
+
+A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna was about to accept the change when she noticed the courier app still showed the old amounts.
+
+How many places would she have to find next time? How would she know she’d found them all?
+
+In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
 
 ## Who it is for
 

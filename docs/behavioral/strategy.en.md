@@ -7,7 +7,15 @@ description: "The Strategy pattern in Python: interchangeable algorithms instead
 
 **In short.** A strategy moves each way to calculate something into its own function or class with the same call. The needed way is passed from outside, so a new one is added without edits in the old code. In Python a strategy is often a function, like `key=` in `sorted`.
 
-In the chapter ["What is a pattern"](../foundations/what_is_a_pattern.md) Anna moved the tariffs out of `if/elif` into separate functions. A month later Iryna brings something new: the night surcharge must work **on top of any** tariff. In the old version it would look like this:
+A month after [the first tariff change](../foundations/what_is_a_pattern.md), Iryna came back with a decision.
+
+“Those five kilometres in the rain at night. What did you get?” Anna asked.
+
+“Thirty extra for rain, whatever the hour. The night rate applies to the drive. So seventy-two plus thirty.”
+
+“Good thing I asked. I had a hundred and eight.”
+
+Now Iryna wanted the night surcharge to work **on top of any** base tariff. To test the design Anna picked two base tariffs and set the rain payment aside. She deliberately changed the sample figures to a fixed 40 for partners and a 50% night surcharge. Would the code still work if those figures changed again? Here is how the old branching approach would look.
 
 ```python
 def cost(kind, km):

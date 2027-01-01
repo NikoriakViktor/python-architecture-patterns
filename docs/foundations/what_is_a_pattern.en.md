@@ -31,7 +31,23 @@ None
 
 > **Predict first:** the fourth way is not written yet, and the price came out as `None`. What in this code **changes** with every new tariff, and what stays the same?
 
-The question is always the same: "how much does the delivery cost?" Only the answer changes. Anna left the question where it was and moved each answer out:
+“The agent fixed it,” Anna said. “Ninety hryvnias for five kilometres in the rain. The test passes.”
+
+“And how much will the driver see?”
+
+“Sixty. The app still uses the distance rate. I can copy the new branch over there too.”
+
+She opened the monthly report. A third copy of the calculation.
+
+“If I copy it again, the figures will agree today. But next time I’ll need to remember every place I put it. How do I test that I haven’t forgotten a place I don’t know about?”
+
+Maksym waited while she searched for `rain`. The report didn’t contain that word.
+
+“What does the receipt need from you before it can print the price?”
+
+“Kilometres. And… it needs somebody to tell it how to price them.” Anna drew a line around the calculation. “I could pass it the function. Then the receipt, the app and the report can all use the same rule.”
+
+Try drawing that boundary yourself before reading on. This example shows just the receipt. The other two callers still need to use the shared rule.
 
 ```python
 def by_distance(km):
@@ -61,7 +77,15 @@ print(receipt(5, at_night), "|", receipt(5, in_rain))
 delivery: 72 UAH | delivery: 90 UAH
 ```
 
-Maksym took one look and said: "Ah, that is a Strategy." He had not read the code line by line, but he already knew how to add a fifth tariff. Anna did not know the word, she had simply separated the part that changes.
+“I know this one,” Anna said. “At the café we could swap cash for a card without rewriting the checkout. Here we swap the tariff. Strategy?”
+
+Maksym nodded and wrote **five kilometres, at night, in the rain**.
+
+“Which function will you pass in?”
+
+Anna looked at 72 and 90. Neither told her whether to apply the night surcharge to the extra 30.
+
+**Your turn.** Work out both totals. Who can tell Anna which one belongs on the receipt? Keep that question for [Strategy](../behavioral/strategy.md).
 
 ## A solution with a name
 
@@ -160,9 +184,9 @@ If there were one tariff that did not change for years, a single function would 
 ## Check your understanding
 
 <details markdown="1">
-<summary>Why did Maksym understand the second version faster than the first?</summary>
+<summary>What did Anna recognise in the second version?</summary>
 
-He recognised the roles: there is a context (`receipt`) and interchangeable ways (`by_distance`, `in_rain`). The name squeezed the explanation into one word.
+She recognised the roles. The context (`receipt`) calls a pricing function (`by_distance` or `in_rain`) through the same interface.
 
 </details>
 
