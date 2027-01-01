@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Чим Factory Method відрізняється від Abstract Factory, Builder, Prototype і Singleton: один приклад на Python, що росте разом із вимогами.">
+        <meta name="description" content="Factory Method, Abstract Factory, Builder, Prototype і Singleton на прикладі маршрутного аркуша. Анна перевіряє пропозицію ШІ-агента й залишає одну функцію.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -35,7 +35,7 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.8">
     
-    <title>Factory Method чи Abstract Factory: порівняння на Python</title>
+    <title>П’ять породжувальних патернів Python. Як обирає Анна</title>
 
     
       
@@ -82,8 +82,8 @@
 <script defer src="/javascripts/python-lab.js"></script><meta property="og:type" content="article">
 <meta property="og:site_name" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Factory Method чи Abstract Factory: порівняння на Python">
-<meta property="og:description" content="Чим Factory Method відрізняється від Abstract Factory, Builder, Prototype і Singleton: один приклад на Python, що росте разом із вимогами.">
+<meta property="og:title" content="П’ять породжувальних патернів Python. Як обирає Анна">
+<meta property="og:description" content="Factory Method, Abstract Factory, Builder, Prototype і Singleton на прикладі маршрутного аркуша. Анна перевіряє пропозицію ШІ-агента й залишає одну функцію.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/creational/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
@@ -91,8 +91,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Архітектура і патерни на Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Factory Method чи Abstract Factory: порівняння на Python">
-<meta name="twitter:description" content="Чим Factory Method відрізняється від Abstract Factory, Builder, Prototype і Singleton: один приклад на Python, що росте разом із вимогами.">
+<meta name="twitter:title" content="П’ять породжувальних патернів Python. Як обирає Анна">
+<meta name="twitter:description" content="Factory Method, Abstract Factory, Builder, Prototype і Singleton на прикладі маршрутного аркуша. Анна перевіряє пропозицію ШІ-агента й залишає одну функцію.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -101,9 +101,9 @@
     {
       "@type": ["TechArticle", "Chapter"],
       "@id": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/#chapter",
-      "headline": "Factory Method чи Abstract Factory: порівняння на Python",
-      "name": "Factory Method чи Abstract Factory: порівняння на Python",
-      "description": "Чим Factory Method відрізняється від Abstract Factory, Builder, Prototype і Singleton: один приклад на Python, що росте разом із вимогами.",
+      "headline": "П’ять породжувальних патернів Python. Як обирає Анна",
+      "name": "П’ять породжувальних патернів Python. Як обирає Анна",
+      "description": "Factory Method, Abstract Factory, Builder, Prototype і Singleton на прикладі маршрутного аркуша. Анна перевіряє пропозицію ШІ-агента й залишає одну функцію.",
       "url": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/creational/comparison/",
       "image": "https://nikoriak.dev/python-architecture-patterns/assets/og-card.png",
@@ -120,7 +120,7 @@
     },
     {
       "@type": "BreadcrumbList",
-      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/","name":"Частина II. Породжувальні патерни","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/comparison/","name":"Factory Method чи Abstract Factory: порівняння на Python","position":3}]
+      "itemListElement": [{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/","name":"Архітектура і патерни на Python","position":1},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/","name":"Частина II. Породжувальні патерни","position":2},{"@type":"ListItem","item":"https://nikoriak.dev/python-architecture-patterns/creational/comparison/","name":"П’ять породжувальних патернів Python. Як обирає Анна","position":3}]
     }
   ]
 }
@@ -194,7 +194,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Factory Method чи Abstract Factory: порівняння на Python
+              П’ять породжувальних патернів Python. Як обирає Анна
             
           </span>
         </div>
@@ -984,6 +984,67 @@
       Зміст
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вівторок. Що означає «як учора»?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Вівторок. Що означає «як учора»?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#три-перевірки-пройшли" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Три перевірки пройшли
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#пять-пропозицій-для-однієї-кнопки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ять пропозицій для однієї кнопки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#що-анна-погодила" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що Анна погодила
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-транспорт-для-смачно" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Транспорт для «Смачно»
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
@@ -2944,6 +3005,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вівторок. Що означає «як учора»?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Вівторок. Що означає «як учора»?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#три-перевірки-пройшли" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Три перевірки пройшли
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#пять-пропозицій-для-однієї-кнопки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ять пропозицій для однієї кнопки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#що-анна-погодила" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що Анна погодила
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-транспорт-для-смачно" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Транспорт для «Смачно»
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#один-приклад-що-росте-від-функції-до-abstract-factory" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3100,82 +3222,224 @@
   
 
 
-<h1 id="factory-method-чи-abstract-factory-порівняння-на-python">Factory Method чи Abstract Factory: порівняння на Python<a class="headerlink" href="#factory-method-чи-abstract-factory-порівняння-на-python" title="Permanent link">&para;</a></h1>
+<h1 id="factory-method-чи-abstract-factory-порівняння-на-python">П’ять породжувальних патернів Python. Як обирає Анна<a class="headerlink" href="#factory-method-чи-abstract-factory-порівняння-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Фабричний метод створює один об'єкт, і вибір робить підклас. Абстрактна фабрика створює родину сумісних об'єктів, і її передають готовою. Будівельник складає один об'єкт частинами, прототип копіює, одинак не дає створити другий. Якщо треба лише «назва → клас», досить словника.</p>
-<p>Анна прочитала п'ять розділів і питає: «Мені треба створити транспорт для доставки. Який патерн брати?» Максим відповідає питанням: «А що саме завтра зміниться?» Без неї будь-який вибір навмання.</p>
+<h2 id="repeat">Вівторок. Що означає «як учора»?<a class="headerlink" href="#repeat" title="Permanent link">&para;</a></h2>
+<p>— Анно, зроби мені на завтра такий самий маршрут, — попросила Марта Петрівна. — Щоб Соломія зранку сіла й одразу могла телефонувати.</p>
+<p>На краю стола лежав аркуш для вправи. Спершу пункт Б, два набори. Потім А, чотири. Унизу підпис Марти Петрівни.</p>
+<p>— Чому Б перший? — спитала Анна.</p>
+<p>— Там до десятої можна заїхати в подвір’я, — пояснив Тарас. — Потім ворота зачинять і доведеться носити з вулиці.</p>
+<p>Анна підкреслила Б. Добре, що спитала. Вона вже мало не відсортувала пункти за абеткою.</p>
+<p>Поки вони говорили, агент підготував проєкт рішення. Окремий клас друку для кожного виду рейсу. Фабрика бланків і наліпок. Будівельник маршруту. Копія попереднього дня. Одне спільне сховище поточного маршруту на всю програму.</p>
+<p>— Я б залишила все, — сказала Анна. — У нас же на кожну з цих речей уже була своя пригода.</p>
+<p>— А в мене скільки буде кнопок? — спитала Соломія.</p>
+<p>— Одна. «Повторити».</p>
+<p>— Давай натиснемо.</p>
+<h3 id="три-перевірки-пройшли">Три перевірки пройшли<a class="headerlink" href="#три-перевірки-пройшли" title="Permanent link">&para;</a></h3>
+<p>Агент створив окремий аркуш, змінив день і перевірив кількість зупинок. Ось увесь фрагмент, який відповідав за копіювання. Блоки про фонд запускай по черзі в одному сеансі Python 3.10 або новішого. Латинські B і A позначають пункти Б і А.</p>
+<p><strong>Перш ніж читати далі</strong>, напиши четверту перевірку. Що ти попросиш показати Соломії перед першим дзвінком?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Stop</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">kits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Sheet</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">day</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">stops</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Stop</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">approved</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">tuesday</span> <span class="o">=</span> <span class="n">Sheet</span><span class="p">(</span><span class="s2">"Tue"</span><span class="p">,</span> <span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Stop</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">candidate</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">tuesday</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="s2">"Wed"</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">assert</span> <span class="n">candidate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">tuesday</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">assert</span> <span class="n">candidate</span><span class="o">.</span><span class="n">day</span> <span class="o">==</span> <span class="s2">"Wed"</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">stops</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">approved</span><span class="p">,</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">kits</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">candidate</span><span class="o">.</span><span class="n">stops</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True [2, 4]
+</code></pre></div>
+<p>Соломія взяла слухавку.</p>
+<p>— Доброго ранку. Ви на завтра вже підтвердили два набори. Я тільки хотіла уточнити…</p>
+<p>Вона прикрила мікрофон долонею.</p>
+<p>— А з ким я вже говорила?</p>
+<p>Анна глянула на дату. Середа. Під нею стояв вівторковий підпис.</p>
+<p>— Марто Петрівно, ви ж просили такий самий.</p>
+<p>— Я просила, щоб їй було з чого почати розмову. А ти вже й відповіла за обидві громади.</p>
+<p>Соломія поклала слухавку на стіл. Номера вона так і не набрала.</p>
+<p>Анна викреслила копіювання. Спробувала зробити порожній бланк. Разом із кількостями зникло й те, що до Б треба їхати спершу.</p>
+<p>— Якщо я все повторю, то ви нібито вже погодили середу. Якщо почну з чистого аркуша, то завтра зранку доведеться шукати Тараса й знову питати про ворота.</p>
+<p>Вона потягнула до себе схему агента. У п’яти прямокутниках були знайомі назви.</p>
+<p>— Я можу пояснити, як працює кожен. А котрий із них знає, що саме Марта Петрівна мала на увазі під словом «такий»?</p>
+<blockquote>
+<p>Затули наступний абзац. Маєш вівторковий аркуш і ножиці. Яку частину виріжеш для середи? Чим відрізняється порожня клітинка від записаного нуля?</p>
+</blockquote>
+<p>Тарас посунув їй лінійку.</p>
+<p>— Прикрий праву колонку.</p>
+<p>З-під лінійки виглядали дві назви. Б. А.</p>
+<p>— І ще внизу пальцем, — додала Соломія.</p>
+<p>Анна закрила підпис.</p>
+<p>— Ось. Я хочу повторити, <strong>куди й у якому порядку їхати</strong>. Скільки везти, дізнаємося заново. Якщо в Б скажуть «сьогодні не треба», запишемо нуль. Поки не спитали, клітинка порожня. А підпис узагалі може поставити тільки Марта Петрівна.</p>
+<p>Вона взяла чистий аркуш, написала «Середа» й переписала зліва дві назви в тому самому порядку.</p>
+<p>— Оце я й замовлю агенту. Зробити мені з одного аркуша другий. Друкувати, погоджувати чи призначати машину я його не просила.</p>
+<h3 id="пять-пропозицій-для-однієї-кнопки">П’ять пропозицій для однієї кнопки<a class="headerlink" href="#пять-пропозицій-для-однієї-кнопки" title="Permanent link">&para;</a></h3>
+<p>Анна поклала біля кожного прямокутника записку. Соломія взялася читати їх знизу вгору.</p>
+<table>
+<thead>
+<tr>
+<th>Пропозиція агента</th>
+<th>Що перевірила Анна</th>
+<th>Рішення для «Повторити»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../singleton/#reserve">Singleton</a> — один поточний маршрут</td>
+<td>Чи можу я відкрити дві незалежні чернетки на середу й четвер?</td>
+<td>Прибрати спільну змінну «поточний». Передавати аркуш явно. Один екземпляр сховища сам собою не забороняє двох чернеток, але тут і сховище не потрібне.</td>
+</tr>
+<tr>
+<td><a href="../prototype/#week">Prototype</a> — взяти за зразок готовий маршрут</td>
+<td>Чи збережеться Б перед А, якщо стерти всі відповіді й підпис?</td>
+<td>Залишити ідею. Правило перенесення поміщається в одну функцію.</td>
+</tr>
+<tr>
+<td><a href="../builder/#route">Builder</a> — складати маршрут по кроках</td>
+<td>Чого бракує, щоб видати Соломії <strong>чернетку</strong> просто зараз?</td>
+<td>Нічого. До перевірки готового маршруту для водія повернемося після дзвінків.</td>
+</tr>
+<tr>
+<td><a href="../abstract_factory/#b7">Abstract Factory</a> — створити сумісні бланк і наліпку</td>
+<td>Чи створює ця кнопка хоч одну наліпку?</td>
+<td>Ні. Якщо колись друкуватимемо комплект у двох несумісних форматах, розглянемо знову.</td>
+</tr>
+<tr>
+<td><a href="../factory_method/#partner">Factory Method</a> — дозволити підкласу вибрати вид бланка</td>
+<td>Чий готовий процес вимагає, щоб ми перевизначили крок створення?</td>
+<td>Такого процесу немає. Маємо один вид аркуша.</td>
+</tr>
+</tbody>
+</table>
+<p>— Ти залишила Прототип, а <code>deepcopy</code> викреслила? — спитала Соломія.</p>
+<p>— Глибока копія так само сумлінно скопіює підпис. Мені тут потрібна добра пам’ять на порядок і дуже коротка на все інше.</p>
+<h3 id="що-анна-погодила">Що Анна погодила<a class="headerlink" href="#що-анна-погодила" title="Permanent link">&para;</a></h3>
+<p>Це вибіркове копіювання за зразком у дусі <strong>Prototype</strong>. У цій маленькій задачі достатньо звичайної функції. Вона явно створює нові зупинки з назв. Якщо до старого аркуша додадуть номер накладної, той випадково не потрапить у новий.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">repeat_route</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">Sheet</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">stops</span><span class="p">))</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">wednesday</span> <span class="o">=</span> <span class="n">repeat_route</span><span class="p">(</span><span class="n">tuesday</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">assert</span> <span class="n">wednesday</span><span class="o">.</span><span class="n">day</span> <span class="o">==</span> <span class="s2">"Wed"</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">assert</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">wednesday</span><span class="o">.</span><span class="n">stops</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">kits</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">wednesday</span><span class="o">.</span><span class="n">stops</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">assert</span> <span class="ow">not</span> <span class="n">wednesday</span><span class="o">.</span><span class="n">approved</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">assert</span> <span class="n">tuesday</span> <span class="o">==</span> <span class="n">Sheet</span><span class="p">(</span><span class="s2">"Tue"</span><span class="p">,</span> <span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Stop</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">wednesday</span><span class="o">.</span><span class="n">approved</span><span class="p">,</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">kits</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">wednesday</span><span class="o">.</span><span class="n">stops</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>False [None, None]
+</code></pre></div>
+<p>— А де перевірка, яка впала б у першій версії? — спитала Анна.</p>
+<p>Соломія підсунула їй клавіатуру.</p>
+<p><strong>Зроби це самостійно.</strong> Підстав <code>candidate</code> замість <code>repeat_route(tuesday, "Wed")</code>. На якому твердженні зупиниться виконання? Виправ лише погодження. Чи досить цього? Поверни функцію й зміни вхідний порядок на А, Б. Як перевірити, що агент не записав Б, А прямо в коді?</p>
+<details>
+<summary>Що перевірила Соломія</summary>
+<p>Копія з новою датою пройде перевірки дня й порядку. Першою впаде перевірка кількостей. Скидання самого підпису її не виправить. Для іншого порядку порівняй назви в результаті з назвами у вхідному аркуші. Окремо перевір, що навіть учорашній підтверджений нуль стає сьогодні невідомим значенням.</p>
+</details>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">other</span> <span class="o">=</span> <span class="n">Sheet</span><span class="p">(</span><span class="s2">"Tue"</span><span class="p">,</span> <span class="p">(</span><span class="n">Stop</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Stop</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)),</span> <span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">next_day</span> <span class="o">=</span> <span class="n">repeat_route</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">assert</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">next_day</span><span class="o">.</span><span class="n">stops</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">stops</span><span class="p">]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">assert</span> <span class="n">next_day</span><span class="o">.</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kits</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">assert</span> <span class="n">other</span><span class="o">.</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kits</span> <span class="o">==</span> <span class="mi">0</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">next_day</span><span class="o">.</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">next_day</span><span class="o">.</span><span class="n">stops</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kits</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>A None
+</code></pre></div>
+<p>Марта Петрівна взяла новий аркуш.</p>
+<p>— А завтра Б якраз зачинено. Я вам хіба не казала?</p>
+<p>Анна вже відкрила рот, щоб покликати агента. Передумала.</p>
+<p>— Соломіє, з кого почнеш?</p>
+<p>— З Б. Спитаю, чи зачинена вся будівля, чи тільки ті ворота.</p>
+<p>— От чому я й залишила вам порожню клітинку, — сказала Анна.</p>
+<p>Тарас притримав лінійкою аркуш, поки Соломія писала на полях «Спитати про ворота».</p>
+<p><strong>Зміни одну умову.</strong> Тепер Марта Петрівна просить, щоб водій отримував остаточний маршрут лише після відповідей усіх пунктів. Яке з відкладених рішень повернеш? Назви окремо дію, яка створює чернетку, і дію, яка перевіряє її готовність. Чи треба заради цього змінювати друк?</p>
+<h2 id="зі-старого-зошита-анни-транспорт-для-смачно">Зі старого зошита Анни. Транспорт для «Смачно»<a class="headerlink" href="#зі-старого-зошита-анни-транспорт-для-смачно" title="Permanent link">&para;</a></h2>
+<p>Перевір той самий спосіб міркування на доставці. Наступні чотири блоки запускай послідовно в окремому сеансі. Тут рахуємо тільки час руху. У <a href="../factory_method/">вправі з передачею замовлення</a> додавали ще п’ять хвилин.</p>
 <h2 id="один-приклад-що-росте-від-функції-до-abstract-factory">Один приклад, що росте: від функції до Abstract Factory<a class="headerlink" href="#один-приклад-що-росте-від-функції-до-abstract-factory" title="Permanent link">&para;</a></h2>
 <p>«Смачно» створює транспорт для доставки, і вимоги з'являються по одній.</p>
 <p><strong>Вимога 1: створити транспорт за назвою.</strong> Досить словника, це проста фабрика.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">TRANSPORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="n">TRANSPORT</span><span class="p">[</span><span class="n">kind</span><span class="p">]()</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">create_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">speed</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bike</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">15</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">speed</span> <span class="o">=</span> <span class="mi">40</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">TRANSPORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bike"</span><span class="p">:</span> <span class="n">Bike</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">:</span> <span class="n">Car</span><span class="p">}</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">return</span> <span class="n">TRANSPORT</span><span class="p">[</span><span class="n">kind</span><span class="p">]()</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">create_transport</span><span class="p">(</span><span class="s2">"bike"</span><span class="p">)</span><span class="o">.</span><span class="n">speed</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>15
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>15
 </code></pre></div>
 <p><strong>Вимога 2: план доставки однаковий, а транспорт різний.</strong> Алгоритм живе в базовому класі, створення перевизначає нащадок. Це Factory Method.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>       <span class="c1"># спільний алгоритм</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">BikeDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">CarDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>       <span class="c1"># спільний алгоритм</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarDelivery</span><span class="p">(</span><span class="n">Delivery</span><span class="p">):</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">BikeDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">CarDelivery</span><span class="p">()</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>20 8
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>20 8
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> тепер до кожного транспорту потрібна ще й сумка: на велосипед рюкзак, у машину короб. Що зламається, якщо створювати їх двома окремими функціями?</p>
 </blockquote>
-<p><strong>Вимога 3: продукти мусять пасувати один одному.</strong> Дві окремі функції дозволять узяти велосипед і короб. Одна фабрика на родину цього не дозволить: це Abstract Factory.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeKit</span><span class="p">:</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="s2">"рюкзак"</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarKit</span><span class="p">:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="s2">"короб"</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">equip</span><span class="p">(</span><span class="n">kit</span><span class="p">):</span>                                 <span class="c1"># клієнт отримує готову фабрику</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">transport</span><span class="p">())</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">kit</span><span class="o">.</span><span class="n">bag</span><span class="p">()</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">equip</span><span class="p">(</span><span class="n">BikeKit</span><span class="p">()),</span> <span class="n">equip</span><span class="p">(</span><span class="n">CarKit</span><span class="p">()))</span>
+<p><strong>Вимога 3: продукти мусять пасувати один одному.</strong> Дві окремі функції дозволять узяти велосипед і короб. Abstract Factory зосереджує добір пари в одній фабриці. Саму фабрику перевіряємо окремо.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BikeKit</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="k">return</span> <span class="n">Bike</span><span class="p">()</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="k">return</span> <span class="s2">"рюкзак"</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">CarKit</span><span class="p">:</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="k">return</span> <span class="n">Car</span><span class="p">()</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">bag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">return</span> <span class="s2">"короб"</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">equip</span><span class="p">(</span><span class="n">kit</span><span class="p">):</span>                                 <span class="c1"># клієнт отримує готову фабрику</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">transport</span><span class="p">())</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">kit</span><span class="o">.</span><span class="n">bag</span><span class="p">()</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">equip</span><span class="p">(</span><span class="n">BikeKit</span><span class="p">()),</span> <span class="n">equip</span><span class="p">(</span><span class="n">CarKit</span><span class="p">()))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>('Bike', 'рюкзак') ('Car', 'короб')
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>('Bike', 'рюкзак') ('Car', 'короб')
 </code></pre></div>
 <h2 id="чим-вони-різняться">Чим вони різняться<a class="headerlink" href="#чим-вони-різняться" title="Permanent link">&para;</a></h2>
 <p>Тепер таблиця коротко повторює те, що щойно сталося в коді, і додає решту патернів:</p>
@@ -3261,7 +3525,7 @@
 <tr>
 <td><strong>Де ще живе логіка</strong></td>
 <td>творець містить бізнес-алгоритм (<code>plan()</code>), що використовує продукт</td>
-<td>фабрика лише створює; логіка — у клієнті (<code>checkout()</code>)</td>
+<td>фабрика лише створює; логіка — у клієнті (<code>equip()</code>)</td>
 </tr>
 <tr>
 <td><strong>Легко додати</strong></td>
@@ -3288,23 +3552,23 @@
     end
     subgraph AF ["Abstract Factory — композиція"]
         direction TB
-        CH["checkout(factory)"] -- "factory.create_payment()&lt;br&gt;factory.create_receipt()" --&gt; MF["MonoFactory&lt;br&gt;переданий об'єкт"]
+        CH["equip(kit)"] -- "kit.transport()&lt;br&gt;kit.bag()" --&gt; MF["BikeKit&lt;br&gt;переданий об'єкт"]
     end
     FM ~~~ AF
 
     class D,CH step
     class BD,MF success</code></pre>
-<p>Патерни не виключають один одного: методи абстрактної фабрики найчастіше <strong>і є</strong> фабричними методами в її підкласах (рідше — клонують прототипи).</p>
-<p>Еволюція в реальних проєктах часто така: <strong>проста фабрика → Factory Method</strong> (коли з'являється спільний алгоритм) <strong>→ Abstract Factory</strong> (коли продуктів стає кілька й вони мусять пасувати один одному). Abstract Factory часто реалізують через фабричні методи, а самі фабрики — як одинаки.</p>
+<p>Обидва підходи можна поєднати. Наприклад, підклас фабрики може перевизначити методи, що створюють окремі продукти.</p>
+<p>Це не обов’язкові сходинки. Якщо для зміни транспорту вистачає передати функцію, спільний алгоритм сам по собі не виправдовує ієрархії класів.</p>
 <h2 id="коли-в-python-патерн-не-потрібен">Коли в Python патерн не потрібен<a class="headerlink" href="#коли-в-python-патерн-не-потрібен" title="Permanent link">&para;</a></h2>
 <p>Класи в Python самі є об'єктами, які можна передати як аргумент. Тому Factory Method часто стискається до параметра:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># передаємо сам клас</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Bike</span><span class="p">),</span> <span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Car</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">plan</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>                        <span class="c1"># передаємо сам клас</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">km</span> <span class="o">/</span> <span class="n">transport</span><span class="p">()</span><span class="o">.</span><span class="n">speed</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Bike</span><span class="p">),</span> <span class="n">plan</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">Car</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>20 8
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>20 8
 </code></pre></div>
 <table>
 <thead>
@@ -3345,15 +3609,15 @@
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Чим Abstract Factory відрізняється від кількох фабричних функцій поруч?</summary>
-<p>Вона гарантує сумісність. Обравши фабрику, клієнт отримує всю родину й не може взяти велосипед із коробом.</p>
+<p>Клієнт обирає родину один раз. Сумісність потрібно перевіряти в кожній конкретній фабриці.</p>
 </details>
 <details>
 <summary>Продукт один, а спільного алгоритму немає. Який патерн узяти?</summary>
-<p>Проста фабрика: словник або функція. Factory Method окупається тоді, коли є спільний алгоритм, у який вставляють створення.</p>
+<p>Якщо вибирати немає з чого, просто виклич конструктор. Для вибору за назвою спробуй словник або функцію.</p>
 </details>
 <details>
 <summary>Об'єкт складають п'ять хвилин, поки клієнт обирає. Чому тут не допоможе фабрика?</summary>
-<p>Фабрика віддає результат одразу. Поки частини збираються, потрібен хтось, хто їх тримає й перевіряє наприкінці, тобто будівельник.</p>
+<p>Тривалість сама по собі нічого не вирішує. Будівельник доречний, коли він накопичує частини й перевіряє цілісність перед видачею результату.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> До велосипеда й авто додали дрон, якому сумка не потрібна. Яка з трьох версій прийме його без зайвого коду?</p>
 <p><strong>Далі.</strong> Об'єкти створено. Тепер з'єднаємо їх так, щоб вони пасували один одному: <a href="../../structural/">структурні патерни</a>.</p>
