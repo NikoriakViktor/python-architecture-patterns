@@ -328,7 +328,7 @@ She turned the page. In tiny letters beside the night rate he’d written “ask
 
 “Is now a good time?”
 
-**Next.** A box combines answers from its contents. What if we want to change the fare of a single ride, adding a pet fee and a night rate? See [Decorator](decorator.md).
+**Next.** A box combines answers from its contents. What if we want to change the fare of a single ride, adding a pet fee and a night rate? See [Decorator](decorator.md#night-fare).
 
 <!-- links -->
 
