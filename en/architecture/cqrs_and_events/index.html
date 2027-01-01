@@ -458,6 +458,8 @@
       
         
       
+        
+      
     
     
     
@@ -503,6 +505,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/four_questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tuesday. Four decisions for Anna
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3288,6 +3317,7 @@
 </code></pre></div>
 <p><strong>Test the agent’s design.</strong> Replace B with requests C and D for UAH 40 and 50. Approve only C. If you see 100 and 50, try approving C again. Which check must still run even if the button is still visible?</p>
 <p><strong>Switch domains.</strong> A map shows the daily mean water level. Can you correct one faulty reading from that mean? Name the data you need for the display and the data you need to locate the original record. If one simple form will do, keep it simple.</p>
+<p><a href="../../foundations/four_questions/">Tuesday. Four decisions Anna can explain without naming a pattern</a></p>
 <h2 id="from-annas-old-notebook-a-hundred-orders-at-smachno">From Anna’s old notebook. A hundred orders at Smachno<a class="headerlink" href="#from-annas-old-notebook-a-hundred-orders-at-smachno" title="Permanent link">&para;</a></h2>
 <p>Once Iryna had to wait for the café’s order list to load. Anna thought opening one page meant one database query. Test her assumption below. Extra database calls can also be eliminated without CQRS.</p>
 <p><strong>CQS</strong> (Bertrand Meyer): a method either <strong>changes</strong> state (a command) or <strong>returns</strong> data (a query), but not both. <strong>CQRS</strong> (Command-Query Responsibility Segregation, Greg Young) applies this idea to architecture. The path for writing goes through aggregates, the <a href="../unit_of_work/">Unit of Work</a> and the rules. The path for reading is direct: a query returns exactly what the page shows, without objects of the model.</p>

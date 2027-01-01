@@ -325,6 +325,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/clean_architecture/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/foundations/four_questions/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/foundations/four_questions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/four_questions/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/foundations/functions_instead_of_classes/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/foundations/functions_instead_of_classes/" />
