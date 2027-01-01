@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/foundations/solid/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/foundations/solid/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/foundations/solid/" />
   </url>
@@ -449,5 +449,11 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/structural/proxy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/structural/proxy/" />
+  </url>
+  <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/tuesday/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/tuesday/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/tuesday/" />
   </url>
 </urlset>
