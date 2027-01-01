@@ -308,6 +308,8 @@ The song ended. Behind the doors the talking started up again. Anna drew back a 
 
 “Then start again from the beginning.”
 
+[Saturday. How do you know it’s me?](../saturday.md)
+
 ## From Anna’s old notebook. Payments at Smachno
 
 In her notebook Anna found a question Iryna had asked long ago. “Why does taking payment depend on sending a text?” The café’s SMS service had stopped responding and payments had ground to a halt. See if you can identify the event and who needs to hear about it.
