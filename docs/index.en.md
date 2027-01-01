@@ -115,9 +115,39 @@ On the way out Maksym paused at the door.
 
 [That evening Maksym called Dmytro. Read their conversation in News Hub](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#six-and-two)
 
+## What the test counted
+
+[At breakfast the next morning Maksym showed Anna News Hub. Try spotting the missing correction before she does.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#correction)
+
+On their way out Anna slipped the receipt into her pocket.
+
+“Can I have that?” Maksym asked.
+
+“I thought you wanted to keep the news down to one copy.”
+
+“I want the bit in your handwriting.”
+
+She gave him the receipt. He took a photo of the back and handed it back.
+
+On the tram Anna opened the photo he’d sent her. There were two lines about bread, a bus number and an arrow between two times. Something still bothered her.
+
+*What exactly did the agent’s first test check?* she wrote.
+
+*That I got one message.*
+
+*Would it have passed if the message had been blank?*
+
+Three dots appeared, vanished, then appeared again.
+
+*Just tried it. Yes.*
+
+Anna opened her notebook. Beside “one message” she wrote “Can I still catch the bus?”
+
+**Before you look at the next change**, decide what evidence you’d ask the agent for. Who can tell you whether the result is right?
+
 ## The fourth tariff
 
-A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna was about to accept the change when she noticed the courier app still showed the old amounts.
+A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
 
 How many places would she have to find next time? How would she know she’d found them all?
 

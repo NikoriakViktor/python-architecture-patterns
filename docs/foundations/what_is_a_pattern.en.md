@@ -31,7 +31,7 @@ None
 
 > **Predict first:** the fourth way is not written yet, and the price came out as `None`. What in this code **changes** with every new tariff, and what stays the same?
 
-“The agent fixed it,” Anna said. “Ninety hryvnias for five kilometres in the rain. The test passes.”
+“The agent fixed the receipt,” Anna said. “Ninety hryvnias for five kilometres in the rain. The test passes.”
 
 “And how much will the driver see?”
 
