@@ -384,7 +384,7 @@ Factory Method lets a subclass customise a creation step. Abstract Factory group
 
 **Change one requirement.** Olena wants to pay through monobank and get the receipt by e-mail from "Smachno" itself. Is this a new family, or a reason to split the pair?
 
-**What comes next.** A factory returns the object at once. And if it is put together piece by piece while the customer chooses dishes: [builder](builder.md).
+[Friday. Which sheet does Taras have?](builder.md#route)
 
 <!-- links -->
 
