@@ -369,6 +369,8 @@ On Wednesday morning Iryna sent Anna two screenshots of order 73. The receipt sh
 
 [Thursday. Show me what it’ll look like](foundations/solid.md#thursday)
 
+[Friday. Row seven](friday.md)
+
 In this book Anna works out how to split a program into layers, which design patterns you really need in Python, and when one function is enough instead of a pattern. It is also about decisions beyond patterns: how to design the database and the classes, which database, framework and frontend to choose, how to plug in a language model. All the examples live in one system: restaurants prepare orders, couriers deliver them, and the dispatch office coordinates everything.
 
 ## Who it is for

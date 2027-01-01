@@ -106,6 +106,7 @@ plugins:
             "Головна": "Home"
             "Понеділок Максима": "Maksym’s Monday"
             "Вівторок у фонді": "Tuesday at Bread Basket"
+            "П’ятниця. Сьомий ряд": "Friday. Row seven"
             "Частина I. Основа: шари, UML, принципи": "Part I. Foundations: layers, UML, principles"
             "Що таке патерн проєктування": "What is a design pattern?"
             "Чиста архітектура": "Clean architecture"
@@ -204,6 +205,7 @@ nav:
   - "Головна": index.md
   - "Понеділок Максима": monday.md
   - "Вівторок у фонді": tuesday.md
+  - "П’ятниця. Сьомий ряд": friday.md
   - "Частина I. Основа: шари, UML, принципи":
     - "Що таке патерн проєктування": foundations/what_is_a_pattern.md
     - "Чиста архітектура": foundations/clean_architecture.md

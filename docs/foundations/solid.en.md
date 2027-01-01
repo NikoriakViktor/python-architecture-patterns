@@ -217,6 +217,8 @@ Anna put “17:30” in her calendar. A minute later another message came in.
 
 *And I’ve bought a lemon. A whole one. For those two slices of yours.*
 
+[Friday. Row seven](../friday.md)
+
 ### How a word in a text can break a report
 
 Back to Iryna’s first request. In the separate example below, find the line where the price stops being a number. There’s a [summary of all five principles](#summary) at the end of the chapter.
