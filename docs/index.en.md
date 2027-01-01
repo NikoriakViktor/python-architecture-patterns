@@ -145,6 +145,50 @@ Anna opened her notebook. Beside “one message” she wrote “Can I still catc
 
 **Before you look at the next change**, decide what evidence you’d ask the agent for. Who can tell you whether the result is right?
 
+## Two bags by the door
+
+[On Saturday Olena tried switching off an alert while the message was still in the queue.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#saturday)
+
+By the time the shelf was level, Dmytro had drawn three boxes on the back of the instructions. The first held the timetable. The second held Olena’s choices. The third was the queue.
+
+“Where does the decision go?” he asked.
+
+Anna started to draw a fourth box.
+
+“Another service?” Maksym asked.
+
+“I was going to say yes.” She put the cap back on the pen. “What would I need to answer your mum if the internet went down right now?”
+
+Dmytro covered the drawing with his hand.
+
+“The job. Her current subscription. The latest version of the timetable,” Anna said. “Give me those three things on paper and I can tell you whether to send it.”
+
+“Then what’s the fourth box for?”
+
+Anna wrote `decide(job, active, timetable)` inside it.
+
+“One function. The worker gets the current facts, asks the function and hands the message over only if the answer is yes. Now I can check the rule without sending your mum anything.”
+
+**Change one fact.** Olena still wants her alert. While the job waits, the operator moves the departure again. Which part knows the new time? Which part should reject the old job? What would have to happen for the new time to reach Olena?
+
+At the door Maksym picked up both bags.
+
+“You could drop mine off tomorrow,” Anna said.
+
+He put her bag down.
+
+“Are you asking me to come over tomorrow?”
+
+“Yes.”
+
+“Good. I was running out of excuses to walk past your place.”
+
+He picked up the bag again.
+
+“And now?” she asked.
+
+“Now I’m walking you home.”
+
 ## The fourth tariff
 
 A few days later Iryna asked Anna to look at the Smachno + Taxi dispatch software. The drivers were already delivering in the rain, but the receipts showed no price for a rainy-day delivery. An AI agent added another `if` branch in a minute. Anna wrote “How much will the driver get?” in her notebook. She opened the courier app. It still showed the old amounts.
