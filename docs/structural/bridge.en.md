@@ -394,7 +394,7 @@ In its purpose. A strategy replaces one algorithm, and a bridge separates two di
 
 **Change one requirement.** Promo messages may be sent only in the daytime, and order messages at any time. On which axis does this rule live?
 
-**What comes next.** Here an object holds one other object. And when there is a whole tree inside: [composite](composite.md).
+**Next.** On Friday Solomiia moves one book and Anna loses a bookmark on paper. [Where did it go?](composite.md#bookmarks)
 
 <!-- links -->
 
