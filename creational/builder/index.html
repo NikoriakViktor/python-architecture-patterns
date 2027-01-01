@@ -905,6 +905,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#route" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ятниця. Котрий аркуш у Тараса?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="П’ятниця. Котрий аркуш у Тараса?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#коли-зявився-маршрут" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли з’явився маршрут?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#де-ще-потрібна-чернетка" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Де ще потрібна чернетка?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-куди-їде-курєр" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Куди їде кур’єр?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#чернетка-окремо-замовлення-окремо" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2933,6 +2983,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#route" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        П’ятниця. Котрий аркуш у Тараса?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="П’ятниця. Котрий аркуш у Тараса?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#коли-зявився-маршрут" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли з’явився маршрут?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#де-ще-потрібна-чернетка" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Де ще потрібна чернетка?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#зі-старого-зошита-анни-куди-їде-курєр" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зі старого зошита Анни. Куди їде кур’єр?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#чернетка-окремо-замовлення-окремо" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3080,137 +3180,240 @@
 
 <h1 id="патерн-будівельник-builder-на-python-приклад-і-uml">Патерн Будівельник (Builder) на Python: приклад і UML<a class="headerlink" href="#патерн-будівельник-builder-на-python-приклад-і-uml" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Будівельник збирає складний об'єкт крок за кроком і віддає його лише тоді, коли він цілісний. Він корисний, коли полів багато, а кроки справді розтягнуті в часі. Для трьох-п'яти полів у Python простіше взяти <code>@dataclass</code> з іменованими аргументами.</p>
-<p>Замовлення обростає полями: ресторан, страви, адреса, промокод, коментар, «без контакту». Анна додає їх у конструктор одне за одним.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleOrder</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">address</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">promo</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">restaurant</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">items</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">promo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">address</span><span class="p">,</span> <span class="n">promo</span><span class="p">,</span> <span class="n">comment</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">order</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"Маргарита"</span><span class="p">,</span> <span class="mi">210</span><span class="p">)],</span> <span class="s2">"SMACHNO50"</span><span class="p">,</span> <span class="s2">"Хорива, 5"</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"кур'єр їде за адресою:"</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+<h2 id="route">П’ятниця. Котрий аркуш у Тараса?<a class="headerlink" href="#route" title="Permanent link">&para;</a></h2>
+<p>Зранку Анна знайшла під клавіатурою дві скріпки. На одній досі висів клаптик паперу з <a href="../abstract_factory/#b7">учорашнім «7/12»</a>.</p>
+<p>— Позичиш? — спитала Соломія. — Хочу, щоб він нарешті перестав забирати в мене зі столу все підряд.</p>
+<p>— Тарас?</p>
+<p>— Протяг. А Тарас он сидить.</p>
+<p>Тарас сидів біля вікна з олівцем за вухом. Марта Петрівна попросила їх перед виїздом перевірити на папері, як укладати маршрут, коли пункти видачі телефонують по черзі. Для вправи взяли шість наборів і два пункти, А і Б.</p>
+<p>— Чотири в А, — сказала вона. — У Б поки не беруть слухавки.</p>
+<p>Анна записала перший рядок. Агент запропонував одразу перевіряти, чи розподілено всі шість. Анна погодилась. У вікні засвітилося «Бракує двох». Зберегти рядок не вдалося.</p>
+<p>— То я можу передзвонити в А й попросити, щоб вони повторили, скільки їм треба, коли нарешті додзвонимося в Б, — запропонувала Соломія.</p>
+<p>— Дуже смішно.</p>
+<p>Анна зняла перевірку. Тепер рядок зберігся. Тарас витягнув з-під її руки аркуш і склав удвоє.</p>
+<p>— Ти куди?</p>
+<p>— В А. А далі, я так розумію, додому.</p>
+<p>— Почекай, у тебе ще два набори в машині!</p>
+<p>— То покажи, де в мене це написано.</p>
+<p>Анна забрала аркуш. Повернула перевірку. Знову не могла записати чотири.</p>
+<p>— Соломіє, я тобі зараз скажу дурницю. Мені треба, щоб оцей рядок можна було зберегти і щоб його в такому вигляді в жодному разі не можна було зберегти. І я вже хвилин п’ять переставляю одну й ту саму перевірку.</p>
+<blockquote>
+<p>Анна й Тарас кажуть «зберегти маршрут». Що кожен з них хоче мати в руках після цього? Яку помилку можна помітити вже під час першого дзвінка?</p>
+</blockquote>
+<p>Соломія вийняла з теки складений учетверо аркуш із дрібними записами на берегах.</p>
+<p>— Пам’ятаєш мій захист? Ти тоді попросила показати, як я дійшла до висновку.</p>
+<p>— А ти принесла оце. Там ще на звороті було пів таблиці.</p>
+<p>— Що з того я показала на екрані?</p>
+<p>Анна розгорнула аркуш. Угорі було три варіанти одного заголовка.</p>
+<p>— Один. А решту ти собі лишила.</p>
+<p>Вона провела риску посеред чистої сторінки. Ліворуч написала «Соломії до наступного дзвінка». Праворуч — «Тарасові в дорогу».</p>
+<p>— У тебе може бути чотири з шести. У нього — тільки шість із шести. А от мінус чотири я б тобі й ліворуч записати не дала.</p>
+<p>— У Б відповіли, — нагадала про себе Марта Петрівна. — Беруть два.</p>
+<p>Анна дописала двійку ліворуч, переписала обидва рядки праворуч і відірвала праву половину для Тараса.</p>
+<p>— Зміна, — сказала Марта Петрівна. — Обидва пункти просять по три.</p>
+<p>Анна виправила четвірку на трійку. Підвела голову.</p>
+<p>— Тарасе, а в тебе що тепер?</p>
+<p>Він розгорнув свою половину.</p>
+<p>— Чотири й два. Я вже й олівець сховав.</p>
+<p>— Добре, — сказала Анна. — Тепер я хоча б знаю, що саме тобі дала. Можу зробити другий аркуш і попросити тебе замінити перший.</p>
+<h3 id="коли-зявився-маршрут">Коли з’явився маршрут?<a class="headerlink" href="#коли-зявився-маршрут" title="Permanent link">&para;</a></h3>
+<p>Анна відклала скріпки.</p>
+<p>— Учора ми з’ясовували, які дві речі пасують одна одній. А тут я від ранку складаю один маршрут. Мені потрібне місце, де можна помилятися, виправляти й чекати дзвінка. І окрема дія, якою я з усього цього зроблю готовий аркуш.</p>
+<p>Це <strong>Будівельник (Builder)</strong>. Він накопичує частини майбутнього об’єкта. У цій вправі <code>assign</code> перевіряє один запис, а <code>build</code> перевіряє весь розподіл і створює незалежний маршрут. Повторний запис для того самого пункту замінює кількість. У коді пункти позначені латинськими <code>A</code> та <code>B</code>.</p>
+<p><strong>Спочатку передбач.</strong> Після невдалої спроби де залишаться перші чотири набори? Коли змінимо розподіл на три й три, що покаже <code>first.stops</code>?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Route</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">stops</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">RouteBuilder</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">total</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid total"</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_total</span> <span class="o">=</span> <span class="n">total</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_stops</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">assign</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="n">point</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">point</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">count</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid stop"</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_stops</span><span class="p">[</span><span class="n">point</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stops</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total</span><span class="p">:</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"check total"</span><span class="p">)</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="k">return</span> <span class="n">Route</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stops</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="n">draft</span> <span class="o">=</span> <span class="n">RouteBuilder</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="n">draft</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="n">first</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="n">draft</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="n">second</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">stops</span><span class="p">)</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">stops</span><span class="p">)</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="k">assert</span> <span class="n">first</span><span class="o">.</span><span class="n">stops</span> <span class="o">==</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="k">assert</span> <span class="n">second</span><span class="o">.</span><span class="n">stops</span> <span class="o">==</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>кур'єр їде за адресою: SMACHNO50
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>check total
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>(('A', 4), ('B', 2))
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>(('A', 3), ('B', 3))
+</code></pre></div>
+<p><strong>Спробуй зламати рішення.</strong> Після першого успішного <code>build()</code> зміни тільки B на три й знову виклич <code>build()</code>. Що станеться з першим маршрутом? Тепер зміни A на три. Чи довелось починати з порожнього аркуша?</p>
+<details>
+<summary>Звір відповідь</summary>
+<p>Чотири плюс три дають сім. Помилка зупинить створення нового маршруту. Якщо перехопити її, чернетку можна виправити. Перший маршрут зберіг власний кортеж пар із рядків і чисел. Він не посилається на змінний словник чернетки. У прикладі чернетка живе лише в пам’яті. Запис на диск і підтвердження заміни аркуша водієм потребують окремих дій.</p>
+</details>
+<h3 id="де-ще-потрібна-чернетка">Де ще потрібна чернетка?<a class="headerlink" href="#де-ще-потрібна-чернетка" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Карта для звіту.</strong> Спочатку обираєш територію, потім додаєш шари. Один шар не має дати спостереження. За умовою звіту дата обов’язкова для кожного шару перед експортом. Чи дозволиш зберегти роботу до уточнення дати? Що станеться з уже виданим PDF після виправлення?</li>
+<li><strong>Фотокнига.</strong> Після третьої сторінки фотограф просить пробний перегляд. Друкарня приймає лише парну кількість сторінок. Чи має правило друкарні забороняти третю сторінку в редакторі?</li>
+<li><strong>Квиток у кіно.</strong> Фільм, сеанс і місце вже відомі. Що дасть окремий будівельник, якщо всі дані можна одразу передати в конструктор?</li>
+</ul>
+<p>Анна глянула на останній приклад. На телефоні саме з’явилося повідомлення від Максима.</p>
+<p><em>Я цього разу вибрав короткометражки. Якщо після першої захочемо піти, то хоч знатимемо, чим закінчилось.</em></p>
+<p><em>А якщо захочемо лишитися?</em></p>
+<p><em>Тоді там іще чотири.</em></p>
+<p>Анна всміхнулася й написала, що піде.</p>
+<h2 id="зі-старого-зошита-анни-куди-їде-курєр">Зі старого зошита Анни. Куди їде кур’єр?<a class="headerlink" href="#зі-старого-зошита-анни-куди-їде-курєр" title="Permanent link">&para;</a></h2>
+<p>У вправі зі «Смачно» Анна додавала до замовлення страви, адресу, промокод і коментар. Подивися, яку помилку виправлять іменовані аргументи, а яка залишиться. Перші два блоки запускай разом.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleOrder</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">address</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">promo</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">restaurant</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">items</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">promo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">address</span><span class="p">,</span> <span class="n">promo</span><span class="p">,</span> <span class="n">comment</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">order</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"Маргарита"</span><span class="p">,</span> <span class="mi">210</span><span class="p">)],</span> <span class="s2">"SMACHNO50"</span><span class="p">,</span> <span class="s2">"Хорива, 5"</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"кур'єр їде за адресою:"</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>кур'єр їде за адресою: SMACHNO50
 </code></pre></div>
 <p>Два рядки переплутано місцями, і кур'єр шукає вулицю SMACHNO50. Перша думка: називати аргументи. Це справді лікує плутанину:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">order</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">[],</span> <span class="n">promo</span><span class="o">=</span><span class="s2">"SMACHNO50"</span><span class="p">)</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"страв:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">),</span> <span class="s2">"| адреса:"</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">order</span> <span class="o">=</span> <span class="n">SimpleOrder</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">[],</span> <span class="n">promo</span><span class="o">=</span><span class="s2">"SMACHNO50"</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"страв:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">),</span> <span class="s2">"| адреса:"</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>страв: 0 | адреса: None
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>страв: 0 | адреса: None
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> імена аргументів тепер правильні, а замовлення без страв і без адреси все одно існує. Клієнт справді обирає страви поступово. Коли саме можна перевірити, що замовлення повне?</p>
 </blockquote>
-<p>Не на початку, бо тоді ще нічого немає, і не після кожного кроку. Лише тоді, коли клієнт каже «оформити». Тож потрібні дві речі: чернетка, яку можна наповнювати, і готове замовлення, яке вже не змінюється.</p>
+<p>Окрему ціну можна перевірити вже під час додавання страви. А от повноту замовлення перевіримо під час оформлення. Нижче показано перевірку обов’язкових полів.</p>
 <h2 id="чернетка-окремо-замовлення-окремо">Чернетка окремо, замовлення окремо<a class="headerlink" href="#чернетка-окремо-замовлення-окремо" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">restaurant</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">discount</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">price</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">discount</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderBuilder</span><span class="p">:</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">PROMOS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SMACHNO50"</span><span class="p">:</span> <span class="mi">50</span><span class="p">}</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_restaurant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span> <span class="o">=</span> <span class="n">name</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>        <span class="k">return</span> <span class="bp">self</span>                       <span class="c1"># повертаємо self → ланцюжок викликів</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">,</span> <span class="n">price</span><span class="p">):</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">dish</span><span class="p">,</span> <span class="n">price</span><span class="p">))</span>
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>        <span class="k">return</span> <span class="bp">self</span>
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span> <span class="o">=</span> <span class="n">address</span>
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>        <span class="k">return</span> <span class="bp">self</span>
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>
-<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">with_promo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">):</span>
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="n">code</span>
-<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>        <span class="k">return</span> <span class="bp">self</span>
-<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>
-<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"ресторан"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span><span class="p">),</span>
-<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>                   <span class="p">(</span><span class="s2">"страви"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="p">(</span><span class="s2">"адреса"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">)]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">]</span>
-<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
-<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"бракує: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">))</span>
-<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>        <span class="n">discount</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">PROMOS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_promo</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>        <span class="k">return</span> <span class="n">Order</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">,</span> <span class="n">discount</span><span class="p">)</span>
-<a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>
-<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a>
-<a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="n">order</span> <span class="o">=</span> <span class="p">(</span><span class="n">OrderBuilder</span><span class="p">()</span>
-<a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a>         <span class="o">.</span><span class="n">from_restaurant</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">)</span>
-<a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a>         <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Маргарита"</span><span class="p">,</span> <span class="mi">210</span><span class="p">)</span>
-<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a>         <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Лимонад"</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a>         <span class="o">.</span><span class="n">deliver_to</span><span class="p">(</span><span class="s2">"Хорива, 5"</span><span class="p">)</span>
-<a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a>         <span class="o">.</span><span class="n">with_promo</span><span class="p">(</span><span class="s2">"SMACHNO50"</span><span class="p">)</span>
-<a id="__codelineno-4-55" name="__codelineno-4-55" href="#__codelineno-4-55"></a>         <span class="o">.</span><span class="n">build</span><span class="p">())</span>
-<a id="__codelineno-4-56" name="__codelineno-4-56" href="#__codelineno-4-56"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">restaurant</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
-<a id="__codelineno-4-57" name="__codelineno-4-57" href="#__codelineno-4-57"></a>
-<a id="__codelineno-4-58" name="__codelineno-4-58" href="#__codelineno-4-58"></a><span class="k">def</span><span class="w"> </span><span class="nf">repeat_yesterday</span><span class="p">(</span><span class="n">builder</span><span class="p">):</span>            <span class="c1"># Director: готовий рецепт кроків</span>
-<a id="__codelineno-4-59" name="__codelineno-4-59" href="#__codelineno-4-59"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">from_restaurant</span><span class="p">(</span><span class="s2">"Борщ і Ко"</span><span class="p">)</span>
-<a id="__codelineno-4-60" name="__codelineno-4-60" href="#__codelineno-4-60"></a>            <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
-<a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a>            <span class="o">.</span><span class="n">deliver_to</span><span class="p">(</span><span class="s2">"Січових Стрільців, 12"</span><span class="p">)</span>
-<a id="__codelineno-4-62" name="__codelineno-4-62" href="#__codelineno-4-62"></a>            <span class="o">.</span><span class="n">build</span><span class="p">())</span>
-<a id="__codelineno-4-63" name="__codelineno-4-63" href="#__codelineno-4-63"></a>
-<a id="__codelineno-4-64" name="__codelineno-4-64" href="#__codelineno-4-64"></a>
-<a id="__codelineno-4-65" name="__codelineno-4-65" href="#__codelineno-4-65"></a><span class="nb">print</span><span class="p">(</span><span class="n">repeat_yesterday</span><span class="p">(</span><span class="n">OrderBuilder</span><span class="p">())</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
-<a id="__codelineno-4-66" name="__codelineno-4-66" href="#__codelineno-4-66"></a>
-<a id="__codelineno-4-67" name="__codelineno-4-67" href="#__codelineno-4-67"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-4-68" name="__codelineno-4-68" href="#__codelineno-4-68"></a>    <span class="n">OrderBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<a id="__codelineno-4-69" name="__codelineno-4-69" href="#__codelineno-4-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-4-70" name="__codelineno-4-70" href="#__codelineno-4-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">restaurant</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">discount</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">price</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">discount</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderBuilder</span><span class="p">:</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="n">PROMOS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SMACHNO50"</span><span class="p">:</span> <span class="mi">50</span><span class="p">}</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_restaurant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span> <span class="o">=</span> <span class="n">name</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>        <span class="k">return</span> <span class="bp">self</span>                       <span class="c1"># повертаємо self → ланцюжок викликів</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">,</span> <span class="n">price</span><span class="p">):</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">dish</span><span class="p">,</span> <span class="n">price</span><span class="p">))</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">deliver_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span> <span class="o">=</span> <span class="n">address</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">with_promo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">):</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="n">code</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"ресторан"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span><span class="p">),</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>                   <span class="p">(</span><span class="s2">"страви"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="p">(</span><span class="s2">"адреса"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">)]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">]</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"бракує: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">))</span>
+<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>        <span class="n">discount</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">PROMOS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_promo</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>        <span class="k">return</span> <span class="n">Order</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_restaurant</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">,</span> <span class="n">discount</span><span class="p">)</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>
+<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>
+<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a><span class="n">order</span> <span class="o">=</span> <span class="p">(</span><span class="n">OrderBuilder</span><span class="p">()</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>         <span class="o">.</span><span class="n">from_restaurant</span><span class="p">(</span><span class="s2">"Піца Поділ"</span><span class="p">)</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>         <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Маргарита"</span><span class="p">,</span> <span class="mi">210</span><span class="p">)</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>         <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Лимонад"</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>         <span class="o">.</span><span class="n">deliver_to</span><span class="p">(</span><span class="s2">"Хорива, 5"</span><span class="p">)</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>         <span class="o">.</span><span class="n">with_promo</span><span class="p">(</span><span class="s2">"SMACHNO50"</span><span class="p">)</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>         <span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">restaurant</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>
+<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="k">def</span><span class="w"> </span><span class="nf">repeat_yesterday</span><span class="p">(</span><span class="n">builder</span><span class="p">):</span>            <span class="c1"># Director: готовий рецепт кроків</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">from_restaurant</span><span class="p">(</span><span class="s2">"Борщ і Ко"</span><span class="p">)</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>            <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Узвар"</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>            <span class="o">.</span><span class="n">deliver_to</span><span class="p">(</span><span class="s2">"Січових Стрільців, 12"</span><span class="p">)</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>            <span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>
+<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>
+<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a><span class="nb">print</span><span class="p">(</span><span class="n">repeat_yesterday</span><span class="p">(</span><span class="n">OrderBuilder</span><span class="p">())</span><span class="o">.</span><span class="n">total</span><span class="p">())</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>
+<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>    <span class="n">OrderBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Борщ"</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> останній виклик додає лише борщ і одразу просить <code>build()</code>. Що надрукує програма?</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Піца Поділ 220
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>155
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ValueError: бракує: ресторан, адреса
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Піца Поділ 220
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>155
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ValueError: бракує: ресторан, адреса
 </code></pre></div>
 <details>
 <summary>Перевір себе</summary>
 <p><code>ValueError</code> з переліком того, чого бракує: ресторану й адреси. Неповного замовлення програма не створила.</p>
 </details>
-<p>Неповне замовлення не може існувати: до <code>build()</code> є лише будівельник, після — цілісний незмінний <code>Order</code>. <code>repeat_yesterday</code> — роль <strong>Director</strong>: він знає <em>порядок</em> кроків, але не знає, як будівельник їх виконує. Метод <code>build()</code> тут — це <code>get_result()</code> з канонічної схеми.</p>
+<p>Цей <code>build()</code> не поверне замовлення без обов’язкових полів. Прямий виклик <code>Order(...)</code> обходить перевірку. Якщо правило обов’язкове для всіх шляхів створення, перевір його і в самому <code>Order</code>. <code>repeat_yesterday</code> — роль <strong>Director</strong>: він знає <em>порядок</em> кроків, але не знає, як будівельник їх виконує. Метод <code>build()</code> тут — це <code>get_result()</code> з канонічної схеми.</p>
 <p>Об'єкт, що збирає інший об'єкт крок за кроком і віддає його лише готовим, зветься <strong>будівельником</strong>.</p>
 <h2 id="коли-досить-dataclass">Коли досить dataclass<a class="headerlink" href="#коли-досить-dataclass" title="Permanent link">&para;</a></h2>
 <p>Якщо всі частини відомі одразу, чернетка не потрібна. Перевірку можна поставити в <code>__post_init__</code>, а поля назвати під час виклику:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># лише іменовані аргументи</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">QuickOrder</span><span class="p">:</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">restaurant</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">str</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"бракує: страви"</span><span class="p">)</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="n">QuickOrder</span><span class="p">(</span><span class="n">restaurant</span><span class="o">=</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">(),</span> <span class="n">address</span><span class="o">=</span><span class="s2">"Хорива, 5"</span><span class="p">)</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># лише іменовані аргументи</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">QuickOrder</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">restaurant</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">address</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"бракує: страви"</span><span class="p">)</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="n">QuickOrder</span><span class="p">(</span><span class="n">restaurant</span><span class="o">=</span><span class="s2">"Піца Поділ"</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">(),</span> <span class="n">address</span><span class="o">=</span><span class="s2">"Хорива, 5"</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ValueError: бракує: страви
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ValueError: бракує: страви
 </code></pre></div>
 <h2 id="будівельник-ролі-й-схема">Будівельник: ролі й схема<a class="headerlink" href="#будівельник-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
@@ -3239,7 +3442,7 @@
 </tr>
 <tr>
 <td><strong>Коли не брати</strong></td>
-<td>3–5 полів без складних правил: <code>@dataclass</code> з аргументами за замовчуванням і keyword-аргументами вже читабельний</td>
+<td>усі дані відомі одразу й правила прості: <code>@dataclass</code> з аргументами за замовчуванням і keyword-аргументами вже читабельний</td>
 </tr>
 <tr>
 <td><strong>Пітонічно</strong></td>
@@ -3324,7 +3527,7 @@
 <p>Мовчки порахує без знижки: <code>PROMOS.get(self._promo, 0)</code> поверне 0. Для клієнта краще сказати про помилку в <code>build()</code>.</p>
 </details>
 <p><strong>Зміни одну вимогу.</strong> Мінімальна сума замовлення тепер 150 грн. У який метод поставити перевірку, щоб клієнт не бачив помилки після першої ж страви?</p>
-<p><strong>Далі.</strong> Олена щовівторка замовляє те саме. Навіщо збирати замовлення знову, якщо вчорашнє вже є: <a href="../prototype/">прототип</a>.</p>
+<p><strong>Далі.</strong> Олена щовівторка замовляє те саме. Навіщо збирати замовлення знову, якщо минулотижневе вже є: <a href="../prototype/">прототип</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
