@@ -375,7 +375,7 @@ Meanwhile Iryna had brought two offers. “At night on orders over 500” and �
 
 “Could I write rules like these myself? Then you wouldn’t have to change the program every week.”
 
-**Next.** How can a program understand a small language of rules? [Interpreter](interpreter.md).
+**Next.** How can a program understand a small language of rules? [Interpreter](interpreter.md#daytime-vip).
 
 <!-- links -->
 
