@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.8">
+      <meta name="generator" content="zensical-0.1.9">
     
     <title>Патерн Команда (Command) на Python: undo і журнал дій</title>
 
@@ -1448,6 +1448,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#two-drinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вівторок. Який із двох узварів?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#дія-яка-вміє-себе-скасувати" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1455,6 +1466,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Дія, яка вміє себе скасувати">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#два-краї-столу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Два краї столу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#чому-на-папірці-спочатку-було-порожньо" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чому на папірці спочатку було порожньо?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2933,6 +2972,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#two-drinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вівторок. Який із двох узварів?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#дія-яка-вміє-себе-скасувати" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2940,6 +2990,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Дія, яка вміє себе скасувати">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#два-краї-столу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Два краї столу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#чому-на-папірці-спочатку-було-порожньо" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чому на папірці спочатку було порожньо?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3092,167 +3170,259 @@
 
 <h1 id="патерн-команда-command-на-python-undo-і-журнал-дій">Патерн Команда (Command) на Python: undo і журнал дій<a class="headerlink" href="#патерн-команда-command-на-python-undo-і-журнал-дій" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Команда перетворює дію на об'єкт, тому її можна зберегти, поставити в чергу, записати в журнал і скасувати. Для undo команда має два методи: виконати й повернути назад. Якщо скасовувати не треба, у Python вистачить функції або <code>functools.partial</code>.</p>
-<p>Диспетчер додав узвар не в те замовлення й просить кнопку «Скасувати». Анна зберігає в журналі, що сталося, звичайним текстом.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">add_dish</span><span class="p">(</span><span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"додано </span><span class="si">{</span><span class="n">dish</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">undo_text</span><span class="p">():</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">last</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">if</span> <span class="n">last</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"додано "</span><span class="p">):</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="n">items</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">last</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"додано "</span><span class="p">))</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"не вмію скасувати:"</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">add_dish</span><span class="p">(</span><span class="s2">"узвар"</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># нова дія, вчора дописали</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"адреса → Оболонська, 12"</span><span class="p">)</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">undo_text</span><span class="p">()</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>не вмію скасувати: адреса → Оболонська, 12
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>['борщ', 'узвар']
-</code></pre></div>
+<h2 id="two-drinks">Вівторок. Який із двох узварів?<a class="headerlink" href="#two-drinks" title="Permanent link">&para;</a></h2>
+<p>Анна ще раз глянула на <a href="../chain_of_responsibility/#first-refusal">три паперові смужки</a>. Переставляти їх було марно. Ірина посунула до неї навчальний чек.</p>
+<p>— Диспетчер додав узвар не в те замовлення. Можеш повернути все як було?</p>
+<p>— Звісно. У журналі є рядок «додано узвар». Знайду узвар у чеку й видалю.</p>
+<p>— А ти прочитай, що там було до того, — попросила Соломія.</p>
+<p>Першим у чеку стояв узвар. Другим борщ. Диспетчер додав ще один узвар унизу.</p>
 <blockquote>
-<p>🤔 <strong>Як думаєш:</strong> у журналі написано, яка адреса стала. Чого там бракує, щоб повернути попередню? І хто найкраще знає, як скасувати саме цю дію?</p>
+<p>Запиши початковий порядок на папері. Викресли перший узвар, який знайдеш після додавання. Чи погодився б ти назвати результат відновленим чеком?</p>
 </blockquote>
-<p>Бракує старої адреси. А знає її той, хто змінював. Отже, у журнал треба класти не текст про дію, а <strong>саму дію</strong>: разом із даними й умінням себе відмінити.</p>
+<p>Виконуй п’ять блоків Python по черзі в одному сеансі.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">before</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"uzvar"</span><span class="p">,</span> <span class="s2">"borscht"</span><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">items</span> <span class="o">=</span> <span class="n">before</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">items</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">items</span> <span class="o">==</span> <span class="n">before</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['borscht', 'uzvar']
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>False
+</code></pre></div>
+<p>— Сума зійшлася, — сказала Анна.</p>
+<p>— А уяви, що перший напій уже віднесли за столик. Ти щойно викреслила його.</p>
+<p>Анна замінила <code>remove</code> на <code>pop()</code>. Цього разу зник останній рядок.</p>
+<p>— Готово.</p>
+<p>Ірина дописала в журналі «Адресу змінено на Оболонську, 12».</p>
+<p>— Тепер диспетчер просить скасувати останню дію.</p>
+<p>— Тоді поверну стару адресу. Яка вона була?</p>
+<p>Ірина розвела руками.</p>
+<p>— Могла бути Хорива, 5. Могла бути Паркова, 8. Ось тобі весь журнал.</p>
+<p>Анна написала обидві адреси поряд і провела від них стрілки до Оболонської. Поставила олівець у точку, де стрілки сходилися. Спробувала провести лінію назад.</p>
+<p>— Якби я навіть безпомилково прочитала кожну літеру, звідси все одно ведуть дві дороги. А моя кнопка має вибрати одну.</p>
+<p>Вона відсунула чек.</p>
+<p>— Виходить, коли мені кажуть «скасуй», я вже запізнилася. А коли кажуть «зміни», я ще не знаю, чи доведеться скасовувати.</p>
+<blockquote>
+<p>У яку мить обидві адреси ще відомі? Хто саме в цю мить має до них доступ?</p>
+</blockquote>
+<p>Максим дістав із конверта їхній відбиток. Крихта лишилася в кутику.</p>
+<p>— Пам’ятаєш, як у майстерні ми міняли рамку? Чому я тоді сфотографував зворот, перш ніж відчепив дріт?</p>
+<p>— Щоб бачити, за які гачки він тримався.</p>
+<p>Анна забрала в нього олівець.</p>
+<p>— І ти ж не фотографував усю майстерню. Для рамки вистачило двох гачків. Для адреси вистачить одного рядка. Для узвару мені потрібен саме той рядок чека, який я додала.</p>
+<p>Вона склала папірець удвоє. Зовні написала «Змінити адресу в цьому замовленні на Оболонську, 12». Усередині залишила порожнє місце.</p>
+<p>— Отак можу передати прохання хоч зараз. Той, хто його виконає, впише сюди адресу, яку застане перед зміною. А якщо я попрошу повернути все назад, він сам знатиме, що робити. Кнопці взагалі не треба читати адреси.</p>
+<p>— А з узваром?</p>
+<p>— Інший папірець. Інший спосіб повернути назад. А ззовні для обох достатньо двох слів. «Виконай». «Скасуй».</p>
+<p>Анна щойно перетворила прохання на об’єкт. Це патерн <strong>Команда (Command)</strong>. Операція <code>execute()</code> виконує прохання. Для оборотних дій у цій вправі додамо <code>undo()</code>.</p>
 <h2 id="дія-яка-вміє-себе-скасувати">Дія, яка вміє себе скасувати<a class="headerlink" href="#дія-яка-вміє-себе-скасувати" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                       <span class="c1"># Receiver</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"борщ"</span><span class="p">],</span> <span class="s2">"Хорива, 5"</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">AddDish</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dish</span> <span class="o">=</span> <span class="n">order</span><span class="p">,</span> <span class="n">dish</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dish</span><span class="p">)</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dish</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"додати </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dish</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<p>Позиції чека тепер окремі об’єкти <code>Line</code>. Два рядки можуть мати однаковий вміст і різну історію. Перед запуском передбач, де побачиш <code>True</code>, а де <code>False</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">dish</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">Line</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">),</span> <span class="n">Line</span><span class="p">(</span><span class="s2">"borscht"</span><span class="p">)]</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="s2">"Khoryva 5"</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">class</span><span class="w"> </span><span class="nc">AddDish</span><span class="p">:</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="n">order</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">line</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="k">class</span><span class="w"> </span><span class="nc">ChangeAddress</span><span class="p">:</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">old</span> <span class="o">=</span> <span class="n">order</span><span class="p">,</span> <span class="n">address</span><span class="p">,</span> <span class="kc">None</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">old</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">old</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line</span><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">items</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span> <span class="ow">or</span> <span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">line</span><span class="p">:</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"unexpected line"</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="n">items</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"адреса → </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="k">class</span><span class="w"> </span><span class="nc">History</span><span class="p">:</span>                                     <span class="c1"># Invoker</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">):</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>        <span class="n">command</span><span class="o">.</span><span class="n">execute</span><span class="p">()</span>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"журнал:"</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
-<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo_last</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>        <span class="n">command</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>        <span class="n">command</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
-<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"скасовано:"</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
-<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>
-<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
-<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="n">order</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(),</span> <span class="n">History</span><span class="p">()</span>
-<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="n">history</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">AddDish</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"узвар"</span><span class="p">))</span>
-<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a><span class="n">history</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ChangeAddress</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"Оболонська, 12"</span><span class="p">))</span>
-<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
-<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">()</span>
-<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">()</span>
-<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="k">class</span><span class="w"> </span><span class="nc">ChangeAddress</span><span class="p">:</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="n">order</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="n">address</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="p">:</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"address changed"</span><span class="p">)</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="o">.</span><span class="n">address</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">old</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="n">order</span> <span class="o">=</span> <span class="n">Order</span><span class="p">()</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="n">original</span> <span class="o">=</span> <span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a><span class="n">add</span> <span class="o">=</span> <span class="n">AddDish</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">))</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="n">add</span><span class="o">.</span><span class="n">execute</span><span class="p">()</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="nb">print</span><span class="p">(</span><span class="n">original</span> <span class="o">==</span> <span class="n">add</span><span class="o">.</span><span class="n">line</span><span class="p">,</span> <span class="n">original</span> <span class="ow">is</span> <span class="n">add</span><span class="o">.</span><span class="n">line</span><span class="p">)</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a><span class="n">add</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="nb">print</span><span class="p">([</span><span class="n">line</span><span class="o">.</span><span class="n">dish</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">])</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">original</span><span class="p">)</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> диспетчер двічі натиснув «Скасувати». Яким стане замовлення?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>журнал: додати узвар
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>журнал: адреса → Оболонська, 12
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>['борщ', 'узвар'] Оболонська, 12
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>скасовано: адреса → Оболонська, 12
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>скасовано: додати узвар
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>['борщ'] Хорива, 5
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>2
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>True False
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>['uzvar', 'borscht']
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>True
 </code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>Таким, як на початку: борщ, Хорива, 5. Спершу повертається адреса, потім зникає узвар, у зворотному порядку.</p>
-</details>
-<p>Дія, перетворена на об'єкт, зветься <strong>командою</strong>. <code>History</code> не знає, що саме скасовує: він просить команду, і та робить усе сама.</p>
-<h2 id="коли-скасовувати-не-треба">Коли скасовувати не треба<a class="headerlink" href="#коли-скасовувати-не-треба" title="Permanent link">&para;</a></h2>
-<p><strong>Пітонічно</strong> — команда без undo це просто об'єкт, який можна викликати. Черга задач зберігає «відкладені дії»:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<p><code>==</code> порівняв значення полів, а <code>is</code> перевірив, чи це той самий об’єкт. Команда зберегла посилання на доданий рядок. Вона прибирає його лише тоді, коли він досі останній. Якщо хтось непомітно підставив інший узвар, перевірка зупинить скасування.</p>
+<h3 id="два-краї-столу">Два краї столу<a class="headerlink" href="#два-краї-столу" title="Permanent link">&para;</a></h3>
+<p>— Уяви, що диспетчер пішов на перерву, — запропонувала Соломія. — Я залишила прохання додати узвар. Потім прийшло уточнення адреси. З якого папірця він почне?</p>
+<p>Анна поклала обидва ліворуч один за одним. Виконала перше прохання й переклала папірець праворуч. Другий поклала поверх першого.</p>
+<p>— Ліворуч беру найстаріше. А праворуч, якщо хочу повернутися на крок назад…</p>
+<p>Вона підняла верхній папірець. Адреса.</p>
+<p>Так з’явилися <strong>черга</strong> майбутніх дій і <strong>стек</strong> виконаних. У черзі першою виходить найдавніша дія (FIFO). Для Undo першою повертається остання виконана дія (LIFO).</p>
+<p>Простеж за двома числами на початку кожного рядка. Це кількість прохань у черзі й кількість дій, доступних для Undo. Після якого натискання зникне зайвий узвар?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">customer</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">History</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="p">[]</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">queue</span> <span class="o">=</span> <span class="p">[</span><span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"Олена"</span><span class="p">,</span> <span class="s2">"кур'єр виїхав"</span><span class="p">),</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>         <span class="k">lambda</span><span class="p">:</span> <span class="n">notify</span><span class="p">(</span><span class="s2">"Тарас"</span><span class="p">,</span> <span class="s2">"нове замовлення"</span><span class="p">)]</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">queue</span><span class="p">:</span>                     <span class="c1"># виконавець не знає, що всередині</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">command</span><span class="p">()</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">):</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="n">command</span><span class="o">.</span><span class="n">execute</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo_last</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">:</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="n">history</span> <span class="o">=</span> <span class="n">History</span><span class="p">()</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">pending</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="n">AddDish</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">),</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">ChangeAddress</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"Obolonska 12"</span><span class="p">),</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="p">])</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">done</span><span class="p">),</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>          <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">dish</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">],</span> <span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="k">while</span> <span class="n">pending</span><span class="p">:</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>    <span class="n">history</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>    <span class="n">pending</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>    <span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="k">while</span> <span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">():</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>    <span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="k">assert</span> <span class="n">order</span><span class="o">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">original</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">())</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Олена: кур'єр виїхав
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Тарас: нове замовлення
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>2 0 ['uzvar', 'borscht'] Khoryva 5
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>1 1 ['uzvar', 'borscht', 'uzvar'] Khoryva 5
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>0 2 ['uzvar', 'borscht', 'uzvar'] Obolonska 12
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>0 1 ['uzvar', 'borscht', 'uzvar'] Khoryva 5
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>0 0 ['uzvar', 'borscht'] Khoryva 5
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>False
 </code></pre></div>
+<p>Після першого натискання повернулася адреса. Після другого зник доданий узвар. Порожня історія повертає <code>False</code>. Якщо треба прибрати тільки узвар і залишити нову адресу, звичайний Undo для цього не підходить. Потрібна окрема дія видалення конкретної позиції.</p>
+<p><code>History</code> додає команду до <code>done</code> після успішного виконання. При скасуванні спершу викликає <code>undo()</code> і лише потім прибирає запис. Якщо команда сигналізує про конфлікт, запис лишається доступним для розбору.</p>
+<h3 id="чому-на-папірці-спочатку-було-порожньо">Чому на папірці спочатку було порожньо?<a class="headerlink" href="#чому-на-папірці-спочатку-було-порожньо" title="Permanent link">&para;</a></h3>
+<p>Анна підготувала зміну на Оболонську, коли в замовленні ще була Хорива. Поки прохання чекало, диспетчер змінив адресу на Паркову. Яку адресу має повернути перший Undo? А другий?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">edit</span> <span class="o">=</span> <span class="n">ChangeAddress</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"Obolonska 12"</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">history</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ChangeAddress</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">"Park 8"</span><span class="p">))</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">history</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">()</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">history</span><span class="o">.</span><span class="n">undo_last</span><span class="p">()</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Park 8
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Khoryva 5
+</code></pre></div>
+<p>Якби <code>ChangeAddress</code> записала стару адресу в <code>__init__</code>, перший Undo перестрибнув би через Паркову. Саме тому <code>self.old</code> з’являється в <code>execute()</code>.</p>
+<p>Це послідовна модель чернетки замовлення в пам’яті. Для кожного нового прохання створюємо окрему команду. Зміни проводимо через одну історію. Стек <code>done</code> скорочується під час Undo, тому для постійного журналу потрібен окремий запис про виконання й скасування. Після перезапуску посилання на об’єкт у пам’яті вже не допоможе. У збереженому чеку для цього потрібен сталий ідентифікатор позиції.</p>
+<h2 id="коли-скасовувати-не-треба">Коли скасовувати не треба<a class="headerlink" href="#коли-скасовувати-не-треба" title="Permanent link">&para;</a></h2>
+<p>Тарас витягнув із чохла телефона напис «Тобі».</p>
+<p>— А якби ти передумала мені це віддавати?</p>
+<p>— Поки лежало в пакеті, могла б забрати, — сказала Соломія. — Тепер уже доведеться в тебе просити.</p>
+<p>Анна взяла інший приклад. Два повідомлення чекають у черзі. Останнє відкликали до відправлення. Для такої задачі вистачить <code>partial</code>, який запам’ятовує функцію та її аргументи до виклику. У вправі повідомлення лише друкуються.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">outbox</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"Olena"</span><span class="p">,</span> <span class="s2">"Ready"</span><span class="p">),</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">partial</span><span class="p">(</span><span class="n">notify</span><span class="p">,</span> <span class="s2">"Taras"</span><span class="p">,</span> <span class="s2">"New order"</span><span class="p">),</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">])</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">outbox</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">send</span> <span class="o">=</span> <span class="n">outbox</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="n">send</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Olena: Ready
+</code></pre></div>
+<p><code>pop()</code> забрав останнє невиконане прохання, а <code>popleft()</code> дістав перше. Видалення запису з черги не відкличе повідомлення, яке людина вже прочитала. Тоді можна окремо надіслати виправлення.</p>
 <h2 id="команда-ролі-й-схема">Команда: ролі й схема<a class="headerlink" href="#команда-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Картка</th>
-<th></th>
+<th>Роль</th>
+<th>Хто її виконує</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Намір</strong></td>
-<td>Перетворити дію на об'єкт: її можна зберегти, поставити в чергу, записати в журнал, скасувати</td>
+<td>Клієнт</td>
+<td>Код, що створює прохання для конкретного замовлення</td>
 </tr>
 <tr>
-<td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Диспетчер змінює замовлення (додати страву, змінити адресу) і хоче кнопку «Скасувати останню дію»; всі дії мають потрапити в журнал</td>
+<td>Команда</td>
+<td><code>AddDish</code> або <code>ChangeAddress</code> з параметрами та даними для повернення</td>
 </tr>
 <tr>
-<td><strong>Учасники</strong></td>
-<td><code>Command</code> (<code>execute()</code>, <code>undo()</code>); <code>ConcreteCommand</code> (знає одержувача й параметри); <code>Receiver</code> (замовлення — той, хто справді змінюється); <code>Invoker</code> (історія: виконує й пам'ятає команди)</td>
+<td>Одержувач</td>
+<td><code>Order</code>, стан якого змінюється</td>
 </tr>
 <tr>
-<td><strong>Коли брати</strong></td>
-<td>undo/redo; черги задач (Celery-задача — це команда); журнал операцій; макроси; кнопки й пункти меню з однаковою дією</td>
+<td>Ініціатор</td>
+<td><code>History</code> запускає команду й пам’ятає успішні дії</td>
 </tr>
 <tr>
-<td><strong>Коли не брати</strong></td>
-<td>дію просто викликають одразу й ніде не зберігають</td>
-</tr>
-<tr>
-<td><strong>Пітонічно</strong></td>
-<td><code>functools.partial</code> чи замикання — це вже команда без <code>undo</code>; для undo — клас чи пара функцій</td>
-</tr>
-<tr>
-<td><strong>Шар</strong></td>
-<td>сценарії (команда = «що хоче користувач»), черги в адаптерах</td>
+<td>Черга</td>
+<td><code>pending</code> зберігає команди до виконання</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Канонічна структура GoF:</strong></p>
+<p><strong>Одна дія від створення до скасування</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as pending
+    participant H as History
+    participant A as AddDish
+    participant O as Order
+    P-&gt;&gt;H: run(pending[0])
+    H-&gt;&gt;A: execute()
+    A-&gt;&gt;O: items.append(line)
+    H-&gt;&gt;H: done.append(command)
+    Note over P: popleft()
+    Note over H: undo_last()
+    H-&gt;&gt;A: undo()
+    A-&gt;&gt;O: check identity, items.pop()
+    H-&gt;&gt;H: done.pop()</code></pre>
+<p><strong>Структура класів</strong></p>
 <pre class="mermaid"><code>classDiagram
     direction LR
     class Command {
@@ -3267,7 +3437,7 @@
         +undo()
     }
     class Invoker {
-        -list history
+        -list done
         +run(command)
         +undo_last()
     }
@@ -3275,34 +3445,30 @@
     Invoker o-- Command
     Command &lt;|.. ConcreteCommand
     ConcreteCommand --&gt; Receiver</code></pre>
-<p><strong>У «Смачно + Таксі»:</strong></p>
-<pre class="mermaid"><code>sequenceDiagram
-    actor Д as Диспетчер
-    participant H as History
-    participant C as AddDish
-    participant O as Order
-    Д-&gt;&gt;H: run(AddDish(order, "узвар"))
-    H-&gt;&gt;C: execute()
-    C-&gt;&gt;O: items.append("узвар")
-    H-&gt;&gt;H: history.append(command)
-    Д-&gt;&gt;H: undo_last()
-    H-&gt;&gt;C: undo()
-    C-&gt;&gt;O: items.remove("узвар")</code></pre>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Текстовий редактор.</strong> У реченні двічі трапляється «вода». Ти замінив друге слово на «річка». Що треба зберегти, щоб повернути правильне входження?</li>
+<li><strong>Фотолабораторія.</strong> Прохання надрукувати кадр чекає в черзі. Потім принтер видав готове фото. Чим відрізняється скасування в ці два моменти?</li>
+<li><strong>Карта паводку.</strong> Оператор пересунув вершину полігона, а потім змінив колір шару. Що відновить перший Undo? Які дані потрібні для другого?</li>
+</ol>
 <details>
-<summary>Чому стара адреса запам'ятовується в <code>execute</code>, а не в <code>__init__</code>?</summary>
-<p>Між створенням команди і виконанням адреса могла змінитися. Повертати треба ту, що була безпосередньо перед дією.</p>
+<summary>Звір свої відповіді з Анниними</summary>
+<p>У редакторі збережи позицію або межі заміни й попередній текст. Для послідовного Undo пізніші редагування вже відкочені. Пошук першого збігу не гарантує правильного місця.</p>
+<p>З черги можна прибрати ще не розпочату роботу. Після друку папір і чорнило вже витрачені. Повернення коштів, якщо його погодили, буде окремою операцією.</p>
+<p>Спочатку повернеться попередній колір. Друга команда має знати, який полігон і яку вершину змінювали, а також попередні координати. Якщо інший редактор встиг змінити геометрію, перед відновленням треба перевірити версію.</p>
 </details>
+<p><strong>Зміни одну вимогу.</strong> Додай Redo. Куди покласти щойно скасовану команду? Що має статися з можливістю повторити її, якщо після Undo диспетчер зробив нову правку?</p>
 <details>
-<summary>У замовленні вже є борщ, і ти додаєш ще один. Чи точно <code>undo</code> поверне все як було?</summary>
-<p>Не завжди. <code>remove</code> видаляє перший борщ, тож порядок страв може змінитися. Надійніше запам'ятати позицію.</p>
+<summary>Підказка</summary>
+<p>Для лінійної історії використай другий стек. Після успішного Undo перенеси команду туди. Після успішного Redo поверни її в <code>done</code>. Нова незалежна правка очищає стек повторення.</p>
 </details>
-<details>
-<summary>Що станеться, якщо натиснути «Скасувати» з порожнім журналом?</summary>
-<p><code>IndexError</code> від <code>pop</code>. Перевір, чи є що скасовувати, або вимкни кнопку.</p>
-</details>
-<p><strong>Зміни одну вимогу.</strong> Диспетчер просить ще й «Повторити». Що робити зі скасованою командою замість того, щоб забути її?</p>
-<p><strong>Далі.</strong> Команда виконує одну дію. А якщо користувач сам пише правила: <a href="../interpreter/">інтерпретатор</a>.</p>
+<p>Максим забрав конверт і вписав на звороті «Повернути Анні».</p>
+<p>— А коли виконання? — спитала вона.</p>
+<p>— Завтра за сніданком. Якщо ти вільна.</p>
+<p>Анна дописала «О десятій» і повернула йому конверт.</p>
+<p>Ірина тим часом принесла два варіанти акції. «Уночі, якщо сума понад 500» і «Уночі для VIP».</p>
+<p>— А можна я сама писатиму такі правила? Щоб тобі не доводилося щотижня змінювати програму.</p>
+<p><strong>Далі.</strong> Як навчити програму розуміти невелику мову правил? <a href="../interpreter/">Інтерпретатор</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
@@ -3441,7 +3607,7 @@
     
     
 
-      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      <script src="../../assets/javascripts/bundle.7ed7bb52.min.js"></script>
       
       
         <script src="../../javascripts/mermaid_labels.js"></script>
