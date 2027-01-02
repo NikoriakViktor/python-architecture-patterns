@@ -3626,7 +3626,7 @@
 </code></pre></div>
 <p>The allowed transitions are now in <strong>one</strong> place, and they match the diagram line by line.</p>
 <h2 id="step-4-splitting-deliveryservice-into-repository-observer-service-layer">Step 4: splitting <code>DeliveryService</code> into Repository, Observer, Service Layer<a class="headerlink" href="#step-4-splitting-deliveryservice-into-repository-observer-service-layer" title="Permanent link">&para;</a></h2>
-<p>The fourth and fifth requirements: Telegram, a database, and tests without them. Anna writes the first test of the old service:</p>
+<p>The fourth and fifth requirements: Telegram, a database, and tests without them. Anna shows Solomiia the first test for the practice copy of the old service:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_pickup_is_free</span><span class="p">():</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">service</span> <span class="o">=</span> <span class="n">DeliveryService</span><span class="p">()</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">add_delivery</span><span class="p">(</span><span class="s2">"pickup"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"cafe"</span><span class="p">)</span><span class="o">.</span><span class="n">fare</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span>

@@ -3514,7 +3514,7 @@
 <h1 id="retry-health-check-and-backup-in-python-cloud-failures">Retry, Health Check and Backup in Python: Cloud Failures<a class="headerlink" href="#retry-health-check-and-backup-in-python-cloud-failures" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p><strong>In short.</strong> The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a <strong>timeout</strong> and a few <strong>retries with a random pause</strong>. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a <strong>backup that somebody has already restored</strong>.</p>
-<p>Friday evening, and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.</p>
+<p>Anna and Maksym simulate an outage on the test copy of Smachno. In the exercise it’s Friday evening and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.</p>
 <p>The plain Python examples can be run. The backup experiment was done on PostgreSQL 18 in Docker, and its output is real.</p>
 <h2 id="what-exactly-fails">What exactly fails<a class="headerlink" href="#what-exactly-fails" title="Permanent link">&para;</a></h2>
 <table>

@@ -3626,7 +3626,7 @@
 </code></pre></div>
 <p>Дозволені переходи тепер в <strong>одному</strong> місці й збігаються з діаграмою рядок у рядок.</p>
 <h2 id="крок-4--розділяємо-deliveryservice-repository-observer-service-layer">Крок 4 — розділяємо <code>DeliveryService</code>: Repository, Observer, Service Layer<a class="headerlink" href="#крок-4--розділяємо-deliveryservice-repository-observer-service-layer" title="Permanent link">&para;</a></h2>
-<p>Четверта й п'ята вимоги: Telegram, база і тести без них. Анна пише перший тест старого сервісу:</p>
+<p>Четверта й п'ята вимоги: Telegram, база і тести без них. Анна показує Соломії перший тест для навчальної копії старого сервісу:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_pickup_is_free</span><span class="p">():</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">service</span> <span class="o">=</span> <span class="n">DeliveryService</span><span class="p">()</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">add_delivery</span><span class="p">(</span><span class="s2">"pickup"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"кафе"</span><span class="p">)</span><span class="o">.</span><span class="n">fare</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span>

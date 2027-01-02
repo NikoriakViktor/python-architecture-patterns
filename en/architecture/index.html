@@ -3067,6 +3067,7 @@
 
     class A warning
     class G1,G2,G3,G4,G5 step</code></pre>
+<p>Anna and Solomiia review requests at Bread Basket. To experiment with storage, payments and delivery, Anna opens a practice copy of the Smachno service. Here she can stop a till halfway through a write and reproduce the failure. In scenes with Dmytro and Maksym we’ll test the same principle on news corrections.</p>
 <h2 id="style-and-isolation">Style and isolation<a class="headerlink" href="#style-and-isolation" title="Permanent link">&para;</a></h2>
 <p><strong>Ports and adapters</strong> (the hexagonal architecture of Alistair Cockburn, 2005) is the same idea as the clean architecture from section <a href="../foundations/clean_architecture/">“Clean Architecture in Python: Example with Ports and Adapters”</a>: the core declares <strong>ports</strong> (<code>abc.ABC</code> or <code>typing.Protocol</code>), and the outside world connects through <strong>adapters</strong> (a SQLAlchemy repository, a FastAPI route, a queue client).</p>
 <p><strong>Functional Core, Imperative Shell</strong> (Gary Bernhardt) is another view of the same boundary: in the center there are <strong>pure functions</strong> and immutable data (no <code>print</code>, no database, no clock), and all input and output is in a thin shell around them.</p>

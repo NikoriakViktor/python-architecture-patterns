@@ -3187,7 +3187,7 @@
 <h1 id="service-layer-pattern-in-python-one-use-case-many-entrances">Service Layer Pattern in Python: One Use Case, Many Entrances<a class="headerlink" href="#service-layer-pattern-in-python-one-use-case-many-entrances" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p><strong>In short.</strong> A service layer gathers the steps of one use case into one function, for example <code>cancel_order</code>. The site, the bot and the tests call it, so they behave the same way. The function knows nothing about HTTP and does not hold the rules: the model checks them, and the entrance chooses the response code.</p>
-<p>The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"</p>
+<p>Anna recreates an old Smachno failure for Solomiia. The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"</p>
 <table>
 <thead>
 <tr>
@@ -3435,7 +3435,7 @@
 <summary>May one service call another?</summary>
 <p>It may, but watch the <code>commit</code>: if the inner one has saved its part and the outer one then fails, a half remains. It is better to move the shared steps into a function without <code>commit</code>, or to pass them on with an <a href="../domain_events/">event</a>.</p>
 </details>
-<p><strong>Change one requirement.</strong> Iryna, the manager, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?</p>
+<p><strong>Change one requirement.</strong> Iryna, the café owner, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?</p>
 <p><strong>What comes next.</strong> There is one scenario for every entry point. Yet after it an SMS must be sent and points added, and the service grows again: <a href="../domain_events/">events</a>.</p>
 <!-- links -->
 

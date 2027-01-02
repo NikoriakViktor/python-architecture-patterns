@@ -3101,7 +3101,7 @@
 <h1 id="functions-instead-of-classes-in-python-callable-and-partial">Functions Instead of Classes in Python: Callable and partial<a class="headerlink" href="#functions-instead-of-classes-in-python-callable-and-partial" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p><strong>In short.</strong> If a class has only one method and no state, in Python a plain function replaces it: you can pass it as an argument and put it into a dictionary. A closure or <code>functools.partial</code> remembers the settings. A class is needed when there is state or several related actions.</p>
-<p>"Smachno" has three discounts, and Anna writes them "as in the book about patterns": an interface and a class for each.</p>
+<p>Anna shows Solomiia her first attempt at writing the three Smachno discounts "as in the book about patterns": an interface and a class for each.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>

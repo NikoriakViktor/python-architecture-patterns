@@ -3187,7 +3187,7 @@
 <h1 id="python-architecture-example-all-patterns-in-one-program">Python Architecture Example: All Patterns in One Program<a class="headerlink" href="#python-architecture-example-all-patterns-in-one-program" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 <p><strong>In short.</strong> This is one program where an aggregate, Repository, Unit of Work, a service layer, events with an outbox, CQRS and a Composition Root work together. The Python standard library is enough for it, so you can run the example as it is. Treat it as a map: take only what your application really lacks.</p>
-<p>Last Friday everything failed at once: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."</p>
+<p>Anna combines three incidents from her old notebook into one test. Imagine everything failing at once on a Friday: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."</p>
 <p>Below is one program in four parts. It runs on SQLite from the Python library, so you can run it as it is. Each part repeats a chapter where it is explained in detail.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
