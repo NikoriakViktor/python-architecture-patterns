@@ -2831,6 +2831,89 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#breakfast" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вівторок. Піч іще гріється
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Вівторок. Піч іще гріється">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#що-анна-залишила-на-талоні" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що Анна залишила на талоні
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#тепер-можна-дати-імена" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Тепер можна дати імена
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#додай-третього-слухача" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Додай третього слухача
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#повернімося-до-шуму-кавомолки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Повернімося до шуму кавомолки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#зміни-місце-дії" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Зміни місце дії
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#одинадцять-способів-розподілити-роботу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Одинадцять способів розподілити роботу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#-перевір-розуміння" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2957,10 +3040,270 @@
 
 <h1 id="поведінкові-патерни-на-python-одинадцять-і-коли-який">Поведінкові патерни на Python: одинадцять і коли який<a class="headerlink" href="#поведінкові-патерни-на-python-одинадцять-і-коли-який" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Поведінкові патерни розподіляють роботу між об'єктами: хто вирішує, хто виконує, хто дізнається про зміну. У Python найчастіше трапляються Strategy, Observer та Iterator. Знайди в таблиці нижче свою проблему, і вона приведе до потрібного патерну.</p>
-<p>Кожен об'єкт у «Смачно» створено, і всі з'єднано. Тепер вони мають домовитися: хто перевіряє замовлення, хто сповіщає клієнта, хто вирішує, чи можна ще скасувати. Поки все це роблять умови <code>if</code>, кожне нове прохання Ірини зачіпає старий код.</p>
-<p><strong>Спільна ідея:</strong> розподілити <strong>обов'язки</strong> між об'єктами та організувати їхнє <strong>спілкування</strong> так, щоб учасники знали одне про одного якомога менше. Тут найбільше діаграм послідовності й станів: поведінку видно в часі, а не в структурі.</p>
-<p>Знайди в таблиці свій біль, а назву дізнаєшся після:</p>
+<h2 id="breakfast">Вівторок. Піч іще гріється<a class="headerlink" href="#breakfast" title="Permanent link">&para;</a></h2>
+<p>— <a href="../structural/comparison/#intent">Хто скаже баристі?</a> — повторила Соломія з дверей.</p>
+<p>— Я скажу. Поки піч гріється, можна скасовувати.</p>
+<p>— Я ж тільки спитала.</p>
+<p>Анна вже встигла підняти руку. Бариста побачив її й вимкнув кавомолку. На кілька секунд у кав’ярні стало так тихо, що всі почули, як Максим постукав олівцем по краю столу.</p>
+<p>— Дякую, усе гаразд, — гукнула Анна. — Ми тут вчимося.</p>
+<p>Вона перевернула пакет з-під печива. На чистому клапті написала два номери. З цього місця вони працювали з вигаданими замовленнями. Сніданок Соломії залишили в спокої.</p>
+<p><strong>№17.</strong> Круасан і лате. Талон висить на рейці. Ніхто ще не почав готувати.</p>
+<p><strong>№18.</strong> Такий самий сніданок. Бариста вже змолов каву й налив молоко в пітчер. Піч для обох круасанів одна. Вона ще гріється.</p>
+<p>Для вправи Ірина дозволила автоматичне скасування, поки ніхто не почав готувати жодної позиції замовлення. Пізніше рішення треба узгодити з працівником.</p>
+<p>— Одну кнопку на обидва талони, — сказала Анна. — Якщо піч гріється, скажемо баристі, що скасували, й викреслимо номер.</p>
+<blockquote>
+<p>Які номери почує бариста за Анниним правилом? А які мав би почути за правилом Ірини? Спершу запиши обидві відповіді.</p>
+</blockquote>
+<p>Виконуй п’ять блоків Python по черзі в одному сеансі.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel_first_try</span><span class="p">(</span><span class="n">oven</span><span class="p">,</span> <span class="n">ticket</span><span class="p">,</span> <span class="n">messages</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">oven</span> <span class="o">==</span> <span class="s2">"warming"</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ticket</span><span class="p">[</span><span class="s2">"number"</span><span class="p">])</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="n">ticket</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">one</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"number"</span><span class="p">:</span> <span class="mi">17</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"queued"</span><span class="p">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">two</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"number"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"preparing"</span><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">messages</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="p">(</span><span class="n">one</span><span class="p">,</span> <span class="n">two</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">cancel_first_try</span><span class="p">(</span><span class="s2">"warming"</span><span class="p">,</span> <span class="n">ticket</span><span class="p">,</span> <span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">one</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">two</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[17, 18]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cancelled cancelled
+</code></pre></div>
+<p>— Вісімнадцятий я вже почав, — сказав Максим від імені баристи. — Кому віддати молоко?</p>
+<p>Анна закреслила «піч» і написала «бариста».</p>
+<p>— Тоді я спитаю тебе.</p>
+<p>— А якщо я ще не торкнувся кави, а круасан уже печеться?</p>
+<p>Вона провела риску від кнопки до печі, ще одну до кавомолки. Соломія нагадала про табло видачі. Анна домалювала третю.</p>
+<p>— Чудово. Щоб зняти папірець із рейки, моя кнопка має обійти всю кав’ярню.</p>
+<p>— Я можу натиснути її двічі? — спитала Соломія.</p>
+<p>— Навіщо?</p>
+<p>— Бо першого разу нічого не почула.</p>
+<p>Анна затулила долонею номер сімнадцять.</p>
+<p>— Якщо я спочатку крикну «скасовано», а номер залишиться на рейці, хтось його приготує. Якщо спочатку зніму талон, а мене не почують, для мене сніданку вже немає, а для баристи він є. І що означатиме друге натискання? Я прошу ще раз скасувати чи прошу, щоб мене нарешті почули?</p>
+<p>Вона поклала олівець.</p>
+<blockquote>
+<p>Уяви, що кавомолка заглушила всі слова. Що мало б залишитися на папері, щоб за хвилину ти міг відновити події?</p>
+</blockquote>
+<p>Максим посунув до неї <a href="../structural/comparison/#intent">фотографію з лавкою</a>.</p>
+<p>— Що ти вчора попросила зробити з цим кадром?</p>
+<p>— Надрукувати.</p>
+<p>— А що написала б на конверті, якби відбиток уже лежав усередині?</p>
+<p>— Надруковано.</p>
+<p>Анна потягнулася за олівцем.</p>
+<p>— Таж я щойно мало не зупинила баристу через запитання Соломії. «Можна скасувати?», «Скасуй» і «Скасовано» в мене помістилися в один помах руки.</p>
+<p>На пакеті з’явилися три рядки.</p>
+<table>
+<thead>
+<tr>
+<th>Що прозвучало</th>
+<th>Хто відповідає у вправі</th>
+<th>Що можна перевірити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чи можна скасувати №17?</td>
+<td>Правило Ірини, записане в <code>can_cancel</code></td>
+<td>Талон залишається на рейці</td>
+</tr>
+<tr>
+<td>Скасуй №17</td>
+<td><code>cancel</code> перевіряє актуальний стан і змінює його</td>
+<td>Тільки після успіху з’являється запис <code>Cancelled(17)</code></td>
+</tr>
+<tr>
+<td>№17 скасовано</td>
+<td><code>publish</code> передає запис слухачам</td>
+<td>Бариста й табло отримують номер і кожен робить своє</td>
+</tr>
+</tbody>
+</table>
+<p>— Тепер я можу відповісти тобі, — сказала Анна. — Коли ти тільки питаєш, бариста взагалі нічого не має чути.</p>
+<h3 id="що-анна-залишила-на-талоні">Що Анна залишила на талоні<a class="headerlink" href="#що-анна-залишила-на-талоні" title="Permanent link">&para;</a></h3>
+<p>У цій моделі кухар або бариста позначає замовлення як <code>preparing</code>, щойно починає першу позицію. До цього воно в черзі, <code>queued</code>. Стан стосується конкретного сніданку. Якби працівник забув змінити позначку, програма не здогадалася б про змелену каву.</p>
+<p><code>request_cancel</code> приймає прохання й координує роботу. Навіть якщо кнопка щойно була доступна, <code>cancel</code> перевіряє правило ще раз. За цей час бариста міг почати готувати.</p>
+<p>Перед запуском передбач три результати. Спочатку просять скасувати №17, потім №18, потім знову №17. Скільки записів буде в кожному списку?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">number</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"queued"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Cancelled</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">number</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">can_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">return</span> <span class="n">order</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"queued"</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">can_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">order</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">Cancelled</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">for</span> <span class="n">listen</span> <span class="ow">in</span> <span class="n">listeners</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="n">listen</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="k">def</span><span class="w"> </span><span class="nf">request_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">event</span> <span class="o">=</span> <span class="n">cancel</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="k">if</span> <span class="n">event</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>        <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="n">publish</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">)</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">bar</span><span class="p">,</span> <span class="n">board</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="k">def</span><span class="w"> </span><span class="nf">tell_bar</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    <span class="n">bar</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_board</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>    <span class="n">board</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="n">listeners</span> <span class="o">=</span> <span class="p">[</span><span class="n">tell_bar</span><span class="p">,</span> <span class="n">update_board</span><span class="p">]</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="n">second</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="s2">"preparing"</span><span class="p">)</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">first</span><span class="p">):</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">listeners</span><span class="p">),</span> <span class="n">order</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a><span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">board</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>17 True cancelled
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>18 False preparing
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>17 False cancelled
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>[17] [17]
+</code></pre></div>
+<pre class="mermaid"><code>sequenceDiagram
+    participant R as request_cancel
+    participant C as cancel
+    participant P as publish
+    participant B as tell_bar
+    participant D as update_board
+    R-&gt;&gt;C: cancel(order)
+    C-&gt;&gt;C: can_cancel(order)
+    alt queued
+        C-&gt;&gt;C: status = cancelled
+        C--&gt;&gt;R: Cancelled(17)
+        R-&gt;&gt;P: publish(event, listeners)
+        P-&gt;&gt;B: Cancelled(17)
+        P-&gt;&gt;D: Cancelled(17)
+    else preparing / cancelled
+        C--&gt;&gt;R: None
+    end</code></pre>
+<p>— Два <code>False</code>, — сказала Соломія. — То в обох випадках іти до баристи?</p>
+<p>— Дивись на останнє слово. Вісімнадцятий уже готують. Сімнадцятий уже скасовано. <code>False</code> тут означає лише, що саме ця спроба нічого не змінила.</p>
+<h3 id="тепер-можна-дати-імена">Тепер можна дати імена<a class="headerlink" href="#тепер-можна-дати-імена" title="Permanent link">&para;</a></h3>
+<p>Анна впізнала три причини змінювати код окремо. Ірина може змінити правило, каса може навчитися відкладати прохання, а до повідомлень може підключитися ще хтось. Такі домовленості між учасниками описують <strong>поведінкові патерни</strong>.</p>
+<ul>
+<li><strong><a href="state/">Стан (State)</a>.</strong> Якщо від етапу замовлення почнуть залежати також оплата, видача й повернення, варто згрупувати поведінку за станами. Поки для одного правила вистачає порівняння.</li>
+<li><strong><a href="command/">Команда (Command)</a>.</strong> Якщо прохання треба покласти в чергу, його можна представити окремим об’єктом із номером замовлення. У прикладі поки звичайний виклик функції. Скасувати замовлення й відкотити попередню дію редактора — різні задачі.</li>
+<li><strong><a href="observer/">Спостерігач (Observer)</a>.</strong> Відправник повідомляє підписаних слухачів про подію. Тут уже працює найпростіший варіант зі списком функцій.</li>
+</ul>
+<p>— У суботу ми сховали роботу кухні за <a href="../structural/facade/#two-coffees">одним викликом</a>, — згадала Соломія.</p>
+<p>— А сьогодні відкрили його й подивилися, хто що має зробити всередині.</p>
+<h3 id="додай-третього-слухача">Додай третього слухача<a class="headerlink" href="#додай-третього-слухача" title="Permanent link">&para;</a></h3>
+<p>Ірина хоче журнал скасувань. Спробуй додати його лише для №19, не редагуючи правило, виконавця й двох наявних слухачів. Як довести, що журнал бачить уже змінений стан?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">third</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">19</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">journal</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">assert</span> <span class="n">third</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">journal</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">assert</span> <span class="n">can_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">third</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"queued"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">listeners</span><span class="p">,</span> <span class="n">record</span><span class="p">])</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="ow">not</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">listeners</span><span class="p">,</span> <span class="n">record</span><span class="p">])</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">assert</span> <span class="n">journal</span> <span class="o">==</span> <span class="p">[</span><span class="n">Cancelled</span><span class="p">(</span><span class="mi">19</span><span class="p">)]</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">journal</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[17, 19] [17, 19] [Cancelled(number=19)]
+</code></pre></div>
+<p>Перша перевірка всередині <code>record</code> упаде, якщо подію надішлють завчасно. Повторне натискання не створило другого запису. У вправі функція перевіряє конкретний талон №19.</p>
+<h3 id="повернімося-до-шуму-кавомолки">Повернімося до шуму кавомолки<a class="headerlink" href="#повернімося-до-шуму-кавомолки" title="Permanent link">&para;</a></h3>
+<p>Перший слухач недоступний. Другий справний. Чи одержить він повідомлення? Чи допоможе ще раз попросити скасування?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">fourth</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">offline</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">raise</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"offline"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">request_cancel</span><span class="p">(</span><span class="n">fourth</span><span class="p">,</span> <span class="p">[</span><span class="n">offline</span><span class="p">,</span> <span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">])</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">fourth</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">received</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">request_cancel</span><span class="p">(</span><span class="n">fourth</span><span class="p">,</span> <span class="p">[</span><span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">]),</span> <span class="n">received</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cancelled []
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>False []
+</code></pre></div>
+<p>— От і моя друга кнопка, — сказала Соломія. — Натискаю, а тихо.</p>
+<p>Анна обвела порожні дужки списку.</p>
+<p>— Ти мала рацію. Я навчилася не скасовувати двічі. А повідомлення все-таки загубила.</p>
+<p>У простому циклі виняток першого слухача зупинив розсилку. Стан уже змінився. Щоб дати решті слухачів шанс, можна обробляти збій кожного окремо.</p>
+<p>Спробуй на новому талоні. Збережи подію й запиши, кому її ще потрібно передати.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">failed</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">for</span> <span class="n">listen</span> <span class="ow">in</span> <span class="n">listeners</span><span class="p">:</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>            <span class="n">listen</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">listen</span><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="k">return</span> <span class="n">failed</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">fifth</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">event</span> <span class="o">=</span> <span class="n">cancel</span><span class="p">(</span><span class="n">fifth</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="n">failed</span> <span class="o">=</span> <span class="n">deliver</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="p">[</span><span class="n">offline</span><span class="p">,</span> <span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">])</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">fifth</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">),</span> <span class="n">received</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cancelled 1 [Cancelled(number=21)]
+</code></pre></div>
+<p>Повторної доставки потребує лише слухач зі списку <code>failed</code>. Сама подія поки зберігається в пам’яті.</p>
+<p>Якщо повідомлення не можна втрачати навіть після перезапуску, збережи подію разом зі зміною замовлення в одній транзакції. Тоді окремий процес зможе повторити доставку, а одержувачі мають розпізнавати повтори. Тут дані живуть лише в пам’яті, а запити виконуються послідовно.</p>
+<h3 id="зміни-місце-дії">Зміни місце дії<a class="headerlink" href="#зміни-місце-дії" title="Permanent link">&para;</a></h3>
+<p>Для кожної ситуації назви правило, виконавця й тих, кому важливий результат. Потім придумай одне повідомлення, яке було б неправдою, якби його надіслали одразу після натискання кнопки.</p>
+<ol>
+<li><strong>Театр.</strong> Глядач просить повернути квиток. За умовами вправи повернення дозволено до початку вистави, якщо квиток не сканували.</li>
+<li><strong>Бібліотека.</strong> Читач просить продовжити книжку. На неї вже записався інший читач.</li>
+<li><strong>Гідропост.</strong> Після виправлення помилки оператор просить опублікувати нове значення рівня води. У вправі публікувати можна лише перевірені дані.</li>
+</ol>
+<details>
+<summary>Як Анна розклала ці три історії</summary>
+<p>У театрі правило звіряє час і факт входу. Квиткова система анулює квиток, каса та схема залу отримують повідомлення. Для слів «кошти повернено» потрібне ще й підтвердження платежу.</p>
+<p>У бібліотеці за правилом черги продовження відхилено. Строк повернення залишається без змін. Читачеві слід пояснити відмову, а події «строк продовжено» не було.</p>
+<p>На гідропосту перевіряємо позначку контролю якості. Сервіс публікації записує нову версію спостереження. Після цього карта й графік можуть оновитися. Час вимірювання залишається тим самим, змінилася версія запису.</p>
+</details>
+<p>Тарас надіслав Соломії коротке «Ну як?». Вона сфотографувала списаний пакет.</p>
+<p>«А печиво?» — прийшло у відповідь.</p>
+<p>Соломія розламала його навпіл. Одну половину поклала назад і написала на клапані «Тобі».</p>
+<p>Максим обережно витягнув фотографію з-під пакета.</p>
+<p>— Тут крихта.</p>
+<p>— Залиш, — сказала Анна. — Будемо знати, де ми її підписували.</p>
+<h3 id="одинадцять-способів-розподілити-роботу">Одинадцять способів розподілити роботу<a class="headerlink" href="#одинадцять-способів-розподілити-роботу" title="Permanent link">&para;</a></h3>
+<p>Почни з рядка, який описує твою задачу. Останній рядок веде до порівняння.</p>
 <table>
 <thead>
 <tr>
@@ -2974,7 +3317,7 @@
 <td><a href="chain_of_responsibility/">Ланцюжок обов'язків (Chain of Responsibility)</a></td>
 </tr>
 <tr>
-<td>Просять кнопку «Скасувати», чергу або журнал дій</td>
+<td>Прохання треба зберігати, ставити в чергу або передавати виконавцю</td>
 <td><a href="command/">Команда (Command)</a></td>
 </tr>
 <tr>
@@ -3028,7 +3371,7 @@
 <summary>Який із цих патернів ти вже використовуєш щодня?</summary>
 <p>Ітератор: кожен цикл <code>for</code>. А <code>sorted(..., key=...)</code> це стратегія.</p>
 </details>
-<p><strong>Далі.</strong> Почнімо з перевірок, які зрослися в один клубок: <a href="chain_of_responsibility/">ланцюжок обов'язків</a>.</p>
+<p><strong>Далі.</strong> Перш ніж скасовувати сніданок, його треба прийняти. Хто перевіряє години роботи, відстань доставки й оплату та коли слід зупинитися? <a href="chain_of_responsibility/">Ланцюжок обов’язків</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

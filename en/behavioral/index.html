@@ -2831,6 +2831,89 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#breakfast" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tuesday. The oven is still warming up
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tuesday. The oven is still warming up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-anna-kept-on-the-ticket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What Anna kept on the ticket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#now-we-can-name-the-ideas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Now we can name the ideas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-third-listener" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add a third listener
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#back-to-the-noise-of-the-grinder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Back to the noise of the grinder
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-the-setting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Change the setting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eleven-ways-to-divide-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Eleven ways to divide the work
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#check-your-understanding" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2957,10 +3040,270 @@
 
 <h1 id="behavioral-design-patterns-in-python-which-one-to-use">Behavioral Design Patterns in Python: Which One to Use<a class="headerlink" href="#behavioral-design-patterns-in-python-which-one-to-use" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Behavioral patterns divide work between objects: who decides, who does it, who learns about a change. In Python you meet Strategy, Observer and Iterator most often. Find your problem in the table below, and it will lead you to the right pattern.</p>
-<p>Every object in "Smachno" is created and connected. Now they have to agree: who checks the order, who tells the customer, who decides whether it can still be cancelled. While <code>if</code> conditions do all this, every new request from Iryna touches old code.</p>
-<p><strong>The shared idea:</strong> divide the <strong>responsibilities</strong> between objects and organize their <strong>communication</strong> so that the participants know as little as possible about each other. This section has the most sequence and state diagrams: you see behavior over time, not in the structure.</p>
-<p>Find your pain in the table, and you will learn the name afterwards:</p>
+<h2 id="breakfast">Tuesday. The oven is still warming up<a class="headerlink" href="#breakfast" title="Permanent link">&para;</a></h2>
+<p>“<a href="../structural/comparison/#intent">Who tells the barista?</a>” Solomiia asked again from the doorway.</p>
+<p>“I will. We can cancel while the oven’s warming up.”</p>
+<p>“I was only asking.”</p>
+<p>Anna’s hand was already in the air. The barista saw her and switched off the grinder. For a few seconds the café was quiet enough for everyone to hear Maksym tapping a pencil against the edge of the table.</p>
+<p>“Thanks, we’re fine,” Anna called. “We’re having a lesson.”</p>
+<p>She turned over the paper bag the cookie had come in and wrote two numbers on a blank corner. From here on they used imaginary orders. They left Solomiia’s breakfast alone.</p>
+<p><strong>No. 17.</strong> A croissant and a latte. The ticket is on the rail. Nobody has started making either item.</p>
+<p><strong>No. 18.</strong> The same breakfast. The barista has already ground the coffee and poured milk into a pitcher. Both croissants share one oven. It’s still warming up.</p>
+<p>For the exercise Iryna allowed automatic cancellation until someone started preparing the first item in an order. After that a member of staff would have to decide.</p>
+<p>“One button for both tickets,” Anna said. “If the oven’s warming up, we’ll tell the barista we’ve cancelled and cross out the number.”</p>
+<blockquote>
+<p>Which numbers will the barista hear under Anna’s rule? Which should the barista hear under Iryna’s rule? Write down both answers first.</p>
+</blockquote>
+<p>Run the five Python blocks in order in one session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel_first_try</span><span class="p">(</span><span class="n">oven</span><span class="p">,</span> <span class="n">ticket</span><span class="p">,</span> <span class="n">messages</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">oven</span> <span class="o">==</span> <span class="s2">"warming"</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ticket</span><span class="p">[</span><span class="s2">"number"</span><span class="p">])</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="n">ticket</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">one</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"number"</span><span class="p">:</span> <span class="mi">17</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"queued"</span><span class="p">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">two</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"number"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"preparing"</span><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">messages</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="p">(</span><span class="n">one</span><span class="p">,</span> <span class="n">two</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">cancel_first_try</span><span class="p">(</span><span class="s2">"warming"</span><span class="p">,</span> <span class="n">ticket</span><span class="p">,</span> <span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">one</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">two</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[17, 18]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cancelled cancelled
+</code></pre></div>
+<p>“I’ve already started eighteen,” Maksym said, playing the barista. “Who gets the milk?”</p>
+<p>Anna crossed out “oven” and wrote “barista”.</p>
+<p>“Then I’ll ask you.”</p>
+<p>“What if I haven’t touched the coffee but the croissant is already baking?”</p>
+<p>She drew a line from the button to the oven and another to the grinder. Solomiia reminded her about the collection board. Anna drew a third line.</p>
+<p>“Wonderful. To take a slip of paper off a rail, my button has to walk around the entire café.”</p>
+<p>“Can I press it twice?” Solomiia asked.</p>
+<p>“Why?”</p>
+<p>“Because I didn’t hear anything the first time.”</p>
+<p>Anna covered number seventeen with her hand.</p>
+<p>“If I shout ‘cancelled’ first and the ticket stays on the rail, somebody will make it. If I take the ticket down first and nobody hears me, the breakfast is gone as far as I’m concerned, but the barista still has an order. And what does that second click mean? Am I asking to cancel again or asking someone to finally hear me?”</p>
+<p>She put the pencil down.</p>
+<blockquote>
+<p>Imagine the grinder drowned out every word. What would you want left on paper so you could piece together what happened a minute later?</p>
+</blockquote>
+<p>Maksym slid the <a href="../structural/comparison/#intent">bench photograph</a> towards her.</p>
+<p>“What did you ask me to do with this picture yesterday?”</p>
+<p>“Print it.”</p>
+<p>“What would you write on the envelope once the print was inside?”</p>
+<p>“Printed.”</p>
+<p>Anna reached for the pencil.</p>
+<p>“I nearly stopped the barista just because Solomiia asked a question. I managed to fit ‘Can we cancel?’, ‘Cancel it’ and ‘Cancelled’ into one wave of my hand.”</p>
+<p>Three lines appeared on the bag.</p>
+<table>
+<thead>
+<tr>
+<th>What was said</th>
+<th>Who handles it in the exercise</th>
+<th>What we can check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can we cancel No. 17?</td>
+<td>Iryna’s rule expressed in <code>can_cancel</code></td>
+<td>The ticket stays on the rail</td>
+</tr>
+<tr>
+<td>Cancel No. 17</td>
+<td><code>cancel</code> checks the current state and changes it</td>
+<td>Only success produces a record called <code>Cancelled(17)</code></td>
+</tr>
+<tr>
+<td>No. 17 has been cancelled</td>
+<td><code>publish</code> passes the record to listeners</td>
+<td>The barista and the board each act on the number</td>
+</tr>
+</tbody>
+</table>
+<p>“Now I can answer you,” Anna said. “If you’re only asking, the barista shouldn’t hear anything at all.”</p>
+<h3 id="what-anna-kept-on-the-ticket">What Anna kept on the ticket<a class="headerlink" href="#what-anna-kept-on-the-ticket" title="Permanent link">&para;</a></h3>
+<p>In this model the cook or barista marks an order <code>preparing</code> when work starts on its first item. Until then it’s <code>queued</code>. The status belongs to that particular breakfast. If someone forgets to change it, the program has no way of knowing the coffee has been ground.</p>
+<p><code>request_cancel</code> takes the request and coordinates the work. Even if the button was enabled a moment ago, <code>cancel</code> checks the rule again. The barista may have started in the meantime.</p>
+<p>Predict three results. First someone asks to cancel No. 17, then No. 18, then No. 17 again. How many entries will each list contain?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">number</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"queued"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Cancelled</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">number</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">can_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">return</span> <span class="n">order</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"queued"</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">can_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">order</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">Cancelled</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">for</span> <span class="n">listen</span> <span class="ow">in</span> <span class="n">listeners</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="n">listen</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="k">def</span><span class="w"> </span><span class="nf">request_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">event</span> <span class="o">=</span> <span class="n">cancel</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="k">if</span> <span class="n">event</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>        <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="n">publish</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">)</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">bar</span><span class="p">,</span> <span class="n">board</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="k">def</span><span class="w"> </span><span class="nf">tell_bar</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    <span class="n">bar</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_board</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>    <span class="n">board</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="n">listeners</span> <span class="o">=</span> <span class="p">[</span><span class="n">tell_bar</span><span class="p">,</span> <span class="n">update_board</span><span class="p">]</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="n">second</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="s2">"preparing"</span><span class="p">)</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">first</span><span class="p">):</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">listeners</span><span class="p">),</span> <span class="n">order</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a><span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">board</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>17 True cancelled
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>18 False preparing
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>17 False cancelled
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>[17] [17]
+</code></pre></div>
+<pre class="mermaid"><code>sequenceDiagram
+    participant R as request_cancel
+    participant C as cancel
+    participant P as publish
+    participant B as tell_bar
+    participant D as update_board
+    R-&gt;&gt;C: cancel(order)
+    C-&gt;&gt;C: can_cancel(order)
+    alt queued
+        C-&gt;&gt;C: status = cancelled
+        C--&gt;&gt;R: Cancelled(17)
+        R-&gt;&gt;P: publish(event, listeners)
+        P-&gt;&gt;B: Cancelled(17)
+        P-&gt;&gt;D: Cancelled(17)
+    else preparing / cancelled
+        C--&gt;&gt;R: None
+    end</code></pre>
+<p>“Two <code>False</code> results,” Solomiia said. “Do I have to talk to the barista both times?”</p>
+<p>“Read the last word. Eighteen is being prepared. Seventeen has already been cancelled. Here <code>False</code> only tells you that this particular attempt changed nothing.”</p>
+<h3 id="now-we-can-name-the-ideas">Now we can name the ideas<a class="headerlink" href="#now-we-can-name-the-ideas" title="Permanent link">&para;</a></h3>
+<p>Anna saw three independent reasons to change the code. Iryna might change the rule. The till might need to queue a request. Someone else might want to hear about cancellations. <strong>Behavioral patterns</strong> describe arrangements like these between participants.</p>
+<ul>
+<li><strong><a href="state/">State</a>.</strong> If payment, collection and refunds all start depending on the stage of the order, consider grouping behavior by state. One comparison handles today’s single rule.</li>
+<li><strong><a href="command/">Command</a>.</strong> To queue the request we could represent it as an object carrying the order number. Here we still use a plain function call. Cancelling an order and undoing an edit are different tasks.</li>
+<li><strong><a href="observer/">Observer</a>.</strong> A publisher tells subscribed listeners about an event. We already have a simple version using a list of functions.</li>
+</ul>
+<p>“On Saturday we hid the kitchen’s work behind <a href="../structural/facade/#two-coffees">one call</a>,” Solomiia recalled.</p>
+<p>“Today we opened it up to see who does what inside.”</p>
+<h3 id="add-a-third-listener">Add a third listener<a class="headerlink" href="#add-a-third-listener" title="Permanent link">&para;</a></h3>
+<p>Iryna wants a cancellation log. Add it just for No. 19 without editing the rule, the operation or the two existing listeners. How can you prove the log sees the updated state?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">third</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">19</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">journal</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">assert</span> <span class="n">third</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"cancelled"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">journal</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">assert</span> <span class="n">can_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">third</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"queued"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">listeners</span><span class="p">,</span> <span class="n">record</span><span class="p">])</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="ow">not</span> <span class="n">request_cancel</span><span class="p">(</span><span class="n">third</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">listeners</span><span class="p">,</span> <span class="n">record</span><span class="p">])</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">assert</span> <span class="n">journal</span> <span class="o">==</span> <span class="p">[</span><span class="n">Cancelled</span><span class="p">(</span><span class="mi">19</span><span class="p">)]</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">journal</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[17, 19] [17, 19] [Cancelled(number=19)]
+</code></pre></div>
+<p>The assertion inside <code>record</code> will fail if the event is sent too early. The second click produced no duplicate entry. In this exercise the function checks ticket No. 19 specifically.</p>
+<h3 id="back-to-the-noise-of-the-grinder">Back to the noise of the grinder<a class="headerlink" href="#back-to-the-noise-of-the-grinder" title="Permanent link">&para;</a></h3>
+<p>The first listener is offline. The second is working. Will the second get the message? Will asking for cancellation again help?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">fourth</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">offline</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">raise</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"offline"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">request_cancel</span><span class="p">(</span><span class="n">fourth</span><span class="p">,</span> <span class="p">[</span><span class="n">offline</span><span class="p">,</span> <span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">])</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">fourth</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">received</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">request_cancel</span><span class="p">(</span><span class="n">fourth</span><span class="p">,</span> <span class="p">[</span><span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">]),</span> <span class="n">received</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cancelled []
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>False []
+</code></pre></div>
+<p>“There’s my second click,” Solomiia said. “I press it and it’s still quiet.”</p>
+<p>Anna circled the empty brackets.</p>
+<p>“You were right. I’ve learnt how to avoid cancelling twice. I still lost the message.”</p>
+<p>In this simple loop the first listener’s exception stopped delivery. The state had already changed. Handling each listener’s failure separately can give the others a chance.</p>
+<p>Try this with a fresh ticket. Keep the event and record which listener still needs it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">deliver</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">listeners</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">failed</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">for</span> <span class="n">listen</span> <span class="ow">in</span> <span class="n">listeners</span><span class="p">:</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>            <span class="n">listen</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">listen</span><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="k">return</span> <span class="n">failed</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">fifth</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">event</span> <span class="o">=</span> <span class="n">cancel</span><span class="p">(</span><span class="n">fifth</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">received</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="n">failed</span> <span class="o">=</span> <span class="n">deliver</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="p">[</span><span class="n">offline</span><span class="p">,</span> <span class="n">received</span><span class="o">.</span><span class="n">append</span><span class="p">])</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">fifth</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">),</span> <span class="n">received</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cancelled 1 [Cancelled(number=21)]
+</code></pre></div>
+<p>Only the failed listener needs another delivery attempt. We still have the event in memory.</p>
+<p>If a message must survive a restart, store the event in the same transaction as the order change. A separate process can then retry delivery, and recipients need to recognise duplicates. This exercise keeps everything in memory and processes requests one at a time.</p>
+<h3 id="change-the-setting">Change the setting<a class="headerlink" href="#change-the-setting" title="Permanent link">&para;</a></h3>
+<p>For each case identify the rule, the person or system carrying out the action and everyone who needs the result. Think of a message that would be untrue if sent the moment someone clicked a button.</p>
+<ol>
+<li><strong>Theatre.</strong> Someone wants to return a ticket. In this exercise returns are allowed before the performance starts if the ticket hasn’t been scanned.</li>
+<li><strong>Library.</strong> A reader asks to renew a book. Another reader already has a hold on it.</li>
+<li><strong>River gauge.</strong> After correcting an error, an operator asks to publish a revised water level. Only verified observations may be published in this exercise.</li>
+</ol>
+<details>
+<summary>How Anna worked through the three cases</summary>
+<p>At the theatre the rule checks the time and admission status. The ticketing system voids the ticket and informs the box office and seating system. Saying “money refunded” also requires confirmation of the refund.</p>
+<p>At the library the hold prevents renewal. The due date stays unchanged. Explain the refusal to the reader. There was no “loan renewed” event.</p>
+<p>At the gauge, check the quality flag. The publication service records a new version of the observation. The map and chart can then refresh. The observation time stays the same. The record version has changed.</p>
+</details>
+<p>Taras sent Solomiia a short message. “How was it?” She sent him a picture of the bag covered in notes.</p>
+<p>“And the cookie?” came the reply.</p>
+<p>Solomiia broke it in two. She put one half back in the bag and wrote “For you” on the flap.</p>
+<p>Maksym eased the photograph out from under the bag.</p>
+<p>“There’s a crumb on it.”</p>
+<p>“Leave it,” Anna said. “We’ll remember where we signed it.”</p>
+<h3 id="eleven-ways-to-divide-the-work">Eleven ways to divide the work<a class="headerlink" href="#eleven-ways-to-divide-the-work" title="Permanent link">&para;</a></h3>
+<p>Start with the row that describes your problem. The last row leads to a comparison.</p>
 <table>
 <thead>
 <tr>
@@ -2974,7 +3317,7 @@
 <td><a href="chain_of_responsibility/">Chain of Responsibility</a></td>
 </tr>
 <tr>
-<td>People ask for an "Undo" button, a queue or a log of actions</td>
+<td>Requests need to be stored, queued or passed to a receiver</td>
 <td><a href="command/">Command</a></td>
 </tr>
 <tr>
@@ -3028,7 +3371,7 @@
 <summary>Which of these patterns do you already use every day?</summary>
 <p>Iterator: every <code>for</code> loop. And <code>sorted(..., key=...)</code> is a strategy.</p>
 </details>
-<p><strong>What comes next.</strong> Let us start with checks that have grown into one tangle: <a href="chain_of_responsibility/">chain of responsibility</a>.</p>
+<p><strong>Next.</strong> Before breakfast can be cancelled, the café has to accept it. Who checks opening hours, delivery distance and payment, and when should the checks stop? <a href="chain_of_responsibility/">Chain of Responsibility</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
