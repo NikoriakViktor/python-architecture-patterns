@@ -141,7 +141,7 @@ A pattern describes roles, not classes. The sorting algorithm is fixed, and the 
 
 **Try another case.** Requests have timestamps and urgency scores. Use one function with two keys to find the oldest and most urgent requests. How will you break ties?
 
-**Next at Bread Basket.** [Who did we promise to call back?](project/intake.md) Anna and Solomiia try both rules on the same shift.
+**Next at Bread Basket.** [Who did we promise to call back?](../project/intake.md) Anna and Solomiia try both rules on the same shift.
 
 <!-- links -->
 
