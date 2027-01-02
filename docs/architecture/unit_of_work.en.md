@@ -5,9 +5,17 @@ description: "The Unit of Work pattern in Python with SQLite: a context manager,
 
 # Unit of Work Pattern in Python: Example with commit and rollback
 
-**In short.** A Unit of Work unites all the changes of one use case: either everything is saved or nothing. In Python it is a context manager: `commit()` is called explicitly, and leaving without it returns the database to its initial state. It cannot undo an SMS or a payment, so do those after `commit`.
-
 In the Smachno test data, a fictional courier named Taras delivered an order and took cash. In the program the order is "delivered", and the courier's cash does not include the money. "The program crashed right in the middle," says Anna. "What is the middle?" asks Maksym. "Who allowed it to save a half?"
+
+Anna swapped two cards.
+
+“Each entry is correct. Reverse them and the money appears before delivery. Which is safe to save first?”
+
+> Stop the program between writes in both orders. What may the next cashier see?
+
+“Neither half on its own. I can write them in sequence if both changes share a single commit.”
+
+**In short.** A Unit of Work unites all the changes of one use case: either everything is saved or nothing. In Python it is a context manager: `commit()` is called explicitly, and leaving without it returns the database to its initial state. It cannot undo an SMS or a payment, so do those after `commit`.
 
 | Card | |
 |---|---|

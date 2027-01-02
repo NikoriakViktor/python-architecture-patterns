@@ -5,8 +5,6 @@ description: "Clean architecture on a delivery service: four circles, the depend
 
 # Clean Architecture in Python: Example with Ports and Adapters
 
-**In short.** Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.
-
 ## Monday. What happens if I just look? { #preview }
 
 [On Saturday Dmytro offered Maksym his first paid job since coming home from the front.](https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer) Three hours to review one change to News Hub. At nine Maksym sat down at the kitchen table. Above him, the young man on the steps of Smachno smiled down from the frame.
@@ -204,6 +202,8 @@ He put the phone on the windowsill, took the pan off the stove and sat down to l
 After the call with Maksym, Anna returned to the charity’s report. “Can I check the amount in the agreement without Ihor’s dispatch system?” She remembered her first attempt to isolate a rule back at the café. Here is that old Smachno exercise.
 
 Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.
+
+**In short.** Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.
 
 ## The problem: everything in one function
 

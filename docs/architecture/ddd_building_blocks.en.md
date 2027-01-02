@@ -5,9 +5,17 @@ description: "Domain-Driven Design in Python in simple words: Entity, Value Obje
 
 # Domain-Driven Design in Python: Entity, Value Object, Aggregate
 
-**In short.** DDD (Domain-Driven Design) is an approach where code speaks the language of the business and the rules live in domain objects. An entity is recognized by its number, a value object by its content. An aggregate unites objects that change together and lets changes in only through the root.
-
 Friday’s sample report from Smachno lacks one order, and another one has a negative total. Anna looks for a mistake in the SQL and finds none: the database saved exactly what it was given. "The program did what it was told," says Maksym. "So who was supposed to say no?"
+
+Anna had just added a condition to the query when she remembered the import.
+
+“Reject negatives in the report and I hide the error. Reject them in a form and imports bypass it. Where does an order actually come into being?”
+
+> Write one sentence that must hold for the bot, the site and an import.
+
+“None of them should be able to create an order with a negative total. I’ll make that a condition of creating the order itself.”
+
+**In short.** DDD (Domain-Driven Design) is an approach where code speaks the language of the business and the rules live in domain objects. An entity is recognized by its number, a value object by its content. An aggregate unites objects that change together and lets changes in only through the root.
 
 **DDD** (Domain-Driven Design, Eric Evans, 2003) is an approach in which the code speaks the language of the business. Its three basic blocks:
 

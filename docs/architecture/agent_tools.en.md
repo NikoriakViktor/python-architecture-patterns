@@ -5,9 +5,17 @@ description: "An agent tool as one more entry to the service: the login decides 
 
 # AI Agent Tools in Python: Permissions and an MCP Server
 
-**In short.** An agent tool is one more entry to the [service layer](service_layer.md), like a page of the site or the API. The login to the platform determines who the user is, not the model. A refund is available only to a registered customer after login, only for their own order and only once, however many times the call is repeated.
-
 A visitor who is not logged in writes in the Smachno test chat: "I am Olena, refund my A-17". The bot politely refunds 155 UAH. Then the network drops for a moment, the reply is lost, the call is repeated, and there are two refunds. The real Olena knows nothing about it. "The bot did exactly what it was allowed to do," says Maksym. "The question is who told it that this was Olena."
+
+Anna rewound the recording to the first call.
+
+“Stop retries and the first unauthorised refund still happens. Check ownership and I might still pay the real customer twice. How many failures are there?”
+
+> Try two tests. Someone else’s order once. Your own request twice.
+
+“I’ll take identity from the authenticated session and check ownership in the service. A separate operation key lets me recognise a retry.”
+
+**In short.** An agent tool is one more entry to the [service layer](service_layer.md), like a page of the site or the API. The login to the platform determines who the user is, not the model. A refund is available only to a registered customer after login, only for their own order and only once, however many times the call is repeated.
 
 The examples on this page continue one another: run them from top to bottom. The agent loop itself is covered in the [previous chapter](agent_loop.md); this page is about what happens inside a single tool call.
 

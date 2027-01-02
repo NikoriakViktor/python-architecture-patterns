@@ -5,9 +5,17 @@ description: "Architecture patterns in Python: ports and adapters, Repository, U
 
 # Architecture Patterns in Python: Repository, DDD, CQRS and More
 
-**In short.** Architecture patterns decide where the rules, the database and the entrances live in an application and who calls whom. Unlike the GoF patterns, they concern the whole program, not a few classes. Start with the table of problems below: most applications need only one or two of them.
-
 Section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md) drew the circles. This section has the patterns that fill these circles in Python. The main source is *Architecture Patterns with Python* by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.
+
+Anna opened an empty project.
+
+“I’ll copy the folders from the diagram. But if someone taps Pay twice, which folder stops the second charge?”
+
+> Follow one payment. Where is the decision made, where is it recorded and what must survive a restart?
+
+“Folder names guarantee nothing. I’ll start with our promise to the customer and find who keeps it at each step.”
+
+**In short.** Architecture patterns decide where the rules, the database and the entrances live in an application and who calls whom. Unlike the GoF patterns, they concern the whole program, not a few classes. Start with the table of problems below: most applications need only one or two of them.
 
 But architecture is more than patterns. This part has five blocks; read them in order or start with the one you need now:
 
@@ -135,6 +143,8 @@ assert fare(Ride(5, 14)) == 90                  # the core is tested without any
 | An agent wrote working code but broke the layers. How do I stop that? | [AGENTS.md and import-linter: Architecture for AI Agents](agent_codebase.md) |
 
 **What comes next.** Let us start with rules that know nothing about a database or a framework: [the entity, the value object and the aggregate](ddd_building_blocks.md).
+
+**Try another case.** After a restart the charity must contact only communities still waiting for a collection notice. What would you store and where would you check whether the subscription is current?
 
 <!-- links -->
 

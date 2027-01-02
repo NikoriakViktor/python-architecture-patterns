@@ -5,9 +5,17 @@ description: "A cloud bill in Python: a server, a PaaS, containers and functions
 
 # Cloud Cost Estimate in Python and an ADR Example
 
-**In short.** A bill is made of **meters**: some things cost money even when nobody visits, some for every request, some for every gigabyte going out. Count them for three loads: zero, today and ten times more. Add your own hours. And write the decision on one page, together with the number after which it must be reviewed. Such a record is called an **ADR**.
-
 "Functions are the cheapest, you pay only for requests," says Anna. "A server is the cheapest, its price does not grow," says Maksym. Solomiia reads them a question from Iryna’s old email: "So how much a month?" Both are silent.
+
+Anna wrote the units beside both prices.
+
+“One of us quoted a second, the other a month. How did we manage to compare them?”
+
+> Use the same order calendar. What still costs money on a day without customers?
+
+“I’ll price both options for the same month, including idle time and data transfer. Then I’ll double the order count and revisit the choice.”
+
+**In short.** A bill is made of **meters**: some things cost money even when nobody visits, some for every request, some for every gigabyte going out. Count them for three loads: zero, today and ten times more. Add your own hours. And write the decision on one page, together with the number after which it must be reviewed. Such a record is called an **ADR**.
 
 Prices come from official pages on 26 December 2026, without taxes. The load is invented for the example. You can run the code and put in your own numbers.
 
