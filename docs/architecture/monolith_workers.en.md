@@ -149,14 +149,32 @@ services:
     mem_limit: 384m
 ```
 
-The database, Redis and the migration are described in the full file. To run it:
+The database, Redis and the migration are described in the full file.
+
+Run the following in `examples/cafe_workers` with Bash, curl and Python 3. Use the ID from the response. The sample below shows a fresh database. On the first poll you may already see `running` or `done`.
 
 ```bash
+set -e
 docker compose up -d --build
-curl -i -X POST localhost:8000/reports -H 'content-type: application/json' -d '{"day":"2026-12-01"}'
-curl localhost:8000/reports/1
-sleep 4; curl localhost:8000/reports/1
+url=http://127.0.0.1:8000
+curl -fsS --retry 20 --retry-connrefused --retry-delay 1 "$url/openapi.json" -o /dev/null
+reply=$(curl -fsS -D /dev/stderr "$url/reports" -H 'content-type: application/json' -d '{"day":"2026-12-01"}')
+echo "$reply"
+id=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])' <<< "$reply")
+done_flag=0
+for attempt in {1..30}; do
+    report=$(curl -fsS "$url/reports/$id")
+    echo "$report"
+    if python3 -c 'import json, sys; sys.exit(json.load(sys.stdin)["status"] != "done")' <<< "$report"; then
+        done_flag=1
+        break
+    fi
+    sleep 1
+done
+test "$done_flag" = 1
 ```
+
+Selected lines from one run follow.
 
 ```text
 HTTP/1.1 202 Accepted

@@ -265,7 +265,7 @@ The second write was rejected. The bot read the payment again, and now the rule 
 
 The translator cost forty lines for one class. The other way: do not separate. Fowler defines Active Record as "an object that wraps a row in a database table or view, encapsulates the database access, and adds domain logic on that data" ([catalogue](https://martinfowler.com/eaaCatalog/activeRecord.html)). Django models work this way: the fields of the class are the columns, and `save()` is a method of the object itself.
 
-This block needs `pip install django`, so it is not run automatically here; the output comes from a run on Django 6.1.4.
+This block requires `pip install django`. The extended example check (`--extended`) verifies the output on Django 6.1.4.
 
 ```py
 import django

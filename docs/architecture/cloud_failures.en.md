@@ -227,16 +227,25 @@ Zero, that is "success". The shell reports the code of the **last** command in t
 
 In Bash `set -o pipefail` cures this. It is simpler to remove the pipeline: the custom format of [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html) compresses by itself.
 
+“What if I print the exit code?” Anna asked. “Then the scheduler sees the exit code of the print command. I need the script itself to fail. And I want yesterday’s copy to survive.”
+
+Save this as `backup.sh`. In a practice directory, run `bash backup.sh cafe_prod` with the obsolete name and then `bash backup.sh cafe`. Check `echo $?` immediately after each run. Only a successful dump replaces the previous file.
+
 ```bash
-pg_dump -U cafe -Fc -f cafe.dump cafe_prod; echo "code: $?"       # code: 1, the scheduler notices
-pg_dump -U cafe -Fc -f cafe.dump cafe; echo "code: $?"            # code: 0, 1,027,168 bytes
+set -e
+tmp=$(mktemp ./cafe.dump.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+pg_dump -U cafe -Fc -f "$tmp" "${1:?database name required}"
+mv "$tmp" cafe.dump
 ```
 
-Even the right code does not prove that you can restore from the file. Only a restore proves it. Take an **empty server** and compare:
+“And if it exits with zero, can I get the orders back?” Anna chose a fresh database for the rehearsal. Run this on a test server with permission to create databases. Stop if `cafe_check` already exists. Compare the result with the same query on the source at backup time.
 
 ```bash
-pg_restore -U cafe -d cafe --exit-on-error cafe.dump
-psql -U cafe -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
+set -e
+createdb -U cafe cafe_check
+pg_restore -U cafe -d cafe_check --exit-on-error cafe.dump
+psql -U cafe -d cafe_check -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
 ```
 
 ```text

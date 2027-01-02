@@ -227,16 +227,25 @@ pg_dump: error: … FATAL:  database "cafe_prod" does not exist
 
 У Bash це лікує `set -o pipefail`. Простіше прибрати ланцюжок: власний формат [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html) стискає сам.
 
+— А якщо я виведу код помилки? — Анна затнулася. — Тоді розклад побачить код останньої команди, яка його вивела. Мені треба, щоб сам скрипт завершився з помилкою. І щоб учорашня копія вціліла.
+
+Збережи цей код у `backup.sh`. У навчальній теці запусти `bash backup.sh cafe_prod` зі старою назвою, потім `bash backup.sh cafe`. Одразу після кожного запуску перевір `echo $?`. Лише успішна копія замінить попередню.
+
 ```bash
-pg_dump -U cafe -Fc -f cafe.dump cafe_prod; echo "код: $?"       # код: 1, розклад помітить
-pg_dump -U cafe -Fc -f cafe.dump cafe; echo "код: $?"            # код: 0, 1 027 168 байтів
+set -e
+tmp=$(mktemp ./cafe.dump.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+pg_dump -U cafe -Fc -f "$tmp" "${1:?database name required}"
+mv "$tmp" cafe.dump
 ```
 
-Та й правильний код ще не доводить, що з файлу можна відновитися. Доводить лише відновлення. Беремо **порожній сервер** і порівнюємо:
+— А якщо код нуль, я точно поверну замовлення? — Для репетиції Анна вибрала окрему базу. Запускай на тестовому сервері з правом створення баз. Якщо `cafe_check` уже існує, скрипт зупиниться. Порівняй результат із тим самим запитом до основної бази на момент копіювання.
 
 ```bash
-pg_restore -U cafe -d cafe --exit-on-error cafe.dump
-psql -U cafe -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
+set -e
+createdb -U cafe cafe_check
+pg_restore -U cafe -d cafe_check --exit-on-error cafe.dump
+psql -U cafe -d cafe_check -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
 ```
 
 ```text

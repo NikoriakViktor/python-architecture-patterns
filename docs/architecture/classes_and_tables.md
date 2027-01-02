@@ -265,7 +265,7 @@ RefundRejected: можна повернути ще: 25
 
 Перекладач коштував сорок рядків на один клас. Інший шлях: не розділяти. Фаулер визначає Active Record як «an object that wraps a row in a database table or view, encapsulates the database access, and adds domain logic on that data» ([каталог](https://martinfowler.com/eaaCatalog/activeRecord.html)). Так влаштовано моделі Django: поля класу є стовпцями, а `save()` є методом самого об'єкта.
 
-Цей блок потребує `pip install django`, тому тут його не запускають автоматично; вивід узято із запуску на Django 6.1.4.
+Для цього блоку потрібен `pip install django`. Розширена перевірка прикладів (`--extended`) звіряє вивід на Django 6.1.4.
 
 ```py
 import django

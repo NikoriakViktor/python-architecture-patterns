@@ -246,7 +246,10 @@ One hole is left here, and it matters: if the server crashes *after* the refund 
 
 This block needs an API key, so it was not run here. It is a shortened loop from the [Claude documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Compare it with `run_agent`: `stop_reason == "tool_use"` corresponds to our check `isinstance(reply, ToolCall)`.
 
+Install `anthropic` and set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in your environment. Choose a model available to your account. Live calls may incur charges.
+
 ```py
+import os
 import anthropic
 
 client = anthropic.Anthropic()
@@ -258,8 +261,9 @@ tools = [{
 messages = [{"role": "user", "content": "Where is my A-17?"}]
 
 for step in range(5):                                       # the step limit
-    response = client.messages.create(model="claude-opus-5-6", max_tokens=16000, tools=tools, messages=messages)
+    response = client.messages.create(model=os.environ["ANTHROPIC_MODEL"], max_tokens=16000, tools=tools, messages=messages)
     if response.stop_reason == "end_turn":
+        print("".join(b.text for b in response.content if b.type == "text"))
         break
     if response.stop_reason != "tool_use":                  # cut off, a refusal: run nothing
         raise RuntimeError(f"stopped early: {response.stop_reason}")
@@ -268,11 +272,15 @@ for step in range(5):                                       # the step limit
     for block in response.content:
         if block.type == "tool_use":
             try:
+                if block.name != "order_status":
+                    raise ValueError(f"Unknown tool: {block.name}")
                 content, failed = order_status(**block.input), False
             except Exception as error:
                 content, failed = str(error), True
             results.append({"type": "tool_result", "tool_use_id": block.id, "content": content, "is_error": failed})
     messages.append({"role": "user", "content": results})   # all results in one message
+else:
+    raise StepLimit("stopped after 5 steps")
 ```
 
 ## An agent or an ordinary function?

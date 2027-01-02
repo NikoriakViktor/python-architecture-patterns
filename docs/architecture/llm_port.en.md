@@ -252,7 +252,10 @@ Now there is a number that the model has to beat, and a list of messages on whic
 
 This block needs an API key, so it was not run here and has no output. It shows that only one class changes in the program. The example is written for the [Anthropic SDK](https://platform.claude.com/docs/en/build-with-claude/structured-outputs); with another provider only the body of the method changes.
 
+Install `anthropic` and set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in your environment. Choose a model available to your account. Live calls may incur charges.
+
 ```py
+import os
 from typing import Literal
 
 import anthropic
@@ -286,7 +289,7 @@ class ClaudeClassifier:
 
 
 # bootstrap.py: the only place that knows the provider
-classifier = ClaudeClassifier(anthropic.Anthropic(), model="claude-opus-5-6")
+classifier = ClaudeClassifier(anthropic.Anthropic(), model=os.environ["ANTHROPIC_MODEL"])
 ```
 
 Three things worth noticing:

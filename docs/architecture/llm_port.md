@@ -252,7 +252,10 @@ for text in failed:
 
 Цей блок потребує ключа API, тому тут його не запущено й виводу немає. Він показує, що в програмі змінюється лише один клас. Приклад написано для [Anthropic SDK](https://platform.claude.com/docs/en/build-with-claude/structured-outputs); з іншим постачальником зміниться тільки тіло методу.
 
+Встанови `anthropic`. У змінних середовища `ANTHROPIC_API_KEY` і `ANTHROPIC_MODEL` задай ключ і назву доступної тобі моделі. Сервіс може стягувати плату за запити.
+
 ```py
+import os
 from typing import Literal
 
 import anthropic
@@ -286,7 +289,7 @@ class ClaudeClassifier:
 
 
 # bootstrap.py: єдине місце, що знає про постачальника
-classifier = ClaudeClassifier(anthropic.Anthropic(), model="claude-opus-5-6")
+classifier = ClaudeClassifier(anthropic.Anthropic(), model=os.environ["ANTHROPIC_MODEL"])
 ```
 
 Три речі, які варто помітити:
