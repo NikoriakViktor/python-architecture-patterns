@@ -385,6 +385,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/project/intake/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/en/project/stock/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/project/stock/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/project/stock/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/en/refactoring/cars/</loc>
     <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/refactoring/cars/" />
