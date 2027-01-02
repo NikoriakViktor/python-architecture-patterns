@@ -390,6 +390,7 @@ For people who already write classes in Python and have a project that is gettin
 - **You are starting a new application:** [from facts to tables](architecture/schema_design.md), then [choosing a database](architecture/choose_database.md) and a [framework](architecture/choose_framework.md).
 - **You are adding a language model or an agent:** [the model behind a port](architecture/llm_port.md).
 - **You want to see it all in one project:** [refactoring step by step](refactoring/smachno_taxi.md).
+- **Building a system at Bread Basket:** start with the [request log](project/intake.md).
 - **Checking yourself:** [questions with answers](reference/self_check.md).
 
 You can copy and run every code example: the output shown under it comes from a real run.
@@ -493,6 +494,10 @@ You can copy and run every code example: the output shown under it comes from a 
 - [Which Design Pattern to Use: a Table from Problem to Pattern](choosing/how_to_choose.md)
 - [Clean Code in Python: Code Smells and Antipatterns](choosing/clean_code.md)
 - [Design Patterns in the Python Standard Library](choosing/standard_library.md)
+
+### Part VIII. Building the charity’s information system
+
+- [Who did we promise to call back?](project/intake.md)
 
 ### Reference
 
