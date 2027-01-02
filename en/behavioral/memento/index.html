@@ -1556,10 +1556,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-basket-takes-a-picture-of-itself" class="md-nav__link">
+  <a href="#opening" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The basket takes a picture of itself
+        Thursday. One bowl, two spoons
       </span>
     </span>
   </a>
@@ -1567,10 +1567,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#remember-the-action-or-the-whole-state" class="md-nav__link">
+  <a href="#what-was-there-when-the-menu-opened" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Remember the action or the whole state
+        What was there when the menu opened?
       </span>
     </span>
   </a>
@@ -1578,10 +1578,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#memento-roles-and-diagram" class="md-nav__link">
+  <a href="#what-about-a-single-step-back" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Memento: roles and diagram
+        What about a single step back?
       </span>
     </span>
   </a>
@@ -1589,10 +1589,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-your-understanding" class="md-nav__link">
+  <a href="#does-history-really-know-so-little" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Check your understanding
+        Does history really know so little?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remember-the-action-or-the-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remember the action or the state?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memento-roles-and-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memento roles and diagrams
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Check your understanding
       </span>
     </span>
   </a>
@@ -2933,10 +2966,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-basket-takes-a-picture-of-itself" class="md-nav__link">
+  <a href="#opening" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The basket takes a picture of itself
+        Thursday. One bowl, two spoons
       </span>
     </span>
   </a>
@@ -2944,10 +2977,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#remember-the-action-or-the-whole-state" class="md-nav__link">
+  <a href="#what-was-there-when-the-menu-opened" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Remember the action or the whole state
+        What was there when the menu opened?
       </span>
     </span>
   </a>
@@ -2955,10 +2988,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#memento-roles-and-diagram" class="md-nav__link">
+  <a href="#what-about-a-single-step-back" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Memento: roles and diagram
+        What about a single step back?
       </span>
     </span>
   </a>
@@ -2966,10 +2999,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-your-understanding" class="md-nav__link">
+  <a href="#does-history-really-know-so-little" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Check your understanding
+        Does history really know so little?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remember-the-action-or-the-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remember the action or the state?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memento-roles-and-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memento roles and diagrams
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧭 Check your understanding
       </span>
     </span>
   </a>
@@ -3092,175 +3158,286 @@
 
 <h1 id="memento-pattern-in-python-undo-with-snapshots">Memento Pattern in Python: Undo with Snapshots<a class="headerlink" href="#memento-pattern-in-python-undo-with-snapshots" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A memento saves the state of an object so that you can return to it later. The object itself takes the snapshot and restores itself from it, and the history only stores snapshots. In Python an immutable <code>@dataclass(frozen=True)</code> or a tuple makes a handy snapshot.</p>
-<p>Olena fills her basket, changes her mind and presses "Back". Before every change Anna remembers the list of dishes.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">basket</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"borscht"</span><span class="p">]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">history_list</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># remember the state</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">history_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">basket</span><span class="p">)</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">basket</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">history_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">basket</span><span class="p">)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">basket</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"pampushky"</span><span class="p">)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># "Back"</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">basket</span> <span class="o">=</span> <span class="n">history_list</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">basket</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['borscht', 'uzvar', 'pampushky']
-</code></pre></div>
+<h2 id="opening">Thursday. One bowl, two spoons<a class="headerlink" href="#opening" title="Permanent link">&para;</a></h2>
+<p>Back from <a href="../mediator/#departure">the bench</a>, Anna called Olena.</p>
+<p>“Do you want to undo the last change?”</p>
+<p>“All three. There was already one bowl of borshch in my basket when I opened the menu, with my HOME code. I added another bowl, added an uzvar and tried LUNCH. Mum and I have decided to share a bowl after all. Could you put in two spoons?”</p>
+<p>Anna wrote “Two spoons” on a slip of paper. She underlined it twice.</p>
+<p>“Do you know what was on her screen before she started?” Iryna asked.</p>
+<p>“I do now, because she told me. Where else could we get that information after the fact? Let me try it on a test basket. Next time, the moment she opens the menu, I’ll set her basket aside.”</p>
+<p>She gave the dictionary a second name. She added a bowl. The basket she’d set aside now held two as well.</p>
+<p>“Two labels on the same pot. All right, I’ll copy the list of order lines.”</p>
 <blockquote>
-<p>🤔 <strong>Predict first:</strong> the button worked, but the basket is the same. How many different lists are there in the history?</p>
+<p>Pause before the second <code>print</code>. How many lists are there? How many dictionaries hold the quantity?</p>
 </blockquote>
-<details>
-<summary>Check yourself</summary>
-<p>One. A reference to the same list was put there twice, and the list went on changing.</p>
-</details>
-<p>The history needs an unchangeable copy. There is one more inconvenience: the history code now knows that a basket is a list. When the basket gets a promo code, the history has to change too. It is better if the basket makes its own snapshot.</p>
-<h2 id="the-basket-takes-a-picture-of-itself">The basket takes a picture of itself<a class="headerlink" href="#the-basket-takes-a-picture-of-itself" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">items</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"borshch"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">before</span> <span class="o">=</span> <span class="n">items</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">items</span><span class="p">[</span><span class="s2">"borshch"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">before</span> <span class="ow">is</span> <span class="n">items</span><span class="p">,</span> <span class="n">before</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">lines</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"dish"</span><span class="p">:</span> <span class="s2">"borshch"</span><span class="p">,</span> <span class="s2">"qty"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">saved</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"qty"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">saved</span> <span class="ow">is</span> <span class="n">lines</span><span class="p">,</span> <span class="n">saved</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">saved</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"qty"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True {'borshch': 2}
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>False True 2
+</code></pre></div>
+<p>“Two lists on the outside. Inside, I’ve stuck two labels on the same pot again.”</p>
+<p>Anna remembered <a href="../../creational/prototype/">Prototype</a>. This time she copied out each dish name and quantity separately. She made all three changes and tapped “Back to opening”.</p>
+<p>“One bowl!” she said.</p>
+<p>Iryna covered the top half of the screen with her hand.</p>
+<p>“Read the bottom line.”</p>
+<p>“LUNCH.”</p>
+<p>“And what did Olena ask for?”</p>
+<p>“HOME.”</p>
+<p>Anna added another field to the history. Then she opened two windows side by side. On the left, the basket put an order together. On the right, the Undo button took it apart and put it back together again.</p>
+<p>“Suppose tomorrow I allow two promo codes. Where will you change that?” Iryna asked.</p>
+<p>Anna pointed at the left window. Her finger moved towards the right and stopped halfway.</p>
+<p>“If the history misses a detail, Olena gets a basket she never had. If it knows everything, I’ve written a second basket. How can I promise to put every little detail back if I don’t even know what those details are?”</p>
+<p>Maksym waited. Anna deleted both fields on the right. An empty function stared back at her.</p>
+<p>“Remember leaving your coat at the cloakroom?” he finally asked. “What did you check when you got it back?”</p>
+<p>“My keys. I thought I’d lost… Hang on. The attendant didn’t even know about the keys. She just gave me my own coat back when I handed her the ticket.”</p>
+<p>Anna turned the slip marked “Two spoons” blank side up.</p>
+<p>“There’s one snag with the coat. I can’t wear it while it’s hanging there. Olena keeps editing her basket. So the basket has to make a separate copy of whatever it’ll need. The history can hold on to it. And whoever packed it can unpack it. The basket itself!”</p>
+<p>“What stays in the right window?”</p>
+<p>“When to save. Which version to return. That’s it.”</p>
+<p>Anna had arrived at <strong>Memento</strong>. An object saves enough information to restore its own state later. Other code can do its job through two operations, <code>save()</code> and <code>restore(...)</code>. That’s <strong>encapsulation</strong> at work.</p>
+<h2 id="what-was-there-when-the-menu-opened">What was there when the menu opened?<a class="headerlink" href="#what-was-there-when-the-menu-opened" title="Permanent link">&para;</a></h2>
+<p>Run the blocks in order with Python 3.10+. The first experiment is over. Anna now keeps quantities in a dictionary. For display, <code>summary()</code> returns a fresh list alongside the code. Undo never calls it.</p>
+<blockquote>
+<p>Where would you put <code>save()</code> to keep the original code too? What would Olena get if you saved before loading her existing basket?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Snapshot</span><span class="p">:</span>                              <span class="c1"># Memento: immutable</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">tuple</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Cart</span><span class="p">:</span>                                  <span class="c1"># Originator</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">return</span> <span class="n">Snapshot</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">))</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">):</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">snapshot</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">)</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">_Snapshot</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">owner</span><span class="p">:</span> <span class="nb">object</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">lines</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">promo</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">Cart</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">[</span><span class="n">dish</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dish</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="n">code</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">CartHistory</span><span class="p">:</span>                           <span class="c1"># Caretaker: does not know what a snapshot holds</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cart</span><span class="p">):</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span> <span class="o">=</span> <span class="n">cart</span><span class="p">,</span> <span class="p">[]</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">backup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">save</span><span class="p">())</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="p">:</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">cart</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">history</span> <span class="o">=</span> <span class="n">CartHistory</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="k">for</span> <span class="n">dish</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"borscht"</span><span class="p">,</span> <span class="s2">"uzvar"</span><span class="p">,</span> <span class="s2">"pampushky"</span><span class="p">):</span>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>    <span class="n">history</span><span class="o">.</span><span class="n">backup</span><span class="p">()</span>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>    <span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
-<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
-<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
-<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
-<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="k">return</span> <span class="n">_Snapshot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_owner</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span><span class="p">)</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">):</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        <span class="k">if</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span><span class="p">:</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong cart"</span><span class="p">)</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">snapshot</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_promo</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">promo</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="n">cart</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"borshch"</span><span class="p">)</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">cart</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">"HOME"</span><span class="p">)</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">opening</span> <span class="o">=</span> <span class="n">cart</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"borshch"</span><span class="p">)</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="n">cart</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">"LUNCH"</span><span class="p">)</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="n">cart</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">opening</span><span class="p">)</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="nb">print</span><span class="p">(</span><span class="n">cart</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>([('borshch', 2), ('uzvar', 1)], 'LUNCH')
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>([('borshch', 1)], 'HOME')
+</code></pre></div>
+<p>Anna traced a line from <code>opening</code> to <code>restore</code>.</p>
+<p>“Olena could have changed a hundred things. One bookmark at the start was enough. Two operations earlier and I’d have given her an empty basket.”</p>
+<p><strong>Why does this work?</strong> The snapshot stores a tuple of dish and quantity pairs. Strings and integers are immutable. On restore, <code>dict(...)</code> builds a fresh dictionary. While <code>frozen=True</code> prevents ordinary field reassignment, a list inside a frozen field would still be mutable.</p>
+<p>The underscore in <code>_Snapshot</code> marks an internal implementation detail by Python convention. The fields are technically readable. History handles the snapshot as a unit and has no dependency on those fields. The <code>_owner</code> marker catches accidental mix-ups between baskets in memory. It provides no access control.</p>
+<h2 id="what-about-a-single-step-back">What about a single step back?<a class="headerlink" href="#what-about-a-single-step-back" title="Permanent link">&para;</a></h2>
+<p>“Suppose Mum wants the uzvar after all,” Iryna said. “Can we just undo LUNCH?”</p>
+<p>“Then I need a bookmark before each change. Last one on, first one off. Like a stack of plates.”</p>
 <blockquote>
-<p>🤔 <strong>Predict first:</strong> a snapshot was saved before each of the three dishes, and then "back" was pressed twice. What is in the cart?</p>
+<p>Predict the four lines. When does the drink disappear? Does the basket ever end up empty?</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>['borscht', 'uzvar', 'pampushky']
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>['borscht']
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">History</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="n">target</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">backup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="o">.</span><span class="n">save</span><span class="p">())</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">history</span> <span class="o">=</span> <span class="n">History</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">history</span><span class="o">.</span><span class="n">backup</span><span class="p">()</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"borshch"</span><span class="p">)</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="n">history</span><span class="o">.</span><span class="n">backup</span><span class="p">()</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"uzvar"</span><span class="p">)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">history</span><span class="o">.</span><span class="n">backup</span><span class="p">()</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="n">cart</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">"LUNCH"</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">(),</span> <span class="n">cart</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
-<details>
-<summary>Check yourself</summary>
-<p>Only the first dish. The last snapshot was made before the third dish, and the one before it was made before the second.</p>
-</details>
-<p>The history keeps such a <strong>memento</strong> without looking inside.</p>
-<h2 id="remember-the-action-or-the-whole-state">Remember the action or the whole state<a class="headerlink" href="#remember-the-action-or-the-whole-state" title="Permanent link">&para;</a></h2>
-<p><strong>Command or Memento for undo?</strong> Command remembers the <em>action</em> and knows how to reverse it. This saves memory, but every command must know its own <code>undo</code>. Memento remembers the <em>whole state</em>. This is simple and reliable, but it takes more memory.</p>
-<h2 id="memento-roles-and-diagram">Memento: roles and diagram<a class="headerlink" href="#memento-roles-and-diagram" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True ([('borshch', 2), ('uzvar', 1)], 'HOME')
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>True ([('borshch', 2)], 'HOME')
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>True ([('borshch', 1)], 'HOME')
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>False ([('borshch', 1)], 'HOME')
+</code></pre></div>
+<p>“That’s why I kept <code>opening</code> separately. Three steps back and one jump to the start take us to the same place here. If I jump straight back, the old steps will still be on the stack.”</p>
+<p>For “Back to opening”, Anna decided to start a fresh history with <code>history = History(cart)</code> after a successful jump. Undo can then never bring back the abandoned draft. In <code>undo()</code>, she removes the top snapshot only once restoration succeeds.</p>
+<p>“What if I mix up two orders?” Iryna slid a second phone across the counter.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"tea"</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">cart</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">opening</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">assert</span> <span class="n">cart</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span> <span class="o">==</span> <span class="p">([(</span><span class="s2">"borshch"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="s2">"HOME"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">other</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">other</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">opening</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"accepted a foreign snapshot"</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>wrong cart
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>([], '')
+</code></pre></div>
+<h2 id="does-history-really-know-so-little">Does history really know so little?<a class="headerlink" href="#does-history-really-know-so-little" title="Permanent link">&para;</a></h2>
+<p>Two voice messages arrived from Solomiia. In the first she got halfway through the line on page 84 and burst out laughing. In the second she made it to the end.</p>
+<p>“Which one should I send Taras?”</p>
+<p>“Which one have you listened to twice?”</p>
+<p>“The first.”</p>
+<p>Anna turned to Maksym.</p>
+<p>“Want to test my button? Take the basket away altogether. I’ll give it a voice recorder.”</p>
+<p>In this model, the text of each take stands in for the audio. Find the line in <code>History</code> you’ll need to change when the snapshot becomes a plain string.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Recorder</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_take</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_take</span> <span class="o">=</span> <span class="n">text</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">play</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_take</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_take</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">take</span><span class="p">):</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_take</span> <span class="o">=</span> <span class="n">take</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="n">mic</span> <span class="o">=</span> <span class="n">Recorder</span><span class="p">()</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="n">takes</span> <span class="o">=</span> <span class="n">History</span><span class="p">(</span><span class="n">mic</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="n">mic</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="s2">"Take 1"</span><span class="p">)</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="n">takes</span><span class="o">.</span><span class="n">backup</span><span class="p">()</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="n">mic</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="s2">"Take 2"</span><span class="p">)</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">takes</span><span class="o">.</span><span class="n">undo</span><span class="p">(),</span> <span class="n">mic</span><span class="o">.</span><span class="n">play</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>True Take 1
+</code></pre></div>
+<p>“Not a single line,” Anna smiled. “And this morning I was going to teach that button to count bowls.”</p>
+<h2 id="remember-the-action-or-the-state">Remember the action or the state?<a class="headerlink" href="#remember-the-action-or-the-state" title="Permanent link">&para;</a></h2>
+<p>With <a href="../command/#two-drinks">Command</a>, Anna could record “add one bowl”. Reversing that is simple if the bowl really was added. But “replace the code with LUNCH” tells you nothing about whether the previous code was HOME, a different code or a blank field.</p>
+<p>A command can take a snapshot before it runs and pass it back during <code>undo()</code>. For a single code, the old value may suffice. For a basket of <em>n</em> distinct dishes, copying every pair takes O(n) time and space per snapshot. For a long history, consider limiting the number of versions or storing changes.</p>
+<h2 id="memento-roles-and-diagrams">Memento roles and diagrams<a class="headerlink" href="#memento-roles-and-diagrams" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Card</th>
-<th></th>
+<th>Role</th>
+<th>Responsibility</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Intent</strong></td>
-<td>Save the state of an object so that you can restore it later, without exposing its internal fields</td>
+<td><code>Cart</code> · Originator</td>
+<td>Chooses what to save and how to reconstruct a valid basket</td>
 </tr>
 <tr>
-<td><strong>Task in "Smachno + Taxi"</strong></td>
-<td>A customer fills a cart and then "goes back": the cart must return to how it looked before. The history code should not know how the cart is built</td>
+<td><code>_Snapshot</code> · Memento</td>
+<td>Records the contents at one instant and which basket they belong to</td>
 </tr>
 <tr>
-<td><strong>Participants</strong></td>
-<td><code>Originator</code> (the cart: creates a snapshot and restores itself from it); <code>Memento</code> (an immutable snapshot of the state); <code>Caretaker</code> (the history: keeps the snapshots but does not look inside)</td>
-</tr>
-<tr>
-<td><strong>When to use</strong></td>
-<td>undo without commands; drafts; rollback after an error (a transaction in memory); save points</td>
-</tr>
-<tr>
-<td><strong>When not to use</strong></td>
-<td>the state is huge: store the changes (Command), not full copies</td>
-</tr>
-<tr>
-<td><strong>Pythonic</strong></td>
-<td>a snapshot is a <code>@dataclass(frozen=True)</code> or a tuple; <code>copy.deepcopy</code> for a complex state</td>
-</tr>
-<tr>
-<td><strong>Layer</strong></td>
-<td>entities</td>
+<td><code>History</code> · Caretaker</td>
+<td>Stores versions on request and selects the one to return</td>
 </tr>
 </tbody>
 </table>
 <pre class="mermaid"><code>classDiagram
-    direction LR
+    direction TB
     class Cart {
-        -list _items
-        +add(dish)
-        +save() Snapshot
+        -dict _items
+        -str _promo
+        +save() _Snapshot
         +restore(snapshot)
     }
-    class Snapshot {
+    class _Snapshot {
         &lt;&lt;frozen&gt;&gt;
-        +tuple items
+        owner
+        lines
+        promo
     }
-    class CartHistory {
-        -list~Snapshot~ stack
+    class History {
+        -list _stack
         +backup()
         +undo()
     }
-    Cart ..&gt; Snapshot : creates
-    CartHistory o-- Snapshot : stores, does not read
-    CartHistory --&gt; Cart</code></pre>
+    History --&gt; Cart : calls
+    History o-- _Snapshot : stores
+    Cart ..&gt; _Snapshot : creates and reads</code></pre>
 <pre class="mermaid"><code>stateDiagram-v2
-    direction LR
-    s0: [] empty
-    s1: [borscht]
-    s2: [borscht, uzvar]
-    s0 --&gt; s1 : backup, add borscht
-    s1 --&gt; s2 : backup, add uzvar
-    s2 --&gt; s1 : undo
-    s1 --&gt; s0 : undo</code></pre>
-<h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+    A: 1 bowl · HOME
+    B: 2 bowls · HOME
+    C: 2 bowls + uzvar · HOME
+    D: 2 bowls + uzvar · LUNCH
+    A --&gt; B : add
+    B --&gt; C : add
+    C --&gt; D : apply
+    D --&gt; C : undo
+    C --&gt; B : undo
+    B --&gt; A : undo
+    D --&gt; A : restore(opening)</code></pre>
+<h2 id="-check-your-understanding">🧭 Check your understanding<a class="headerlink" href="#-check-your-understanding" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Photo editor.</strong> Olena tries five filters. How would you implement “Revert to original” if the source photo is immutable and filters run in sequence?</li>
+<li><strong>Flood map.</strong> Solomiia wants to show the same map tomorrow. Will zoom, centre and time suffice if the forecast is recalculated overnight?</li>
+<li><strong>Two spoons.</strong> Should Olena’s request disappear when she restores the original basket? What if HOME has expired?</li>
+</ol>
 <details>
-<summary>Why does the snapshot keep a tuple although the class is <code>frozen</code>?</summary>
-<p><code>frozen</code> forbids replacing the field, but not changing a list inside it. With the same list the next <code>add</code> would spoil the old snapshot.</p>
+<summary>Compare your choices with Anna’s</summary>
+<ol>
+<li>Keep a reference to the immutable original and the initial editing settings. For intermediate versions, preserve the filter order and parameters. Five copies of every pixel would be excessive here.</li>
+<li>Include the specific model run ID, layer and colour scale. The old data must remain available. If all you need is an illustration, export the rendered image.</li>
+<li>Olena asked to restore the dishes and code. Anna kept the spoon request separately. Check code validity, prices and availability at checkout. Restoring a draft cannot reverse a payment or recall an order from the kitchen.</li>
+</ol>
 </details>
-<details>
-<summary>What happens if you press "back" two more times?</summary>
-<p>After the third time the cart is empty. The fourth changes nothing: there are no snapshots left, and <code>if self.stack</code> checks it.</p>
-</details>
-<details>
-<summary>What is missing for a "redo" button?</summary>
-<p>A second stack: before going back, you put the current state there.</p>
-</details>
-<p><strong>Change one requirement.</strong> The basket now has a promo code. Which classes change: <code>Cart</code>, <code>Snapshot</code> or <code>CartHistory</code>?</p>
-<p><strong>What comes next.</strong> A memento stores a state. And who finds out that the state has changed: <a href="../observer/">observer</a>.</p>
+<p><strong>Change one requirement.</strong> Add Redo. Before stepping back, capture the current state for a potential step forward. Keep it for Redo if the step succeeds. What happens to these versions after a fresh edit? Try “add uzvar → undo → add tea → redo”. In a linear history the uzvar should stay gone.</p>
+<p>Iryna took the slip to the kitchen. A minute later she came back.</p>
+<p>“Olena says two spoons, but one bowl will do.”</p>
+<p>Solomiia’s reply lit up the phone. “Sent the first one. Taras wants to know if he can hear the rest in person.”</p>
+<p>Maksym pushed Anna’s cold coffee towards her.</p>
+<p>“You stopped halfway down the page this morning.”</p>
+<p>“I thought you were in a hurry.”</p>
+<p>“I was. That’s why I’m asking if you’ll finish it tomorrow.”</p>
+<p>Anna opened her calendar. Ten was free.</p>
+<p>“Now look,” Iryna pointed at the screen. “One bowl in the basket, and the badge still says three. Who tells the counter we went back?”</p>
+<p><strong>Next.</strong> Anna had faced a similar question at Bread Basket when the bakery collected the crates. <a href="../observer/#crates">Remember who needed to hear about that change?</a></p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
