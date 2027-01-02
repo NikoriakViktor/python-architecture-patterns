@@ -631,7 +631,7 @@ Iryna brought over two receipts for the same amount.
 
 “Hang on.” Anna put the receipts side by side. “Earlier I was asking who would hear about a cancellation. Now I need to decide what terms we can offer in the first place.”
 
-**What comes next.** [How does an order’s status change its behaviour? State](state.md).
+**What comes next.** [How does an order’s status change its behaviour? State](state.md#receipts).
 
 <!-- links -->
 
