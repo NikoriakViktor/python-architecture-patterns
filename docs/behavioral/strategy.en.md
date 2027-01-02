@@ -5,17 +5,29 @@ description: "The Strategy pattern in Python: interchangeable algorithms instead
 
 # Strategy Pattern in Python: Example Instead of if/elif
 
-**In short.** A strategy moves each way to calculate something into its own function or class with the same call. The needed way is passed from outside, so a new one is added without edits in the old code. In Python a strategy is often a function, like `key=` in `sorted`.
+## Thursday. Two rates for one trip { #rates }
 
-A month after [the first rate change](../foundations/what_is_a_pattern.md), Marta Petrivna brought Anna the amendment the charity had agreed with the carrier.
+Anna did pick up [a blank card](state.md#receipts). She wrote “Partner” on it and laid it over “New”.
 
-“Those five kilometres in the rain at night. What did you get?” Anna asked.
+“Seven and a half kilometres,” Iryna reminded her. “Twelve hryvnias per kilometre on the first rate sheet. Forty for the whole trip on the second. We can use either. Which price would you show?”
 
-“Thirty extra for rain, whatever the hour. The night rate applies to the drive. So seventy-two plus thirty.”
+“Forty. The first comes to ninety.”
 
-“Good thing I asked. I had a hundred and eight.”
+“Good. Now the customer changes their mind. How much do you refund for lunch?”
 
-Now Marta Petrivna wanted the night surcharge to work **on top of any** base tariff. To test the design Anna picked two base tariffs and set the rain payment aside. She deliberately changed the sample figures to a fixed 40 for partners and a 50% night surcharge. Would the code still work if those figures changed again? Here is how the old branching approach would look.
+Anna lifted Partner and peeked underneath.
+
+“Why are you looking under there?” Iryna smiled.
+
+“I’ve covered up the answer.”
+
+She wrote “New, partner rate”. Beside it she put “Cooking, partner rate”. On the third card she ran out of room.
+
+“I could just give the rates names and pass the name to a function,” Anna decided.
+
+For this exercise Iryna added a night version of each rate with a 50% surcharge. Anna wrote down four prices. For the last one she worked out 40 times 1.5 on paper.
+
+> Before running the code, suppose the partner raises the price to 46 UAH. Mentally change only the 40. The block below shows the original prices. What should a night trip cost under the agreement? What will the program show?
 
 ```python
 def cost(kind, km):
@@ -29,93 +41,222 @@ def cost(kind, km):
         return 60
     raise ValueError(kind)
 
-
 print(cost("per_km_night", 7.5), cost("partner_night", 7.5))
-tariffs, surcharges = 4, 3
-print("branches for all the combinations:", tariffs * surcharges)
 ```
 
 ```text
 135 60
-branches for all the combinations: 12
 ```
 
-> 🤔 **Predict first:** why did somebody have to work out "partner at night" on paper and write it down as 60? What should the night tariff receive to work it out by itself?
+“Sixty-nine,” Iryna said.
 
-Another tariff. If every tariff is a thing with the same method `cost`, you can give it to an order, replace it and even wrap it in another one.
+“The screen says sixty. I changed forty, but how could sixty possibly know it used to be forty plus a surcharge?”
+
+Anna replaced 60 with 69. Then Iryna suggested another formula for weekends. Anna opened the same function again and stopped.
+
+“I want you to be able to compare two ways of pricing a trip. If I make the rate a state, I lose track of lunch. If I pass a name, I have to teach the calculator every name in advance. How can it use a rule that isn’t even in it?”
+
+She stared at the empty parentheses after `cost`. Meanwhile Maksym spread the receipts out on the table.
+
+“Could you sort these by amount?”
+
+“`sorted` with the amount as the key.”
+
+“And by time?”
+
+“Same `sorted`, different key… Wait. I don’t ask Python to add a ‘Lviv receipts by time’ mode. I give it a function that gets the time from one receipt.”
+
+Anna crossed out “name”.
+
+“What if I give the calculator the formula itself? It knows the distance. It can pass that to the formula and get a price back. Give me that weekend rate. I want to add it without opening up the calculator.”
+
+### Trying a third rate
+
+Run the blocks in order with Python 3.10+. Keep the original 40 UAH for this first experiment. Test Anna’s idea at two distances. Is the partner always cheaper?
+
+```python
+from typing import Callable
+
+Rule = Callable[[float], int]
+
+def per_km(km: float) -> int:
+    return round(km * 12)
+
+def partner(km: float) -> int:
+    return 40
+
+def quote(km: float, rule: Rule) -> int:
+    if km < 0:
+        raise ValueError("negative distance")
+    return rule(km)
+
+route = 7.5
+print(quote(route, per_km), quote(route, partner))
+print(quote(2, per_km), quote(2, partner))
+
+def weekend(km: float) -> int:
+    return round(km * 10)
+
+print(quote(route, weekend))
+```
+
+```text
+90 40
+24 40
+75
+```
+
+“For two kilometres I’d take the first one,” Iryna said, handing back the receipts. “Where did you put the weekend rule?”
+
+“Here’s the `weekend` function. I left `quote` alone. See how I pass `weekend` without parentheses? If I wrote `weekend(7.5)`, I’d be handing it the number 75. How do you ask a number to price a two-kilometre trip?”
+
+Anna had discovered **Strategy**. There are several ways to perform one calculation. The caller of `quote` picks one. Each follows the same agreement, `Callable[[float], int]`. Give it kilometres and get a price in whole hryvnias. The distance check is common to all three.
 
 ## A tariff you can pass around
 
-```python
-from typing import Protocol, Callable
+### Who remembers the 46 hryvnias?
 
+“Tomorrow one partner might charge forty and another forty-six. Will you write a function for each?”
+
+Anna placed the sheets side by side.
+
+“One formula, different numbers. I’ll give each instance its own number. At night I’ll ask the base rate to do the calculation first, then multiply the result.”
+
+A `Protocol` describes what a tariff must be able to do. A `cost(km)` method with compatible types is enough. In `Delivery.price`, Anna passes a particular tariff’s method to the familiar `quote` function. That method already knows which object it belongs to.
+
+> There is only one delivery in the loop. Predict the last two lines. Where in the program does the number 69 live now?
+
+```python
+from dataclasses import dataclass
+from typing import Protocol
 
 class Tariff(Protocol):
     def cost(self, km: float) -> int: ...
 
-
+@dataclass(frozen=True)
 class PerKm:
-    def cost(self, km):
-        return round(km * 12)
+    rate: int
 
+    def cost(self, km: float) -> int:
+        return round(km * self.rate)
 
+@dataclass(frozen=True)
 class Partner:
-    def cost(self, km):
-        return 40
+    fixed: int
 
+    def cost(self, km: float) -> int:
+        return self.fixed
 
+@dataclass(frozen=True)
 class Night:
-    def __init__(self, base: Tariff):         # a strategy can wrap another one
-        self.base = base
+    base: Tariff
+    factor: float
 
-    def cost(self, km):
-        return round(self.base.cost(km) * 1.5)
+    def cost(self, km: float) -> int:
+        return round(self.base.cost(km) * self.factor)
 
-
+@dataclass
 class Delivery:
-    def __init__(self, km, tariff: Tariff):
-        self.km, self.tariff = km, tariff
+    km: float
+    tariff: Tariff
 
-    def price(self):
-        return self.tariff.cost(self.km)
+    def price(self) -> int:
+        return quote(self.km, self.tariff.cost)
 
-
-for tariff in (PerKm(), Partner(), Night(PerKm())):
-    print(type(tariff).__name__, Delivery(7.5, tariff).price())
-
-# Pythonic: a strategy = a function
-Rule = Callable[[float], int]
-weekend: Rule = lambda km: round(km * 10)
-print("weekend", weekend(7.5))
-
-drivers = [("Taras", 4.9, 3.1), ("Maria", 4.7, 1.2), ("Oleksii", 5.0, 6.0)]
-print(min(drivers, key=lambda d: d[2])[0])      # the "nearest" strategy
-print(max(drivers, key=lambda d: d[1])[0])      # the "best rating" strategy
+trip = Delivery(7.5, PerKm(12))
+for tariff in (PerKm(12), Partner(40), Night(PerKm(12), 1.5),
+               Night(Partner(40), 1.5), Night(Partner(46), 1.5)):
+    trip.tariff = tariff
+    print(trip.km, trip.price())
 ```
-
-> 🤔 **Predict first:** 7.5 km cost 90 UAH with `PerKm`. What does `Night(PerKm())` show, and what would `Night(Partner())` give?
 
 ```text
-PerKm 90
-Partner 40
-Night 135
-weekend 75
-Maria
-Oleksii
+7.5 90
+7.5 40
+7.5 135
+7.5 60
+7.5 69
 ```
 
-<details markdown="1">
-<summary>Check yourself</summary>
+“Nowhere!” Iryna checked the answer. “I can change forty to forty-six without having to remember the night rate.”
 
-135 and 60. `Night` does not know the formula inside. It only multiplies someone else's result by 1.5.
+Here `round` rounds to a whole hryvnia at each step. Exact ties go to the even integer. A real agreement needs to specify precision and when rounding happens. Anna is comparing quotes. The amount on a confirmed receipt is stored separately.
 
-</details>
+## Marta Petrivna’s napkin
 
-Interchangeable ways to do the same thing are called **strategies**. The order does not ask which tariff it is. It asks it to calculate.
+Anna dug out an old napkin. A month after [the first rate change](../foundations/what_is_a_pattern.md), Marta Petrivna had brought her the charity’s contract amendment. Those figures were different. Five kilometres at 12 UAH each, **20% extra on the drive alone** at night, and another 30 UAH for rain at any hour.
+
+“Remember how you got 102 and I got 108?” Anna had asked.
+
+“Did you charge the night rate on the rain too?”
+
+> Find the extra six hryvnias without running the code. Which operation belongs last?
+
+```python
+@dataclass(frozen=True)
+class Rain:
+    base: Tariff
+
+    def cost(self, km: float) -> int:
+        return self.base.cost(km) + 30
+
+road = PerKm(12)
+agreed = Rain(Night(road, 1.2))
+alternative = Night(Rain(road), 1.2)
+print(Delivery(5, agreed).price(), Delivery(5, alternative).price())
+assert agreed.cost(5) == 102
+```
+
+```text
+102 108
+```
+
+The contract gives `60 × 1.2 + 30 = 102`. The alternative gives `(60 + 30) × 1.2 = 108`. The extra six hryvnias are 20% of the rain surcharge.
 
 ## Strategy or State
 
-**State or Strategy?** The structure is the same: the context delegates to an object. But **the client chooses the strategy**, and a strategy does not know about the others, while **a state changes itself** (`order.state = Cooking()`) and knows where to go next.
+“Now I see three different questions.” Anna spread the cards out.
+
+| What do I want to know? | What do I do? |
+|---|---|
+| Can we still cancel lunch? | [State](state.md#receipts) determines which actions are allowed at this stage |
+| How should we price this trip? | Choose a strategy such as `PerKm(12)` or `Partner(40)` |
+| How do we add a surcharge to the chosen formula? | A [Decorator](../structural/decorator.md) calls the wrapped tariff and adjusts its result |
+
+All three can work together. Switching rates doesn’t mean the kitchen has started cooking. A wrapped tariff still works as a strategy.
+
+### Who should collect the bag?
+
+The names are illustrative. Each row holds a name, a rating and a distance from the café. Iryna asks for the nearest driver, then the highest-rated driver. Anna uses `min` both times. Why the minus sign in the second key?
+
+```python
+drivers = [("Taras", 4.9, 3.1), ("Mariia", 4.7, 1.2), ("Oleksii", 5.0, 6.0)]
+
+def nearest(driver):
+    return driver[2]
+
+def highest_rating(driver):
+    return -driver[1]
+
+for criterion in (nearest, highest_rating):
+    print(min(drivers, key=criterion)[0])
+```
+
+```text
+Mariia
+Oleksii
+```
+
+Of the negated ratings, −5.0 is the smallest. Anna was back at Maksym’s hint. The algorithm for finding the minimum stays the same. The function you supply determines what counts as best.
+
+**Try it on a map.** Two roads lead to one house. The first covers 4 km in 20 minutes, the second 6 km in 12 minutes. Write two keys for `min`. If the bridge on the second road closes, where do you exclude that route?
+
+<details markdown="1">
+<summary>Anna’s answer</summary>
+
+For pairs of `(km, minutes)` I’d use `lambda road: road[0]` and `lambda road: road[1]`. First I’d filter out closed roads. Then I’d look for the shortest or fastest open route. If none are open, I’d say so before calling `min`. A preference can’t reopen a bridge.
+
+</details>
 
 ## Strategy: roles and diagram
 
@@ -150,8 +291,6 @@ classDiagram
     Strategy <|.. ConcreteStrategyB
 ```
 
-**In "Smachno + Taxi"**, classes and functions side by side:
-
 ## Check your understanding
 
 <details markdown="1">
@@ -164,7 +303,7 @@ The code that creates `Delivery`: a use case or a factory. If `Delivery` looks a
 <details markdown="1">
 <summary>Can you pass the function <code>weekend</code> to <code>Delivery</code>?</summary>
 
-Not to this version: it calls `self.tariff.cost(...)`, and a function gives `AttributeError`. For functions, `price` would have to call `self.tariff(self.km)`.
+Pass it directly to `quote`. This `Delivery` expects an object with a `cost` method. Accessing `weekend.cost` raises `AttributeError`.
 
 </details>
 
@@ -175,9 +314,25 @@ In `sorted(..., key=...)`: the sorting is the same, and you pass the rule of com
 
 </details>
 
-**Change one requirement.** The tariff must also depend on the weather, which an outside service knows. Do you pass the weather to `cost`, to the constructor, or ask the service inside?
+**Change one requirement.** An external service reports the weather. How can you compare both rates using the same observation even if the rain stops between calculations? Check how many times you call the service.
 
-**What comes next.** A strategy replaces the whole way of doing something. And if the order of the steps is shared and only the details differ: [template method](template_method.md).
+Solomiia sent a photo of the book with two owls on the first page. “I thought he meant read the line again. He meant the entire book.”
+
+Anna showed Maksym the photo.
+
+“Please don’t tell me you want to start over too.”
+
+“Tomorrow at ten, right where you left off. I marked the page.”
+
+Iryna appeared in the doorway with a printout and an error message.
+
+“The dishes report and the drivers report. I asked for both to say “no data” when there’s nothing to report. Why does one still crash?”
+
+Anna opened two functions and traced the identical lines with her finger.
+
+“I copied the whole procedure just to change two steps.”
+
+**What comes next.** [How can we keep the sequence and vary individual steps? Template Method](template_method.md).
 
 <!-- links -->
 
