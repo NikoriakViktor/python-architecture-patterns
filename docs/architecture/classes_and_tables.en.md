@@ -5,9 +5,17 @@ description: "Should classes mirror tables: where objects and rows diverge, a ha
 
 # Active Record vs Data Mapper: Django ORM and SQLAlchemy
 
-**In short.** Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. **Active Record**: the class is a table row, like a Django model. **Data Mapper**: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the [repository](repository.md) of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.
-
 Anna now has a [database schema](schema_design.md) with the tables `payments` and `refunds`, and a [class `Payment`](class_design.md) that guards the refund rule itself. What is left is to save one into the other. She writes an `INSERT` and gets an error: the database does not know what `Money` is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"
+
+Anna erased the currency code.
+
+“A bare number will save. How will I tell hryvnias from euros later?”
+
+> Write the amount on paper. Could Solomiia reconstruct it tomorrow without asking you anything?
+
+“She needs the amount and currency. I’ll split them into fields at the storage boundary and reconstruct the value on read. I’ll test the round trip.”
+
+**In short.** Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. **Active Record**: the class is a table row, like a Django model. **Data Mapper**: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the [repository](repository.md) of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on SQLite without third-party libraries; the two blocks with Django and SQLAlchemy at the end need those packages installed.
 
@@ -257,7 +265,7 @@ The second write was rejected. The bot read the payment again, and now the rule 
 
 The translator cost forty lines for one class. The other way: do not separate. Fowler defines Active Record as "an object that wraps a row in a database table or view, encapsulates the database access, and adds domain logic on that data" ([catalogue](https://martinfowler.com/eaaCatalog/activeRecord.html)). Django models work this way: the fields of the class are the columns, and `save()` is a method of the object itself.
 
-This block needs `pip install django`, so it is not run automatically here; the output comes from a run on Django 6.1.4.
+This block requires `pip install django`. The extended example check (`--extended`) verifies the output on Django 6.1.4.
 
 ```py
 import django

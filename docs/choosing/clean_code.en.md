@@ -5,9 +5,17 @@ description: "Clean code in Python: code smells that patterns cure, antipatterns
 
 # Clean Code in Python: Code Smells and Antipatterns
 
-**In short.** Clean code is easy to read and safe to change. A code smell is a sign that something is built badly: a long `if` by type in several places, a method that works with someone else's data, a long chain of dots. Each smell suggests which refactoring is needed.
-
 Maksym is looking through Anna's code. He has not read a single line to the end yet, but he is already pointing at the screen: "Something is wrong here." "How do you know?" "It smells." This chapter is about what such a sense of smell is made of.
+
+Anna split the long method in two.
+
+“I’ll halve the function. But if I call the pieces part1 and part2, whose job gets easier?”
+
+> Ask Solomiia to find where she can change just the message text. How many unrelated rules must she read?
+
+“There’s my experiment. Let her try again after I rename and split the code. Then I’ll check the calculation still gives the same answer.”
+
+**In short.** Clean code is easy to read and safe to change. A code smell is a sign that something is built badly: a long `if` by type in several places, a method that works with someone else's data, a long chain of dots. Each smell suggests which refactoring is needed.
 
 Patterns answer the question "how do I arrange this?". **Clean code** (Robert Martin, *Clean Code*, 2008) answers the question "how do I see that something is arranged badly?". Its list of **code smells** (marked G1–G36 in chapter 17 of the book) is the best detector of places that need a pattern.
 

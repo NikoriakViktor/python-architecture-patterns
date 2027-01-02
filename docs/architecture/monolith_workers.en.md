@@ -5,9 +5,17 @@ description: "Monolith or microservices: how to move long work out of a web requ
 
 # Monolith vs Microservices: FastAPI, Celery and Redis Example
 
-**In short.** Long work is moved out of the web request: the API records the job, puts a message in a **queue** and answers at once, and a separate process, a **worker**, does the counting. The code, the database and the release stay shared, so this is still a **monolith**; it just runs as several types of processes. A **microservice** begins where a part has to be released separately and owns its own data.
-
 In a recording of an old Smachno outage, Iryna clicks “Report for the year”. The browser spins its wheel and a minute later shows an error. During that same minute the till cannot record a single order. "We need microservices," says Anna. "Possibly," answers Maksym. "And what exactly do you want to split: the work or the application?"
+
+Anna drew a boundary between two processes. The arrow marked “waiting” crossed it.
+
+“Even with two services the till will wait if it still needs the file. What can I give Iryna right now?”
+
+> At the cleaners, do you get the clean coat immediately or a ticket?
+
+“A job number. First record the job durably. A separate process can prepare the report. I’ll check the till takes another order meanwhile.”
+
+**In short.** Long work is moved out of the web request: the API records the job, puts a message in a **queue** and answers at once, and a separate process, a **worker**, does the counting. The code, the database and the release stay shared, so this is still a **monolith**; it just runs as several types of processes. A **microservice** begins where a part has to be released separately and owns its own data.
 
 The first example runs on the standard library. The full application with Docker Compose is in the folder [`examples/cafe_workers`](https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers), and the output comes from running it.
 
@@ -141,14 +149,32 @@ services:
     mem_limit: 384m
 ```
 
-The database, Redis and the migration are described in the full file. To run it:
+The database, Redis and the migration are described in the full file.
+
+Run the following in `examples/cafe_workers` with Bash, curl and Python 3. Use the ID from the response. The sample below shows a fresh database. On the first poll you may already see `running` or `done`.
 
 ```bash
+set -e
 docker compose up -d --build
-curl -i -X POST localhost:8000/reports -H 'content-type: application/json' -d '{"day":"2026-12-01"}'
-curl localhost:8000/reports/1
-sleep 4; curl localhost:8000/reports/1
+url=http://127.0.0.1:8000
+curl -fsS --retry 30 --retry-all-errors --retry-delay 1 "$url/openapi.json" -o /dev/null
+reply=$(curl -fsS -D /dev/stderr "$url/reports" -H 'content-type: application/json' -d '{"day":"2026-12-01"}')
+echo "$reply"
+id=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])' <<< "$reply")
+done_flag=0
+for attempt in {1..30}; do
+    report=$(curl -fsS "$url/reports/$id")
+    echo "$report"
+    if python3 -c 'import json, sys; sys.exit(json.load(sys.stdin)["status"] != "done")' <<< "$report"; then
+        done_flag=1
+        break
+    fi
+    sleep 1
+done
+test "$done_flag" = 1
 ```
+
+Selected lines from one run follow.
 
 ```text
 HTTP/1.1 202 Accepted

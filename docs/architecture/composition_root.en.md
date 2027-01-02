@@ -5,9 +5,17 @@ description: "Dependency injection in Python without a framework: a Composition 
 
 # Dependency Injection in Python: Composition Root Example
 
-**In short.** Dependency injection means that a function gets its dependencies as parameters and does not create them itself. A Composition Root is the one place where real dependencies are created and passed in, usually the file `bootstrap.py`. Tests pass fake ones, so they send no real messages. You do not need a library for this.
-
 In Anna’s practice scenario, Olena gets a message at three in the morning: "T-1: your driver is test". Anna ran the tests before going to bed. "The test was checking the text of the message," she says. "And who sent it?" asks Maksym. "And who decided that it must go to Telegram?"
+
+Anna typed `test=True` and stopped.
+
+“I’ll add a test flag. Forget it once and Olena wakes up again. How can I test sending without any way to contact her?”
+
+> Give the test a blank sheet. What would you like to read on it afterwards?
+
+“The recipient and the text. I’ll supply something that only records those. The real sender can be wired in when the live app starts.”
+
+**In short.** Dependency injection means that a function gets its dependencies as parameters and does not create them itself. A Composition Root is the one place where real dependencies are created and passed in, usually the file `bootstrap.py`. Tests pass fake ones, so they send no real messages. You do not need a library for this.
 
 A **Composition Root** is the one place in a program that creates the real dependencies and hands them to the code that uses them. In the Cosmic Python book it is the module `bootstrap.py`.
 

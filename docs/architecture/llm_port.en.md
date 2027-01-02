@@ -5,9 +5,17 @@ description: "Plug a language model into a Python application: a port, validatio
 
 # LLM in a Python App: Port, Fake Model, Tests and First Eval
 
-**In short.** A language model is an external dependency like a database or Telegram, and a non-deterministic one. You hide it behind a port, validate its reply at the boundary, and leave the decisions to code.
-
 For a practice session with Solomiia, Anna made up requests based on old messages to Smachno support: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"
+
+Anna read the same request three times.
+
+“I can demand exact wording, but the customer is free to say ‘changed my mind’. How can I test a rule when the input keeps changing?”
+
+> Put three model responses side by side. What decision must stay with the program even if the model guessed correctly?
+
+“The model proposes an intent. Our code checks whether cancellation is allowed. I’ll test it with a correct guess, a wrong one and an unreadable reply.”
+
+**In short.** A language model is an external dependency like a database or Telegram, and a non-deterministic one. You hide it behind a port, validate its reply at the boundary, and leave the decisions to code.
 
 The examples on this page continue one another: run them from top to bottom. They work without an API key and without a network.
 
@@ -244,7 +252,10 @@ Now there is a number that the model has to beat, and a list of messages on whic
 
 This block needs an API key, so it was not run here and has no output. It shows that only one class changes in the program. The example is written for the [Anthropic SDK](https://platform.claude.com/docs/en/build-with-claude/structured-outputs); with another provider only the body of the method changes.
 
+Install `anthropic` and set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in your environment. Choose a model available to your account. Live calls may incur charges.
+
 ```py
+import os
 from typing import Literal
 
 import anthropic
@@ -278,7 +289,7 @@ class ClaudeClassifier:
 
 
 # bootstrap.py: the only place that knows the provider
-classifier = ClaudeClassifier(anthropic.Anthropic(), model="claude-opus-5-6")
+classifier = ClaudeClassifier(anthropic.Anthropic(), model=os.environ["ANTHROPIC_MODEL"])
 ```
 
 Three things worth noticing:

@@ -5,9 +5,17 @@ description: "What to do when a database, a zone or a region is unavailable: tim
 
 # Retry, Health Check and Backup in Python: Cloud Failures
 
-**In short.** The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a **timeout** and a few **retries with a random pause**. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a **backup that somebody has already restored**.
-
 Anna and Maksym simulate an outage on the test copy of Smachno. In the exercise it’s Friday evening and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.
+
+Anna was reaching for Retry.
+
+“Every till wants to retry at once. Could we make the worst minute even worse?”
+
+> Plot ten retries after the same signal. Where does a queue form?
+
+“I’ll cap attempts and spread them out. For payments I’ll first check whether retrying is safe. Data loss needs a separate recovery drill.”
+
+**In short.** The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a **timeout** and a few **retries with a random pause**. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a **backup that somebody has already restored**.
 
 The plain Python examples can be run. The backup experiment was done on PostgreSQL 18 in Docker, and its output is real.
 
@@ -219,16 +227,25 @@ Zero, that is "success". The shell reports the code of the **last** command in t
 
 In Bash `set -o pipefail` cures this. It is simpler to remove the pipeline: the custom format of [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html) compresses by itself.
 
+“What if I print the exit code?” Anna asked. “Then the scheduler sees the exit code of the print command. I need the script itself to fail. And I want yesterday’s copy to survive.”
+
+Save this as `backup.sh`. In a practice directory, run `bash backup.sh cafe_prod` with the obsolete name and then `bash backup.sh cafe`. Check `echo $?` immediately after each run. Only a successful dump replaces the previous file.
+
 ```bash
-pg_dump -U cafe -Fc -f cafe.dump cafe_prod; echo "code: $?"       # code: 1, the scheduler notices
-pg_dump -U cafe -Fc -f cafe.dump cafe; echo "code: $?"            # code: 0, 1,027,168 bytes
+set -e
+tmp=$(mktemp ./cafe.dump.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+pg_dump -U cafe -Fc -f "$tmp" "${1:?database name required}"
+mv "$tmp" cafe.dump
 ```
 
-Even the right code does not prove that you can restore from the file. Only a restore proves it. Take an **empty server** and compare:
+“And if it exits with zero, can I get the orders back?” Anna chose a fresh database for the rehearsal. Run this on a test server with permission to create databases. Stop if `cafe_check` already exists. Compare the result with the same query on the source at backup time.
 
 ```bash
-pg_restore -U cafe -d cafe --exit-on-error cafe.dump
-psql -U cafe -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
+set -e
+createdb -U cafe cafe_check
+pg_restore -U cafe -d cafe_check --exit-on-error cafe.dump
+psql -U cafe -d cafe_check -Atc "SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"
 ```
 
 ```text

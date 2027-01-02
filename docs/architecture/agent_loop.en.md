@@ -5,9 +5,17 @@ description: "An AI agent in Python without a framework: a loop of forty lines, 
 
 # AI Agent in Python from Scratch: the Agent Loop
 
-**In short.** An agent is a model that calls tools in a loop to reach a goal. In Simon Willison's definition: "An LLM agent runs tools in a loop to achieve a goal" ([source](https://simonwillison.net/2025/Sep/18/agents/)). The model itself executes nothing: it returns a request, and your code carries it out. So the loop, the limits and the permissions are an ordinary program that you write.
-
 In a test, the Smachno support bot told a simulated customer: "A refund of 155 UAH has been issued". Olena has been waiting for the money for three days. Anna looks into the database: there is no refund. "The bot did not lie on purpose," she says. "It could not do anything at all," answers Maksym. "It can only write text. Who was supposed to press the button?"
+
+Anna looked for a transaction ID in the conversation. All she found was an amount and a promise.
+
+“Give the bot a button? Then how do I distinguish a request to press it from proof the refund went through?”
+
+> Think of a receipt number. Who can issue one after a real operation?
+
+“Only the service. I’ll wait for human approval, submit the request and verify the result. If the reply is lost, the outcome stays unknown.”
+
+**In short.** An agent is a model that calls tools in a loop to reach a goal. In Simon Willison's definition: "An LLM agent runs tools in a loop to achieve a goal" ([source](https://simonwillison.net/2025/Sep/18/agents/)). The model itself executes nothing: it returns a request, and your code carries it out. So the loop, the limits and the permissions are an ordinary program that you write.
 
 The examples on this page continue one another: run them from top to bottom. A scripted model stands in for the real one, so no API key is needed. The [previous chapter](llm_port.md) explains how to hide a model behind a port.
 
@@ -238,7 +246,10 @@ One hole is left here, and it matters: if the server crashes *after* the refund 
 
 This block needs an API key, so it was not run here. It is a shortened loop from the [Claude documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Compare it with `run_agent`: `stop_reason == "tool_use"` corresponds to our check `isinstance(reply, ToolCall)`.
 
+Install `anthropic` and set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in your environment. Choose a model available to your account. Live calls may incur charges.
+
 ```py
+import os
 import anthropic
 
 client = anthropic.Anthropic()
@@ -250,8 +261,9 @@ tools = [{
 messages = [{"role": "user", "content": "Where is my A-17?"}]
 
 for step in range(5):                                       # the step limit
-    response = client.messages.create(model="claude-opus-5-6", max_tokens=16000, tools=tools, messages=messages)
+    response = client.messages.create(model=os.environ["ANTHROPIC_MODEL"], max_tokens=16000, tools=tools, messages=messages)
     if response.stop_reason == "end_turn":
+        print("".join(b.text for b in response.content if b.type == "text"))
         break
     if response.stop_reason != "tool_use":                  # cut off, a refusal: run nothing
         raise RuntimeError(f"stopped early: {response.stop_reason}")
@@ -260,11 +272,15 @@ for step in range(5):                                       # the step limit
     for block in response.content:
         if block.type == "tool_use":
             try:
+                if block.name != "order_status":
+                    raise ValueError(f"Unknown tool: {block.name}")
                 content, failed = order_status(**block.input), False
             except Exception as error:
                 content, failed = str(error), True
             results.append({"type": "tool_result", "tool_use_id": block.id, "content": content, "is_error": failed})
     messages.append({"role": "user", "content": results})   # all results in one message
+else:
+    raise StepLimit("stopped after 5 steps")
 ```
 
 ## An agent or an ordinary function?

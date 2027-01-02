@@ -5,9 +5,17 @@ description: "Docker for Python: why a container if there is venv, the order of 
 
 # Dockerfile for Python: Image, Layers and Secrets Explained
 
-**In short.** An application is more than its code: it needs an interpreter, packages and system libraries. An **image** gathers all of this into one unchanging file that starts the same way on a laptop, in CI and on a server. Settings and data do not go into the image: they come from outside.
-
 On Anna’s laptop the practice reporting service works. On the server it crashes: the Python version there is different and a system library is missing. "But I deployed the same code," says Anna. "The code is the same," agrees Maksym. "And what else does it need to start?"
+
+Anna opened the dependency list. The missing library wasn’t there.
+
+“I pinned the Python packages. Why is a clean machine missing something I never installed?”
+
+> Lend Solomiia only the project directory. What stays behind on your laptop?
+
+“The interpreter and system libraries. I’ll specify how to build the environment and try the same image on both machines.”
+
+**In short.** An application is more than its code: it needs an interpreter, packages and system libraries. An **image** gathers all of this into one unchanging file that starts the same way on a laptop, in CI and on a server. Settings and data do not go into the image: they come from outside.
 
 The full example is in the folder [`examples/cafe_workers`](https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers). The outputs on this page come from runs on 26 December 2026; the times on your machine will differ.
 
@@ -134,7 +142,11 @@ COPY key.txt /tmp/key.txt
 RUN echo "using $TOKEN" > /dev/null && rm /tmp/key.txt
 ```
 
+Save this Dockerfile in a new, empty directory. Use only the dummy value below. Before inspecting the history, build the image in that directory.
+
 ```bash
+printf '%s\n' demo-token > key.txt
+docker build --build-arg TOKEN=demo-token -t cafe:sec .
 docker history --no-trunc --format '{{.CreatedBy}}' cafe:sec | head -2
 ```
 
@@ -148,14 +160,12 @@ The token is visible in the history. The deleted file is still there too: it was
 ### Data
 
 ```bash
-docker run --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
-docker rm cafe
+docker run --rm --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
 docker run --rm --name cafe python:3.14-slim cat /srv/orders.txt
 ```
 
 ```text
 order-1
-cafe
 cat: /srv/orders.txt: No such file or directory
 ```
 

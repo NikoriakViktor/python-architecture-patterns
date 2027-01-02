@@ -5,9 +5,17 @@ description: "How to choose hosting for Django and FastAPI: a server with Docker
 
 # Where to Host a Python App: VPS, PaaS, Functions, Kubernetes
 
-**In short.** Platforms differ in **which work they take off your hands**: patching the system, renewing the certificate, adding copies. None of them takes away state, migrations and repeated runs. So first put five questions to the application, and only then choose a place. For a first project, one server with Docker Compose or a PaaS is usually enough.
-
 The practice service has a working container image and worker. All that is left is to "put it on the internet". Taras suggests functions: "you pay only for requests". Anna has heard that grown-up projects live in Kubernetes. Maksym has a server for 30 euros. Everyone names a platform, and nobody asks what the application itself can do.
+
+Anna crossed out the platform names.
+
+“Every option handles a short request. Where will the overnight report get stuck?”
+
+> Follow one file from upload to morning. What must survive a process stopping?
+
+“I’ll list runtime, storage and recovery needs, then rule out platforms that fail that scenario.”
+
+**In short.** Platforms differ in **which work they take off your hands**: patching the system, renewing the certificate, adding copies. None of them takes away state, migrations and repeated runs. So first put five questions to the application, and only then choose a place. For a first project, one server with Docker Compose or a PaaS is usually enough.
 
 The examples run on the standard library. Platform limits were checked against their documentation on 26 December 2026; they change, so open the links before you choose.
 

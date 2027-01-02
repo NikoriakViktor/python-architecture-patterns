@@ -5,9 +5,17 @@ description: "Як створити AI-агента на Python без фрей�
 
 # Як створити AI-агента на Python без фреймворка
 
-**Коротко.** Агент — це модель, яка викликає інструменти в циклі заради мети. За визначенням Саймона Віллісона: «An LLM agent runs tools in a loop to achieve a goal» ([джерело](https://simonwillison.net/2025/Sep/18/agents/)). Сама модель нічого не виконує: вона повертає прохання, а виконує його твій код. Тому цикл, ліміти й права — це звичайна програма, яку пишеш ти.
-
 Під час тесту бот підтримки «Смачно» відповів уявній клієнтці: «Повернення 155 грн оформлено». Олена чекає на гроші третій день. Анна дивиться в базу: жодного повернення немає. «Бот не збрехав навмисно», каже вона. «Він і не міг нічого зробити», відповідає Максим. «Він уміє лише писати текст. Хто мав натиснути кнопку?»
+
+Анна шукала в розмові номер операції. Були тільки сума й обіцянка.
+
+— Дати боту кнопку? Тоді як відрізнити прохання її натиснути від підтвердження, що гроші повернулися?
+
+> Пригадай номер квитанції. Хто може видати його після реальної операції?
+
+— Тільки сервіс. Дочекаюся підтвердження людини, передам запит і звірю результат. Якщо відповідь загубиться, позначу результат невідомим.
+
+**Коротко.** Агент — це модель, яка викликає інструменти в циклі заради мети. За визначенням Саймона Віллісона: «An LLM agent runs tools in a loop to achieve a goal» ([джерело](https://simonwillison.net/2025/Sep/18/agents/)). Сама модель нічого не виконує: вона повертає прохання, а виконує його твій код. Тому цикл, ліміти й права — це звичайна програма, яку пишеш ти.
 
 Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Замість справжньої моделі тут підставна, яка відповідає за сценарієм, тож ключ API не потрібен. Як сховати модель за портом, пояснює [попередній розділ](llm_port.md).
 
@@ -238,7 +246,10 @@ print("повернень:", refunds)
 
 Цей блок потребує ключа API, тому тут його не запущено. Це скорочений цикл із [документації Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Порівняй його з `run_agent`: `stop_reason == "tool_use"` відповідає нашій перевірці `isinstance(reply, ToolCall)`.
 
+Встанови `anthropic`. У змінних середовища `ANTHROPIC_API_KEY` і `ANTHROPIC_MODEL` задай ключ і назву доступної тобі моделі. Сервіс може стягувати плату за запити.
+
 ```py
+import os
 import anthropic
 
 client = anthropic.Anthropic()
@@ -250,8 +261,9 @@ tools = [{
 messages = [{"role": "user", "content": "Де моє A-17?"}]
 
 for step in range(5):                                       # ліміт кроків
-    response = client.messages.create(model="claude-opus-5-6", max_tokens=16000, tools=tools, messages=messages)
+    response = client.messages.create(model=os.environ["ANTHROPIC_MODEL"], max_tokens=16000, tools=tools, messages=messages)
     if response.stop_reason == "end_turn":
+        print("".join(b.text for b in response.content if b.type == "text"))
         break
     if response.stop_reason != "tool_use":                  # обрізано, відмова: нічого не виконуємо
         raise RuntimeError(f"stopped early: {response.stop_reason}")
@@ -260,11 +272,15 @@ for step in range(5):                                       # ліміт кро�
     for block in response.content:
         if block.type == "tool_use":
             try:
+                if block.name != "order_status":
+                    raise ValueError(f"Unknown tool: {block.name}")
                 content, failed = order_status(**block.input), False
             except Exception as error:
                 content, failed = str(error), True
             results.append({"type": "tool_result", "tool_use_id": block.id, "content": content, "is_error": failed})
     messages.append({"role": "user", "content": results})   # усі результати одним повідомленням
+else:
+    raise StepLimit("зупинено після 5 кроків")
 ```
 
 ## Агент чи звичайна функція?

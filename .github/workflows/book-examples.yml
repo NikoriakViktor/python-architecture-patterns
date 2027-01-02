@@ -1,0 +1,58 @@
+name: Bilingual book examples
+on:
+  pull_request:
+    paths:
+      - 'docs/**/*.md'
+      - 'tools/*example*.py'
+      - 'tools/check_containers.py'
+      - 'examples/cafe_workers/**'
+      - 'requirements-examples.txt'
+      - '.github/workflows/book-examples.yml'
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-examples.txt
+      - run: python tools/run_examples.py docs --extended
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Start an isolated graph database
+        run: |
+          docker run -d --name book-graph -e NEO4J_AUTH=none neo4j:2026.11.0
+          for i in {1..30}; do
+            if docker exec book-graph cypher-shell 'RETURN 1' > /dev/null; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - run: python3 -u tools/check_containers.py
+      - if: failure()
+        working-directory: examples/cafe_workers
+        run: docker compose logs --tail=35
+  worker-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - working-directory: examples/cafe_workers
+        run: |
+          docker compose build
+          docker compose pull db redis
+          JOBS=3 python3 lab/run.py | tee "$RUNNER_TEMP/lab.log"
+          test "$(grep -c '^==' "$RUNNER_TEMP/lab.log")" -eq 14
+          ! grep -Eq 'bonuses in db: [^0-9]|queued: [^0-9]|unacked: [^0-9]' "$RUNNER_TEMP/lab.log"
