@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "book",
+    "title": "Архітектура і патерни на Python: від принципів SOLID до вибору архітектури",
+    "creators": [
+      {
+        "name": "Nikoriak, Viktor",
+        "orcid": "0009-0007-9934-4151"
+      }
+    ],
+    "language": "ukr",
+    "version": "1.0",
+    "keywords": [
+      "Python",
+      "SOLID",
+      "GoF",
+      "патерни проєктування",
+      "архітектура програмного забезпечення",
+      "тестування"
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p>Nikoriak DevBooks</p><p>Коли для нового правила видачі допомоги вистачає функції, а коли варто виділити окрему стратегію? Анна працює над інформаційною системою благодійного фонду. Зміни вимог дають змогу порівняти рішення за кількістю залежностей, складністю тестів і ціною наступної зміни. Книга охоплює принципи SOLID, 23 патерни GoF, межі компонентів і вибір архітектури. Читач вчиться обґрунтовувати як застосування патерна, так і відмову від нього.</p><p>When does a new aid distribution rule need a separate strategy, and when will a function do? Anna works on an information system for a charitable foundation. Changing requirements let readers compare dependencies, testing effort and the cost of the next change. The book covers SOLID principles, the 23 GoF patterns, component boundaries and architectural decisions. Readers learn to explain when a pattern is worth adopting.</p><p>Text and illustrations © 2026 Viktor Nikoriak (CC BY 4.0). Code examples: MIT.</p>",
+    "related_identifiers": [
+      {
+        "identifier": "https://nikoriak.dev/python-architecture-patterns/",
+        "relation": "isVariantFormOf"
+      },
+      {
+        "identifier": "https://github.com/NikoriakViktor/python-architecture-patterns",
+        "relation": "isDerivedFrom"
+      }
+    ]
+  }
+}
