@@ -5,11 +5,19 @@ description: "How to read and draw UML: a class diagram, six relationships, mult
 
 # UML Class and Sequence Diagrams with Python Examples
 
-**In short.** A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.
-
 Anna picked a familiar example from Smachno to practise UML. Maksym describes it aloud: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.
 
 > **Predict first:** Maksym said "has" three times. What different things hide behind this word? Does a dish disappear without its menu? And a courier without a restaurant?
+
+Anna erased one line on the diagram. A name vanished from two other lists.
+
+“My arrows are identical. How do I erase one shift and still let the courier work tomorrow?”
+
+> Cover the restaurant’s name. Whose phone number do you still need?
+
+“I erased a person along with an assignment! I’ll distinguish a link from a part whose lifetime depends on the whole.”
+
+**In short.** A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.
 
 The word "has" does not tell these cases apart, and a line on a diagram does. That is what a shared language is for.
 

@@ -5,9 +5,17 @@ description: "What to do when a database, a zone or a region is unavailable: tim
 
 # Retry, Health Check and Backup in Python: Cloud Failures
 
-**In short.** The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a **timeout** and a few **retries with a random pause**. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a **backup that somebody has already restored**.
-
 Anna and Maksym simulate an outage on the test copy of Smachno. In the exercise it’s Friday evening and the till is silent. Maksym opens the provider's status page: "we are observing an increased error rate". Nobody touched the code. "So we just wait?" asks Iryna. "That depends on what we did before Friday," answers Maksym.
+
+Anna was reaching for Retry.
+
+“Every till wants to retry at once. Could we make the worst minute even worse?”
+
+> Plot ten retries after the same signal. Where does a queue form?
+
+“I’ll cap attempts and spread them out. For payments I’ll first check whether retrying is safe. Data loss needs a separate recovery drill.”
+
+**In short.** The cloud fails at every level: a copy, a zone, a managed service, a whole region. A short failure is treated with a **timeout** and a few **retries with a random pause**. A long one is survived if part of the application can work without the broken dependency. And the loss of a region is survived only with a **backup that somebody has already restored**.
 
 The plain Python examples can be run. The backup experiment was done on PostgreSQL 18 in Docker, and its output is real.
 

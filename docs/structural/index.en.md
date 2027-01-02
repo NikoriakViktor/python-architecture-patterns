@@ -9,6 +9,14 @@ description: "The seven structural design patterns in Python: Adapter, Bridge, C
 
 [Start with the call to stop B.](adapter.md#gate)
 
+Anna drew two arrows.
+
+“I’ll put another object between the map and the calculator. But what will it do? I drew the very same box for SMS.”
+
+> Suppose the map starts returning kilometres tomorrow. Which job disappears?
+
+“Converting metres. The notification steps survive. I’ll write down which change each connection has to absorb.”
+
 **Structural patterns** help us connect parts that already exist. In the Smachno exercises a map gives metres where a calculator expects kilometres, the bot and the website repeat a sequence of steps, and each combination of surcharges seems to need a new class. The same technique of delegating work to another object can serve different purposes. What needs to change independently?
 
 | What hurts | Pattern |

@@ -5,9 +5,17 @@ description: "SQL or NoSQL: how to choose a database for a Python application. R
 
 # Which Database to Choose: SQL vs NoSQL, Graph and Vector
 
-**In short.** You choose a database by the **questions you ask of the data**, not by fashion and not by future scale. Start with one relational database: it can do documents, simple graphs and search. Add a second system when you can name a specific question the first one failed at, and when you agree to pay for keeping two copies consistent.
-
 Anna finds four requests in an old email from Iryna: store orders with arbitrary extras, see sales by dish, know which customer invited whom, and search dishes with words like "something warm and sweet". Anna draws a diagram with four databases: document, relational, graph, vector. "Each is the best at its own thing," she says. "And each has to be installed, updated, backed up and kept consistent with the others," answers Maksym. "Which of these questions can one database not handle? Have you checked?"
+
+Solomiia pointed at four copies of one surname. Anna put her pencil down.
+
+“Four wishes, four stores. If a customer changes her name, how many answers will I have to correct?”
+
+> Try the first three questions against one filing system. Which query actually stops you?
+
+“I’ll try one database first. For every extra store I want a query that is demonstrably too slow or inaccurate.”
+
+**In short.** You choose a database by the **questions you ask of the data**, not by fashion and not by future scale. Start with one relational database: it can do documents, simple graphs and search. Add a second system when you can name a specific question the first one failed at, and when you agree to pay for keeping two copies consistent.
 
 The examples on this page continue one another: run them from top to bottom. They run on SQLite without third-party libraries; one block shows a query to the Neo4j graph database.
 

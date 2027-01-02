@@ -5,8 +5,6 @@ description: "What a design pattern is in simple words: a Python example, the th
 
 # What Is a Design Pattern? The 23 GoF Patterns Explained
 
-**In short.** A design pattern is a name and a scheme for a solution that repeats in different programs. It is not a library or ready code but roles: who knows what and who calls whom. There are 23 classic patterns: creational, structural and behavioral.
-
 ## Wednesday. Who’s thirty hryvnias short? { #wednesday }
 
 [On Tuesday](../tuesday.md) Solomiia had asked Anna how she knew the price of a kilometre. On Wednesday morning Anna wrote another question in the margin of her notebook. “How much will the driver get?”
@@ -248,6 +246,8 @@ She sent Ihor the example separately and asked him to trace a copy of the order 
 **Your turn.** Work out both totals. What decision is Anna missing? Write down one question for Marta Petrivna about the agreement before you open [Strategy](../behavioral/strategy.md).
 
 [Thursday. Show me what it’ll look like](solid.md#thursday)
+
+**In short.** A design pattern is a name and a scheme for a solution that repeats in different programs. It is not a library or ready code but roles: who knows what and who calls whom. There are 23 classic patterns: creational, structural and behavioral.
 
 ## A solution with a name
 

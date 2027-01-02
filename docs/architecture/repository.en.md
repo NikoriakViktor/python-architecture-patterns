@@ -5,9 +5,17 @@ description: "The Repository pattern in Python with SQLite: hide SQL behind get 
 
 # Repository Pattern in Python: Example with SQLite and Tests
 
-**In short.** A repository hides the database behind a few methods, for example `get` and `save`. The use case asks for an order and knows nothing about SQL, and in tests a dictionary replaces the database. You need it when there are rules you want to check without a database; for simple forms an ORM is enough.
-
 Anna picks one rule from the practice project and writes a test: "a paid order cannot be paid twice". The test takes thirty lines: create a database, a table and a row, call the function, read the row back. "Are you testing the rule or SQLite?" asks Maksym.
+
+Anna selected the first twenty lines of the test. Her finger hovered over Delete.
+
+“Take out the database and the test gets shorter. How will the second call know there was a first?”
+
+> Solomiia put the paid slip in a drawer. What would let you retrieve that same slip a minute later?
+
+“An ID, a lookup and a way to save. A dictionary can hold the slips in a test. I’ll check the actual database against the same agreement separately.”
+
+**In short.** A repository hides the database behind a few methods, for example `get` and `save`. The use case asks for an order and knows nothing about SQL, and in tests a dictionary replaces the database. You need it when there are rules you want to check without a database; for simple forms an ORM is enough.
 
 | Card | |
 |---|---|

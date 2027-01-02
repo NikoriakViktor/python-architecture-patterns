@@ -5,9 +5,17 @@ description: "Where to keep data for analytics: events instead of current state,
 
 # DuckDB and Parquet in Python: Where to Keep Data for Reports
 
-**In short.** An application asks "what is the state now", a report asks "what happened". A report needs **events** that are only appended, and a **copy** apart from the working database. The copy grows in steps: files by day, then the columnar format Parquet and DuckDB on one machine, then a table format over the files, and only then a cloud platform. Every step has a reason you can name.
-
 Anna shows Solomiia why Bread Basket needs a separate copy of the data for reporting. She recreates a Smachno incident on a test server. Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"
+
+Anna copied both rows onto a clean sheet.
+
+“A copy will free the till. But the copy also says only ‘cancelled’. How can yesterday’s payment appear in it?”
+
+> Compare an order cancelled before payment with one cancelled afterwards. What trace distinguishes them?
+
+“The copy solves load. For the other question we need payment and cancellation events. Copying can’t recover history we never recorded.”
+
+**In short.** An application asks "what is the state now", a report asks "what happened". A report needs **events** that are only appended, and a **copy** apart from the working database. The copy grows in steps: files by day, then the columnar format Parquet and DuckDB on one machine, then a table format over the files, and only then a cloud platform. Every step has a reason you can name.
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on the standard library; two blocks with DuckDB need `pip install duckdb`.
 

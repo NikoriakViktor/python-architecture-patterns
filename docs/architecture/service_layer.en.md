@@ -5,9 +5,17 @@ description: "The Service Layer pattern in Python: one use case for the website,
 
 # Service Layer Pattern in Python: One Use Case, Many Entrances
 
-**In short.** A service layer gathers the steps of one use case into one function, for example `cancel_order`. The site, the bot and the tests call it, so they behave the same way. The function knows nothing about HTTP and does not hold the rules: the model checks them, and the entrance chooses the response code.
-
 Anna recreates an old Smachno failure for Solomiia. The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"
+
+Anna opened both versions side by side.
+
+“I’ll copy the rule into the bot. How can I be sure tomorrow’s fix will reach both copies?”
+
+> Cross out the channel on both requests. What remains beside the order number?
+
+“The same request to cancel. Both entry points can call one use case. The order can decide whether cancellation is still allowed.”
+
+**In short.** A service layer gathers the steps of one use case into one function, for example `cancel_order`. The site, the bot and the tests call it, so they behave the same way. The function knows nothing about HTTP and does not hold the rules: the model checks them, and the entrance chooses the response code.
 
 | Card | |
 |---|---|

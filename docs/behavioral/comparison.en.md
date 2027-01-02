@@ -5,9 +5,15 @@ description: "How Strategy differs from State, Command from Strategy, Observer f
 
 # Strategy vs State Pattern, Observer vs Mediator in Python
 
-**In short.** The caller chooses a strategy, and a state changes itself. A command says what to do, a strategy says in what way. An observer only reports an event, a mediator decides what happens next.
-
 After [talking to Marta Petrivna](visitor.md#packing), Anna looks through her notebook for two examples to show Solomiia. She draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."
+
+Anna compared two receipts.
+
+“A different rate changed the amount. Starting to cook changed it too. How can I tell which happened from a receipt?”
+
+> Try getting both old amounts back by choosing another menu option.
+
+“I can quote the other rate again. I can’t turn the cooked meal back into raw ingredients. I need to reconstruct what happened before the change.”
 
 ## Strategy or State: who changes the object inside
 
@@ -61,7 +67,7 @@ print(order.state.name)
 cooking → on the way
 ```
 
-The tariff was chosen once and knows nothing about other tariffs. The state "cooking" knows that "on the way" comes after it. So: **if the variants do not know about each other, it is Strategy; if they turn into one another, it is State**.
+Here Cooking knows which state comes next. Move that transition to a table and the order still has a lifecycle. Ask whether the variation represents a choice of algorithm or a change in what the order can do.
 
 ## Command or Strategy: an action or a way
 
@@ -132,18 +138,42 @@ The kitchen only announced the news, and that is Observer. The dispatcher knows 
 
 Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.
 
+### Two requests from Marta Petrivna
+
+“Save the request to move collection to Friday. And let me put everything back.”
+
+“I’ll write down Friday.” Anna crossed it out. “How will I know whether it used to be Thursday or whether we hadn’t set a date yet?”
+
+> Which slip will you hand to the person doing the work tomorrow? Which will you keep in the drawer in case of a mistake?
+
+“One carries the request ID and new date. The other holds the earlier state, saved by the request itself. Now I see how [Command](command.md) and [Memento](memento.md) can work together. If people have already been notified, restoring the date alone won’t be enough.”
+
+“Shall we subscribe everyone to every change?” Solomiia suggested.
+
+Anna remembered the [driver’s confirmation](mediator.md#departure).
+
+“What if he confirmed Thursday after we’d asked for Friday? I can send an announcement. What exactly would I announce?”
+
+> Who checks the reply against the current proposal? Can you skip the check if the display is switched off?
+
+“We still need the check. A mediator can coordinate departure. Once it’s confirmed, observers can update the display and report independently.”
+
+**Your turn.** A partner sends distances in miles instead of kilometres and requests a different pricing formula. Which two changes would you test separately? What remains when the partner switches back to kilometres?
+
+**In short.** Strategy supplies a way to calculate. State determines what the current stage permits. Command represents a request. Observer distributes news. Mediator coordinates decisions.
+
 ## All eleven in one table
 
 | Pattern | In one sentence | Similar to | Difference |
 |---|---|---|---|
-| **Chain of Responsibility** | pass it on if it is not yours | Decorator | a chain can stop; a decorator always passes the call on |
+| **Chain of Responsibility** | pass it on if it is not yours | Decorator | a chain selects handlers, a decorator extends behaviour |
 | **Command** | an action as an object | Strategy | a command is *what* to do (and undo); a strategy is *how* to calculate |
 | **Interpreter** | a grammar as a tree of classes | Composite | the same Composite, but its goal is to evaluate a language |
 | **Iterator** | going through items without knowing the structure | — | built into Python |
 | **Mediator** | everyone talks through one object | Observer, Facade | a mediator *coordinates* in both directions; a facade only simplifies the entrance |
 | **Memento** | a snapshot of the state for a rollback | Command | stores the state, not the action |
 | **Observer** | notify all the subscribers | Mediator | the publisher does not know who will do what |
-| **State** | the behavior depends on the state | Strategy | a state changes itself |
+| **State** | the behavior depends on the state | Strategy | the current stage governs the available actions |
 | **Strategy** | an interchangeable algorithm | State, Template Method | composition instead of inheritance (Template) |
 | **Template Method** | the skeleton is in the parent, the steps are in the children | Strategy | inheritance; the steps change, not the whole algorithm |
 | **Visitor** | a new operation without changing the classes | — | adding an operation is easy, adding a new kind of element is hard |
@@ -153,7 +183,7 @@ Both change a part of an algorithm. Template Method does it by inheritance: the 
 <details markdown="1">
 <summary>The class diagrams of Strategy and State are almost the same. Which single question tells them apart?</summary>
 
-Whether the variants know about each other. A state names the next state, while a strategy is chosen by whoever passed it in.
+What change does this object represent? A choice of calculation suggests Strategy. A stage governing available actions suggests State.
 
 </details>
 
