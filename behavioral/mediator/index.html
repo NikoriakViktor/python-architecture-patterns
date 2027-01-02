@@ -1529,6 +1529,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#departure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Середа. Хто пообіцяв Олені 12:20?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#усі-говорять-через-диспетчерську" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1536,6 +1547,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Усі говорять через диспетчерську">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#заміна-водія-без-змін-на-кухні" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Заміна водія без змін на кухні
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#дві-доставки-з-номером-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дві доставки з номером 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1547,6 +1586,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Посередник: ролі й схема">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#посередник-фасад-чи-спостерігач" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Посередник, Фасад чи Спостерігач?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2922,6 +2978,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#departure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Середа. Хто пообіцяв Олені 12:20?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#усі-говорять-через-диспетчерську" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2929,6 +2996,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Усі говорять через диспетчерську">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#заміна-водія-без-змін-на-кухні" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Заміна водія без змін на кухні
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#дві-доставки-з-номером-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дві доставки з номером 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2940,6 +3035,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Посередник: ролі й схема">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#посередник-фасад-чи-спостерігач" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Посередник, Фасад чи Спостерігач?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3070,194 +3182,302 @@
 
 <h1 id="патерн-посередник-mediator-на-python-приклад-і-uml">Патерн Посередник (Mediator) на Python: приклад і UML<a class="headerlink" href="#патерн-посередник-mediator-на-python-приклад-і-uml" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Посередник збирає спілкування між об'єктами в одному місці. Ресторан, водій і клієнт не знають одне про одного, вони звертаються до диспетчерської, а порядок дій знає лише вона. Якщо посередник розростається, перейди на події.</p>
-<p>Ресторан готує, водій везе, клієнт чекає. Спершу їх просто познайомили одне з одним: кожен тримає посилання на того, кому дзвонити.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleDriver</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pick_up</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"водій: їду"</span><span class="p">)</span>
+<h2 id="departure">Середа. Хто пообіцяв Олені 12:20?<a class="headerlink" href="#departure" title="Permanent link">&para;</a></h2>
+<p>Ірина поклала слухавку поряд із <a href="../iterator/#bookmarks">роздруківкою водіїв</a>.</p>
+<p>— Знайти вільного водія тепер можу. А хто скаже Олені, коли її обід виїде з ресторану?</p>
+<p>— Той, хто повезе, — відповіла Анна. — Дайте кухні його номер, йому дайте номер Олени. Якщо щось зміниться, домовляться.</p>
+<p>— Тримай, — Ірина простягнула їй три чисті картки. — Ти сьогодні кухня.</p>
+<p>Соломія взяла картку Олени. Максимові дістався водій. Домовилися, що всі години на картках означають <strong>виїзд із ресторану</strong>. Скільки триватиме дорога, поки ніхто не знав.</p>
+<p>Анна написала «12:20» і віддала Максимові. Він передав час Соломії.</p>
+<p>— Зміна закінчилася, — сказала Ірина й забрала в нього картку водія. — Тепер везу я.</p>
+<p>Анна вже простягала Максимові нову записку.</p>
+<p>— Чому мені? — спитав він.</p>
+<p>У першій моделі телефон зберігає отримані повідомлення у списку <code>inbox</code>. Перед запуском покажи пальцем на той телефон, куди потрапить записка. Виконуй чотири блоки Python по черзі в одному сеансі.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Phone</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inbox</span> <span class="o">=</span> <span class="p">[]</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">SimpleRestaurant</span><span class="p">:</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">pick_up</span><span class="p">()</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="c1"># дописали пізніше</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">tell</span><span class="p">(</span><span class="s2">"страва готова"</span><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inbox</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Restaurant</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">driver</span><span class="p">):</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">driver</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">change</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">SimpleRestaurant</span><span class="p">(</span><span class="n">SimpleDriver</span><span class="p">())</span><span class="o">.</span><span class="n">ready</span><span class="p">()</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">for</span> <span class="n">people</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"учасників:"</span><span class="p">,</span> <span class="n">people</span><span class="p">,</span> <span class="s2">"| зв'язків:"</span><span class="p">,</span> <span class="n">people</span> <span class="o">*</span> <span class="p">(</span><span class="n">people</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Phone</span><span class="p">()</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">replacement</span> <span class="o">=</span> <span class="n">Phone</span><span class="p">()</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">first</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">kitchen</span> <span class="o">=</span> <span class="n">Restaurant</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">replacement</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">kitchen</span><span class="o">.</span><span class="n">change</span><span class="p">(</span><span class="s2">"12:35"</span><span class="p">)</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">inbox</span><span class="p">,</span> <span class="n">driver</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>водій: їду
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>AttributeError: 'NoneType' object has no attribute 'tell'
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>учасників: 3 | зв'язків: 6
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>учасників: 4 | зв'язків: 12
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>учасників: 6 | зв'язків: 30
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['12:35'] []
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> водій уже виїхав, а ресторан упав, бо не знав клієнта. Чи справді ресторан має знати, кому і що сказати далі?</p>
-</blockquote>
-<p>Йому досить сказати: «готово». Хто на це реагує, вирішує хтось один посередині. У справжньому таксі так і є: водії не дзвонять один одному, вони дзвонять диспетчеру.</p>
-<h2 id="усі-говорять-через-диспетчерську">Усі говорять через диспетчерську<a class="headerlink" href="#усі-говорять-через-диспетчерську" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dispatch</span><span class="p">:</span>                                   <span class="c1"># Mediator</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parties</span> <span class="o">=</span> <span class="p">{}</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">party</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parties</span><span class="p">[</span><span class="n">party</span><span class="o">.</span><span class="n">role</span><span class="p">]</span> <span class="o">=</span> <span class="n">party</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">party</span><span class="o">.</span><span class="n">dispatch</span> <span class="o">=</span> <span class="bp">self</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>              <span class="c1"># уся логіка зв'язків — тут</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">if</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"замовлення"</span><span class="p">:</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">parties</span><span class="p">[</span><span class="s2">"ресторан"</span><span class="p">]</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="s2">"готувати"</span><span class="p">)</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">elif</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"готово"</span><span class="p">:</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">parties</span><span class="p">[</span><span class="s2">"водій"</span><span class="p">]</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="s2">"забрати з ресторану"</span><span class="p">)</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">elif</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"доставлено"</span><span class="p">:</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">parties</span><span class="p">[</span><span class="s2">"клієнт"</span><span class="p">]</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="s2">"оцініть поїздку"</span><span class="p">)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">Party</span><span class="p">:</span>                                      <span class="c1"># Colleague</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">):</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">role</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dispatch</span> <span class="o">=</span> <span class="n">role</span><span class="p">,</span> <span class="kc">None</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s2"> → диспетчерська: </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">dispatch</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   диспетчерська → </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="n">dispatch</span> <span class="o">=</span> <span class="n">Dispatch</span><span class="p">()</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">customer</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">driver</span> <span class="o">=</span> <span class="n">Party</span><span class="p">(</span><span class="s2">"клієнт"</span><span class="p">),</span> <span class="n">Party</span><span class="p">(</span><span class="s2">"ресторан"</span><span class="p">),</span> <span class="n">Party</span><span class="p">(</span><span class="s2">"водій"</span><span class="p">)</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="k">for</span> <span class="n">party</span> <span class="ow">in</span> <span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">,</span> <span class="n">driver</span><span class="p">):</span>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="n">dispatch</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">party</span><span class="p">)</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="n">customer</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"замовлення"</span><span class="p">)</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="n">restaurant</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"готово"</span><span class="p">)</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"доставлено"</span><span class="p">)</span>
-</code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> ресторан каже «готово». Звідки він знає, якого водія покликати?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>клієнт → диспетчерська: замовлення
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>   диспетчерська → ресторан: готувати
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ресторан → диспетчерська: готово
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>   диспетчерська → водій: забрати з ресторану
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>водій → диспетчерська: доставлено
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>   диспетчерська → клієнт: оцініть поїздку
-</code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>Нізвідки. Він повідомляє диспетчерську, а кому передати, вирішує <code>Dispatch.notify</code>.</p>
-</details>
-<p>Учасники не знають один про одного — лише про диспетчерську. Новий учасник (служба підтримки) змінює тільки <code>Dispatch</code>.</p>
-<p>Диспетчерська в цій ролі зветься <strong>посередником</strong>.</p>
-<h2 id="посередник-ролі-й-схема">Посередник: ролі й схема<a class="headerlink" href="#посередник-ролі-й-схема" title="Permanent link">&para;</a></h2>
+<p>— Я ж замінила водія.</p>
+<p>— Де? — спитала Ірина.</p>
+<p>Анна торкнулася рядка <code>driver = replacement</code>. Потім знайшла <code>self.driver</code>. Змінна на столі в диспетчерської вже вказувала на новий телефон. У ресторану лишилося старе посилання.</p>
+<p>— Добре. Зробимо спільний чат. Тоді всі бачитимуть усе.</p>
+<p>Цього разу вони поклали записки посеред столу.</p>
 <table>
 <thead>
 <tr>
-<th>Картка</th>
-<th></th>
+<th>Час запису</th>
+<th>Хто написав</th>
+<th>Повідомлення</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Намір</strong></td>
-<td>Замість того щоб об'єкти кликали один одного напряму («кожен з кожним»), вони спілкуються через одного координатора</td>
+<td>12:02</td>
+<td>Кухня</td>
+<td>Можемо віддати о 12:20</td>
 </tr>
 <tr>
-<td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Клієнт, ресторан, водій і служба підтримки мають реагувати на дії одне одного. Якщо кожен знає кожного — 4 учасники дають 12 зв'язків, і новий учасник ламає всіх</td>
+<td>12:03</td>
+<td>Кухня</td>
+<td>Затримуємося до 12:35</td>
 </tr>
 <tr>
-<td><strong>Учасники</strong></td>
-<td><code>Mediator</code> (диспетчерська: знає всіх, вирішує, кому що передати); <code>Colleague</code> (учасник: знає лише посередника)</td>
-</tr>
-<tr>
-<td><strong>Коли брати</strong></td>
-<td>багато об'єктів зі заплутаними взаємними викликами: форма з полями, що залежать одне від одного; чат-кімната; диспетчерська</td>
-</tr>
-<tr>
-<td><strong>Коли не брати</strong></td>
-<td>посередник розростається в «божественний об'єкт» — розбий його або перейди на події (Observer, Message Bus)</td>
-</tr>
-<tr>
-<td><strong>Пітонічно</strong></td>
-<td>так само; часто посередник — це сценарій використання чи шина повідомлень</td>
-</tr>
-<tr>
-<td><strong>Шар</strong></td>
-<td>сценарії</td>
+<td>12:04</td>
+<td>Водій</td>
+<td>Підтверджую</td>
 </tr>
 </tbody>
 </table>
-<p>Діаграма <strong>комунікації</strong> (UML communication diagram) показує, як зменшується кількість зв'язків:</p>
-<pre class="mermaid"><code>flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    subgraph BEFORE ["без посередника"]
-        K1["Клієнт"] &lt;--&gt; R1["Ресторан"]
-        K1 &lt;--&gt; D1["Водій"]
-        R1 &lt;--&gt; D1
-        K1 &lt;--&gt; S1["Підтримка"]
-        R1 &lt;--&gt; S1
-        D1 &lt;--&gt; S1
-    end
-    subgraph AFTER ["з посередником"]
-        M["Диспетчерська"]
-        K2["Клієнт"] &lt;--&gt; M
-        R2["Ресторан"] &lt;--&gt; M
-        D2["Водій"] &lt;--&gt; M
-        S2["Підтримка"] &lt;--&gt; M
-    end
-    BEFORE ~~~ AFTER
-
-    class K1,R1,D1,S1 error
-    class M warning
-    class K2,R2,D2,S2 success</code></pre>
+<p>— Коли виїде мій обід? — запитала Соломія.</p>
+<p>— О 12:35. Це останній час у чаті.</p>
+<p>— А я відповідала на першу записку, — сказала Ірина. — Другу побачила щойно.</p>
+<p>Анна пересунула «Підтверджую» під перший рядок. Тепер усе було зрозуміло. Поки Ірина не змішала картки знову.</p>
+<p>— Тоді нехай кожен записує, який час останній, хто зараз за кермом і на що саме він відповів.</p>
+<p>Анна спробувала вмістити все це на картці кухні. Переписала на картку водія. На третій зупинилася.</p>
+<p>— Навіщо Олені вести облік наших змін? Вона ж просто хоче знати, коли виїде обід. Але якщо їй не сказати, яка записка вже застаріла, звідки вона знатиме, котрій вірити?</p>
+<p>На столі лежали всі повідомлення. Анна не могла підписатися під жодною обіцянкою.</p>
+<blockquote>
+<p>Якби ти грав роль Олени, яке одне повідомлення хотів би отримати? Яких двох фактів бракує, щоб його можна було надіслати?</p>
+</blockquote>
+<p>Максим витяг із-під конверта четверту картку.</p>
+<p>— Ким мені тепер бути? Водія в мене забрали.</p>
+<p>— Посидь поки з олівцем. Коли я скажу час, постав поряд номер і передай Ірині. Ірино, повертай йому номер тієї пропозиції, яку підтверджуєш.</p>
+<p>— А що мені передавати Соломії? — запитав Максим.</p>
+<p>— Зачекай. У тебе ж перед очима останній номер. Ти й перевіриш, чи він збігається. І чи відповідає той, хто тепер везе. Тільки тоді скажеш нам обом час.</p>
+<p>Анна подивилася на свій запис. На картці кухні лишилося «Запропонувати час». Водій мав відповісти на конкретну пропозицію. Соломія нарешті відклала олівець.</p>
+<p>— Виходить, ми щойно взяли Максима на роботу, — сказала вона.</p>
+<p>— На одне замовлення, — уточнила Анна.</p>
+<p>Об’єкт, якому Анна доручила узгоджувати дії інших учасників, називають <strong>Посередником (Mediator)</strong>. Кожен учасник знає, як звернутися до нього. Знання про те, кому, коли й за якої умови повідомити результат, зібрані в одному місці.</p>
+<h2 id="усі-говорять-через-диспетчерську">Усі говорять через диспетчерську<a class="headerlink" href="#усі-говорять-через-диспетчерську" title="Permanent link">&para;</a></h2>
+<p>Один об’єкт <code>Dispatch</code> веде одне навчальне замовлення. Він створює трьох учасників <code>Party</code>. Кожен успадковує від <code>Phone</code> власну скриньку й метод <code>receive</code>. Метод <code>send</code> передає диспетчерській самого відправника, назву події й значення.</p>
+<p>Проведи пальцем по трьох полях. <code>version</code> нумерує пропозиції. У <code>pending</code> лежить остання пропозиція, що чекає на відповідь. У <code>confirmed</code> залишається остання підтверджена домовленість. Нова пропозиція ще не змінює її.</p>
+<blockquote>
+<p>Водій підтверджує першу пропозицію, потім другу, потім знову другу. Скільки разів Олена побачить час? Що отримає кухня?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Party</span><span class="p">(</span><span class="n">Phone</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dispatch</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">dispatch</span> <span class="o">=</span> <span class="n">dispatch</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dispatch</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dispatch</span><span class="p">:</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span> <span class="o">=</span> <span class="n">Party</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">Party</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">customer</span> <span class="o">=</span> <span class="n">Party</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">confirmed</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">notify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="k">if</span> <span class="n">sender</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span> <span class="ow">and</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"propose"</span><span class="p">:</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="k">if</span> <span class="n">sender</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="ow">and</span> <span class="n">event</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">confirmed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">confirmed</span><span class="p">)</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">confirmed</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>            <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unexpected sender or event"</span><span class="p">)</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">trip</span> <span class="o">=</span> <span class="n">Dispatch</span><span class="p">()</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">kitchen</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">customer</span> <span class="o">=</span> <span class="n">trip</span><span class="o">.</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">trip</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="n">trip</span><span class="o">.</span><span class="n">customer</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="n">v1</span> <span class="o">=</span> <span class="n">kitchen</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"propose"</span><span class="p">,</span> <span class="s2">"12:20"</span><span class="p">)</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="n">v2</span> <span class="o">=</span> <span class="n">kitchen</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"propose"</span><span class="p">,</span> <span class="s2">"12:35"</span><span class="p">)</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">v1</span><span class="p">),</span> <span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">v2</span><span class="p">),</span> <span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">v2</span><span class="p">),</span> <span class="n">kitchen</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[(1, '12:20'), (2, '12:35')]
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>False []
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>True [(2, '12:35')]
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>False [(2, '12:35')]
+</code></pre></div>
+<p>У скриньці водія дві пропозиції. Коли він повертає номер 1, диспетчерська вже чекає на 2. Відповідь <code>False</code> залишає пропозицію 2 чинною. Після її підтвердження кухня й Олена отримують однакову пару. Повторну відповідь уже нема з чим звіряти, бо <code>pending</code> порожнє.</p>
+<p>— А давай тепер заберемо в тебе водія, — сказала Ірина.</p>
+<h3 id="заміна-водія-без-змін-на-кухні">Заміна водія без змін на кухні<a class="headerlink" href="#заміна-водія-без-змін-на-кухні" title="Permanent link">&para;</a></h3>
+<p>Замінимо водія, поки пропозиція ще відкрита. Новий має отримати її без повторного запиту від ресторану. Попередній водій пам’ятає правильний номер. Чи досить цього, щоб підтвердити виїзд?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReliefDispatch</span><span class="p">(</span><span class="n">Dispatch</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">replace_driver</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">Party</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">trip</span> <span class="o">=</span> <span class="n">ReliefDispatch</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">restaurant</span> <span class="o">=</span> <span class="n">trip</span><span class="o">.</span><span class="n">kitchen</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">old</span> <span class="o">=</span> <span class="n">trip</span><span class="o">.</span><span class="n">driver</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">ticket</span> <span class="o">=</span> <span class="n">restaurant</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"propose"</span><span class="p">,</span> <span class="s2">"12:40"</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">new</span> <span class="o">=</span> <span class="n">trip</span><span class="o">.</span><span class="n">replace_driver</span><span class="p">()</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="n">old</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">ticket</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"rejected"</span><span class="p">)</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">trip</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">ticket</span><span class="p">))</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">trip</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[(1, '12:40')]
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>rejected
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>[]
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>True
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>[(1, '12:40')]
+</code></pre></div>
+<p>Старий водій має посилання на диспетчерську, але вже не є її поточним водієм. Перевірка <code>sender is self.driver</code> порівнює об’єкти. Номер пропозиції й особа відправника відповідають на різні запитання. Невідповідна роль у вправі дає <code>ValueError</code>, а застаріле підтвердження від чинного водія повертає <code>False</code>.</p>
+<p>Порівняй перший і третій блоки. У першому ресторан зберігав телефон водія. Тепер ресторану досить виклику <code>restaurant.send("propose", "12:40")</code>. Ми додали заміну в диспетчерській, залишивши код <code>Party</code> без змін.</p>
+<h3 id="дві-доставки-з-номером-1">Дві доставки з номером 1<a class="headerlink" href="#дві-доставки-з-номером-1" title="Permanent link">&para;</a></h3>
+<p>Соломія спробувала підтвердити власне замовлення з картки клієнта. Заодно попросила перевірити, чи зміниться попередня доставка, якщо в іншій диспетчерській теж з’явиться пропозиція 1.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">other</span> <span class="o">=</span> <span class="n">Dispatch</span><span class="p">()</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">assert</span> <span class="n">other</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">v</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"propose"</span><span class="p">,</span> <span class="s2">"13:00"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">other</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"rejected"</span><span class="p">)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"wrong sender"</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">assert</span> <span class="n">other</span><span class="o">.</span><span class="n">pending</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"13:00"</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">assert</span> <span class="n">other</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">inbox</span> <span class="o">==</span> <span class="p">[]</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">assert</span> <span class="n">other</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"confirm"</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">trip</span><span class="o">.</span><span class="n">customer</span><span class="o">.</span><span class="n">inbox</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>rejected
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>[(1, '13:00')]
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>[(1, '12:40')]
+</code></pre></div>
+<p>Номери локальні для свого замовлення. У розподіленій системі повідомленню потрібні також ідентифікатор замовлення й перевірена особа відправника. Тут <code>is</code> працює з об’єктами в одному процесі. Списки лише моделюють доставку повідомлень. Реальних дзвінків немає.</p>
+<h2 id="посередник-ролі-й-схема">Посередник: ролі й схема<a class="headerlink" href="#посередник-ролі-й-схема" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Що змінюється</th>
+<th>Хто має про це знати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кухня оцінює час готовності</td>
+<td>Кухня</td>
+</tr>
+<tr>
+<td>Водій вирішує, чи встигне</td>
+<td>Водій</td>
+</tr>
+<tr>
+<td>Треба звірити автора й номер, повідомити обидві сторони</td>
+<td>Диспетчерська</td>
+</tr>
+<tr>
+<td>Олена хоче бачити час великим шрифтом</td>
+<td>Застосунок Олени</td>
+</tr>
+</tbody>
+</table>
+<p>Залежності змінилися. Кожен учасник залежить від домовленості з диспетчерською, а диспетчерська знає ролі. Для шести учасників, які всі знають одне одного, маємо 6 × 5 = 30 напрямлених посилань. Якщо зв’язок із центром двосторонній, це 6 до центру й 6 назад. Для трьох учасників в обох схемах вийде шість. Навіть тоді при заміні водія ресторану вже не доведеться оновлювати чужий номер.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant K as Кухня
+    participant M as Dispatch
+    participant D as Водій
+    participant C as Олена
+    K-&gt;&gt;M: propose 12:20
+    M-&gt;&gt;D: 1, 12:20
+    K-&gt;&gt;M: propose 12:35
+    M-&gt;&gt;D: 2, 12:35
+    D-&gt;&gt;M: confirm 1
+    M--&gt;&gt;D: False
+    D-&gt;&gt;M: confirm 2
+    M-&gt;&gt;K: 2, 12:35
+    M-&gt;&gt;C: 2, 12:35
+    M--&gt;&gt;D: True</code></pre>
 <pre class="mermaid"><code>classDiagram
-    direction LR
     class Dispatch {
-        +register(participant)
-        +notify(sender, event)
+        +version
+        +pending
+        +confirmed
+        +notify(sender, event, value)
     }
-    class Participant {
-        +str name
-        -Dispatch dispatch
-        +receive(event)
+    class ReliefDispatch {
+        +replace_driver()
     }
-    Dispatch o-- "1..*" Participant
-    Participant --&gt; Dispatch
-    Participant &lt;|-- Restaurant
-    Participant &lt;|-- Driver
-    Participant &lt;|-- Customer</code></pre>
+    class Party {
+        +send(event, value)
+    }
+    class Phone {
+        +inbox
+        +receive(message)
+    }
+    Phone &lt;|-- Party
+    Dispatch &lt;|-- ReliefDispatch
+    Dispatch --&gt; "3" Party : чинні ролі
+    Party --&gt; Dispatch : dispatch</code></pre>
+<h3 id="посередник-фасад-чи-спостерігач">Посередник, Фасад чи Спостерігач?<a class="headerlink" href="#посередник-фасад-чи-спостерігач" title="Permanent link">&para;</a></h3>
+<p>— У <a href="../../structural/facade/#two-coffees">Фасаді</a> теж був один вхід, — згадала Анна. — Там я хотіла, щоб каса могла оформити замовлення одним викликом. Тут кухня й водій по черзі починають розмову. Від попередньої репліки залежить, що робити з наступною.</p>
+<p>Якщо після підтвердження окремо оновлюються статистика й табло, для цих незалежних реакцій доречний <a href="../observer/">Спостерігач</a>. Рішення, чи вважати виїзд підтвердженим, залишається за посередником.</p>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Театр.</strong> Режисерка змінила момент виходу актора. Освітлювач і звукорежисер мають спрацювати після його появи. Хто збере підтвердження готовності й дасть сигнал? Чи має ця людина ще й виставляти яскравість прожектора?</li>
+<li><strong>Онлайн-заняття.</strong> Учасниця підняла руку й одразу вийшла з кімнати. Хто прибере її із черги та надасть слово наступному? Чи потрібні учасникам посилання на мікрофони одне одного?</li>
+<li><strong>Карта паводку.</strong> Гідролог вибрав інший час. Карта й графік уже чекають на 13:00, але останнім прийшов растр за 12:00. Хто вирішить, чи показувати його?</li>
+</ol>
 <details>
-<summary>Скільки напрямлених зв'язків матимуть 6 учасників, якщо кожен знає кожного? А з посередником?</summary>
-<p>6 × 5 = 30. З посередником кожен знає лише диспетчерську: 6 посилань.</p>
+<summary>Звір розподіл обов’язків з Анниним</summary>
+<p>У театрі сигнали може узгоджувати помічник режисера. Налаштування світла залишається освітлювачу.</p>
+<p>Координатор кімнати знає чергу й список присутніх. Він прибирає учасницю, яка вийшла, і передає слово далі. Кожен учасник працює зі своїм мікрофоном.</p>
+<p>Координатор перегляду звіряє час і номер поточного запиту. Старий растр можна зберегти окремо, але показувати його під підписом 13:00 не можна. Якщо цей самий координатор почне ще й обчислювати глибину затоплення та малювати легенду, час відокремити ці задачі.</p>
 </details>
-<details>
-<summary>Водія забули зареєструвати, а ресторан надіслав «готово». Що станеться?</summary>
-<p><code>KeyError</code> усередині <code>notify</code>: такої ролі немає в <code>parties</code>. Зате шукати помилку треба в одному місці.</p>
-</details>
-<details>
-<summary>Коли краще перейти на події?</summary>
-<p>Коли в <code>notify</code> розростається довгий <code>if/elif</code>, а реакції не залежать одна від одної. Тоді кожен підписується на потрібну подію сам.</p>
-</details>
-<p><strong>Зміни одну вимогу.</strong> Якщо страва готується довше за пів години, клієнтові треба зателефонувати. Чиє це правило: ресторану, водія чи диспетчерської?</p>
-<p><strong>Далі.</strong> Посередник керує розмовою. А якщо треба повернути все, як було: <a href="../memento/">знімок</a>.</p>
+<p><strong>Зміни одну вимогу.</strong> Коли підтверджений час змінюється більш ніж на 30 хвилин, служба підтримки має одержати одне повідомлення. Де зберегти попередній час перед оновленням <code>confirmed</code>? Перевір перше підтвердження, зсув рівно на 30 хвилин, на 31 хвилину й повторну відповідь. Для порівняння переведи години й хвилини в хвилини від початку одного дня.</p>
+<p>У четвер о десятій Анна побачила Максима на лавці. Він тримав книжку розгорнутою на сторінці 83.</p>
+<p>— Це Соломія дала? — Анна впізнала сову.</p>
+<p>— Тарас. Просив передати, що останнього рядка він не читав.</p>
+<p>— Сам би їй і сказав.</p>
+<p>— Я теж так подумав.</p>
+<p>Анна дістала телефон. Від Соломії вже було повідомлення. «Він мені подзвонив. Сказав, що дочекається, поки дочитаю вголос».</p>
+<p>Максим посунувся, звільняючи місце.</p>
+<p>— А нам сьогодні хтось потрібен, щоб домовитися?</p>
+<p>Анна сіла поруч і взялася за лівий край книжки.</p>
+<p>— Тримай свій край. Я читатиму.</p>
+<p>Після зустрічі Ірина переслала Анні запитання Олени. «Я три рази змінювала кошик. Можна повернути його таким, як він був, коли я вперше відкрила меню?»</p>
+<p><strong>Далі.</strong> Що має зберегти сам кошик, щоб відновити попередній стан? <a href="../memento/">Знімок (Memento)</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
