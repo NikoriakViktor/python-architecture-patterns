@@ -1502,6 +1502,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wednesday. Where did the first driver go?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wednesday. Where did the first driver go?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-place-for-everyone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One place for everyone
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two bookmarks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a-collection-that-walks-itself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1520,6 +1559,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Why give them out one by one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#put-the-generator-back-in-the-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Put the generator back in the collection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#river-gauge-when-can-we-stop-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        River gauge. When can we stop reading?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2933,6 +3000,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wednesday. Where did the first driver go?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wednesday. Where did the first driver go?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-place-for-everyone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One place for everyone
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two bookmarks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a-collection-that-walks-itself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2951,6 +3057,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Why give them out one by one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#put-the-generator-back-in-the-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Put the generator back in the collection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#river-gauge-when-can-we-stop-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        River gauge. When can we stop reading?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3092,120 +3226,273 @@
 
 <h1 id="iterator-pattern-in-python-example-with-a-generator">Iterator Pattern in Python: Example with a Generator<a class="headerlink" href="#iterator-pattern-in-python-example-with-a-generator" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> An iterator lets you go through all the elements of a collection without knowing how it is built. In Python it is part of the language: add an <code>__iter__</code> method with <code>yield</code> to a class, and the object works in <code>for</code>, <code>list()</code> and <code>sum()</code>.</p>
-<p>Free drivers were kept in an ordinary list. The dispatch office, the report and the bot all looped over it. Then the drivers were split by district, and the list became a dictionary.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">free</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Taras"</span><span class="p">,</span> <span class="s2">"Maria"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">([</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">free</span><span class="p">])</span>
+<h2 id="bookmarks">Wednesday. Where did the first driver go?<a class="headerlink" href="#bookmarks" title="Permanent link">&para;</a></h2>
+<p>“Podil, what time do you finish today?”</p>
+<p>Iryna read the first line of the <a href="../interpreter/#daytime-vip">report</a> so earnestly that for a moment Anna wondered whose surname that was.</p>
+<p>“Who’s second?”</p>
+<p>“Centre. Didn’t even show up today. There isn’t a single free car in that district.”</p>
+<p>Yesterday dispatch had one list of drivers. Today the names had been grouped by district to speed up address searches. Nobody had touched the report.</p>
+<p>“I’ll just add <code>.values()</code>,” Anna said. “Then we can go to lunch.”</p>
+<p>Write down all three results before running the code. The names are illustrative. Run the seven Python blocks in order in one session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">source</span><span class="p">):</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">source</span><span class="p">]</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">free</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Podil"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Taras"</span><span class="p">],</span> <span class="s2">"Obolon"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Maria"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">]}</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># the same loop in the report</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">([</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">free</span><span class="p">])</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Taras"</span><span class="p">,</span> <span class="s2">"Mariia"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">districts</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"Podil"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Taras"</span><span class="p">],</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"Centre"</span><span class="p">:</span> <span class="p">[],</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"Obolon"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Mariia"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">],</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">districts</span><span class="p">))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">districts</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['Taras', 'Maria', 'Oleksii']
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>['Podil', 'Obolon']
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['Taras', 'Mariia', 'Oleksii']
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>['Podil', 'Centre', 'Obolon']
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[['Taras'], [], ['Mariia', 'Oleksii']]
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> there is no error, but the report prints districts instead of drivers. Why did three files have to know how exactly the drivers are stored?</p>
-</blockquote>
-<p>They need one thing: "give me the next one". Only the collection itself should know how the drivers are stored.</p>
-<h2 id="a-collection-that-walks-itself">A collection that walks itself<a class="headerlink" href="#a-collection-that-walks-itself" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DriverIterator</span><span class="p">:</span>                          <span class="c1"># the classic form</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">drivers</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">drivers</span><span class="p">,</span> <span class="mi">0</span>
+<p>“Am I supposed to phone an empty list now?” Iryna asked.</p>
+<p>A loop over a dictionary gets its keys by default. The <code>values()</code> method gives us the values. Each value here is a whole list, even when there’s just one person in it.</p>
+<p>Anna added an inner loop to the report. She copied it into the bot. She opened the dispatcher’s code and stopped.</p>
+<p>“If they start grouping drivers by shift as well tomorrow, I’ll be back here making three more edits.”</p>
+<p>She restored the original report. On a scrap of paper she wrote “one list for everyone, one place to remember where we stopped.”</p>
+<h3 id="one-place-for-everyone">One place for everyone<a class="headerlink" href="#one-place-for-everyone" title="Permanent link">&para;</a></h3>
+<p>“I’ll take the first name for dispatch,” Anna said. “Solomiia, ask the bot for the first driver on your list.”</p>
+<p>They used yesterday’s list for the experiment. For now, read <code>iter(names)</code> as “start a pass” and <code>next(...)</code> as “get the next name”. Count how many passes they actually started.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">shared</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">desk</span> <span class="o">=</span> <span class="n">shared</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">bot</span> <span class="o">=</span> <span class="n">shared</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="bp">self</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="p">):</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            <span class="k">raise</span> <span class="ne">StopIteration</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">driver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drivers</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">]</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">return</span> <span class="n">driver</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">DriverPool</span><span class="p">:</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Podil"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Taras"</span><span class="p">],</span> <span class="s2">"Obolon"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Maria"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">]}</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="k">return</span> <span class="n">DriverIterator</span><span class="p">([</span><span class="n">d</span> <span class="k">for</span> <span class="n">ds</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">])</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">class</span><span class="w"> </span><span class="nc">LazyDriverPool</span><span class="p">(</span><span class="n">DriverPool</span><span class="p">):</span>              <span class="c1"># the Pythonic form: a generator</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="k">for</span> <span class="n">district</span><span class="p">,</span> <span class="n">drivers</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>            <span class="k">for</span> <span class="n">driver</span> <span class="ow">in</span> <span class="n">drivers</span><span class="p">:</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                <span class="k">yield</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">driver</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">district</span><span class="si">}</span><span class="s2">)"</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">DriverPool</span><span class="p">()))</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="k">for</span> <span class="n">driver</span> <span class="ow">in</span> <span class="n">LazyDriverPool</span><span class="p">():</span>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">))</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">desk</span><span class="p">))</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
 </code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Taras
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Mariia
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>['Oleksii']
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>[]
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>['Taras', 'Mariia', 'Oleksii']
+</code></pre></div>
+<p>“Mariia?” Solomiia turned the screen towards her. “Where did you put Taras?”</p>
+<p>“He’s first. I just saw him.”</p>
+<p>“I got Mariia first. And now I’ve got nobody.”</p>
+<p>Anna checked the list. All three names were still there. She suggested starting over after every request.</p>
+<p>“Then how do I get the second name?” Solomiia asked.</p>
+<p>Anna ran her finger down the three lines and went back to the first. Down to the second. Back to the first.</p>
+<p>“If I remember where I stopped, you start in the middle. If I forget every time, you’ll always get the first name. Do we really need two lists to read one list?”</p>
 <blockquote>
-<p>🤔 <strong>Predict first:</strong> what happens if you loop over the same <code>DriverPool</code> twice?</p>
+<p>There’s one copy of a book on the table. You got to page 37 and your friend stopped at page 12 yesterday. What do you need two of?</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>['Taras', 'Maria', 'Oleksii']
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Taras (Podil)
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Maria (Obolon)
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Oleksii (Obolon)
+<p>Solomiia pulled <a href="../../structural/flyweight/#one-taxi">two owl bookmarks</a> out of her book. One still bore a blue arrow pointing towards the café.</p>
+<p>“Taras left me this one. He kept mine with him for some reason. Gave it back yesterday.”</p>
+<p>“You’ve both been reading this book?”</p>
+<p>“Taking turns. He still doesn’t know how it ends.”</p>
+<p>Anna took both bookmarks and put them just before the first name. She moved one down two lines. The other stayed put.</p>
+<p>“I gave you my bookmark! We can share the book. Where I am and where you are need to be remembered separately.”</p>
+<p>She crossed out the second “one” on her scrap of paper.</p>
+<p>“And I don’t care whether a new district starts next or it’s just the next line. I ask for one name. Whoever hands me the bookmark should know how to get to the next driver.”</p>
+<h3 id="two-bookmarks">Two bookmarks<a class="headerlink" href="#two-bookmarks" title="Permanent link">&para;</a></h3>
+<p>This time Anna calls <code>iter(names)</code> twice. What will the bot get when dispatch has already read two names? What will the bot have left after dispatch reaches the end?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">desk</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">bot</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">),</span> <span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">))</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">))</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"end"</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">desk</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">))</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">bot</span><span class="p">))</span>
 </code></pre></div>
-<details>
-<summary>Check yourself</summary>
-<p>You get all the drivers both times: <code>__iter__</code> creates a new iterator each time. The <code>DriverIterator</code> itself would be empty the second time.</p>
-</details>
-<p>An object that gives out elements one by one and remembers where it stopped is called an <strong>iterator</strong>. In Python this pattern is built into the language: the <code>for</code> loop calls <code>__iter__</code> and <code>__next__</code> for you.</p>
-<h2 id="why-give-them-out-one-by-one">Why give them out one by one<a class="headerlink" href="#why-give-them-out-one-by-one" title="Permanent link">&para;</a></h2>
-<p>A generator does nothing in advance. If you need only the first driver, nobody will even look for the rest:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"asking the database about"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="k">yield</span> <span class="n">name</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">search</span><span class="p">([</span><span class="s2">"Taras"</span><span class="p">,</span> <span class="s2">"Maria"</span><span class="p">,</span> <span class="s2">"Oleksii"</span><span class="p">]))</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"going:"</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Taras Mariia
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Taras
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Oleksii
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>end
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>end
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>['Mariia', 'Oleksii']
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>asking the database about Taras
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>going: Taras
-</code></pre></div>
-<h2 id="iterator-roles-and-diagram">Iterator: roles and diagram<a class="headerlink" href="#iterator-roles-and-diagram" title="Permanent link">&para;</a></h2>
+<p>An object that remembers its place and supplies one item at a time is an <strong>iterator</strong>. This is the <strong>Iterator</strong> pattern. The list is an <strong>iterable</strong>. It can provide a fresh iterator for each pass.</p>
 <table>
 <thead>
 <tr>
-<th>Card</th>
-<th></th>
+<th>Action</th>
+<th>What happens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Intent</strong></td>
-<td>Give access to the items of a collection one after another, without showing how it is built inside</td>
+<td><code>iter(names)</code></td>
+<td>Creates a new list iterator positioned before the first item</td>
 </tr>
 <tr>
-<td><strong>Task in "Smachno + Taxi"</strong></td>
-<td>The queue of drivers is stored as a dictionary "district → list". The dispatch office just needs to "go through all the free drivers one by one"</td>
+<td><code>next(desk)</code></td>
+<td>Returns one item and advances this particular iterator</td>
 </tr>
 <tr>
-<td><strong>Participants</strong></td>
-<td><code>Aggregate</code> (the collection, <code>__iter__</code>); <code>Iterator</code> (<code>__next__</code>, remembers the position); the client (a <code>for</code> loop)</td>
+<td><code>next(desk)</code> after the last item</td>
+<td>Raises <code>StopIteration</code></td>
 </tr>
 <tr>
-<td><strong>When to use</strong></td>
-<td>your own collection with a complex structure; lazy reading of large data (files, API pages)</td>
+<td><code>next(desk, "end")</code></td>
+<td>Returns the supplied default when exhausted</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>for</code> loop gets an iterator with <code>iter</code> and asks it for successive items. The loop ends on <code>StopIteration</code>. That’s why an empty district needs no special message for the reader.</p>
+<h2 id="a-collection-that-walks-itself">A collection that walks itself<a class="headerlink" href="#a-collection-that-walks-itself" title="Permanent link">&para;</a></h2>
+<p>“Bring back the districts,” Iryna said. “Show me what changed in the report.”</p>
+<p>“I’ll try to leave it alone.”</p>
+<p>Anna settled on an order. Visit districts in dictionary insertion order. Within each district, follow the list order. Skip empty groups. This order says nothing about distance to the customer.</p>
+<p>In <code>DriverPool.__iter__</code> she gathers the names into one list. <code>DriverIterator.__next__</code> reads that list from its own position. Why does one <code>__iter__</code> method return a new object while the other returns <code>self</code>?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DriverIterator</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queue</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">queue</span> <span class="o">=</span> <span class="n">queue</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">):</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>            <span class="k">raise</span> <span class="ne">StopIteration</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">]</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="k">return</span> <span class="n">name</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">DriverPool</span><span class="p">:</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">by_district</span><span class="p">):</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span> <span class="o">=</span> <span class="n">by_district</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>        <span class="n">queue</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>                 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span><span class="p">]</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        <span class="k">return</span> <span class="n">DriverIterator</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="n">pool</span> <span class="o">=</span> <span class="n">DriverPool</span><span class="p">(</span><span class="n">districts</span><span class="p">)</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="n">cursor</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="nb">print</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">cursor</span><span class="p">)</span> <span class="ow">is</span> <span class="n">cursor</span><span class="p">)</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="nb">print</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span> <span class="ow">is</span> <span class="n">cursor</span><span class="p">)</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">cursor</span><span class="p">))</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">pool</span><span class="p">))</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">cursor</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>True
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>False
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Taras
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>['Taras', 'Mariia', 'Oleksii']
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>['Mariia', 'Oleksii']
+</code></pre></div>
+<p><code>report(pool)</code> started with the first name. <code>report(cursor)</code> picked up after Taras. If a loop receives an iterator that’s already in use, its <code>__iter__</code> returns that same object. Otherwise the loop would lose the place Anna reached by hand.</p>
+<p>Iryna read the code twice.</p>
+<p>“Didn’t you say we wouldn’t need to copy the book? What’s this <code>queue</code>?”</p>
+<p>Anna looked at the list comprehension. For every bookmark she’d copied out the whole table of contents. In Python that means a fresh list of references to names. Even to get one name she had to go through every district.</p>
+<h2 id="why-give-them-out-one-by-one">Why give them out one by one<a class="headerlink" href="#why-give-them-out-one-by-one" title="Permanent link">&para;</a></h2>
+<p>“If I asked you for the first driver, would you copy out all the names first?” Anna asked.</p>
+<p>“I’d read one and keep my finger on the line until you asked for the next one.”</p>
+<p>Anna tried <code>return name</code> inside a loop. She got the first name. When she called the function again she heard “Taras” again.</p>
+<p>“I need to give you the name and stay inside both loops.”</p>
+<p>In Python <strong><code>yield</code></strong> makes that pause possible. A function containing <code>yield</code> is a generator function. Calling it creates a generator, which is itself an iterator. The body starts running on the first request.</p>
+<blockquote>
+<p>Will “Podil” appear before or after “start”? How many districts will we enter during the second <code>next</code>?</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">walk</span><span class="p">(</span><span class="n">groups</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">for</span> <span class="n">district</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"&gt;"</span><span class="p">,</span> <span class="n">district</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>            <span class="k">yield</span> <span class="n">name</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">route</span> <span class="o">=</span> <span class="n">walk</span><span class="p">(</span><span class="n">districts</span><span class="p">)</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"start"</span><span class="p">)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">route</span><span class="p">))</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">route</span><span class="p">))</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">route</span><span class="p">))</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>start
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>&gt; Podil
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Taras
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>&gt; Centre
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>&gt; Obolon
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Mariia
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Oleksii
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>end
+</code></pre></div>
+<p>After the first <code>yield</code>, the generator remembers both loops. The second <code>next</code> finishes Podil, visits the empty Centre and reaches Mariia in Obolon. There’s no need to enter the district again for Oleksii. One request returns one name, though finding it can take several steps.</p>
+<h3 id="put-the-generator-back-in-the-collection">Put the generator back in the collection<a class="headerlink" href="#put-the-generator-back-in-the-collection" title="Permanent link">&para;</a></h3>
+<p>Here <code>yield from group</code> supplies the same names one by one as the inner loop with <code>yield name</code>. Each call to <code>iter(lazy)</code> creates a separate generator. Let’s use the original report from the first block.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">LazyDriverPool</span><span class="p">(</span><span class="n">DriverPool</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">by_district</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>            <span class="k">yield from</span> <span class="n">group</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">lazy</span> <span class="o">=</span> <span class="n">LazyDriverPool</span><span class="p">(</span><span class="n">districts</span><span class="p">)</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">pool</span><span class="p">,</span> <span class="n">lazy</span><span class="p">):</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="k">assert</span> <span class="n">report</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="o">==</span> <span class="n">report</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="o">==</span> <span class="n">names</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">source</span><span class="p">),</span> <span class="nb">iter</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="k">assert</span> <span class="nb">next</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">==</span> <span class="nb">next</span><span class="p">(</span><span class="n">right</span><span class="p">)</span> <span class="o">==</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="k">assert</span> <span class="n">report</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">==</span> <span class="n">report</span><span class="p">(</span><span class="n">right</span><span class="p">)</span> <span class="o">==</span> <span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="k">assert</span> <span class="n">report</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="k">assert</span> <span class="n">report</span><span class="p">(</span><span class="n">LazyDriverPool</span><span class="p">({}))</span> <span class="o">==</span> <span class="p">[]</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="k">assert</span> <span class="n">report</span><span class="p">(</span><span class="n">LazyDriverPool</span><span class="p">({</span><span class="s2">"Centre"</span><span class="p">:</span> <span class="p">[]}))</span> <span class="o">==</span> <span class="p">[]</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">lazy</span><span class="p">))</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">(</span><span class="n">lazy</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>['Taras', 'Mariia', 'Oleksii']
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>['Taras', 'Mariia', 'Oleksii']
+</code></pre></div>
+<p>“Where did you fix the bot?” Iryna asked.</p>
+<p>“Where I pass it the source of names. I left the loop alone.”</p>
+<p>The caller needs to receive <code>lazy</code> or <code>pool</code>. Give it the original dictionary and it’ll see districts again. The dictionary is already in memory. The generator saves the intermediate list. The report still collects all the results because we want a full report.</p>
+<h3 id="river-gauge-when-can-we-stop-reading">River gauge. When can we stop reading?<a class="headerlink" href="#river-gauge-when-can-we-stop-reading" title="Permanent link">&para;</a></h3>
+<p>Find the first available reading <strong>above</strong> 120 cm in a practice series. The 08:00 reading is missing and the 09:00 reading is exactly 120. Will the filter have to read the 11:00 record?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">above_threshold</span><span class="p">(</span><span class="n">readings</span><span class="p">,</span> <span class="n">threshold</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">for</span> <span class="n">time</span><span class="p">,</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">readings</span><span class="p">:</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="k">if</span> <span class="n">level</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">level</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">:</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>            <span class="k">yield</span> <span class="n">time</span><span class="p">,</span> <span class="n">level</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">rows</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([(</span><span class="s2">"08:00"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"09:00"</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>             <span class="p">(</span><span class="s2">"10:00"</span><span class="p">,</span> <span class="mi">124</span><span class="p">),</span> <span class="p">(</span><span class="s2">"11:00"</span><span class="p">,</span> <span class="mi">127</span><span class="p">)])</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">hits</span> <span class="o">=</span> <span class="n">above_threshold</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">hits</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>('10:00', 124)
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>[('11:00', 127)]
+</code></pre></div>
+<p>At 10:00 we have the first reading above the threshold. Only the final line, <code>list(rows)</code>, read the rest of the source to check what remained. It consumed the 11:00 record, so <code>hits</code> won’t get it now. We’re sharing one bookmark again. The observations tell us the time of the first recorded exceedance. The exact crossing time between measurements is unknown.</p>
+<h2 id="iterator-roles-and-diagram">Iterator: roles and diagram<a class="headerlink" href="#iterator-roles-and-diagram" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>In the exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collection</td>
+<td><code>DriverPool</code> or <code>LazyDriverPool</code> knows how the districts are arranged</td>
 </tr>
 <tr>
-<td><strong>When not to use</strong></td>
-<td>the built-in <code>list</code>, <code>dict</code> and <code>set</code> are already iterable</td>
+<td>Iterator</td>
+<td><code>DriverIterator</code> or a generator holds the state of one pass</td>
 </tr>
 <tr>
-<td><strong>Pythonic</strong></td>
-<td><strong>built into the language</strong>: <code>for</code>, <code>__iter__</code>/<code>__next__</code>, generators with <code>yield</code></td>
-</tr>
-<tr>
-<td><strong>Layer</strong></td>
-<td>any</td>
+<td>Client</td>
+<td><code>report</code> asks for names without looking up dictionary keys</td>
 </tr>
 </tbody>
 </table>
@@ -3233,20 +3520,25 @@
     Iterator &lt;|.. DriverIterator
     DriverPool ..&gt; DriverIterator : creates</code></pre>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Museum.</strong> Two visitors use the same audio guide. One pauses at the third painting. Should the second visitor hear track four first?</li>
+<li><strong>Photo lab.</strong> You need the first scratched print out of a thousand. What changes if you wrap the generator in <code>list()</code> before searching?</li>
+<li><strong>Dispatch.</strong> Someone adds a driver to an existing district during a pass. Are both implementations guaranteed to see the same roster?</li>
+</ol>
 <details>
-<summary>Why does <code>DriverIterator.__iter__</code> return <code>self</code>?</summary>
-<p>So that <code>for</code> accepts the iterator itself and not only the collection.</p>
+<summary>Check your reasoning</summary>
+<p>The recordings can be shared. Each listener needs a separate position. Two variable names pointing to one iterator won’t achieve that.</p>
+<p><code>list()</code> will exhaust the generator before the search starts. To stop at the first damaged print, inspect the items as they arrive.</p>
+<p>The explicit iterator got a list of names when <code>iter(pool)</code> ran. The generator reads groups as it goes and may see changes. Changing the dictionary size during active iteration can raise <code>RuntimeError</code>. For a fixed report, decide when to take a snapshot.</p>
 </details>
-<details>
-<summary>Where does the generator keep its position if there is no <code>position</code> field?</summary>
-<p>Inside itself: after <code>yield</code> it stops together with its loop variables and goes on from the same place.</p>
-</details>
-<details>
-<summary>A new district is added in the middle of the loop. What does each version do?</summary>
-<p><code>LazyDriverPool</code> fails with <code>RuntimeError</code>, because the dictionary changed during iteration. <code>DriverPool</code> finishes with the list it made at the start.</p>
-</details>
-<p><strong>Change one requirement.</strong> The dispatch office wants to see the nearest district first. Where does the order change: in the loop or in <code>__iter__</code>?</p>
-<p><strong>What comes next.</strong> A collection walks itself. And when objects talk to each other, everyone with everyone: <a href="../mediator/">mediator</a>.</p>
+<p><strong>Change one requirement.</strong> Dispatch needs the nearest district first, while the report must keep its usual order. Design a separate traversal called <code>nearby(district)</code>. How would you check that the next ordinary pass stays unchanged?</p>
+<p>Solomiia slipped both owls back into the book. On hers she pencilled “Don’t read the last line of page 84” and sent Taras a photo. His reply came a moment later.</p>
+<p>“Now it’s all I can think about.”</p>
+<p>Maksym texted Anna. “Tomorrow at ten on the bench? No envelope, as promised.”</p>
+<p>“Bring a book. I can find us bookmarks.”</p>
+<p>Iryna came back with the phone in her hand.</p>
+<p>“I can see the drivers now. But the restaurant calls the driver, the driver calls the customer, and the customer calls the restaurant again. Who needs to know the departure time has changed?”</p>
+<p><strong>Next.</strong> How can dispatch coordinate what they do? <a href="../mediator/">Mediator</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
