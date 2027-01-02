@@ -284,7 +284,7 @@ Anna closed the map. On her phone was a photo of two owl bookmarks. On one Taras
 
 A minute later Iryna wrote. “Our partner says we keep requesting the same menu. Didn’t you already save it?”
 
-**Next.** Where else besides the menu page does the program call the partner? [Proxy](proxy.md).
+**Next.** Where else besides the menu page does the program call the partner? [Proxy](proxy.md#menu-calls).
 
 <!-- links -->
 

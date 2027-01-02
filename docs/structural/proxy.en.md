@@ -5,125 +5,283 @@ description: "The Proxy pattern in Python: a cache, access rights and lazy creat
 
 # Proxy Pattern in Python: Cache and Access Control Example
 
-**In short.** A proxy stands in front of the real object, has the same interface and decides whether to let a call through. This is how you add a cache, an access check or lazy creation, and the calling code does not change. Python already has a cache for functions: `functools.cache`.
+## Monday. Who made call number fifty-one? { #menu-calls }
 
-The menu of a restaurant comes from a partner, and each request takes a second. Anna remembered the answer right on the menu page. The partner still complains about the load.
+“[I did save it](flyweight.md#one-taxi),” Anna told Iryna. “I opened the page fifty times myself. One request reached our partner.”
 
-```python
-class SlowMenu:
-    requests = 0
+“Then why did he send me fifty-one lines?”
 
-    def menu(self, restaurant):
-        # imagine a second of network time
-        self.requests += 1
-        return ["Margherita", "Pepperoni"]
+Anna was halfway through typing “ask them to check their counter” when Solomiia held out her phone.
 
+“I opened it fifty times too. You asked me to check that the prices matched.”
 
-slow = SlowMenu()
-page_cache = {}
+“Let me see which browser you’re using.”
 
+“I’m in the bot.”
 
-def menu_page(restaurant):
-    if restaurant not in page_cache:
-        page_cache[restaurant] = slow.menu(restaurant)
-    return page_cache[restaurant]
+Anna deleted her reply.
 
-
-# the bot was written later
-def bot_menu(restaurant):
-    return slow.menu(restaurant)
-
-
-for _ in range(50):
-    menu_page("Pizza Podil")
-    bot_menu("Pizza Podil")
-print("requests to the partner:", slow.requests)
-```
-
-```text
-requests to the partner: 51
-```
-
-> 🤔 **Predict first:** the page made one request and the bot made fifty. Where should the cache live, so that neither the page nor the bot has to remember about it?
-
-Between them and the partner. Let us put there an object with the same method `menu`. Nobody will notice the substitution, and it will decide whether to disturb the real service.
-
-## A substitute with the same interface
+Recreate their test in one Python session. Run the five blocks in order. There are no network calls. The page separates dishes with a vertical bar. The bot puts each dish on a new line. Keep an eye on those first two functions. We won’t edit them again.
 
 ```python
-class PartnerMenuAPI:                            # RealSubject: slow
+def menu_page(source, restaurant):
+    return " | ".join(source.menu(restaurant))
+
+
+def bot_menu(source, restaurant):
+    return "\n".join(source.menu(restaurant))
+
+
+class PartnerMenuAPI:
     def __init__(self):
         self.requests = 0
+        self.catalog = {"Podil": ("Margherita", "Pepperoni"),
+                        "Park": ("Tea",)}
 
     def menu(self, restaurant):
-        self.requests += 1                       # imagine a second of network time
-        return {"Pizza Podil": ["Margherita", "Pepperoni"]}[restaurant]
-
-
-class CachedMenu:                                # Proxy: the same interface
-    def __init__(self, real):
-        self.real = real
-        self.cache = {}
-
-    def menu(self, restaurant):
-        if restaurant not in self.cache:
-            self.cache[restaurant] = self.real.menu(restaurant)
-        return self.cache[restaurant]
-
-
-class GuardedMenu:                               # protection proxy
-    def __init__(self, real, allowed):
-        self.real, self.allowed = real, allowed
-
-    def menu(self, restaurant):
-        if restaurant not in self.allowed:
-            raise PermissionError(f"{restaurant}: no contract")
-        return self.real.menu(restaurant)
+        self.requests += 1
+        return self.catalog[restaurant]
 
 
 api = PartnerMenuAPI()
-menu = CachedMenu(api)
+saved_pages = {}
 for _ in range(50):
-    menu.menu("Pizza Podil")
-print("requests to the API:", api.requests)
+    if "Podil" not in saved_pages:
+        saved_pages["Podil"] = menu_page(api, "Podil")
+    bot_menu(api, "Podil")
 
-try:
-    GuardedMenu(menu, allowed={"Borscht & Co"}).menu("Pizza Podil")
-except PermissionError as error:
-    print("PermissionError:", error)
+print(api.requests)
 ```
-
-> 🤔 **Predict first:** the page asks for the menu 50 times. How many requests does the slow API receive?
 
 ```text
-requests to the API: 1
-PermissionError: Pizza Podil: no contract
+51
 ```
 
-<details markdown="1">
-<summary>Check yourself</summary>
+“I’ll give the bot the saved page,” Anna said.
 
-One. The proxy gave the other 49 answers from its own dictionary.
+“Vertical bars and all?”
 
-</details>
+“Then I’ll save a separate copy for you.”
 
-Proxies can be stacked: `GuardedMenu(CachedMenu(PartnerMenuAPI()))` first checks permissions, then looks in the cache, and only then goes to the network.
+“When the restaurant drops a pizza, which of us will get the old menu?”
 
-An object that stands in front of the real one and decides whether to let the call through is called a **proxy**.
+Anna drew two boxes labelled “page” and “bot”. She drew an arrow between them and crossed it out.
+
+“If I give you both one finished answer, somebody has to change how they display the menu. If I keep two, they can disagree. I want you both to ask the way you always do and have just one question reach the restaurant. Where can it possibly be one question when you’re opening two different things?”
+
+Solomiia reminded her it was time to leave for the café. Anna left the boxes empty except for their labels.
+
+> Cover everything before `source.menu(restaurant)` in both functions. At what point have the dishes yet to become either a page or a message?
+
+At 6:45 Solomiia sent a picture of the empty chair opposite her. “Made it here first.” A second photo followed. Taras’s jacket was already on the chair.
+
+“He got here at half past six and went out for flowers. I asked the barista what kind of pie they had today. She didn’t even go to the kitchen. Apparently Taras had already asked.”
+
+Anna read the last sentence again.
+
+“The barista didn’t hand Solomiia somebody else’s receipt. She remembered what they baked today.”
+
+Anna drew a line from each box to the word `menu`.
+
+“Here’s where they still want the same thing. I’ll give them one source with the same method. It can keep the dishes. Each caller already knows how to display them.”
+
+## A substitute with the same interface
+
+Pass one shared object in place of `api`. How many of a hundred calls will reach the partner? Why create the object before the loop?
+
+```python
+class CachedMenu:
+    def __init__(self, source):
+        self.source = source
+        self.entries = {}
+
+    def menu(self, restaurant):
+        if restaurant not in self.entries:
+            self.entries[restaurant] = self.source.menu(restaurant)
+        return self.entries[restaurant]
+
+    def invalidate(self, restaurant):
+        self.entries.pop(restaurant, None)
+
+
+api = PartnerMenuAPI()
+shared = CachedMenu(api)
+for _ in range(50):
+    page = menu_page(shared, "Podil")
+    chat = bot_menu(shared, "Podil")
+
+print(page)
+print(chat)
+print(api.requests)
+```
+
+```text
+Margherita | Pepperoni
+Margherita
+Pepperoni
+1
+```
+
+### What if we can no longer show the copy?
+
+Iryna asked her to imagine that the contract with Podil had just expired.
+
+“I’ll take the restaurant off the partner service’s list of approved restaurants,” Anna said.
+
+“Did you just contact that service?”
+
+Anna looked at the solitary one beneath the two versions of the menu.
+
+“No. The better I get at remembering, the less often I check permission.”
+
+She thought of the library reading room. If a folder is already on the librarian’s desk, can the next reader have it without showing a pass?
+
+“I’ll check whether I’m allowed to answer first. Even when I already know the answer.”
+
+Leave the previous menu in the cache. Let the page read it, revoke permission and try to read it through the bot.
+
+```python
+class GuardedMenu:
+    def __init__(self, source, allowed):
+        self.source = source
+        self.allowed = allowed
+
+    def menu(self, restaurant):
+        if restaurant not in self.allowed:
+            raise PermissionError(restaurant)
+        return self.source.menu(restaurant)
+
+
+allowed = {"Podil"}
+guard = GuardedMenu(shared, allowed)
+print(menu_page(guard, "Podil"))
+allowed.remove("Podil")
+try:
+    bot_menu(guard, "Podil")
+except PermissionError:
+    print("denied")
+else:
+    raise AssertionError("access should have been denied")
+print(api.requests)
+```
+
+```text
+Margherita | Pepperoni
+denied
+1
+```
+
+The `allowed` set represents current contracts for one application. The method checks it on every call. The client still asks for a menu. Here the test catches the refusal. An application needs error handling at its interface boundary.
+
+### What does a closed reading room cost?
+
+“How many partner clients had you already created before turning anyone away?” Iryna asked.
+
+Anna found the line `api = PartnerMenuAPI()`.
+
+“One. Even if we never let anybody in today.”
+
+That evening Maksym sent her thumbnails of the three bench photos. Anna tapped the third. Only then did a progress indicator appear.
+
+“Why does the third one stay pixelated for so long?”
+
+“You only just asked for the original.”
+
+Anna reached to open the first one, then stopped.
+
+“I need a way to get the original when I ask for it. Same with the menu. I’ll pass `connect` without parentheses. Whoever gets the first authorised request can add the parentheses.”
+
+Now she recognised what the three solutions shared. The caller sees the familiar method. An object in front of the service decides whether and when to pass the call along. That’s a **Proxy**.
+
+### Three decisions in one call
+
+Start with an empty cache. Park has no contract yet. Then the two clients make a hundred calls between them for Podil. Finally Park gets permission. Predict two numbers at each stage. How many services have been created? How many menu requests have reached them?
+
+```python
+class LazyMenu:
+    def __init__(self, factory):
+        self.factory = factory
+        self.instance = None
+
+    def menu(self, restaurant):
+        if self.instance is None:
+            self.instance = self.factory()
+        return self.instance.menu(restaurant)
+
+
+created = []
+
+
+def connect():
+    service = PartnerMenuAPI()
+    created.append(service)
+    return service
+
+
+lazy = LazyMenu(connect)
+cache = CachedMenu(lazy)
+contracts = {"Podil"}
+source = GuardedMenu(cache, contracts)
+
+try:
+    menu_page(source, "Park")
+except PermissionError:
+    print("denied", len(created))
+else:
+    raise AssertionError("Park has no contract")
+
+for _ in range(50):
+    menu_page(source, "Podil")
+    bot_menu(source, "Podil")
+
+print(len(created), created[0].requests)
+contracts.add("Park")
+print(bot_menu(source, "Park"))
+print(len(created), created[0].requests)
+```
+
+```text
+denied 0
+1 1
+Tea
+1 2
+```
+
+After the refusal the counts are **0 and 0**. After a hundred authorised calls for one menu they’re **1 and 1**. Another restaurant needs another request, but the same service can handle it. That gives **1 and 2**.
+
+`LazyMenu` remembers the service it created. `CachedMenu` remembers answers by restaurant. `GuardedMenu` checks the contract every time. All we changed for the callers was the object passed to `menu_page` and `bot_menu`.
+
+### There’s cake now. Why isn’t it on the page?
+
+Imagine the kitchen has just added cake. Predict both menu lines. Who should tell the cache that something changed?
+
+```python
+created[0].catalog["Park"] = ("Tea", "Cake")
+print(menu_page(source, "Park"))
+cache.invalidate("Park")
+print(menu_page(source, "Park"))
+print(len(created), created[0].requests)
+```
+
+```text
+Tea
+Tea | Cake
+1 3
+```
+
+In the exercise we call `invalidate` manually. An application could do this when it receives an update from the restaurant. If there are no updates, you can limit how long an entry stays valid. Checking expiry on read refreshes the menu only when the next request arrives.
+
+This simulation runs sequentially in one process. Separate servers don’t automatically share this dictionary. A restaurant name is enough as a key only if all authorised readers see the same menu. Different languages or price plans need distinct entries. The tuple of strings prevents a caller from accidentally modifying the shared result.
 
 ## Proxy: roles and diagram
 
-| Card | |
+| Role | Anna’s solution |
 |---|---|
-| **Intent** | Put a substitute with the same interface in front of an object in order to **control access** to it |
-| **Task in "Smachno + Taxi"** | Restaurant menus come from a slow partner API (one second per request). The page asks for the same menu dozens of times a minute |
-| **Participants** | `Subject` (the shared interface); `RealSubject` (the real, slow service); `Proxy` (the same interface; decides whether and when to call the real one) |
-| **Kinds** | **caching** (remember the answer); **virtual** (lazy initialization: create a heavy object on first use); **protection** (check permissions); **remote** (a local object that goes over the network); **logging** |
-| **When to use it** | access to an object has to be limited, delayed, cached or counted, and the client should not know about it |
-| **When not to use it** | `functools.cache` on a function already does the same |
-| **The Pythonic way** | `@cache` / `@lru_cache`, a lazily computed property (`functools.cached_property`), `__getattr__` to delegate the whole interface |
-
-**The canonical GoF structure:**
+| Shared interface | `menu(restaurant)` returns a tuple of dish names |
+| Real service | `PartnerMenuAPI` simulates contacting the partner |
+| Protection proxy | `GuardedMenu` can deny a request before reading the cache |
+| Caching proxy | `CachedMenu` can answer without sending a request |
+| Virtual proxy | `LazyMenu` delays service creation until its first call |
 
 ```mermaid
 classDiagram
@@ -145,50 +303,78 @@ classDiagram
     Proxy --> RealSubject : controls access
 ```
 
-**In "Smachno + Taxi":**
+**How far does the call travel?**
 
 ```mermaid
 sequenceDiagram
-    participant C as Page
-    participant P as CachedMenu
-    participant R as PartnerMenuAPI
-    C->>P: menu("Pizza Podil")
-    alt not in the cache
-        P->>R: menu("Pizza Podil")
-        R-->>P: ["Margherita", ...]
-        P->>P: save to the cache
-    else in the cache
-        P->>P: take from the cache
+    participant C as Client
+    participant G as GuardedMenu
+    participant M as CachedMenu
+    participant L as LazyMenu
+    participant A as PartnerMenuAPI
+    C->>G: menu(restaurant)
+    alt no contract
+        G-->>C: PermissionError
+    else allowed
+        G->>M: menu(restaurant)
+        opt cache miss
+            M->>L: menu(restaurant)
+            opt first use
+                L->>A: connect()
+            end
+            L->>A: menu(restaurant)
+            A-->>L: dishes
+            L-->>M: dishes
+        end
+        M-->>G: dishes
+        G-->>C: dishes
     end
-    P-->>C: ["Margherita", ...]
 ```
 
 ## Check your understanding
 
 <details markdown="1">
-<summary>The restaurant updates its menu. What does the customer see?</summary>
+<summary>What breaks with <code>CachedMenu(GuardedMenu(api, allowed))</code>?</summary>
 
-The old menu: this cache never expires. It needs a time limit or a reset after changes.
-
-</details>
-
-<details markdown="1">
-<summary>Is there a difference between <code>GuardedMenu(CachedMenu(api))</code> and <code>CachedMenu(GuardedMenu(api))</code>?</summary>
-
-Yes. In the second version the rights are checked only the first time, and then the cache answers. If the contract ends, the menu is still served.
+After the first authorised response the outer cache can return a menu even after the contract is revoked. The revocation test will raise `AssertionError`.
 
 </details>
 
 <details markdown="1">
-<summary>A proxy and a decorator keep the same interface. How do you tell them apart?</summary>
+<summary>What changes if we pass <code>connect()</code> instead of <code>connect</code>?</summary>
 
-By the purpose: a proxy controls access to an object, and a decorator adds behaviour to it.
+The service is created immediately. On the first cache miss `LazyMenu` will try to call the resulting object as a function and get a `TypeError`.
 
 </details>
 
-**Change one requirement.** The menu must be refreshed at least once an hour. Which single class changes? Will the page and the bot find out about it?
+### Try it outside the restaurant
 
-**What comes next.** An adapter, a decorator, a proxy and a facade look almost the same in code. How to tell them apart: [wrappers compared](comparison.md).
+1. **Family archive.** A screen shows a hundred thumbnails. Someone opens two different originals, then opens the first again. How many full files are fetched on demand if none are retained? What if both are cached?
+2. **Reading room.** A researcher received a scan. The next day her pass expired. The scan is still in the service’s memory. What should happen before another copy is issued?
+3. **Rainfall map.** A viewer stays in the same area but switches observation hours. Why are tile coordinates `z/x/y` alone an insufficient key?
+
+<details markdown="1">
+<summary>Check your reasoning</summary>
+
+Without keeping results, there are three on-demand downloads. Caching both files brings that down to two. Count thumbnails separately.
+
+Check permission every time a copy is requested. Revoking access to the service cannot erase a copy the researcher already received.
+
+Include at least the layer and observation time in the tile key. Otherwise yesterday’s rain could appear under today’s timestamp.
+
+</details>
+
+**Change one requirement.** An answer is valid for less than one hour. Use a controllable clock to test requests after 3,599 and 3,600 seconds. At the hour mark, expect a fresh request. Leave both client functions untouched.
+
+Maksym sent a detail from the third photograph. At the edge of the frame, his sleeve touched hers.
+
+“Shall we print this one?”
+
+“Yes. Just don’t crop out the empty path.”
+
+His code review was waiting in the next tab. Anna had labelled a wrapper “Decorator”. Maksym had left one word. “Proxy?”
+
+**Next.** Cover the class names. What can you tell from the reason each class was written? [Comparing wrappers](comparison.md).
 
 <!-- links -->
 
