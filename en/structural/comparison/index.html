@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How Adapter, Decorator, Proxy and Facade differ: four wrappers around one object in Python, a table, a decision scheme and a simple rule.">
+        <meta name="description" content="Compare Adapter, Decorator, Proxy and Facade in Python through a café breakfast, a code review and four flood map requirements. Includes runnable examples.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -83,7 +83,7 @@
 <meta property="og:site_name" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Adapter vs Decorator vs Proxy vs Facade in Python">
-<meta property="og:description" content="How Adapter, Decorator, Proxy and Facade differ: four wrappers around one object in Python, a table, a decision scheme and a simple rule.">
+<meta property="og:description" content="Compare Adapter, Decorator, Proxy and Facade in Python through a café breakfast, a code review and four flood map requirements. Includes runnable examples.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/python-architecture-patterns/en/structural/comparison/">
 <meta property="og:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
@@ -92,7 +92,7 @@
 <meta property="og:image:alt" content="Architecture and Patterns in Python · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Adapter vs Decorator vs Proxy vs Facade in Python">
-<meta name="twitter:description" content="How Adapter, Decorator, Proxy and Facade differ: four wrappers around one object in Python, a table, a decision scheme and a simple rule.">
+<meta name="twitter:description" content="Compare Adapter, Decorator, Proxy and Facade in Python through a café breakfast, a code review and four flood map requirements. Includes runnable examples.">
 <meta name="twitter:image" content="https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png">
 <script type="application/ld+json">
 {
@@ -103,7 +103,7 @@
       "@id": "https://nikoriak.dev/python-architecture-patterns/en/structural/comparison/#chapter",
       "headline": "Adapter vs Decorator vs Proxy vs Facade in Python",
       "name": "Adapter vs Decorator vs Proxy vs Facade in Python",
-      "description": "How Adapter, Decorator, Proxy and Facade differ: four wrappers around one object in Python, a table, a decision scheme and a simple rule.",
+      "description": "Compare Adapter, Decorator, Proxy and Facade in Python through a café breakfast, a code review and four flood map requirements. Includes runnable examples.",
       "url": "https://nikoriak.dev/python-architecture-patterns/en/structural/comparison/",
       "mainEntityOfPage": "https://nikoriak.dev/python-architecture-patterns/en/structural/comparison/",
       "image": "https://nikoriak.dev/python-architecture-patterns/en/assets/og-card.png",
@@ -1294,6 +1294,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tuesday. What would they pay us to put back?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#four-wrappers-around-one-kitchen" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1356,6 +1367,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Check your understanding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-flood-map-four-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One flood map, four changes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2955,6 +2983,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tuesday. What would they pay us to put back?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#four-wrappers-around-one-kitchen" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3017,6 +3056,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Check your understanding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-flood-map-four-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One flood map, four changes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3128,184 +3184,258 @@
 
 <h1 id="adapter-vs-decorator-vs-proxy-vs-facade-in-python">Adapter vs Decorator vs Proxy vs Facade in Python<a class="headerlink" href="#adapter-vs-decorator-vs-proxy-vs-facade-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Look at the interface and the purpose. An adapter changes the interface. A decorator keeps it and adds behavior. A proxy keeps it and decides whether to let a call through. A facade gives a new simple interface to several objects at once.</p>
-<p>In a code review Anna writes: "This is a decorator." Maksym answers: "No, it is a proxy." Both are looking at the same class: it holds another object and calls its method. Who is right?</p>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> the shape really is the same. What do you have to look at to tell them apart?</p>
-</blockquote>
-<h2 id="four-wrappers-around-one-kitchen">Four wrappers around one kitchen<a class="headerlink" href="#four-wrappers-around-one-kitchen" title="Permanent link">&para;</a></h2>
-<p>Take one object and wrap it four times. Look not at the shape but at what the method <code>cook</code> does.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dish</span><span class="si">}</span><span class="s2">: ready"</span>
+<h2 id="intent">Tuesday. What would they pay us to put back?<a class="headerlink" href="#intent" title="Permanent link">&para;</a></h2>
+<p>The next morning the cursor was still blinking beneath <a href="../proxy/#menu-calls">Maksym’s comment</a>.</p>
+<p>“Decorator,” Anna had written.</p>
+<p>“Proxy?”</p>
+<p>Anna typed “You taught me this yourself” and deleted it. She opened the code instead. For the sake of the argument she renamed the class <code>Wrapper</code>.</p>
+<p>“It does what the menu service does, with one extra attempt after a timeout. We added a retry. Decorator. What’s there to discuss?”</p>
+<p>Try answering Maksym before running the code. The partner in this exercise times out on the first request. We’re only reading a menu.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wrapper</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span> <span class="o">=</span> <span class="n">inner</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">OldOven</span><span class="p">:</span>                                  <span class="c1"># someone else's class with a different interface</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">minutes</span><span class="si">}</span><span class="s2"> min"</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">menu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">menu</span><span class="p">(</span><span class="n">restaurant</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">menu</span><span class="p">(</span><span class="n">restaurant</span><span class="p">)</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">OvenAdapter</span><span class="p">:</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="sd">"""Adapter: translates the call into another language."""</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">CODES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"croissant"</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">)}</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">oven</span><span class="p">):</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">oven</span> <span class="o">=</span> <span class="n">oven</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">CODES</span><span class="p">[</span><span class="n">dish</span><span class="p">])</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">Partner</span><span class="p">:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">menu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">restaurant</span><span class="p">):</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>            <span class="k">raise</span> <span class="ne">TimeoutError</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="k">return</span> <span class="p">(</span><span class="s2">"Tea"</span><span class="p">,</span> <span class="s2">"Cake"</span><span class="p">)</span>
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">class</span><span class="w"> </span><span class="nc">WithGift</span><span class="p">:</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="sd">"""Decorator: always calls the kitchen and adds its own part."""</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">):</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span> <span class="o">=</span> <span class="n">inner</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" + cookie"</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="k">class</span><span class="w"> </span><span class="nc">OpenHours</span><span class="p">:</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="sd">"""Proxy: decides whether the call reaches the kitchen."""</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">is_open</span><span class="p">):</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span> <span class="o">=</span> <span class="n">inner</span><span class="p">,</span> <span class="n">is_open</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span> <span class="k">else</span> <span class="s2">"closed"</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="p">:</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="sd">"""Facade: one simple method instead of several objects."""</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span><span class="p">):</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span> <span class="o">=</span> <span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">breakfast</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kitchen</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">oven</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"croissant"</span><span class="p">)]</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">(),</span> <span class="n">OvenAdapter</span><span class="p">(</span><span class="n">OldOven</span><span class="p">())</span>
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Adapter:  "</span><span class="p">,</span> <span class="n">oven</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"croissant"</span><span class="p">))</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Decorator:"</span><span class="p">,</span> <span class="n">WithGift</span><span class="p">(</span><span class="n">kitchen</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Proxy:    "</span><span class="p">,</span> <span class="n">OpenHours</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Facade:   "</span><span class="p">,</span> <span class="n">Counter</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">oven</span><span class="p">)</span><span class="o">.</span><span class="n">breakfast</span><span class="p">())</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">partner</span> <span class="o">=</span> <span class="n">Partner</span><span class="p">()</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">Wrapper</span><span class="p">(</span><span class="n">partner</span><span class="p">)</span><span class="o">.</span><span class="n">menu</span><span class="p">(</span><span class="s2">"Park"</span><span class="p">))</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">partner</span><span class="o">.</span><span class="n">calls</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Adapter:   #7, 12 min
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Decorator: latte: ready + cookie
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Proxy:     closed
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Facade:    ['latte: ready', '#7, 12 min']
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>('Tea', 'Cake')
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2
 </code></pre></div>
+<p>“Two attempts,” Anna said over the phone.</p>
+<p>“Who decides how many times we get to bother the partner?”</p>
+<p>“The wrapper. So it controls calls to the service. Proxy, then.”</p>
+<p>“Has it stopped adding a retry?”</p>
+<p>Anna shut her eyes. When she opened them, the same class was still on the screen.</p>
+<p>She pulled two cards towards her. On one she wrote “Adds a retry”. On the other, “Decides whether to call again”. She tried crossing out the first. Then the second.</p>
+<p>“I can defend both answers with the very same line. Give me ten more tests counting the calls and I’ll know what the code does. I still won’t know why we put it here.”</p>
+<p>Maksym was quiet. Anna thought the call had dropped.</p>
+<p>“Still there?”</p>
+<p>“Yes. Waiting for you to ask for the one thing I didn’t send you.”</p>
+<blockquote>
+<p>You have the code, its output and a trace of every call. What other document would you ask for in a review?</p>
+</blockquote>
+<p>“Send me the original request.”</p>
+<p>Maksym sent two short briefs. One had come from Iryna. He’d made up the other over breakfast.</p>
+<ol>
+<li>“I want to turn retries on for selected menu sources. During testing I need to remove retries while keeping logging.”</li>
+<li>“All access to the partner must go through one representative. It decides whether a second attempt is allowed. Neither the page nor the bot should contact the partner independently.”</li>
+</ol>
+<p>Anna reread the code.</p>
+<p>“If I remove this class in the first case, I lose one optional feature. In the second, I lose the place where we agreed to control access. And the class alone can’t guarantee that second requirement. Show me who got a direct reference to the partner.”</p>
+<p>“So what do we call it?”</p>
+<p>“First tell me what Iryna would pay us to put back if I accidentally threw it away.”</p>
+<p>“The option to remove retries separately from logging.”</p>
+<p>“Then I’m keeping <strong>Decorator</strong> for her brief. For yours I’d choose <strong>Proxy</strong> and check how the clients are wired up. Yesterday I just guessed right.”</p>
+<p>She wrote one question on the back of both cards. <strong>If we remove this object, what problem will the caller have to solve all over again?</strong></p>
+<h2 id="four-wrappers-around-one-kitchen">Four wrappers around one kitchen<a class="headerlink" href="#four-wrappers-around-one-kitchen" title="Permanent link">&para;</a></h2>
+<p>That morning Solomiia brought in a paper bag from the café. Taras had written “Until eleven” on it. Inside was a cookie.</p>
+<p>“He brought me flowers yesterday and today I’m reading the small print,” she said. “It’s past eleven. Can I still get a latte?”</p>
+<p>Anna turned the bag over and wrote down four requests from the Smachno staff.</p>
+<ul>
+<li><strong>Cashier.</strong> “My till already calls <code>cook("croissant")</code>. The old oven takes only a programme number and a duration in minutes. The till has to stay as it is.”</li>
+<li><strong>Barista.</strong> “Let me add a cookie to a finished drink. Tomorrow I might drop the gift and keep the latte recipe.”</li>
+<li><strong>Manager.</strong> “After closing time, no new order should reach the kitchen.”</li>
+<li><strong>Waiter.</strong> “I’d like to order breakfast in one go. Right now I have to remember where to get the drink and where to get the pastry.”</li>
+</ul>
+<p>Pick a pattern for each request first. Then match them to classes <code>A</code>, <code>B</code>, <code>C</code> and <code>D</code>. A successful call returns a tuple of items. The comma in <code>(dish,)</code> makes a one-item tuple. Run the blocks in order.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kitchen</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">dish</span><span class="p">,)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">class</span><span class="w"> </span><span class="nc">OldOven</span><span class="p">:</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">if</span> <span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">minutes</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown program"</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">return</span> <span class="s2">"croissant"</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">oven</span><span class="p">):</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">oven</span> <span class="o">=</span> <span class="n">oven</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="n">programs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"croissant"</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">)}</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">oven</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="o">*</span><span class="n">programs</span><span class="p">[</span><span class="n">dish</span><span class="p">]),)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">B</span><span class="p">:</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">):</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span> <span class="o">=</span> <span class="n">inner</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"cookie"</span><span class="p">,)</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="k">class</span><span class="w"> </span><span class="nc">Closed</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="k">pass</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">:</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">is_open</span><span class="p">):</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span> <span class="o">=</span> <span class="n">inner</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span> <span class="o">=</span> <span class="n">is_open</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_open</span><span class="p">():</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>            <span class="k">raise</span> <span class="n">Closed</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="k">class</span><span class="w"> </span><span class="nc">D</span><span class="p">:</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">drinks</span><span class="p">,</span> <span class="n">pastry</span><span class="p">):</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">drinks</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pastry</span> <span class="o">=</span> <span class="n">drinks</span><span class="p">,</span> <span class="n">pastry</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">breakfast</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">drinks</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">pastry</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"croissant"</span><span class="p">)</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>
+<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a><span class="n">kitchen</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">()</span>
+<a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a><span class="n">pastry</span> <span class="o">=</span> <span class="n">A</span><span class="p">(</span><span class="n">OldOven</span><span class="p">())</span>
+<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a><span class="n">drinks</span> <span class="o">=</span> <span class="n">C</span><span class="p">(</span><span class="n">B</span><span class="p">(</span><span class="n">kitchen</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a><span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="p">(</span><span class="n">drinks</span><span class="p">,</span> <span class="n">pastry</span><span class="p">)</span><span class="o">.</span><span class="n">breakfast</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>('latte', 'cookie', 'croissant')
+</code></pre></div>
+<details>
+<summary>How Anna checked by removing one class at a time</summary>
+<p>Without <code>A</code> the till needs to know that a croissant takes programme 7 for 12 minutes. Anna named it <code>OvenAdapter</code>.</p>
+<p>Without <code>B</code> you still get a latte but lose the cookie. That’s <code>WithGift</code>, a Decorator.</p>
+<p>Without <code>C</code> the kitchen gets requests after closing. That’s <code>OpenHours</code>, a protection Proxy. Here it guards the drinks service. To cover separate pastry orders, guard the oven entry point too.</p>
+<p>Without <code>D</code> the waiter coordinates two steps again. That’s <code>BreakfastCounter</code>, a Facade. It receives both dependencies from outside and can use an Adapter, a Decorator and a Proxy together.</p>
+</details>
 <h2 id="the-whole-difference-in-one-table">The whole difference in one table<a class="headerlink" href="#the-whole-difference-in-one-table" title="Permanent link">&para;</a></h2>
-<p>Adapter, Decorator, Proxy and Facade have the same shape: an object holds another one and forwards calls. What makes them different is their <strong>purpose</strong>:</p>
 <table>
 <thead>
 <tr>
 <th>Pattern</th>
-<th>Interface of the wrapper</th>
-<th>Why wrap</th>
-<th>How many objects inside</th>
-<th>Who creates the inner object</th>
+<th>What the caller needs</th>
+<th>What to check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Adapter</strong></td>
-<td><strong>different</strong> from the wrapped object's</td>
-<td>to make incompatible interfaces work together</td>
-<td>one</td>
-<td>usually passed in from outside</td>
+<td><a href="../adapter/">Adapter</a></td>
+<td>Fit an incompatible component to a familiar interface</td>
+<td>Are arguments and results translated correctly?</td>
 </tr>
 <tr>
-<td><strong>Decorator</strong></td>
-<td><strong>the same</strong></td>
-<td>to <strong>add</strong> behavior; wrappers form a chain</td>
-<td>one (in a chain, one in each)</td>
-<td>the client, at run time</td>
+<td><a href="../decorator/">Decorator</a></td>
+<td>Add an option to an existing operation</td>
+<td>Can we remove the option and keep the basic operation?</td>
 </tr>
 <tr>
-<td><strong>Proxy</strong></td>
-<td><strong>the same</strong></td>
-<td>to <strong>control access</strong>: cache, permissions, laziness</td>
-<td>one</td>
-<td>often the proxy itself</td>
+<td><a href="../proxy/">Proxy</a></td>
+<td>Entrust access to a service to another object</td>
+<td>Who decides whether to contact the service now?</td>
 </tr>
 <tr>
-<td><strong>Facade</strong></td>
-<td><strong>new and simpler</strong></td>
-<td>to hide complexity</td>
-<td><strong>many</strong> (a subsystem)</td>
-<td>the facade itself</td>
-</tr>
-<tr>
-<td><strong>Bridge</strong></td>
-<td>—</td>
-<td>to separate two axes of change</td>
-<td>one (the implementation)</td>
-<td>passed in from outside</td>
-</tr>
-<tr>
-<td><strong>Composite</strong></td>
-<td>the same as the children's</td>
-<td>to work with a tree in a uniform way</td>
-<td>many (the children)</td>
-<td>the client builds the tree</td>
+<td><a href="../facade/">Facade</a></td>
+<td>Run a whole procedure through a simple entry point</td>
+<td>Which steps can the caller now forget?</td>
 </tr>
 </tbody>
 </table>
+<p>Counting constructor arguments won’t get us far. Both <code>C</code> and <code>D</code> take two dependencies. Only one takes charge of putting breakfast together.</p>
 <pre class="mermaid"><code>flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    Q1{"wrapping&lt;br&gt;several classes?"}
-    Q2{"does the interface&lt;br&gt;change?"}
-    Q3{"adding behavior&lt;br&gt;or controlling access?"}
-    FA["Facade"]
-    AD["Adapter"]
-    DE["Decorator"]
-    PR["Proxy"]
-    Q1 -- yes --&gt; FA
-    Q1 -- no --&gt; Q2
-    Q2 -- yes --&gt; AD
-    Q2 -- no --&gt; Q3
-    Q3 -- adding --&gt; DE
-    Q3 -- controlling --&gt; PR
-
-    class Q1,Q2,Q3 decision
-    class FA,AD,DE,PR success</code></pre>
+    Q{"What would the caller lose?"}
+    Q --&gt;|"Compatibility"| A[Adapter]
+    Q --&gt;|"An optional feature"| B[Decorator]
+    Q --&gt;|"Access control"| C[Proxy]
+    Q --&gt;|"A simple entry point"| D[Facade]</code></pre>
 <h2 id="decorator-or-proxy-can-the-wrapper-refuse">Decorator or Proxy: can the wrapper refuse<a class="headerlink" href="#decorator-or-proxy-can-the-wrapper-refuse" title="Permanent link">&para;</a></h2>
-<p>This pair is confused most often, because both keep the same interface.</p>
-<blockquote>
-<p>🤔 <strong>Predict first:</strong> the two wrappers can be nested in each other. Will the customer get a cookie when the cafe is closed? Does it depend on the order?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">OpenHours</span><span class="p">(</span><span class="n">WithGift</span><span class="p">(</span><span class="n">kitchen</span><span class="p">),</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">WithGift</span><span class="p">(</span><span class="n">OpenHours</span><span class="p">(</span><span class="n">kitchen</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">))</span>
+<p>“What if I put the gift on the outside?” Solomiia slid the bag towards Anna. “Do I at least get a cookie after closing?”</p>
+<p>Anna nodded at first. Then she covered the addition of the cookie in <code>B</code> with her finger.</p>
+<p>“What am I going to add it to if the kitchen never returns a result?”</p>
+<p>Try both orders. The second number on each line counts calls to the kitchen.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">for</span> <span class="n">wrap</span> <span class="ow">in</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">C</span><span class="p">(</span><span class="n">B</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">False</span><span class="p">),</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>             <span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">B</span><span class="p">(</span><span class="n">C</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">False</span><span class="p">))):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="n">wrap</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">except</span> <span class="n">Closed</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"closed"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">calls</span><span class="p">))</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"unexpected order"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>closed
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>closed + cookie
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>closed 0
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>closed 0
 </code></pre></div>
-<p>It does. In the second line the decorator honestly added a cookie to a refusal. That is why a wrapper that decides whether to let the call through usually goes on the outside.</p>
-<p>A short rule: <strong>a Decorator adds to the result, a Proxy controls access to the object</strong>. A cache, a permission check and lazy creation are Proxy even when Python writes them with <code>@</code>. The <code>@decorator</code> syntax and the Decorator pattern are different things; see the <a href="../decorator/">chapter on Decorator</a>.</p>
+<p>The <code>Closed</code> exception interrupts the expression. An outer <code>B</code> gets no tuple to add a cookie to. If refusal were an ordinary tuple like <code>("closed",)</code>, one order really would produce <code>("closed", "cookie")</code>. To predict the effect of rearranging wrappers, find out how the system signals refusal.</p>
+<p><strong>Now change one requirement.</strong> The café serves drinks all day. The gift is available only before 11 a.m. Does one <code>if</code> turn a Decorator into a Proxy?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MorningGift</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">hour</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hour</span> <span class="o">=</span> <span class="n">inner</span><span class="p">,</span> <span class="n">hour</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dish</span><span class="p">):</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="n">dish</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hour</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">11</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            <span class="k">return</span> <span class="n">result</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"cookie"</span><span class="p">,)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="k">return</span> <span class="n">result</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">Kitchen</span><span class="p">()</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">gift</span> <span class="o">=</span> <span class="n">MorningGift</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">hour</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">gift</span><span class="o">.</span><span class="n">cook</span><span class="p">(</span><span class="s2">"latte"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">calls</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>('latte', 'cookie') 1
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>('latte',) 1
+</code></pre></div>
+<p>The kitchen made a latte both times. Only the gift changed. For this brief <code>MorningGift</code> is still a Decorator. Refusing all orders after eleven would require an access rule.</p>
 <h2 id="adapter-or-facade">Adapter or Facade<a class="headerlink" href="#adapter-or-facade" title="Permanent link">&para;</a></h2>
-<p>Both give a new interface. Adapter does so because the client <strong>already expects</strong> the method <code>cook</code>, and the oven has only <code>start</code>. Facade itself invents the convenient method <code>breakfast</code>, which nobody required. Ask where the interface came from: if the client requires it, it is Adapter; if it was invented for convenience, it is Facade.</p>
+<p>The photo lab takes measurements in millimetres. Anna’s app uses centimetres. Something needs to translate 10 × 15 into 100 × 150. That’s an Adapter’s job.</p>
+<p>“Print the third frame” might involve selecting the original, checking the dimensions, printing and sending a collection notice. A Facade can coordinate those steps and use that same Adapter inside.</p>
 <h2 id="adapter-or-bridge">Adapter or Bridge<a class="headerlink" href="#adapter-or-bridge" title="Permanent link">&para;</a></h2>
-<p>Adapter appears <strong>afterwards</strong>: two ready classes do not fit together. Bridge is planned <strong>in advance</strong>, when you can see two axes of change, for example the kind of message and the delivery channel. More in the chapter <a href="../bridge/">Bridge</a>.</p>
+<p>If an existing printer can’t understand the application’s commands, they need translating. If layouts and output methods need to vary independently, think of <a href="../bridge/">Bridge</a>. The age of the classes alone won’t tell you which to choose.</p>
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
+<h3 id="one-flood-map-four-changes">One flood map, four changes<a class="headerlink" href="#one-flood-map-four-changes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>The provider accepts longitude then latitude. The existing client supplies latitude then longitude.</li>
+<li>A scale bar can be added to the finished image while keeping the same <code>render()</code> method.</li>
+<li>A large raster should be opened only when the first read is requested.</li>
+<li>A hydrologist wants to call <code>export_map(basin, time)</code>. Finding data, checking timestamps, clipping and exporting are currently manual steps.</li>
+</ol>
 <details>
-<summary>A wrapper counts how many times the kitchen was called and always passes the call on. What is it?</summary>
-<p>Decorator: the interface is the same, the call always goes through, and only a counter was added. If it refused after the tenth call, it would be a Proxy.</p>
+<summary>Check the intent and design a test for each case</summary>
+<ol>
+<li><strong>Adapter.</strong> For latitude 48 and longitude 25 the provider should receive <code>(25, 48)</code>. Equal numbers would hide the mistake.</li>
+<li><strong>Decorator.</strong> Check that you can get the same frame without the scale bar.</li>
+<li><strong>Proxy.</strong> Before the first read the open count should be zero. Two consecutive reads through the same object need one open if it keeps the raster open.</li>
+<li><strong>Facade.</strong> Check that the caller needs only a basin and a time. If that hour is missing, the map must never be exported under the wrong timestamp.</li>
+</ol>
 </details>
-<details>
-<summary>You wrap a payment library so that your code calls your own method <code>pay</code>. Adapter or Facade?</summary>
-<p>If the interface <code>pay</code> is already defined in your application and other payment systems have it too, it is Adapter. If you only hid five library calls behind one, it is Facade.</p>
-</details>
-<details>
-<summary>Anna and Maksym were arguing about a class that repeats a request when the network does not answer. Who was right?</summary>
-<p>Anna. The call always reaches the real object, and the wrapper only adds behaviour. If the class could decide not to call it at all, Maksym would be right.</p>
-</details>
-<p><strong>Change one requirement.</strong> The wrapper <code>WithGift</code> must give a cookie only before 11:00. Is it still a decorator, or already a proxy?</p>
-<p><strong>What comes next.</strong> The objects are created and put together. It remains to agree who does what and who tells whom: <a href="../../behavioral/">behavioral patterns</a>.</p>
+<p>Maksym put an envelope on the table. In the photograph their sleeves touched. The empty path stretched all the way to the edge of the print.</p>
+<p>“You kept the whole path.”</p>
+<p>“You asked me to.”</p>
+<p>Anna turned the print over and wrote “Tuesday” in blue pencil. After a moment she added “Finally in the same frame.”</p>
+<p>Solomiia turned in the doorway.</p>
+<p>“If I’ve ordered breakfast and change my mind while the oven’s warming up, who tells the barista?”</p>
+<p>Anna picked up the paper bag. None of the four requests had an answer for that.</p>
+<p><strong>Next.</strong> Who decides whether an order can still be cancelled, and who needs to hear about it? <a href="../../behavioral/">Behavioral patterns</a>.</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>
