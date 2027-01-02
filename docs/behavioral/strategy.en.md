@@ -332,7 +332,7 @@ Anna opened two functions and traced the identical lines with her finger.
 
 “I copied the whole procedure just to change two steps.”
 
-**What comes next.** [How can we keep the sequence and vary individual steps? Template Method](template_method.md).
+**What comes next.** [How can we keep the sequence and vary individual steps? Template Method](template_method.md#empty-reports).
 
 <!-- links -->
 
