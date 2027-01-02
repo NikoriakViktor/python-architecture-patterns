@@ -294,3 +294,5 @@ The warehouse sent up the next practice card. Beside C-03 someone had written �
 “Two are still on the shelf,” Solomiia read aloud. “Are they free again?”
 
 **Next.** Who should confirm the four kits arrived? What happens if the driver sends the same confirmation twice?
+
+[Episode 4. Who signed for the four kits?](delivery.md)

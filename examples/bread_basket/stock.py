@@ -45,6 +45,12 @@ def open_stock(path, count):
                 id INTEGER PRIMARY KEY CHECK(id = 1),
                 on_hand INTEGER NOT NULL CHECK(on_hand >= 0)
             );
+            CREATE TABLE IF NOT EXISTS shipments (
+                ticket TEXT NOT NULL PRIMARY KEY,
+                ref TEXT NOT NULL REFERENCES requests(ref),
+                quantity INTEGER NOT NULL CHECK(quantity > 0),
+                received_by TEXT
+            );
             CREATE TABLE IF NOT EXISTS holds (
                 ref TEXT NOT NULL PRIMARY KEY REFERENCES requests(ref),
                 quantity INTEGER NOT NULL CHECK(quantity > 0)
@@ -60,6 +66,9 @@ def reserve(path, ref, quantity, *, partial_approved=False):
         row = db.execute("SELECT kits FROM requests WHERE ref = ?", (ref,)).fetchone()
         if row is None:
             raise Refused("unknown")
+        # One approved allocation per request in this rehearsal.
+        if db.execute("SELECT 1 FROM shipments WHERE ref = ?", (ref,)).fetchone():
+            raise Refused("duplicate")
         count, = db.execute("SELECT on_hand FROM stock WHERE id = 1").fetchone()
         holds = tuple(db.execute("SELECT ref, quantity FROM holds ORDER BY ref"))
         updated = Stock(count, holds).reserve(ref, row[0], quantity,

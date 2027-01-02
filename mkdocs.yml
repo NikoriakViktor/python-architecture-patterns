@@ -195,6 +195,7 @@ plugins:
             "1. Кому ми обіцяли передзвонити?": "1. Who did we promise to call back?"
             "2. Я вже її взяла": "2. I’ve already taken it"
             "3. Дев’ять із восьми": "3. Nine out of eight"
+            "4. Хто розписався за чотири набори?": "4. Who signed for the four kits?"
             "Довідник": "Reference"
             "Питання з відповідями": "Questions and answers"
             "Глосарій": "Glossary"
@@ -301,6 +302,7 @@ nav:
     - "1. Кому ми обіцяли передзвонити?": project/intake.md
     - "2. Я вже її взяла": project/claim.md
     - "3. Дев’ять із восьми": project/stock.md
+    - "4. Хто розписався за чотири набори?": project/delivery.md
   - "Довідник":
     - "Питання з відповідями": reference/self_check.md
     - "Глосарій": reference/glossary.md
