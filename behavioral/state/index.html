@@ -1610,6 +1610,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Четвер. Два чеки по 300 гривень
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#кожен-статус-знає-свої-правила" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1617,6 +1628,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Кожен статус знає свої правила">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#чи-залишився-в-олени-той-самий-чек" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи залишився в Олени той самий чек?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ще-дві-кнопки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ще дві кнопки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2933,6 +2972,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Четвер. Два чеки по 300 гривень
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#кожен-статус-знає-свої-правила" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2940,6 +2990,34 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Кожен статус знає свої правила">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#чи-залишився-в-олени-той-самий-чек" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Чи залишився в Олени той самий чек?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ще-дві-кнопки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ще дві кнопки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3092,8 +3170,18 @@
 
 <h1 id="патерн-стан-state-на-python-скінченний-автомат">Патерн Стан (State) на Python: скінченний автомат<a class="headerlink" href="#патерн-стан-state-на-python-скінченний-автомат" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Патерн Стан виносить поведінку кожного статусу в окремий клас, і об'єкт поводиться так, як дозволяє його поточний стан. Довгі <code>if status == ...</code> зникають. Якщо поведінка майже однакова, досить словника переходів <code>{(стан, подія): новий_стан}</code>.</p>
-<p>Скасувати нове замовлення можна безкоштовно, а те, що вже готується, за половину ціни. Анна перевіряє статус у кожному методі. Потім з'явився статус «в дорозі».</p>
+<h2 id="receipts">Четвер. Два чеки по 300 гривень<a class="headerlink" href="#receipts" title="Permanent link">&para;</a></h2>
+<p>На звороті <a href="../observer/#badge">двох чеків Ірини</a> Анна накреслила по два віконця. Над першим написала «Утримати», над другим «Повернути».</p>
+<p>— Обидва замовлення оплачені? — запитала вона.</p>
+<p>— Так. Для нашої вправи домовились так. Поки кухня не почала, повертаємо все. Коли вже готує, утримуємо половину. Коли кур’єр забрав пакунок, кнопка скасування більше не працює.</p>
+<p>Анна вписала в перший чек 0 і 300, у другий 150 і 150.</p>
+<p>— Два випадки. Одного <code>if</code> мені вистачить. Якщо готують, утримаю половину. Інакше нуль.</p>
+<p>— Дай мені другий чек на хвилину.</p>
+<p>Ірина вийшла за двері й одразу повернулася.</p>
+<p>— Я кур’єр. Пакунок уже в мене. Яку суму покаже твоя кнопка?</p>
+<blockquote>
+<p>Виріши спочатку за домовленістю з Іриною, потім за правилом Анни. Чи означає нульовий штраф, що скасування заборонене?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">PlainOrder</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"нове"</span>
@@ -3121,11 +3209,34 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>в дорозі → скасовано, штраф 0 грн
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> їжа вже їде, а її скасували безкоштовно. Щоб відповісти, що можна робити «в дорозі», скільки методів треба прочитати?</p>
-</blockquote>
-<p>Усі. Правила одного статусу розкидано по всіх методах. Перевернімо: зберемо все про один статус в одному місці, і нехай заборонено буде все, чого він не дозволив.</p>
+<p>— Триста гривень назад, а обід їде далі, — Анна обвела нуль. — Я ж сама написала «інакше».</p>
+<p>Вона додала перевірку в <code>cancel()</code>. Ірина натиснула кнопку ще раз на першому чеку.</p>
+<p>— Стривай, цей уже скасовано. Треба заборонити й це. І щоб кухня його не почала, ще перевірка в <code>next()</code>.</p>
+<p>— А можеш показати мені все, що дозволено робити, коли пакунок у кур’єра?</p>
+<p>Анна поклала один палець на <code>next()</code>, другий на <code>cancel()</code>. Ірина запитала, де буде зміна адреси. Анна глянула на зайняті руки.</p>
+<p>— Можу написати по класу для нового замовлення і для того, яке готують… Але щойно кухня візьметься за борщ, що мені робити зі старим замовленням? Створити нове? А в Олени в телефоні яке залишиться?</p>
+<p>Вона посунула другий чек до дверей і притягнула назад.</p>
+<p>— Номер той самий. Гроші ті самі. Кнопка та сама. Я хочу лишити замовлення на місці й поміняти те, як воно відповідає. Що саме я можу замінити?</p>
+<p>Максим підняв телефон.</p>
+<p>— Коли слухаєш голосове, що робить кнопка на навушниках?</p>
+<p>— Зупиняє.</p>
+<p>— А наступне натискання?</p>
+<p>— Продовжує з того самого місця.</p>
+<p>Анна натиснула двічі. Слово обірвалося на пів звука й тут-таки продовжилося.</p>
+<p>— Запис лишився той самий. Дай мені п’ять чистих карток.</p>
+<p>На картці «Готується» вона написала «Далі — передай кур’єру. Скасувати — утримай половину й візьми картку “Скасовано”». На картці «В дорозі» лишила тільки «Далі — вручити».</p>
+<p>— Тримай чек, — сказала вона Максимові. — А зверху поклади «Нове». Я казатиму тільки «далі» або «скасувати». Читай, що дозволено на верхній картці. Чого нема, того не робимо.</p>
+<p>— Далі?</p>
+<p>— Заміни картку. Чек лиши в руці.</p>
+<p>Максим підсунув «Готується».</p>
+<p>— Скасувати?</p>
+<p>— Тепер за ті самі слова повернеш сто п’ятдесят. От що я хотіла міняти! Картку з правилами. Саме замовлення знатиме, у якої картки спитати.</p>
+<p>Так Анна відкрила <strong>Стан (State)</strong>. У коді картка стає об’єктом з методами. Замовлення передає йому виклик. Коли змінюється поточна картка, той самий виклик може дати інший результат або стати забороненим.</p>
 <h2 id="кожен-статус-знає-свої-правила">Кожен статус знає свої правила<a class="headerlink" href="#кожен-статус-знає-свої-правила" title="Permanent link">&para;</a></h2>
+<p><code>next()</code> у вправі означає один підтверджений крок уперед. <code>cancel()</code> повертає пару сум у порядку полів на чеку. Рахуємо в цілих гривнях для цих двох чеків. Для непарної суми <code>//</code> округлює утримання вниз, решта належить клієнту. Це модель розрахунку без переказу грошей.</p>
+<blockquote>
+<p>Запусти блоки по черзі. Куди потрапить виклик <code>second.cancel()</code>, якщо між створенням замовлення й натисканням кнопки кухня вже почала готувати?</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"?"</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -3140,10 +3251,10 @@
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"нове"</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">order</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">Cooking</span><span class="p">()</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">order</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">Cooking</span><span class="p">()</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">order</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">Cancelled</span><span class="p">()</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">order</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">Cancelled</span><span class="p">()</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="k">return</span> <span class="mi">0</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
@@ -3151,10 +3262,10 @@
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"готується"</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">order</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">OnTheWay</span><span class="p">()</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="n">order</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">OnTheWay</span><span class="p">()</span>
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="n">order</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">Cancelled</span><span class="p">()</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="n">order</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">Cancelled</span><span class="p">()</span>
 <a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        <span class="k">return</span> <span class="n">order</span><span class="o">.</span><span class="n">total</span> <span class="o">//</span> <span class="mi">2</span>
 <a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
 <a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
@@ -3162,7 +3273,7 @@
 <a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"в дорозі"</span>
 <a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
 <a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        <span class="n">order</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">Delivered</span><span class="p">()</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        <span class="n">order</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">Delivered</span><span class="p">()</span>
 <a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
 <a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>
 <a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="k">class</span><span class="w"> </span><span class="nc">Delivered</span><span class="p">(</span><span class="n">State</span><span class="p">):</span>
@@ -3173,63 +3284,88 @@
 <a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"скасоване"</span>
 <a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>
 <a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>
-<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>                                 <span class="c1"># Context — жодного if по статусу</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
 <a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
-<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">total</span><span class="p">,</span> <span class="n">New</span><span class="p">()</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">total</span><span class="p">,</span> <span class="n">New</span><span class="p">()</span>
 <a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>
-<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>
-<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>        <span class="n">fee</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"скасовано, штраф </span><span class="si">{</span><span class="n">fee</span><span class="si">}</span><span class="s2"> грн"</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>    <span class="nd">@property</span>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="o">.</span><span class="n">name</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 <a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>
-<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>
-<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
-<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a><span class="n">a</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
-<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">cancel</span><span class="p">())</span>
+<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>        <span class="n">fee</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="o">.</span><span class="n">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a>        <span class="k">return</span> <span class="n">fee</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">-</span> <span class="n">fee</span>
+<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>
 <a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a>
-<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
-<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="n">b</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
-<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="n">b</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
-<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>    <span class="n">b</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
-<a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a><span class="n">first</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="n">second</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="n">second</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">cancel</span><span class="p">())</span>
+<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a><span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">cancel</span><span class="p">())</span>
+<a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>    <span class="n">first</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"blocked"</span><span class="p">)</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> замовлення на 300 грн скасували, коли кухня вже готує. Який штраф, і де написане це правило?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>готується | скасовано, штраф 150 грн
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ValueError: у стані «в дорозі» скасувати не можна
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(0, 300)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>(150, 150)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>blocked
 </code></pre></div>
+<p>Анна затулила долонею всі класи, крім <code>Cooking</code>. Тепер обидві відповіді для кухні вміщалися під одним пальцем.</p>
+<p>— А що таке другий <code>self</code> у <code>self._state.cancel(self)</code>? — спитала Ірина.</p>
+<p>— Я прошу поточну картку виконати дію й передаю їй сам чек. У методі картки він називається <code>order</code>. Тому вона бачить суму й може замінити картку саме цього замовлення.</p>
+<h3 id="чи-залишився-в-олени-той-самий-чек">Чи залишився в Олени той самий чек?<a class="headerlink" href="#чи-залишився-в-олени-той-самий-чек" title="Permanent link">&para;</a></h3>
+<p>Збережи друге посилання на замовлення. Спробуй скасувати його з телефона, коли кур’єр уже вийшов. Чи зможе після відмови кур’єр завершити доставку?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">delivery</span> <span class="o">=</span> <span class="n">Order</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">phone</span> <span class="o">=</span> <span class="n">delivery</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">delivery</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">delivery</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">before</span> <span class="o">=</span> <span class="n">phone</span><span class="o">.</span><span class="n">status</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">phone</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"blocked"</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">before</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">delivery</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">phone</span> <span class="ow">is</span> <span class="n">delivery</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">Delivered</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>blocked True
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>True True
+</code></pre></div>
+<p>— Тепер я бачу різницю зі <a href="../observer/#badge">Спостерігачем</a>. Спочатку вирішуємо, чи можна скасувати. Лише після успіху є про що сповістити. А якби я просто <a href="../memento/#opening">повернула знімок</a> «Готується», кур’єр із пакунком від цього не повернувся б.</p>
+<h3 id="ще-дві-кнопки">Ще дві кнопки<a class="headerlink" href="#ще-дві-кнопки" title="Permanent link">&para;</a></h3>
+<p><strong>Ліфт.</strong> На поверсі натискаєш «Відчинити», двері відчиняються. У нашому симуляторі під час руху та сама команда відхиляється. Куди покладеш правило? Чи повинен пасажир перед кожним натисканням обчислювати швидкість кабіни?</p>
+<p><strong>Бібліотека.</strong> Соломія натискає «Продовжити» для двох виданих книжок. Одну вже забронював інший читач. Чи потрібен окремий клас для кожної комбінації бронювання, боргу й читацького квитка?</p>
 <details>
-<summary>Перевір себе</summary>
-<p>150 грн. Правило живе в <code>Cooking.cancel</code>, а в класі <code>Order</code> немає жодного <code>if</code> про статус.</p>
+<summary>Як міркувала Анна</summary>
+<p>У симуляторі картка «Рух» відхиляє відкриття, а «Стоїть на поверсі» дозволяє. У бібліотеці я спершу лишила б обидві книжки в стані «Видано» і перевірила бронювання всередині операції продовження. Якщо одна ознака змінює лише одну перевірку, звичайного <code>if</code> може вистачити.</p>
 </details>
-<p>Це патерн <strong>стан</strong>. Забути правило для «в дорозі» вже не вийде: якщо <code>cancel</code> не написано, діє заборона з базового класу.</p>
+<p>Ірина стерла з карток усі суми. Залишилися тільки назви наступних карток. Анна вклала їх у словник. Спробуй за ним пояснити, чому обидва скасування ведуть до одного стану, хоча суми різні.</p>
 <h2 id="коротше-таблиця-переходів">Коротше: таблиця переходів<a class="headerlink" href="#коротше-таблиця-переходів" title="Permanent link">&para;</a></h2>
 <p><strong>Пітонічно</strong> — для простих правил достатньо таблиці переходів:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">TRANSITIONS</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"готується"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>               <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"в дорозі"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>               <span class="p">(</span><span class="s2">"в дорозі"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"доставлене"</span><span class="p">}</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">return</span> <span class="n">TRANSITIONS</span><span class="p">[(</span><span class="n">status</span><span class="p">,</span> <span class="n">event</span><span class="p">)]</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s2"> у стані «</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">» заборонено"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">move</span><span class="p">(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">))</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">move</span><span class="p">(</span><span class="s2">"в дорозі"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">)</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">TRANSITIONS</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"готується"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>               <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"в дорозі"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"готується"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">):</span> <span class="s2">"скасоване"</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>               <span class="p">(</span><span class="s2">"в дорозі"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">):</span> <span class="s2">"доставлене"</span><span class="p">}</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="k">return</span> <span class="n">TRANSITIONS</span><span class="p">[(</span><span class="n">status</span><span class="p">,</span> <span class="n">event</span><span class="p">)]</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s2"> у стані «</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">» заборонено"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">move</span><span class="p">(</span><span class="s2">"нове"</span><span class="p">,</span> <span class="s2">"next"</span><span class="p">))</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="n">move</span><span class="p">(</span><span class="s2">"в дорозі"</span><span class="p">,</span> <span class="s2">"cancel"</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>готується
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ValueError: cancel у стані «в дорозі» заборонено
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>готується
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ValueError: cancel у стані «в дорозі» заборонено
 </code></pre></div>
 <h2 id="стан-ролі-й-схема">Стан: ролі й схема<a class="headerlink" href="#стан-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
@@ -3246,7 +3382,7 @@
 </tr>
 <tr>
 <td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Замовлення (діаграма станів з розділу <a href="../../foundations/uml/">«UML діаграма класів і послідовності: зв'язки і приклади»</a>): <code>cancel()</code> у стані «нове» — безкоштовно, у «готується» — зі штрафом, у «в дорозі» — заборонено. У кожному методі <code>if status == ...</code> на п'ять гілок</td>
+<td>Замовлення (діаграма станів з розділу <a href="../../foundations/uml/">«UML діаграма класів і послідовності: зв'язки і приклади»</a>): <code>cancel()</code> у стані «нове» — безкоштовно, у «готується» — зі штрафом, у «в дорозі» — заборонено. У першій версії правила розкидано між методами</td>
 </tr>
 <tr>
 <td><strong>Учасники</strong></td>
@@ -3294,7 +3430,6 @@
     Cooking --&gt; OnTheWay : next()
     Cooking --&gt; Cancelled : cancel() штраф 50%
     OnTheWay --&gt; Delivered : next()
-    OnTheWay --&gt; OnTheWay : cancel() заборонено
     Delivered --&gt; [*]
     Cancelled --&gt; [*]</code></pre>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
@@ -3310,8 +3445,16 @@
 <summary>Додаємо стан «чекає на кур'єра» між кухнею і дорогою. Що зміниться?</summary>
 <p>З'явиться новий клас, а <code>Cooking.next</code> поведе до нього. <code>Order</code> лишиться без змін.</p>
 </details>
-<p><strong>Зміни одну вимогу.</strong> Доставлене замовлення можна повернути протягом 14 днів. Новий стан, новий метод чи обидва?</p>
-<p><strong>Далі.</strong> Стан міняє себе сам. А коли спосіб обирає хтось ззовні: <a href="../strategy/">стратегія</a>.</p>
+<p><strong>Зміни одну вимогу.</strong> Додай «Чекає на кур’єра». У цьому стані можна передати пакунок кур’єру, а скасування вже заборонене. Перевір обидві дії й онови таблицю та схему. Чи довелося змінювати <code>Order</code>?</p>
+<p>Увечері Соломія надіслала фото сторінки 84. Під останнім рядком олівцем стояла маленька риска.</p>
+<p>«Це де Тарас засміявся?» — написала Анна.</p>
+<p>«Ні. Це де я нарешті дочитала. Він попросив почати спочатку».</p>
+<p>Максим повернув Анні п’ять карток. На звороті однієї було «П’ятниця, 10:00. Читаю я».</p>
+<p>— А цю я залишу, — сказала вона й поклала її в книжку.</p>
+<p>Ірина тим часом поклала поруч два тарифи перевізників.</p>
+<p>— Замовлення ще нове. Можеш порахувати ту саму доставку спершу за одним тарифом, потім за другим?</p>
+<p>— А що змінилося в самому замовленні? — Анна вже потягнулася по чисту картку й зупинилася.</p>
+<p><strong>Далі.</strong> <a href="../strategy/">Хто обирає спосіб обчислення? Стратегія (Strategy)</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
