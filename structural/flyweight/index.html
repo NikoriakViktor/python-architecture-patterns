@@ -1240,6 +1240,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#one-taxi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Неділя. Я натиснула на одну
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#спільне-окремо-своє-окремо" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1247,6 +1258,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Спільне окремо, своє окремо">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#перевірка-на-ста-тисячах-поїздок" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевірка на ста тисячах поїздок
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1280,6 +1308,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="🧭 Перевір розуміння">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#коли-однакове-має-залишитися-окремим" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли однакове має залишитися окремим
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2933,6 +2978,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#one-taxi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Неділя. Я натиснула на одну
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#спільне-окремо-своє-окремо" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2940,6 +2996,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Спільне окремо, своє окремо">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#перевірка-на-ста-тисячах-поїздок" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Перевірка на ста тисячах поїздок
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2973,6 +3046,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="🧭 Перевір розуміння">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#коли-однакове-має-залишитися-окремим" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Коли однакове має залишитися окремим
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3084,121 +3174,173 @@
 
 <h1 id="патерн-легковаговик-flyweight-на-python-економія-памяті">Патерн Легковаговик (Flyweight) на Python: економія пам'яті<a class="headerlink" href="#патерн-легковаговик-flyweight-на-python-економія-памяті" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Легковаговик заощаджує пам'ять, коли об'єктів дуже багато, а дані в них повторюються. Однакову незмінну частину зберігають один раз і ділять між усіма, а власну тримають окремо. У Python для цього вистачає функції з <code>functools.cache</code>. Для сотень об'єктів він не потрібен.</p>
-<p>Ірина хоче бачити на карті всі поїздки за день. Їх сто тисяч, і кожна точка має свою іконку й колір. Карта відкривається, але вкладка браузера з'їдає всю пам'ять ноутбука.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">PlainMarker</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">icon</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">icon</span><span class="p">,</span> <span class="n">color</span>
+<h2 id="one-taxi">Неділя. Я натиснула на одну<a class="headerlink" href="#one-taxi" title="Permanent link">&para;</a></h2>
+<p>У неділю Анна поклала телефон на дальній край <a href="../facade/#two-coffees">лавки</a>, увімкнула таймер і сіла поруч із Максимом. У кадр потрапили два рукави, кінчик синього олівця й вузька смужка порожньої алеї.</p>
+<p>— А де лавка? — спитав Максим.</p>
+<p>— Під нами. Двічі ми вже дивилися на неї. Я хотіла побачити, що видно з неї, коли ми тут удвох.</p>
+<p>Він розсунув пальцями зображення.</p>
+<p>— Олівець мій.</p>
+<p>— Тепер у тебе є доказ.</p>
+<p>У понеділок Ірина попросила Анну показати на карті сто тисяч поїздок за день. Жовтим позначити звичайні таксі, синім — доступні для пасажирів на кріслах колісних. Натискаєш на машину, довкола неї з’являється кільце, праворуч відкривається номер поїздки.</p>
+<p>Анна спершу дала кожній точці власний об’єкт із малюнком і кольором. Потім подивилася на тисячі однакових жовтих машин.</p>
+<p>— Навіщо я стільки разів створюю те саме? Зроблю одну жовту машину на всіх. Для перевірки вистачить трьох поїздок.</p>
+<p>Вона винесла в окремий список номери й координати. Значок разом із позначкою вибору залишила в словнику.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">taxi</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"yellow"</span><span class="p">,</span> <span class="s2">"selected"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">rides</span> <span class="o">=</span> <span class="p">[</span><span class="n">taxi</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">rides</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"selected"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">markers</span> <span class="o">=</span> <span class="p">[</span><span class="n">PlainMarker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)]</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"об'єктів:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="nb">id</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">markers</span><span class="p">}))</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"різних за змістом:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({(</span><span class="n">m</span><span class="o">.</span><span class="n">icon</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">markers</span><span class="p">}))</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">([</span><span class="n">ride</span><span class="p">[</span><span class="s2">"selected"</span><span class="p">]</span> <span class="k">for</span> <span class="n">ride</span> <span class="ow">in</span> <span class="n">rides</span><span class="p">])</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">rides</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">rides</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>об'єктів: 100000
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>різних за змістом: 1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[True, True, True]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>True
 </code></pre></div>
+<p>— Я натиснула на одну, — сказала Соломія. — Номер праворуч вісімнадцять. А кільце є і в сімнадцятої. Яку з них я зараз відкрию?</p>
+<p>Анна повернула кожній поїздці власну копію словника. Зайві кільця зникли. На екрані знову було сто тисяч словників.</p>
+<p>— Додам до ключа номер поїздки. Тоді точно не переплутаю.</p>
+<p>Написала на папері «жовта, 17», «жовта, 18», «жовта, 19». Повільно закреслила номери. Дописала координати.</p>
+<p>— Ці дві забирали людей біля однієї аптеки, — нагадала Соломія.</p>
+<p>Анна відклала олівець.</p>
+<p>— Як тільки відрізняю одну поїздку від іншої, зникає вся економія. Щойно дозволяю їм бути однаковими, не можу вибрати одну. І колір, і кільце я бачу на значку. Чому одне з них можна залишити там, а друге ні?</p>
 <blockquote>
-<p>🤔 <strong>Як думаєш:</strong> сто тисяч об'єктів, і всі кажуть те саме. Що в точці справді своє, а що можна мати одне на всіх?</p>
+<p>Затули номери й координати. Що ти можеш надрукувати наперед, ще до першої поїздки? А чого не знатимеш навіть після останньої, доки Соломія не торкнеться екрана?</p>
 </blockquote>
-<p>Свої лише координати. Жовте таксі всюди однакове, тож досить одного об'єкта, на який посилаються всі точки.</p>
+<p>Соломія дістала з торби читацький квиток. У бібліотеці після дитячого читання дітям дозволили самим ставити штамп на закладках. На звороті її квитка теж сиділа крива сова.</p>
+<p>— Тарас так старався поставити рівно, що аж язика прикусив.</p>
+<p>Анна поклала поруч два аркуші й намалювала по сові. Одну обвела синім.</p>
+<p>— Якби я домалювала коло на самому штампі, усі наступні сови були б у колі. А я хочу обвести тільки цей відбиток.</p>
+<p>Вона розділила сторінку навпіл.</p>
+<p>— Ліворуч те, що можна виготовити заздалегідь. Малюнок таксі й колір. Праворуч те, що стосується конкретної поїздки. Її номер, місце і те, чи вибрала її Соломія. Навіть якщо дві машини стояли в одній точці, я маю право обвести одну.</p>
+<p>— Скільки замовиш штампів?</p>
+<p>— Два. І сто тисяч місць для відбитків.</p>
+<p>Спільний об’єкт, який Анна щойно відділила від конкретної поїздки, називають <strong>Легковаговиком (Flyweight)</strong>.</p>
 <h2 id="спільне-окремо-своє-окремо">Спільне окремо, своє окремо<a class="headerlink" href="#спільне-окремо-своє-окремо" title="Permanent link">&para;</a></h2>
+<p>У стилі <code>MarkerType</code> живе <strong>внутрішній стан</strong>. Він має сенс без жодної поїздки. У точці <code>Point</code> зберігається <strong>зовнішній стан</strong> щодо стилю. У цій вправі карту переглядає одна людина.</p>
+<p>Перед запуском передбач дві відповіді. Чи є поїздки 17 і 18 одним об’єктом? А їхній стиль?</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                       <span class="c1"># незмінний — можна ділити</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">MarkerType</span><span class="p">:</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">icon</span><span class="p">:</span> <span class="nb">str</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">color</span><span class="p">:</span> <span class="nb">str</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nd">@cache</span>                                        <span class="c1"># FlyweightFactory</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nd">@cache</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">marker</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">return</span> <span class="n">MarkerType</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">)</span>        <span class="c1"># без __dict__ — менше пам'яті</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">kind</span><span class="p">):</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">kind</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">50</span> <span class="o">+</span> <span class="n">i</span> <span class="o">/</span> <span class="mf">1e5</span><span class="p">,</span> <span class="mf">30.5</span><span class="p">,</span> <span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">else</span> <span class="n">marker</span><span class="p">(</span><span class="s2">"🍲"</span><span class="p">,</span> <span class="s2">"зелений"</span><span class="p">))</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>          <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)]</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">kinds</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">}</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="s2">"точок,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinds</span><span class="p">),</span> <span class="s2">"об'єкти маркерів"</span><span class="p">)</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">ride_id</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">kind</span><span class="p">:</span> <span class="n">MarkerType</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">selected</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mf">49.84</span><span class="p">,</span> <span class="mf">24.03</span><span class="p">,</span> <span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">))</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mf">49.84</span><span class="p">,</span> <span class="mf">24.03</span><span class="p">,</span> <span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">))</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">b</span><span class="o">.</span><span class="n">selected</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">b</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">selected</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">selected</span><span class="p">)</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">MarkerType</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">))</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> точок 100 000. Скільки об'єктів <code>MarkerType</code> створить програма?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>100000 точок, 2 об'єкти маркерів
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>False True
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>False True
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>True
 </code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>Два, бо в прикладі два види маркерів. <code>@cache</code> віддає вже створений об'єкт для тих самих значень.</p>
-</details>
-<p>Спільний незмінний об'єкт, на який посилаються тисячі інших, зветься <strong>легковаговиком</strong>.</p>
+<p>Оператор <code>is</code> перевіряє, чи обидва посилання ведуть до одного об’єкта. Оператор <code>==</code> тут порівнює значення полів. Новий стиль в останньому рядку має ті самі значення, хоча створений окремо.</p>
+<p><code>@cache</code> запам’ятовує результат функції для кожної пари аргументів. <code>frozen=True</code> забороняє звичайне переприсвоєння полів стилю. Обидва поля тут є незмінними рядками. Список усередині такого класу все ще можна було б змінити.</p>
+<h3 id="перевірка-на-ста-тисячах-поїздок">Перевірка на ста тисячах поїздок<a class="headerlink" href="#перевірка-на-ста-тисячах-поїздок" title="Permanent link">&para;</a></h3>
+<p>Кожна четверта машина синя. Координати утворюють умовну сітку. Скільки об’єктів стилю має залишитися після вибору однієї машини?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">make_style</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">100_000</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">points</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="n">color</span> <span class="o">=</span> <span class="s2">"blue"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">"yellow"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="n">lat</span> <span class="o">=</span> <span class="mf">49.8</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">//</span> <span class="mi">400</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10_000</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="n">lon</span> <span class="o">=</span> <span class="mf">24.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">%</span> <span class="mi">400</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10_000</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">make_style</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="n">color</span><span class="p">)))</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">return</span> <span class="n">points</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">points</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">marker</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">selected</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="nb">len</span><span class="p">({</span><span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">}))</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">selected</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">))</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">points</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>100000 2
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>1
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>False
+</code></pre></div>
+<p>— А якщо ключем зробити тільки малюнок? — спитала Соломія.</p>
+<p>— У синьої й жовтої машини він той самий. Яка першою потрапить у кеш, такого кольору будуть обидві.</p>
+<p>Занадто короткий ключ змішує різні стилі. Занадто докладний, наприклад із номером поїздки, створює окремий запис для кожного виклику. У <code>@cache</code> немає обмеження розміру, тому тут важливо знати, скільки різних ключів можливі.</p>
 <h2 id="скільки-памяті-заощаджено">Скільки пам'яті заощаджено<a class="headerlink" href="#скільки-памяті-заощаджено" title="Permanent link">&para;</a></h2>
-<p>Не вірмо на слово, а виміряймо. <code>tracemalloc</code> рахує, скільки пам'яті взяв код:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tracemalloc</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">memory</span><span class="p">(</span><span class="n">build</span><span class="p">):</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="c1"># тримаємо, поки міряємо</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">build</span><span class="p">()</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">size</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">return</span> <span class="n">size</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">own</span> <span class="o">=</span> <span class="n">memory</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">PlainMarker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)])</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">shared</span> <span class="o">=</span> <span class="n">memory</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"жовтий"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)])</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"спільний маркер легший більш ніж у 5 разів:"</span><span class="p">,</span> <span class="n">own</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">shared</span><span class="p">)</span>
+<p>— У п’ятдесят тисяч разів? — Соломія поділила сто тисяч на два.</p>
+<p>— Це ми порахували штампи. А папір?</p>
+<p>В обох запусках будуємо ті самі точки. Спершу передаємо конструктор <code>MarkerType</code>, потім функцію <code>marker</code>. Обидві версії використовують <code>slots=True</code>, тож вплив <code>__slots__</code> на розміщення полів однаковий. Перед вимірюванням очищаємо кеш. Запускай блоки по черзі в одному сеансі Python 3.10 або новішої версії.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tracemalloc</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">make_style</span><span class="p">):</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">marker</span><span class="o">.</span><span class="n">cache_clear</span><span class="p">()</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="n">data</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">make_style</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="n">current</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">return</span> <span class="n">current</span><span class="p">,</span> <span class="n">peak</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="n">own</span><span class="p">,</span> <span class="n">own_peak</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">MarkerType</span><span class="p">)</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="n">shared</span><span class="p">,</span> <span class="n">shared_peak</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">marker</span><span class="p">)</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">shared</span> <span class="o">&lt;</span> <span class="n">own</span><span class="p">)</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">marker</span><span class="o">.</span><span class="n">cache_info</span><span class="p">()</span><span class="o">.</span><span class="n">misses</span><span class="p">,</span> <span class="n">marker</span><span class="o">.</span><span class="n">cache_info</span><span class="p">()</span><span class="o">.</span><span class="n">hits</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>спільний маркер легший більш ніж у 5 разів: True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>True
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2 99998
 </code></pre></div>
-<p>У другому випадку на кожну точку припадає лише посилання у списку. Для сотні точок ця економія непомітна, тож спершу міряй, а потім ускладнюй.</p>
+<p>У контрольному запуску на CPython 3.12.16 окремі стилі дали <strong>19,83 МіБ</strong>, спільні — <strong>15,25 МіБ</strong>. Різниця становила приблизно 4,58 МіБ. Щоб побачити власні числа, виконай <code>print(own / 2**20, shared / 2**20)</code> після блоку.</p>
+<p><code>tracemalloc</code> тут показує обсяг відстежуваних виділень Python на момент, коли список ще існує. Пік збережено окремо. Результат залежить від середовища. Пам’ять вкладки браузера й швидкість відображення карти ми не вимірювали. Два промахи кешу означають створення двох стилів у цьому послідовному запуску. Решта 99 998 звернень знайшли готовий стиль.</p>
 <h2 id="легковаговик-ролі-й-схема">Легковаговик: ролі й схема<a class="headerlink" href="#легковаговик-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Картка</th>
-<th></th>
+<th>Роль</th>
+<th>У прикладі</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Намір</strong></td>
-<td>Тримати мільйони дрібних об'єктів, ділячи між ними <strong>спільний незмінний стан</strong></td>
+<td>Внутрішній стан</td>
+<td><code>MarkerType</code> зберігає значок і колір</td>
 </tr>
 <tr>
-<td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Карта міста показує 100 000 точок поїздок за день. Кожна точка має координати (унікальні) і «тип маркера» — іконку, колір, підпис (їх лише 3 види). Зберігати іконку в кожній точці — марнувати пам'ять</td>
+<td>Фабрика</td>
+<td><code>marker(icon, color)</code> повертає спільний стиль за ключем</td>
 </tr>
 <tr>
-<td><strong>Учасники</strong></td>
-<td><code>Flyweight</code> (внутрішній, спільний, <strong>незмінний</strong> стан: тип маркера); <code>FlyweightFactory</code> (віддає вже створений легковаговик за ключем); <code>Context</code> (зовнішній, унікальний стан: координати + посилання на легковаговик)</td>
+<td>Контекст</td>
+<td><code>Point</code> тримає номер, координати, вибір і посилання на стиль</td>
 </tr>
 <tr>
-<td><strong>Коли брати</strong></td>
-<td>об'єктів дуже багато, а більша частина їхнього стану повторюється</td>
+<td>Коли варто</td>
+<td>Вимірювання показує помітні витрати на численні повтори</td>
 </tr>
 <tr>
-<td><strong>Коли не брати</strong></td>
-<td>об'єктів сотні — економія не варта складності</td>
-</tr>
-<tr>
-<td><strong>Пітонічно</strong></td>
-<td>кеш-фабрика (<code>functools.cache</code>), <code>__slots__</code>, кортежі; так само Python ділить малі цілі й інтерновані рядки</td>
+<td>Коли зайве</td>
+<td>Кожен стиль відрізняється або витрати на кеш перекривають економію</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Канонічна структура GoF:</strong></p>
 <pre class="mermaid"><code>classDiagram
     direction LR
     class FlyweightFactory {
@@ -3215,37 +3357,43 @@
     }
     FlyweightFactory o-- Flyweight
     Context --&gt; Flyweight : спільний</code></pre>
-<p><strong>У «Смачно + Таксі»</strong> — діаграма об'єктів: багато точок, кілька маркерів (показано два з трьох видів):</p>
+<p><strong>Перші чотири точки до вибору</strong></p>
 <pre class="mermaid"><code>flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    P1["point 1&lt;br&gt;50.46, 30.51"] --&gt; T["taxi : MarkerType&lt;br&gt;🚕 жовтий"]
-    P2["point 2&lt;br&gt;50.45, 30.52"] --&gt; T
-    P3["point 3&lt;br&gt;50.44, 30.50"] --&gt; F["food : MarkerType&lt;br&gt;🍲 зелений"]
-    P4["… ще 99 997 точок"] --&gt; T
-    P4 --&gt; F
-
-    class P1,P2,P3,P4 step
-    class T,F success</code></pre>
+    A["Point 0"] --&gt; Y["🚕 жовтий"]
+    B["Point 1"] --&gt; Y
+    C["Point 2"] --&gt; Y
+    D["Point 3"] --&gt; U["🚕 синій"]
+    classDef shared fill:#e3f2fd,stroke:#1565c0,color:#1a1a1a
+    class Y,U shared</code></pre>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<h3 id="коли-однакове-має-залишитися-окремим">Коли однакове має залишитися окремим<a class="headerlink" href="#коли-однакове-має-залишитися-окремим" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Театр.</strong> Двоє купили квитки на ту саму виставу. Чи можна зберігати в спільній афіші ряд, місце й позначку «вже зайшов»? Що станеться після першого сканування?</li>
+<li><strong>Друкарня.</strong> У слові «мама» дві літери «м». Шрифт і кегль однакові. Редактор виділив другу «м». Що може залишитися спільним?</li>
+<li><strong>Гідропости.</strong> Два пости одночасно показали 120 см. Чи належить рівень води до стилю значка? Що станеться, коли на одному посту рівень зросте до 135 см?</li>
+<li><strong>Два диспетчери.</strong> Соломія вибрала поїздку 18, а Анна дивиться на ту саму карту з іншого комп’ютера. Де тепер тримати вибір?</li>
+</ol>
 <details>
-<summary>Чому <code>MarkerType</code> мусить бути незмінним?</summary>
-<p>Один об'єкт ділять десятки тисяч точок. Зміна кольору в одній перефарбувала б усі.</p>
+<summary>Звір свої відповіді з Анниними</summary>
+<p>Афіша спільна. Місце та факт входу належать квитку на конкретний сеанс. Інакше перший глядач погасить чужий квиток.</p>
+<p>Контур літери за однакових параметрів можна використати повторно. Позиція кожного входження своя, виділення належить поточному редактору.</p>
+<p>Для постів спільним може бути умовний знак. Значення, час і код поста належать спостереженню. Однакові числа сьогодні не пов’язують завтрашні виміри.</p>
+<p>Якщо сервер віддає обом одну модель, прибери <code>selected</code> зі спільних точок. Для одиночного вибору кожне вікно карти може зберігати власний <code>selected_ride_id</code> і порівнювати його з номером під час малювання.</p>
 </details>
-<details>
-<summary>Що зміниться, якщо прибрати <code>@cache</code>?</summary>
-<p>Маркери лишаться рівними за значенням, але кожна точка отримає власний об'єкт. Економія зникне.</p>
-</details>
-<details>
-<summary>Чому координати не можна винести в легковаговик?</summary>
-<p>У кожної точки вони свої, ділити нічого. У спільну частину йде тільки те, що повторюється.</p>
-</details>
-<p><strong>Зміни одну вимогу.</strong> Кожна точка має показувати ще й час поїздки. Це спільний стан чи власний? А назва району?</p>
-<p><strong>Далі.</strong> Тут кеш тримає об'єкти. А якщо запам'ятовувати треба відповіді повільного сервісу: <a href="../proxy/">заступник</a>.</p>
+<p><strong>Зміни одну вимогу.</strong> Для другої поїздки уточнили тип машини. Як змінити тільки її стиль, зберігши першу жовтою?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">second</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">marker</span><span class="p">(</span><span class="s2">"🚕"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">second</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">second</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>yellow blue
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>False
+</code></pre></div>
+<p>Анна закрила карту. На телефоні чекала світлина двох закладок із совами. На одній Тарас дописав «Сьогодні о сьомій?». На другій Соломія намалювала стрілку до знайомої кав’ярні й поставила «18:45».</p>
+<p>«А чому раніше?» — спитала Анна.</p>
+<p>«Хочу хоч раз прийти першою».</p>
+<p>За хвилину написала Ірина. «Партнер каже, що ми знову запитуємо те саме меню. Ти ж його вже зберігала?»</p>
+<p><strong>Далі.</strong> Де ще, крім сторінки меню, програма звертається до партнера? <a href="../proxy/">Заступник (Proxy)</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
