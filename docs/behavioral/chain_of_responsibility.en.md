@@ -352,7 +352,7 @@ Iryna handed them one more exercise. A dispatcher had added uzvar to the wrong o
 
 Anna moved the strips from right to left. The uzvar was still on the bill.
 
-**Next.** What should we remember when adding uzvar so we can remove that exact item later? [Command](command.md).
+**Next.** What should we remember when adding uzvar so we can remove that exact item later? [Command](command.md#two-drinks).
 
 <!-- links -->
 
