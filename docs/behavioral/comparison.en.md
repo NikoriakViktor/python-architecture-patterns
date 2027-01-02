@@ -7,7 +7,7 @@ description: "How Strategy differs from State, Command from Strategy, Observer f
 
 **In short.** The caller chooses a strategy, and a state changes itself. A command says what to do, a strategy says in what way. An observer only reports an event, a mediator decides what happens next.
 
-Anna draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."
+After [talking to Marta Petrivna](visitor.md#packing), Anna looks through her notebook for two examples to show Solomiia. She draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."
 
 ## Strategy or State: who changes the object inside
 

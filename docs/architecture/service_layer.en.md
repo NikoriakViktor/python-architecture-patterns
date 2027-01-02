@@ -7,7 +7,7 @@ description: "The Service Layer pattern in Python: one use case for the website,
 
 **In short.** A service layer gathers the steps of one use case into one function, for example `cancel_order`. The site, the bot and the tests call it, so they behave the same way. The function knows nothing about HTTP and does not hold the rules: the model checks them, and the entrance chooses the response code.
 
-The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"
+Anna recreates an old Smachno failure for Solomiia. The order is already on the stove, and the customer cancelled it in Telegram and got the money back. The website does not allow this: Anna added a check in the summer. "The check is there," she says. "It is at one door," answers Maksym. "How many doors do we have?"
 
 | Card | |
 |---|---|
@@ -250,7 +250,7 @@ It may, but watch the `commit`: if the inner one has saved its part and the oute
 
 </details>
 
-**Change one requirement.** Iryna, the manager, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?
+**Change one requirement.** Iryna, the café owner, may cancel an order even when it is being cooked. What changes in the entrance, in the service and in the model?
 
 **What comes next.** There is one scenario for every entry point. Yet after it an SMS must be sent and points added, and the service grows again: [events](domain_events.md).
 

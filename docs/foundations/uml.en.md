@@ -7,7 +7,7 @@ description: "How to read and draw UML: a class diagram, six relationships, mult
 
 **In short.** A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.
 
-Maksym explains the system to Anna: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.
+Anna picked a familiar example from Smachno to practise UML. Maksym describes it aloud: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.
 
 > **Predict first:** Maksym said "has" three times. What different things hide behind this word? Does a dish disappear without its menu? And a courier without a restaurant?
 

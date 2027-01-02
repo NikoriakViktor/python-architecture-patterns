@@ -461,7 +461,7 @@ The allowed transitions are now in **one** place, and they match the diagram lin
 
 ## Step 4: splitting `DeliveryService` into Repository, Observer, Service Layer
 
-The fourth and fifth requirements: Telegram, a database, and tests without them. Anna writes the first test of the old service:
+The fourth and fifth requirements: Telegram, a database, and tests without them. Anna shows Solomiia the first test for the practice copy of the old service:
 
 ```python
 def test_pickup_is_free():

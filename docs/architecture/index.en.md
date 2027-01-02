@@ -43,6 +43,8 @@ flowchart TD
     class G1,G2,G3,G4,G5 step
 ```
 
+Anna and Solomiia review requests at Bread Basket. To experiment with storage, payments and delivery, Anna opens a practice copy of the Smachno service. Here she can stop a till halfway through a write and reproduce the failure. In scenes with Dmytro and Maksym we’ll test the same principle on news corrections.
+
 ## Style and isolation
 
 **Ports and adapters** (the hexagonal architecture of Alistair Cockburn, 2005) is the same idea as the clean architecture from section [“Clean Architecture in Python: Example with Ports and Adapters”](../foundations/clean_architecture.md): the core declares **ports** (`abc.ABC` or `typing.Protocol`), and the outside world connects through **adapters** (a SQLAlchemy repository, a FastAPI route, a queue client).

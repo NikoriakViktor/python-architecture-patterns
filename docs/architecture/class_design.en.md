@@ -7,7 +7,7 @@ description: "How to design classes: start from a scenario, not from the tables.
 
 **In short.** Tables are designed from facts, and classes from behaviour. A class gets a different question: not "what does it store" but "what does it decide and which rule will it not let anyone break". A class that only holds fields leaves the rules without an owner, and they scatter across functions.
 
-The database schema of "Smachno" is ready, and Anna writes the classes: one per table, with the same fields. She puts the rule "you cannot refund more than was paid" into the function for the site. In June a support bot appears with its own refund function, written in a hurry. In July Iryna finds a payment of 155 UAH with 180 refunded. "But there was a check," says Anna. "It was in one of the two places," Maksym answers. "And who is *responsible* for this rule?"
+The practice schema for Smachno is ready, and Anna writes the classes: one per table, with the same fields. She puts the rule "you cannot refund more than was paid" into the function for the site. In June a support bot appears with its own refund function, written in a hurry. In July Iryna finds a payment of 155 UAH with 180 refunded. "But there was a check," says Anna. "It was in one of the two places," Maksym answers. "And who is *responsible* for this rule?"
 
 The examples on this page continue one another: run them from top to bottom. This chapter continues the [chapter on the database schema](schema_design.md): a rule about several rows was left there, one that the database cannot check.
 

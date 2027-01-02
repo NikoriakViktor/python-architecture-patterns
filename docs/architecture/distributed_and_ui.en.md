@@ -7,7 +7,7 @@ description: "Patterns of distributed systems and APIs: Circuit Breaker, Saga, R
 
 **In short.** These patterns live between programs, where the network can lose a request or a response. Retry repeats after a short failure, Circuit Breaker stops bothering a dead service, an idempotency key does not let you charge money twice, Saga cancels the steps already done. While there is one application, you do not need most of them.
 
-Olena pays for her borscht. The bank took the money, but the answer got lost in the network. The program thinks there was no payment and politely tries again.
+Anna replays a payment from an old exercise in a test environment. Olena pays for her borscht. The bank took the money, but the answer got lost in the network. The program thinks there was no payment and politely tries again.
 
 ```python
 class Bank:

@@ -9,6 +9,8 @@ description: "Відкрита книга про архітектуру й па�
 
 ## Сьомий столик
 
+Анна прийшла у «Смачно» на сніданок. Відколи вона працювала аналітикинею «Хлібного кошика», Ірина завжди питала з порога, як там у фонді. Сьогодні почала з іншого.
+
 — Анно, тільки ти йому не кажи, що я тобі сказала. Він уже вдруге снідає.
 
 Ірина відступила від дверей, і Анна побачила Максима.
@@ -380,6 +382,8 @@ description: "Відкрита книга про архітектуру й па�
 Для тих, хто вже пише класи на Python і має проєкт, який стає важко змінювати. Якщо класи, наслідування чи `@property` ще нові, почни з розділів про [класи](https://nikoriak.dev/python-fundamentals/05_oop/01_classes/) і [наслідування](https://nikoriak.dev/python-fundamentals/05_oop/03_inheritance_polymorphism/) у книзі Python Fundamentals.
 
 ## З чого почати
+
+**Якщо стежиш за героями**, іди за посиланнями з днями тижня. Після вечора в кіно й пропозиції Дмитра в Максима починається [пробна робота](foundations/clean_architecture.md#preview). Далі йдуть [виправлення новини](architecture/unit_of_work.md#olena), [історія з ящиками](architecture/domain_events.md#correction), [субота](saturday.md), [неділя](sunday.md) й [понеділок у фонді](behavioral/observer.md#crates). Після [двох сум](architecture/cqrs_and_events.md#summary) повернися до [вівторка з візками](foundations/four_questions.md#abstraction). Розділи у змісті згруповано за темами.
 
 - **Читаєш підряд:** [що таке патерн](foundations/what_is_a_pattern.md), далі [чиста архітектура](foundations/clean_architecture.md) і [SOLID](foundations/solid.md).
 - **Є біль у коді:** таблиця [«Як обрати патерн»](choosing/how_to_choose.md) веде від проблеми до патерну.

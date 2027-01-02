@@ -7,7 +7,7 @@ description: "An agent wrote working code and broke the layers. Move architectur
 
 **In short.** An agent stops when the work *looks* done. A rule written only as text may go unnoticed, or the agent may decide that it does not apply here. So architecture rules move to where a machine enforces them: a structure test, an import linter, a check in CI. This is useful without agents too, but with them it becomes necessary, because more code gets written than a person can read.
 
-Anna gives an agent a task: "after the payment, send a message to Telegram". A minute later the code is ready and the tests are green. Maksym opens the change and sees an import of the Telegram adapter in the first line of `domain/order.py`. "But the README says the domain knows nothing about adapters," says Anna. "It does," Maksym agrees. "And who checks it?"
+In the practice repository Anna gives an agent a task: "after the payment, send a message to Telegram". A minute later the code is ready and the tests are green. Maksym opens the change and sees an import of the Telegram adapter in the first line of `domain/order.py`. "But the README says the domain knows nothing about adapters," says Anna. "It does," Maksym agrees. "And who checks it?"
 
 The examples on this page continue one another: run them from top to bottom. They create a small project in a temporary folder and delete it at the end.
 

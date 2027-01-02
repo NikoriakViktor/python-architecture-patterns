@@ -7,7 +7,7 @@ description: "The Interpreter pattern in Python: a small language of rules, an e
 
 ## Wednesday. Does Maksym get a discount? { #daytime-vip }
 
-At ten Anna found the [envelope](command.md#two-drinks) at her place. There was a tick beneath “Return to Anna”. Maksym sat opposite her. He hadn’t ordered the second coffee yet.
+At ten Anna arrived at Smachno for breakfast with Maksym. At her seat she found the [envelope](command.md#two-drinks) at her place. There was a tick beneath “Return to Anna”. Maksym sat opposite her. He hadn’t ordered the second coffee yet.
 
 “Why wait?”
 

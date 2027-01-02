@@ -7,7 +7,7 @@ description: "The Repository pattern in Python with SQLite: hide SQL behind get 
 
 **In short.** A repository hides the database behind a few methods, for example `get` and `save`. The use case asks for an order and knows nothing about SQL, and in tests a dictionary replaces the database. You need it when there are rules you want to check without a database; for simple forms an ORM is enough.
 
-Anna writes a test for one sentence: "a paid order cannot be paid twice". The test takes thirty lines: create a database, a table and a row, call the function, read the row back. "Are you testing the rule or SQLite?" asks Maksym.
+Anna picks one rule from the practice project and writes a test: "a paid order cannot be paid twice". The test takes thirty lines: create a database, a table and a row, call the function, read the row back. "Are you testing the rule or SQLite?" asks Maksym.
 
 | Card | |
 |---|---|

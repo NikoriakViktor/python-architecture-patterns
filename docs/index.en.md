@@ -9,6 +9,8 @@ description: "An open book on architecture and design patterns in Python: clean 
 
 ## Table seven
 
+Anna came to Smachno for breakfast. Ever since she’d become an analyst at Bread Basket, Iryna’s first question had always been how things were going at the foundation. Today she had something else to say.
+
 “Anna, don’t tell him I told you. He’s on his second breakfast.”
 
 Iryna stepped away from the door and Anna saw Maksym.
@@ -380,6 +382,8 @@ In this book Anna works out how to split a program into layers, which design pat
 For people who already write classes in Python and have a project that is getting hard to change. If classes, inheritance or `@property` are still new to you, start with the chapters on [classes](https://nikoriak.dev/python-fundamentals/en/05_oop/01_classes/) and [inheritance](https://nikoriak.dev/python-fundamentals/en/05_oop/03_inheritance_polymorphism/) in Python Fundamentals.
 
 ## Where to start
+
+**To follow the characters**, take the links marked with weekdays. After Friday at the cinema and Dmytro’s offer, Maksym starts [a trial assignment](foundations/clean_architecture.md#preview). Follow [the news correction](architecture/unit_of_work.md#olena), [the crates](architecture/domain_events.md#correction), [Saturday](saturday.md), [Sunday](sunday.md) and [Monday at Bread Basket](behavioral/observer.md#crates). After [the two totals](architecture/cqrs_and_events.md#summary), return to [Tuesday with the carts](foundations/four_questions.md#abstraction). The contents group chapters by topic.
 
 - **Reading in order:** [what a pattern is](foundations/what_is_a_pattern.md), then [clean architecture](foundations/clean_architecture.md) and [SOLID](foundations/solid.md).
 - **Something hurts in your code:** the table in [Which Design Pattern to Use: a Table from Problem to Pattern](choosing/how_to_choose.md) leads from the problem to the pattern.

@@ -7,7 +7,7 @@ description: "When a class with one method is needless: functions as arguments, 
 
 **In short.** If a class has only one method and no state, in Python a plain function replaces it: you can pass it as an argument and put it into a dictionary. A closure or `functools.partial` remembers the settings. A class is needed when there is state or several related actions.
 
-"Smachno" has three discounts, and Anna writes them "as in the book about patterns": an interface and a class for each.
+Anna shows Solomiia her first attempt at writing the three Smachno discounts "as in the book about patterns": an interface and a class for each.
 
 ```python
 from abc import ABC, abstractmethod

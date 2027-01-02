@@ -7,7 +7,7 @@ description: "The Unit of Work pattern in Python with SQLite: a context manager,
 
 **In short.** A Unit of Work unites all the changes of one use case: either everything is saved or nothing. In Python it is a context manager: `commit()` is called explicitly, and leaving without it returns the database to its initial state. It cannot undo an SMS or a payment, so do those after `commit`.
 
-The courier Taras delivered an order and took the cash. In the program the order is "delivered", and the courier's cash does not include the money. "The program crashed right in the middle," says Anna. "What is the middle?" asks Maksym. "Who allowed it to save a half?"
+In the Smachno test data, a fictional courier named Taras delivered an order and took cash. In the program the order is "delivered", and the courier's cash does not include the money. "The program crashed right in the middle," says Anna. "What is the middle?" asks Maksym. "Who allowed it to save a half?"
 
 | Card | |
 |---|---|

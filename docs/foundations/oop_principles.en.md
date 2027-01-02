@@ -7,7 +7,7 @@ description: "The four OOP principles with Python examples: encapsulation, abstr
 
 **In short.** There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.
 
-Olena has 100 UAH in her "Smachno" wallet. Anna stores it in the simplest way, in a dictionary:
+In an exercise from Anna’s old notebook, Olena has 100 UAH in her Smachno wallet. Anna stores it in the simplest way, in a dictionary:
 
 ```python
 wallet = {"balance": 100}

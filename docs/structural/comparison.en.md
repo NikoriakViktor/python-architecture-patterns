@@ -97,7 +97,7 @@ She wrote one question on the back of both cards. **If we remove this object, wh
 
 ## Four wrappers around one kitchen
 
-That morning Solomiia brought in a paper bag from the café. Taras had written “Until eleven” on it. Inside was a cookie.
+Over breakfast at Smachno, Solomiia set a paper bag on their table. Taras had written “Until eleven” on it. Inside was a cookie.
 
 “He brought me flowers yesterday and today I’m reading the small print,” she said. “It’s past eleven. Can I still get a latte?”
 
