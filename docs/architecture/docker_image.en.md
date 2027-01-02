@@ -142,7 +142,11 @@ COPY key.txt /tmp/key.txt
 RUN echo "using $TOKEN" > /dev/null && rm /tmp/key.txt
 ```
 
+Save this Dockerfile in a new, empty directory. Use only the dummy value below. Before inspecting the history, build the image in that directory.
+
 ```bash
+printf '%s\n' demo-token > key.txt
+docker build --build-arg TOKEN=demo-token -t cafe:sec .
 docker history --no-trunc --format '{{.CreatedBy}}' cafe:sec | head -2
 ```
 
@@ -156,14 +160,12 @@ The token is visible in the history. The deleted file is still there too: it was
 ### Data
 
 ```bash
-docker run --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
-docker rm cafe
+docker run --rm --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
 docker run --rm --name cafe python:3.14-slim cat /srv/orders.txt
 ```
 
 ```text
 order-1
-cafe
 cat: /srv/orders.txt: No such file or directory
 ```
 

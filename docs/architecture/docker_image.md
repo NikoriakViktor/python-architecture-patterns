@@ -142,7 +142,11 @@ COPY key.txt /tmp/key.txt
 RUN echo "using $TOKEN" > /dev/null && rm /tmp/key.txt
 ```
 
+Збережи цей Dockerfile в новій порожній теці. Використовуй лише вигадане значення з прикладу. Перед переглядом історії збери образ у цій теці.
+
 ```bash
+printf '%s\n' demo-token > key.txt
+docker build --build-arg TOKEN=demo-token -t cafe:sec .
 docker history --no-trunc --format '{{.CreatedBy}}' cafe:sec | head -2
 ```
 
@@ -156,14 +160,12 @@ COPY key.txt /tmp/key.txt # buildkit
 ### Даних
 
 ```bash
-docker run --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
-docker rm cafe
+docker run --rm --name cafe python:3.14-slim sh -c 'echo order-1 > /srv/orders.txt; cat /srv/orders.txt'
 docker run --rm --name cafe python:3.14-slim cat /srv/orders.txt
 ```
 
 ```text
 order-1
-cafe
 cat: /srv/orders.txt: No such file or directory
 ```
 

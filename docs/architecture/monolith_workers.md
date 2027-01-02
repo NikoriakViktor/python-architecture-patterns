@@ -157,7 +157,7 @@ services:
 set -e
 docker compose up -d --build
 url=http://127.0.0.1:8000
-curl -fsS --retry 20 --retry-connrefused --retry-delay 1 "$url/openapi.json" -o /dev/null
+curl -fsS --retry 30 --retry-all-errors --retry-delay 1 "$url/openapi.json" -o /dev/null
 reply=$(curl -fsS -D /dev/stderr "$url/reports" -H 'content-type: application/json' -d '{"day":"2026-12-01"}')
 echo "$reply"
 id=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])' <<< "$reply")

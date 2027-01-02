@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import subprocess
 from run_examples import blocks
 
@@ -35,3 +36,24 @@ for suffix in (".md", ".en.md"):
     final = json.loads(output.splitlines()[-1])
     assert final["status"] == "done" and final["total"] == 305, output
     print(suffix, expected, final)
+
+# The first shell block is a deployment anecdote. Never restart a host service.
+
+for suffix in (".md", ".en.md"):
+    items = blocks(root / ("docker_image" + suffix))
+    deploy, kernel, history, data = [s for kind, s in items if kind == "bash"]
+    command("bash", "-n", "-c", deploy)
+    output = command("bash", "-ec", kernel, stdout=subprocess.PIPE).stdout.splitlines()
+    assert output[0] == output[2], output
+    slow, cached, full, token = [s for kind, s in items if kind == "dockerfile"]
+    assert full.strip() == Path("examples/cafe_workers/Dockerfile").read_text().strip()
+    for recipe in (slow, cached):
+        command("docker", "build", "-f", "-", ".", input=recipe, cwd="examples/cafe_workers")
+    with TemporaryDirectory() as d:
+        Path(d, "Dockerfile").write_text(token)
+        output = command("bash", "-ec", history, cwd=d, stdout=subprocess.PIPE).stdout
+        assert "demo-token" in output and "key.txt" in output, output
+    missing = subprocess.run(["bash", "-ec", data], capture_output=True, text=True)
+    assert missing.returncode == 1 and missing.stdout.strip() == "order-1", missing
+    assert "No such file or directory" in missing.stderr, missing.stderr
+    print(suffix, "image layers and container storage OK")
