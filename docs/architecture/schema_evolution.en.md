@@ -5,9 +5,17 @@ description: "Changing a database schema under a running application: migrations
 
 # Zero-Downtime Database Migrations: Expand, Migrate, Contract
 
-**In short.** A schema changes together with the application, and every change is recorded as a **migration**: a small script in the repository, applied once and in order. A dangerous change (rename, split, delete) is broken into steps, each compatible with both the old and the new code: **expand, migrate, contract**.
-
 Anna suggests replaying an old Smachno migration on the practice database: the column `phone` becomes `phone_number`. Anna writes one line of `ALTER TABLE`, updates the code and deploys. The site already runs the new version, and the till in the hall runs the old one for another minute. Three orders fail with an error during that minute. "But I changed both the database and the code," says Anna. "At the same moment?" asks Maksym. "There is one database, and there are always two versions of the code during a deployment."
+
+Anna tried replaying that minute backwards.
+
+“Code first and the new field is missing. Database first and the old one is gone. What can possibly go first?”
+
+> Draw the minute when both versions are live. Which name does each read?
+
+“For that minute I need both. Add a field, keep writes consistent, migrate the data. Retire the old field only after checking the last reader.”
+
+**In short.** A schema changes together with the application, and every change is recorded as a **migration**: a small script in the repository, applied once and in order. A dangerous change (rename, split, delete) is broken into steps, each compatible with both the old and the new code: **expand, migrate, contract**.
 
 The examples on this page continue one another: run them from top to bottom. They run on SQLite; a separate section covers what is specific to PostgreSQL.
 

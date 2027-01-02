@@ -5,8 +5,6 @@ description: "The four OOP principles with Python examples: encapsulation, abstr
 
 # OOP Principles in Python: Examples, Composition or Inheritance
 
-**In short.** There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.
-
 In an exercise from Anna’s old notebook, Olena has 100 UAH in her Smachno wallet. Anna stores it in the simplest way, in a dictionary:
 
 ```python
@@ -25,7 +23,15 @@ print(wallet["balance"])
 
 > **Predict first:** Python made no mistake, but the wallet should have refused the dinner. Where do you put the check: before the first line, before the second, or somewhere else? How many such places will there be in a year?
 
-If you check where the money is subtracted, every new file has to remember about it. It is safer when the wallet itself remembers. This is the first of the ideas that all patterns are made of.
+Anna counted out seventy hryvnias and tried to do it again.
+
+“I’d approve either purchase of seventy on its own. Who sees the thirty left after the first one?”
+
+> Imagine a third debit in a new file. What data must it change?
+
+“The same balance. I’ll have the wallet check that balance before each debit. After a refusal it must still hold thirty.”
+
+**In short.** There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.
 
 ## An object that protects itself
 

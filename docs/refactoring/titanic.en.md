@@ -5,8 +5,6 @@ description: "The Specification pattern in Python: conditions combined with &, |
 
 # Specification Pattern in Python: Filters You Can Combine
 
-**In short.** Specification turns a condition into an object that can be combined with `&`, `|` and `~`. A rule such as “a child” is described once, and a complex filter is built from ready parts. When there are only two questions, a plain filter is shorter.
-
 In the chapter [OOP on real data: the Titanic passengers](https://nikoriak.dev/python-fundamentals/en/05_oop/02_classes_titanic_lab/) the class `Passenger` was built from the rows of a table and used to analyze survival. A typical result of the first attempt:
 
 ```python
@@ -58,7 +56,15 @@ TypeError: '<' not supported between instances of 'NoneType' and 'int'
 
 > 🤔 **Predict first:** one passenger has no age. It is easy to add a check here. And in the next copied block, where the age appears again?
 
-The knowledge "the age may be unknown" should live once, in the condition "a child" itself. Then all the questions will use it in the same way.
+Anna compared passenger IDs in the two samples.
+
+“One report made the passenger with missing age an adult. Another lost them. Where can I fix ‘child’ once for both?”
+
+> Can two familiar conditions answer a question about children in third class?
+
+“I’ll define the age rule once and combine it with the class rule. I’ll check missing ages separately before computing a proportion.”
+
+**In short.** Specification turns a condition into an object that can be combined with `&`, `|` and `~`. A rule such as “a child” is described once, and a complex filter is built from ready parts. When there are only two questions, a plain filter is shorter.
 
 The pain: the parsing of a row lives outside the class; each new question ("children under 12 in class 3") is one more copied block "filter → compute the share". Together, these patterns remove both pains:
 

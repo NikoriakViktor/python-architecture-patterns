@@ -5,8 +5,6 @@ description: "When a class with one method is needless: functions as arguments, 
 
 # Functions Instead of Classes in Python: Callable and partial
 
-**In short.** If a class has only one method and no state, in Python a plain function replaces it: you can pass it as an argument and put it into a dictionary. A closure or `functools.partial` remembers the settings. A class is needed when there is state or several related actions.
-
 Anna shows Solomiia her first attempt at writing the three Smachno discounts "as in the book about patterns": an interface and a class for each.
 
 ```python
@@ -40,6 +38,16 @@ print(checkout(500, StudentDiscount()), checkout(500, NoDiscount()))
 ```
 
 > **Predict first:** `StudentDiscount` has no `__init__` and not a single field. What does it know that an ordinary function would not?
+
+Anna covered everything except the formula.
+
+“I wanted to pass the discount around. Without the object, what do I hand the checkout?”
+
+> What does a function name without parentheses give you? Try two different totals.
+
+“I can pass the rule itself and call it later. A number would only answer for one purchase.”
+
+**In short.** If a class has only one method and no state, in Python a plain function replaces it: you can pass it as an argument and put it into a dictionary. A closure or `functools.partial` remembers the settings. A class is needed when there is state or several related actions.
 
 <details markdown="1">
 <summary>Check yourself</summary>

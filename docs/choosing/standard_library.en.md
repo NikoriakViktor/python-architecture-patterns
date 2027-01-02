@@ -5,6 +5,12 @@ description: "Where design patterns already live in the Python standard library:
 
 # Design Patterns in the Python Standard Library
 
+Anna wrote a class for sorting by price. Solomiia passed a key to sorted and got the same list. “Where did my entire class go?”
+
+> Switch from price to distance. Which single piece had to change?
+
+“The key function. I already knew how to supply a calculation. I’ll check what min and max already give me.”
+
 **In short.** Many patterns are ready in Python: `sorted(key=...)` is Strategy, the `for` loop is Iterator, `lru_cache` is Proxy, `singledispatch` is Visitor, `partial` is Command. Before you write your own class, check whether the standard library already has what you need.
 
 You already use patterns every day:
@@ -132,6 +138,8 @@ A pattern describes roles, not classes. The sorting algorithm is fixed, and the 
 `lru_cache` will return the old result because the argument is the same. The proxy is appropriate when the answer depends only on the arguments.
 
 </details>
+
+**Try another case.** Requests have timestamps and urgency scores. Use one function with two keys to find the oldest and most urgent requests. How will you break ties?
 
 <!-- links -->
 

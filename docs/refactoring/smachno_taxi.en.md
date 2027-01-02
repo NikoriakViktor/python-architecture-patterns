@@ -5,6 +5,12 @@ description: "Refactoring Python code step by step: code smells, Strategy, Decor
 
 # Refactoring Python Code to Patterns: Step-by-Step Example
 
+Anna rewrote delivery and fixed a price at the same time. The old test failed. “How can I tell a deliberate change from an accidental break?”
+
+> Set the new price aside. What should the old program return for the same orders?
+
+“I’ll capture current behaviour, then change the structure in small steps. The new price gets a separate change and test.”
+
 **In short.** Refactoring is a change in the structure of code without a change in its behavior. Do it in small steps: find a smell, fix one thing, run the check, compare the result. Here a whole delivery service goes through it, and each pattern appears only where there is a problem.
 
 People rarely write patterns "from scratch". Usually there is working code in which some pain has appeared, and the pattern removes exactly this pain. **Refactoring** is a change to the internal structure of code **without a change in its behavior**. So each step below ends with the same check: the output before and after is the same.

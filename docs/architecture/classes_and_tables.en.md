@@ -5,9 +5,17 @@ description: "Should classes mirror tables: where objects and rows diverge, a ha
 
 # Active Record vs Data Mapper: Django ORM and SQLAlchemy
 
-**In short.** Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. **Active Record**: the class is a table row, like a Django model. **Data Mapper**: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the [repository](repository.md) of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.
-
 Anna now has a [database schema](schema_design.md) with the tables `payments` and `refunds`, and a [class `Payment`](class_design.md) that guards the refund rule itself. What is left is to save one into the other. She writes an `INSERT` and gets an error: the database does not know what `Money` is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"
+
+Anna erased the currency code.
+
+“A bare number will save. How will I tell hryvnias from euros later?”
+
+> Write the amount on paper. Could Solomiia reconstruct it tomorrow without asking you anything?
+
+“She needs the amount and currency. I’ll split them into fields at the storage boundary and reconstruct the value on read. I’ll test the round trip.”
+
+**In short.** Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. **Active Record**: the class is a table row, like a Django model. **Data Mapper**: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the [repository](repository.md) of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on SQLite without third-party libraries; the two blocks with Django and SQLAlchemy at the end need those packages installed.
 

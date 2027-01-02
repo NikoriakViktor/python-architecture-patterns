@@ -5,8 +5,6 @@ description: "The SOLID principles with Python code: SRP, OCP, LSP, ISP and DIP.
 
 # SOLID Principles in Python Explained with Examples
 
-**In short.** SOLID is five principles that make classes easy to change: one reason to change (S), extension without edits (O), a child in place of its parent without surprises (L), narrow interfaces (I), dependence on abstractions (D).
-
 ## Thursday. Show me what it’ll look like { #thursday }
 
 At nine Solomiia sent Anna a photo of that morning’s two receipts. Sixty and seventy-two hryvnias. Both vans were back at the warehouse. It started raining as Taras shut the gate behind the second one.
@@ -222,6 +220,8 @@ Anna put “17:30” in her calendar. A minute later another message came in.
 ### How a word in a text can break a report
 
 Anna pulled out an old Smachno checkout exercise. She had tried adding a currency label to a text before joining the charity. The examples below revisit the café days with Solomiia. Find the line where the price stops being a number. [SOLID summary](#summary).
+
+**In short.** SOLID is five principles that make classes easy to change: one reason to change (S), extension without edits (O), a child in place of its parent without surprises (L), narrow interfaces (I), dependence on abstractions (D).
 
 ## S: one reason to change
 

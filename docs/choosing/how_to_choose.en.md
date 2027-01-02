@@ -5,8 +5,6 @@ description: "How to choose a design pattern from the problem in your code: a ta
 
 # Which Design Pattern to Use: a Table from Problem to Pattern
 
-**In short.** Choose a pattern from the problem, not from the name. Describe it in one sentence and find it in the table: ways to calculate lead to Strategy, behavior by status to State, creation by name to a factory. If there is only one variant so far, a function is enough.
-
 Anna shows Maksym three functions. Each has a long `if/elif`. "It is the same problem, isn't it? Which pattern do I take?"
 
 ```python
@@ -33,6 +31,16 @@ print(price("taxi", 5), "|", cancel("new"), "|", make("drone")["seats"])
 ```
 
 > 🤔 **Predict first:** the shape is the same. But what does each `if` choose: a way to calculate, behaviour that depends on a status, or a class to create?
+
+Anna drew three identical class hierarchies.
+
+“I wanted to remove all the branches the same way. Why am I inventing classes nobody asked for?”
+
+> Cover the code. Write the next customer request for each function in a sentence.
+
+“Different requests deserve different candidates. For two clear cases that never change, I’ll keep the conditional.”
+
+**In short.** Choose a pattern from the problem, not from the name. Describe it in one sentence and find it in the table: ways to calculate lead to Strategy, behavior by status to State, creation by name to a factory. If there is only one variant so far, a function is enough.
 
 <details markdown="1">
 <summary>Check yourself</summary>

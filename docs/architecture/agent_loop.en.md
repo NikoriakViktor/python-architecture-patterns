@@ -5,9 +5,17 @@ description: "An AI agent in Python without a framework: a loop of forty lines, 
 
 # AI Agent in Python from Scratch: the Agent Loop
 
-**In short.** An agent is a model that calls tools in a loop to reach a goal. In Simon Willison's definition: "An LLM agent runs tools in a loop to achieve a goal" ([source](https://simonwillison.net/2025/Sep/18/agents/)). The model itself executes nothing: it returns a request, and your code carries it out. So the loop, the limits and the permissions are an ordinary program that you write.
-
 In a test, the Smachno support bot told a simulated customer: "A refund of 155 UAH has been issued". Olena has been waiting for the money for three days. Anna looks into the database: there is no refund. "The bot did not lie on purpose," she says. "It could not do anything at all," answers Maksym. "It can only write text. Who was supposed to press the button?"
+
+Anna looked for a transaction ID in the conversation. All she found was an amount and a promise.
+
+“Give the bot a button? Then how do I distinguish a request to press it from proof the refund went through?”
+
+> Think of a receipt number. Who can issue one after a real operation?
+
+“Only the service. I’ll wait for human approval, submit the request and verify the result. If the reply is lost, the outcome stays unknown.”
+
+**In short.** An agent is a model that calls tools in a loop to reach a goal. In Simon Willison's definition: "An LLM agent runs tools in a loop to achieve a goal" ([source](https://simonwillison.net/2025/Sep/18/agents/)). The model itself executes nothing: it returns a request, and your code carries it out. So the loop, the limits and the permissions are an ordinary program that you write.
 
 The examples on this page continue one another: run them from top to bottom. A scripted model stands in for the real one, so no API key is needed. The [previous chapter](llm_port.md) explains how to hide a model behind a port.
 

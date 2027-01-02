@@ -5,8 +5,6 @@ description: "Composition over inheritance in Python: refactoring car classes so
 
 # Composition over Inheritance in Python: a Car Example
 
-**In short.** If subclasses differ in only one detail, move this detail into a separate object. A car has an engine, it is not an engine, so the engine can be replaced without creating the car again. While the detail does not change, subclasses are fine too.
-
 In the chapters [Cars as objects](https://nikoriak.dev/python-fundamentals/en/05_oop/06_cars_lab/) and [Descriptors](https://nikoriak.dev/python-fundamentals/en/05_oop/08_descriptors_lab/) the class `Car` from the `mpg` dataset went all the way from `set_mpg()` to the descriptor `PositiveNumber`, and polymorphism was shown with subclasses for each type of engine. A shortened version:
 
 ```python
@@ -93,7 +91,17 @@ still in the fleet: GasolineCar
 
 > 🤔 **Predict first:** the workshop replaced one part, and the program made us buy a new car. What in the class `GasolineCar` is really a separate thing?
 
-The engine. A car **has** an engine, it **is not** an engine. The other requirements also point at places where things have grown together. Try to name each one yourself, and then compare with the table:
+Anna checked which car the old reference now pointed to.
+
+“If I create a new car, where does its history go? Keep the old one and why does it still use the old fuel calculation?”
+
+> What papers would you bring home from the workshop? Has ownership changed?
+
+“I’ll keep the car and replace its engine. I’ll check consumption through the original reference.”
+
+**In short.** If subclasses differ in only one detail, move this detail into a separate object. A car has an engine, it is not an engine, so the engine can be replaced without creating the car again. While the detail does not change, subclasses are fine too.
+
+Try the remaining requests. Which property should vary independently in each case? Compare your prediction with the table.
 
 | Pain | Pattern | What we do |
 |---|---|---|
@@ -272,6 +280,8 @@ No. While nobody changes an engine, the subclasses are easy to read. They became
 Try it yourself: the state of a car (in service → at maintenance → under repair → written off) as State; notifications to the dispatch office and the accounting department when a car goes to maintenance as Observer; a fleet report in CSV and in PDF as Strategy exporters.
 
 **What comes next.** Here the refactoring fitted into one step. And when there are five requirements and the service is bigger: [the delivery service, step by step](smachno_taxi.md).
+
+**Try another case.** A bicycle changes riders and gets a new battery. Which references change and which ID still retrieves its entire repair history?
 
 <!-- links -->
 
