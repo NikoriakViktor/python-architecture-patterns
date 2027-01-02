@@ -324,7 +324,7 @@ Anna showed Maksym the photo.
 
 “Tomorrow at ten, right where you left off. I marked the page.”
 
-Iryna appeared in the doorway with a printout and an error message.
+Before leaving the Bread Basket office, Iryna took a printout and an error message from her bag. Anna had asked the café owner to bring an old example for a session with Solomiia.
 
 “The dishes report and the drivers report. I asked for both to say “no data” when there’s nothing to report. Why does one still crash?”
 
@@ -332,7 +332,7 @@ Anna opened two functions and traced the identical lines with her finger.
 
 “I copied the whole procedure just to change two steps.”
 
-**What comes next.** [How can we keep the sequence and vary individual steps? Template Method](template_method.md).
+**What comes next.** [How can we keep the sequence and vary individual steps? Template Method](template_method.md#empty-reports).
 
 <!-- links -->
 
