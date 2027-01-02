@@ -352,7 +352,7 @@ Meanwhile Iryna laid two courier rate sheets side by side.
 
 “What changed in the order itself?” Anna reached for a blank card and stopped.
 
-**What comes next.** [Who chooses the calculation method? Strategy](strategy.md).
+**What comes next.** [Who chooses the calculation method? Strategy](strategy.md#rates).
 
 <!-- links -->
 
