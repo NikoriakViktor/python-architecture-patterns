@@ -3166,11 +3166,17 @@
 
 <h1 id="uml-class-and-sequence-diagrams-with-python-examples">UML Class and Sequence Diagrams with Python Examples<a class="headerlink" href="#uml-class-and-sequence-diagrams-with-python-examples" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.</p>
 <p>Anna picked a familiar example from Smachno to practise UML. Maksym describes it aloud: "A restaurant has couriers, a menu has dishes, a driver has an order." Anna writes three identical classes with lists. A week later she closes a restaurant in the program, and with it disappear couriers who also worked for two others.</p>
 <blockquote>
 <p><strong>Predict first:</strong> Maksym said "has" three times. What different things hide behind this word? Does a dish disappear without its menu? And a courier without a restaurant?</p>
 </blockquote>
+<p>Anna erased one line on the diagram. A name vanished from two other lists.</p>
+<p>“My arrows are identical. How do I erase one shift and still let the courier work tomorrow?”</p>
+<blockquote>
+<p>Cover the restaurant’s name. Whose phone number do you still need?</p>
+</blockquote>
+<p>“I erased a person along with an assignment! I’ll distinguish a link from a part whose lifetime depends on the whole.”</p>
+<p><strong>In short.</strong> A class diagram shows what a program consists of: classes, their fields, methods and relationships. A sequence diagram shows who calls whom and when. The type of line matters: a filled diamond means that a part does not live without the whole, an empty one that it does.</p>
 <p>The word "has" does not tell these cases apart, and a line on a diagram does. That is what a shared language is for.</p>
 <p><strong>UML</strong> (Unified Modeling Language) is a standard language of diagrams for software systems. The version <strong>UML 2</strong> (2005, the current one is 2.5.1) defines 14 types of diagrams. In everyday work a developer uses four or five of them, and all of those are in this chapter.</p>
 <p>We draw UML in <strong>Mermaid</strong>, a text format that GitHub and MkDocs show as a diagram. The diagram lives next to the code and changes together with it.</p>

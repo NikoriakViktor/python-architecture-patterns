@@ -3026,7 +3026,6 @@
 
 <h1 id="композиція-замість-наслідування-на-python-приклад-із-car">Композиція замість наслідування на Python: приклад із Car<a class="headerlink" href="#композиція-замість-наслідування-на-python-приклад-із-car" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Якщо підкласи відрізняються лише однією деталлю, винеси цю деталь в окремий об'єкт. Машина має двигун, а не є двигуном, тому двигун можна замінити, не створюючи машину заново. Поки деталь не змінюється, підкласи теж добрі.</p>
 <p>У розділах <a href="https://nikoriak.dev/python-fundamentals/05_oop/06_cars_lab/">Автомобілі як об'єкти</a> і <a href="https://nikoriak.dev/python-fundamentals/05_oop/08_descriptors_lab/">Дескриптори</a> клас <code>Car</code> з датасету <code>mpg</code> пройшов шлях від <code>set_mpg()</code> до дескриптора <code>PositiveNumber</code>, а поліморфізм показували підкласами за типом двигуна. Скорочена версія:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">):</span>
@@ -3103,7 +3102,14 @@
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> у майстерні замінили одну деталь, а програма змусила купити нову машину. Що в класі <code>GasolineCar</code> насправді є окремою річчю?</p>
 </blockquote>
-<p>Двигун. Машина <strong>має</strong> двигун, а не <strong>є</strong> двигуном. Решта вимог теж вказує на місце, де щось зрослося. Спробуй назвати його сам, а потім звір із таблицею:</p>
+<p>Анна подивилася, на яку машину тепер вказує старе посилання.</p>
+<p>— Якщо створю нове авто, де залишиться його історія? Якщо старе, чому воно досі рахує витрати за старим двигуном?</p>
+<blockquote>
+<p>Що з документів ти взяла б із майстерні після заміни двигуна? Чи змінився власник?</p>
+</blockquote>
+<p>— Лишу автомобіль і заміню в ньому двигун. Перевірю витрати через старе посилання на машину.</p>
+<p><strong>Коротко.</strong> Якщо підкласи відрізняються лише однією деталлю, винеси цю деталь в окремий об'єкт. Машина має двигун, а не є двигуном, тому двигун можна замінити, не створюючи машину заново. Поки деталь не змінюється, підкласи теж добрі.</p>
+<p>Перевір решту вимог. Що в кожній із них має змінюватися незалежно? Звір відповідь із таблицею.</p>
 <table>
 <thead>
 <tr>
@@ -3287,6 +3293,7 @@
 </details>
 <p>Спробуй сам: стан авто (на лінії → на ТО → у ремонті → списане) як State; сповіщення диспетчерській і бухгалтерії, коли авто йде на ТО, як Observer; звіт по парку в CSV і в PDF як Strategy-експортери.</p>
 <p><strong>Далі.</strong> Тут рефакторинг умістився в один крок. А коли вимог п'ять і сервіс більший: <a href="../smachno_taxi/">доставка крок за кроком</a>.</p>
+<p><strong>Інша ситуація.</strong> Велосипед передали іншому кур’єрові й замінили акумулятор. Які посилання мають змінитися, а за яким номером знайдеш усі ремонти?</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>

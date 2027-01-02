@@ -3392,8 +3392,14 @@
 
 <h1 id="htmx-vs-react-vs-vue-for-django-how-to-choose-a-frontend">HTMX vs React vs Vue for Django: How to Choose a Frontend<a class="headerlink" href="#htmx-vs-react-vs-vue-for-django-how-to-choose-a-frontend" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A frontend is a ladder, not an "either-or" choice. At the bottom are pages from the server, then updates of separate fragments, then one interactive widget on an ordinary page, and at the top a separate application in the browser. Climb a step when <strong>state that lives only in the browser</strong> appears, not when you want an update without a reload.</p>
 <p>For this exercise, take the first version of Smachno’s website. It was built with Django templates. Iryna asks for three things: to change a price without reloading the page; to see an order move from "cooking" to "ready"; and a coffee builder where the total changes with every extra. "Templates are over, let us rewrite it in React," says Anna. "All of it?" asks Maksym. "Tell me for each of the three: what exactly does the server not know when it draws the page?"</p>
+<p>Anna circled the coffee builder on the mock-up.</p>
+<p>“One screen needs instant feedback. Why am I rewriting the address page too?”</p>
+<blockquote>
+<p>Imagine five seconds offline. What should the screen still let you do?</p>
+</blockquote>
+<p>“I’ll keep pages where a server response suffices. For the customiser I’ll test local recalculation. The server confirms the final price.”</p>
+<p><strong>In short.</strong> A frontend is a ladder, not an "either-or" choice. At the bottom are pages from the server, then updates of separate fragments, then one interactive widget on an ordinary page, and at the top a separate application in the browser. Climb a step when <strong>state that lives only in the browser</strong> appears, not when you want an update without a reload.</p>
 <p>The standard library examples continue one another: run them from top to bottom. The Django block and the page with Vue were run separately, and the versions are given.</p>
 <h2 id="the-naive-attempt-the-whole-page">The naive attempt: the whole page<a class="headerlink" href="#the-naive-attempt-the-whole-page" title="Permanent link">&para;</a></h2>
 <p>Iryna presses "+5" next to the latte. An ordinary template draws the whole page in response.</p>

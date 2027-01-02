@@ -3180,6 +3180,11 @@
 
 <h1 id="refactoring-python-code-to-patterns-step-by-step-example">Refactoring Python Code to Patterns: Step-by-Step Example<a class="headerlink" href="#refactoring-python-code-to-patterns-step-by-step-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Anna rewrote delivery and fixed a price at the same time. The old test failed. “How can I tell a deliberate change from an accidental break?”</p>
+<blockquote>
+<p>Set the new price aside. What should the old program return for the same orders?</p>
+</blockquote>
+<p>“I’ll capture current behaviour, then change the structure in small steps. The new price gets a separate change and test.”</p>
 <p><strong>In short.</strong> Refactoring is a change in the structure of code without a change in its behavior. Do it in small steps: find a smell, fix one thing, run the check, compare the result. Here a whole delivery service goes through it, and each pattern appears only where there is a problem.</p>
 <p>People rarely write patterns "from scratch". Usually there is working code in which some pain has appeared, and the pattern removes exactly this pain. <strong>Refactoring</strong> is a change to the internal structure of code <strong>without a change in its behavior</strong>. So each step below ends with the same check: the output before and after is the same.</p>
 <p>The order of work is always the same:</p>

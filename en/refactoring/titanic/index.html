@@ -3026,7 +3026,6 @@
 
 <h1 id="specification-pattern-in-python-filters-you-can-combine">Specification Pattern in Python: Filters You Can Combine<a class="headerlink" href="#specification-pattern-in-python-filters-you-can-combine" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Specification turns a condition into an object that can be combined with <code>&amp;</code>, <code>|</code> and <code>~</code>. A rule such as “a child” is described once, and a complex filter is built from ready parts. When there are only two questions, a plain filter is shorter.</p>
 <p>In the chapter <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/02_classes_titanic_lab/">OOP on real data: the Titanic passengers</a> the class <code>Passenger</code> was built from the rows of a table and used to analyze survival. A typical result of the first attempt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ROWS</span> <span class="o">=</span> <span class="s2">"""sex,age,pclass,fare,survived</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s2">male,22,3,7.25,0</span>
@@ -3069,7 +3068,13 @@
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> one passenger has no age. It is easy to add a check here. And in the next copied block, where the age appears again?</p>
 </blockquote>
-<p>The knowledge "the age may be unknown" should live once, in the condition "a child" itself. Then all the questions will use it in the same way.</p>
+<p>Anna compared passenger IDs in the two samples.</p>
+<p>“One report made the passenger with missing age an adult. Another lost them. Where can I fix ‘child’ once for both?”</p>
+<blockquote>
+<p>Can two familiar conditions answer a question about children in third class?</p>
+</blockquote>
+<p>“I’ll define the age rule once and combine it with the class rule. I’ll check missing ages separately before computing a proportion.”</p>
+<p><strong>In short.</strong> Specification turns a condition into an object that can be combined with <code>&amp;</code>, <code>|</code> and <code>~</code>. A rule such as “a child” is described once, and a complex filter is built from ready parts. When there are only two questions, a plain filter is shorter.</p>
 <p>The pain: the parsing of a row lives outside the class; each new question ("children under 12 in class 3") is one more copied block "filter → compute the share". Together, these patterns remove both pains:</p>
 <table>
 <thead>

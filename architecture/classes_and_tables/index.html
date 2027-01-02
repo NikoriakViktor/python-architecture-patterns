@@ -3336,8 +3336,14 @@
 
 <h1 id="active-record-чи-data-mapper-django-orm-і-sqlalchemy">Active Record чи Data Mapper: Django ORM і SQLAlchemy<a class="headerlink" href="#active-record-чи-data-mapper-django-orm-і-sqlalchemy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Об'єкти й рядки описують те саме по-різному, і між ними потрібен переклад. Є два способи. <strong>Active Record</strong>: клас і є рядком таблиці, як модель Django. <strong>Data Mapper</strong>: клас нічого не знає про базу, а перекладає окремий шар, як у SQLAlchemy чи в <a href="../repository/">репозиторії</a> з цієї книги. Перший простіший, другий лишає класу свободу. Вибір залежить від того, скільки в тебе правил.</p>
 <p>У Анни тепер є <a href="../schema_design/">схема бази</a> з таблицями <code>payments</code> і <code>refunds</code> та <a href="../class_design/">клас <code>Payment</code></a>, який сам стежить за правилом повернень. Лишилося зберегти одне в інше. Вона пише <code>INSERT</code> і отримує помилку: база не знає, що таке <code>Money</code>. «Зроблю поля як у таблиці, і все збережеться», каже Анна. «Збережеться», погоджується Максим. «А правило, яке ми вчора сховали в клас, куди подінеться?»</p>
+<p>Анна стерла позначення валюти.</p>
+<p>— Залишу тільки число, і запис пройде. Але чи зможу потім відрізнити гривні від євро?</p>
+<blockquote>
+<p>Запиши суму на папері й попроси Соломію відновити її завтра без усних пояснень.</p>
+</blockquote>
+<p>— Потрібні і величина, і валюта. На межі зі сховищем розкладу їх по полях, а при читанні зберу значення назад. Перевірю подорож в обидва боки.</p>
+<p><strong>Коротко.</strong> Об'єкти й рядки описують те саме по-різному, і між ними потрібен переклад. Є два способи. <strong>Active Record</strong>: клас і є рядком таблиці, як модель Django. <strong>Data Mapper</strong>: клас нічого не знає про базу, а перекладає окремий шар, як у SQLAlchemy чи в <a href="../repository/">репозиторії</a> з цієї книги. Перший простіший, другий лишає класу свободу. Вибір залежить від того, скільки в тебе правил.</p>
 <p>Приклади цієї сторінки продовжують один одного: запускай їх згори донизу. Основні працюють на SQLite без сторонніх бібліотек; два блоки з Django і SQLAlchemy наприкінці потребують встановлення цих пакетів.</p>
 <h2 id="наївна-спроба-зберегти-обєкт-як-є">Наївна спроба: зберегти об'єкт як є<a class="headerlink" href="#наївна-спроба-зберегти-обєкт-як-є" title="Permanent link">&para;</a></h2>
 <p>Спершу клас із попереднього розділу, трохи скорочений.</p>
@@ -3582,7 +3588,7 @@
 <p>Другий запис відхилено. Бот прочитав платіж знову, і тепер правило в класі побачило справжній стан: лишилося 25, а не 75. Клас і база зробили кожен свою частину: клас знає правило, номер версії гарантує, що правило перевірено на свіжих даних.</p>
 <h2 id="active-record-клас-і-є-рядком">Active Record: клас і є рядком<a class="headerlink" href="#active-record-клас-і-є-рядком" title="Permanent link">&para;</a></h2>
 <p>Перекладач коштував сорок рядків на один клас. Інший шлях: не розділяти. Фаулер визначає Active Record як «an object that wraps a row in a database table or view, encapsulates the database access, and adds domain logic on that data» (<a href="https://martinfowler.com/eaaCatalog/activeRecord.html">каталог</a>). Так влаштовано моделі Django: поля класу є стовпцями, а <code>save()</code> є методом самого об'єкта.</p>
-<p>Цей блок потребує <code>pip install django</code>, тому тут його не запускають автоматично; вивід узято із запуску на Django 6.1.4.</p>
+<p>Для цього блоку потрібен <code>pip install django</code>. Розширена перевірка прикладів (<code>--extended</code>) звіряє вивід на Django 6.1.4.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">django</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>

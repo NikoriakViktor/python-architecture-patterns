@@ -3026,7 +3026,6 @@
 
 <h1 id="composition-over-inheritance-in-python-a-car-example">Composition over Inheritance in Python: a Car Example<a class="headerlink" href="#composition-over-inheritance-in-python-a-car-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> If subclasses differ in only one detail, move this detail into a separate object. A car has an engine, it is not an engine, so the engine can be replaced without creating the car again. While the detail does not change, subclasses are fine too.</p>
 <p>In the chapters <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/06_cars_lab/">Cars as objects</a> and <a href="https://nikoriak.dev/python-fundamentals/en/05_oop/08_descriptors_lab/">Descriptors</a> the class <code>Car</code> from the <code>mpg</code> dataset went all the way from <code>set_mpg()</code> to the descriptor <code>PositiveNumber</code>, and polymorphism was shown with subclasses for each type of engine. A shortened version:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mpg</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">origin</span><span class="p">):</span>
@@ -3103,7 +3102,14 @@
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> the workshop replaced one part, and the program made us buy a new car. What in the class <code>GasolineCar</code> is really a separate thing?</p>
 </blockquote>
-<p>The engine. A car <strong>has</strong> an engine, it <strong>is not</strong> an engine. The other requirements also point at places where things have grown together. Try to name each one yourself, and then compare with the table:</p>
+<p>Anna checked which car the old reference now pointed to.</p>
+<p>“If I create a new car, where does its history go? Keep the old one and why does it still use the old fuel calculation?”</p>
+<blockquote>
+<p>What papers would you bring home from the workshop? Has ownership changed?</p>
+</blockquote>
+<p>“I’ll keep the car and replace its engine. I’ll check consumption through the original reference.”</p>
+<p><strong>In short.</strong> If subclasses differ in only one detail, move this detail into a separate object. A car has an engine, it is not an engine, so the engine can be replaced without creating the car again. While the detail does not change, subclasses are fine too.</p>
+<p>Try the remaining requests. Which property should vary independently in each case? Compare your prediction with the table.</p>
 <table>
 <thead>
 <tr>
@@ -3287,6 +3293,7 @@
 </details>
 <p>Try it yourself: the state of a car (in service → at maintenance → under repair → written off) as State; notifications to the dispatch office and the accounting department when a car goes to maintenance as Observer; a fleet report in CSV and in PDF as Strategy exporters.</p>
 <p><strong>What comes next.</strong> Here the refactoring fitted into one step. And when there are five requirements and the service is bigger: <a href="../smachno_taxi/">the delivery service, step by step</a>.</p>
+<p><strong>Try another case.</strong> A bicycle changes riders and gets a new battery. Which references change and which ID still retrieves its entire repair history?</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

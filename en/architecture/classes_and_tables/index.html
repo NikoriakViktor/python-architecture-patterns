@@ -3336,8 +3336,14 @@
 
 <h1 id="active-record-vs-data-mapper-django-orm-and-sqlalchemy">Active Record vs Data Mapper: Django ORM and SQLAlchemy<a class="headerlink" href="#active-record-vs-data-mapper-django-orm-and-sqlalchemy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. <strong>Active Record</strong>: the class is a table row, like a Django model. <strong>Data Mapper</strong>: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the <a href="../repository/">repository</a> of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.</p>
 <p>Anna now has a <a href="../schema_design/">database schema</a> with the tables <code>payments</code> and <code>refunds</code>, and a <a href="../class_design/">class <code>Payment</code></a> that guards the refund rule itself. What is left is to save one into the other. She writes an <code>INSERT</code> and gets an error: the database does not know what <code>Money</code> is. "I will make the fields like in the table, and everything will be saved," says Anna. "It will," Maksym agrees. "And where will the rule go that we hid in the class yesterday?"</p>
+<p>Anna erased the currency code.</p>
+<p>“A bare number will save. How will I tell hryvnias from euros later?”</p>
+<blockquote>
+<p>Write the amount on paper. Could Solomiia reconstruct it tomorrow without asking you anything?</p>
+</blockquote>
+<p>“She needs the amount and currency. I’ll split them into fields at the storage boundary and reconstruct the value on read. I’ll test the round trip.”</p>
+<p><strong>In short.</strong> Objects and rows describe the same thing differently, and a translation is needed between them. There are two ways. <strong>Active Record</strong>: the class is a table row, like a Django model. <strong>Data Mapper</strong>: the class knows nothing about the database, and a separate layer translates, as in SQLAlchemy or in the <a href="../repository/">repository</a> of this book. The first is simpler, the second leaves the class free. The choice depends on how many rules you have.</p>
 <p>The examples on this page continue one another: run them from top to bottom. The main ones run on SQLite without third-party libraries; the two blocks with Django and SQLAlchemy at the end need those packages installed.</p>
 <h2 id="the-naive-attempt-save-the-object-as-it-is">The naive attempt: save the object as it is<a class="headerlink" href="#the-naive-attempt-save-the-object-as-it-is" title="Permanent link">&para;</a></h2>
 <p>First the class from the previous chapter, slightly shortened.</p>
@@ -3582,7 +3588,7 @@
 <p>The second write was rejected. The bot read the payment again, and now the rule in the class saw the real state: 25 was left, not 75. The class and the database each did their part: the class knows the rule, and the version number guarantees that the rule was checked on fresh data.</p>
 <h2 id="active-record-the-class-is-the-row">Active Record: the class is the row<a class="headerlink" href="#active-record-the-class-is-the-row" title="Permanent link">&para;</a></h2>
 <p>The translator cost forty lines for one class. The other way: do not separate. Fowler defines Active Record as "an object that wraps a row in a database table or view, encapsulates the database access, and adds domain logic on that data" (<a href="https://martinfowler.com/eaaCatalog/activeRecord.html">catalogue</a>). Django models work this way: the fields of the class are the columns, and <code>save()</code> is a method of the object itself.</p>
-<p>This block needs <code>pip install django</code>, so it is not run automatically here; the output comes from a run on Django 6.1.4.</p>
+<p>This block requires <code>pip install django</code>. The extended example check (<code>--extended</code>) verifies the output on Django 6.1.4.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">django</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>

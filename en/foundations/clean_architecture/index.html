@@ -3310,7 +3310,6 @@
 
 <h1 id="clean-architecture-in-python-example-with-ports-and-adapters">Clean Architecture in Python: Example with Ports and Adapters<a class="headerlink" href="#clean-architecture-in-python-example-with-ports-and-adapters" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.</p>
 <h2 id="preview">Monday. What happens if I just look?<a class="headerlink" href="#preview" title="Permanent link">&para;</a></h2>
 <p><a href="https://nikoriak.dev/news_hub/en/tutorials/15_cloud/checkpoint/#offer">On Saturday Dmytro offered Maksym his first paid job since coming home from the front.</a> Three hours to review one change to News Hub. At nine Maksym sat down at the kitchen table. Above him, the young man on the steps of Smachno smiled down from the frame.</p>
 <p>He and Anna had arranged a fifteen-minute call at ten, just after her morning meeting at the charity.</p>
@@ -3441,6 +3440,7 @@
 <h3 id="annas-old-notebook">Anna’s old notebook<a class="headerlink" href="#annas-old-notebook" title="Permanent link">&para;</a></h3>
 <p>After the call with Maksym, Anna returned to the charity’s report. “Can I check the amount in the agreement without Ihor’s dispatch system?” She remembered her first attempt to isolate a rule back at the café. Here is that old Smachno exercise.</p>
 <p>Iryna asks for a small thing: "Raise the minimum order to 150 UAH." Anna changes one number and wants to check it. For that she needs a database and a phone that will receive an SMS. Something is wrong here: a rule about money has nothing to do with a phone.</p>
+<p><strong>In short.</strong> Clean architecture separates business rules from the database, the framework and external services. There is one main rule: dependencies in the code point only inward. The inner code declares an interface (a port), and the outer code implements it (an adapter). That is why the rules can be tested without a database.</p>
 <h2 id="the-problem-everything-in-one-function">The problem: everything in one function<a class="headerlink" href="#the-problem-everything-in-one-function" title="Permanent link">&para;</a></h2>
 <p>This is what the first version of placing an order in "Smachno + Taxi" often looks like:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>

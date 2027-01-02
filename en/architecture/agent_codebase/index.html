@@ -3336,8 +3336,14 @@
 
 <h1 id="agentsmd-and-import-linter-architecture-for-ai-agents">AGENTS.md and import-linter: Architecture for AI Agents<a class="headerlink" href="#agentsmd-and-import-linter-architecture-for-ai-agents" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> An agent stops when the work <em>looks</em> done. A rule written only as text may go unnoticed, or the agent may decide that it does not apply here. So architecture rules move to where a machine enforces them: a structure test, an import linter, a check in CI. This is useful without agents too, but with them it becomes necessary, because more code gets written than a person can read.</p>
 <p>In the practice repository Anna gives an agent a task: "after the payment, send a message to Telegram". A minute later the code is ready and the tests are green. Maksym opens the change and sees an import of the Telegram adapter in the first line of <code>domain/order.py</code>. "But the README says the domain knows nothing about adapters," says Anna. "It does," Maksym agrees. "And who checks it?"</p>
+<p>Anna put the passing test report beside the open file.</p>
+<p>“The message arrived and every test passed. Why can’t I accept the change? Which test should have failed?”</p>
+<blockquote>
+<p>Imagine Telegram disappearing tomorrow. Which file should never notice?</p>
+</blockquote>
+<p>“The domain module. I’ll check import direction separately and deliberately restore the forbidden import to see the test fail.”</p>
+<p><strong>In short.</strong> An agent stops when the work <em>looks</em> done. A rule written only as text may go unnoticed, or the agent may decide that it does not apply here. So architecture rules move to where a machine enforces them: a structure test, an import linter, a check in CI. This is useful without agents too, but with them it becomes necessary, because more code gets written than a person can read.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They create a small project in a temporary folder and delete it at the end.</p>
 <h2 id="the-naive-attempt-a-rule-in-the-readme">The naive attempt: a rule in the README<a class="headerlink" href="#the-naive-attempt-a-rule-in-the-readme" title="Permanent link">&para;</a></h2>
 <p>The project has three layers, as in the <a href="../composition_root/">chapter on the Composition Root</a>: <code>domain</code> (rules), <code>services</code> (use cases), <code>adapters</code> (the outside world). Below it is created the way the agent left it.</p>

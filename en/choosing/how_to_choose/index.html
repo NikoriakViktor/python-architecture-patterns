@@ -3048,7 +3048,6 @@
 
 <h1 id="which-design-pattern-to-use-a-table-from-problem-to-pattern">Which Design Pattern to Use: a Table from Problem to Pattern<a class="headerlink" href="#which-design-pattern-to-use-a-table-from-problem-to-pattern" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Choose a pattern from the problem, not from the name. Describe it in one sentence and find it in the table: ways to calculate lead to Strategy, behavior by status to State, creation by name to a factory. If there is only one variant so far, a function is enough.</p>
 <p>Anna shows Maksym three functions. Each has a long <code>if/elif</code>. "It is the same problem, isn't it? Which pattern do I take?"</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">km</span><span class="p">):</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"taxi"</span><span class="p">:</span> <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mi">12</span>
@@ -3072,6 +3071,13 @@
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> the shape is the same. But what does each <code>if</code> choose: a way to calculate, behaviour that depends on a status, or a class to create?</p>
 </blockquote>
+<p>Anna drew three identical class hierarchies.</p>
+<p>“I wanted to remove all the branches the same way. Why am I inventing classes nobody asked for?”</p>
+<blockquote>
+<p>Cover the code. Write the next customer request for each function in a sentence.</p>
+</blockquote>
+<p>“Different requests deserve different candidates. For two clear cases that never change, I’ll keep the conditional.”</p>
+<p><strong>In short.</strong> Choose a pattern from the problem, not from the name. Describe it in one sentence and find it in the table: ways to calculate lead to Strategy, behavior by status to State, creation by name to a factory. If there is only one variant so far, a function is enough.</p>
 <details>
 <summary>Check yourself</summary>
 <p>In turn: a formula, behaviour by status, an object. These are three different rows of the table below: Strategy, State and Factory. Code that looks the same does not mean the same pain.</p>

@@ -3479,8 +3479,14 @@
 
 <h1 id="docker-для-python-dockerfile-образ-і-контейнер">Docker для Python: Dockerfile, образ і контейнер<a class="headerlink" href="#docker-для-python-dockerfile-образ-і-контейнер" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Застосунок складається не лише з коду: йому потрібні інтерпретатор, пакети й системні бібліотеки. <strong>Образ</strong> збирає це все в один незмінний файл, який однаково запускається на ноутбуці, у CI та на сервері. Налаштування й дані в образ не кладуть: вони приходять ззовні.</p>
 <p>На ноутбуці Анни навчальний сервіс звітів працює. На сервері він падає: там інша версія Python і немає системної бібліотеки. «Я ж виклала той самий код», каже Анна. «Код той самий», погоджується Максим. «А що ще потрібно, щоб він запустився?»</p>
+<p>Анна відкрила список залежностей. Потрібної бібліотеки там не було.</p>
+<p>— Я зафіксувала Python-пакети. Чому чистій машині бракує того, чого я навіть не встановлювала?</p>
+<blockquote>
+<p>На хвилину позич Соломії саму теку проєкту. Що залишиться на твоєму ноутбуці?</p>
+</blockquote>
+<p>— Інтерпретатор і системні бібліотеки. Запишу, як зібрати середовище, і спробую запустити той самий образ на двох машинах.</p>
+<p><strong>Коротко.</strong> Застосунок складається не лише з коду: йому потрібні інтерпретатор, пакети й системні бібліотеки. <strong>Образ</strong> збирає це все в один незмінний файл, який однаково запускається на ноутбуці, у CI та на сервері. Налаштування й дані в образ не кладуть: вони приходять ззовні.</p>
 <p>Повний приклад лежить у теці <a href="https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers"><code>examples/cafe_workers</code></a>. Виводи на сторінці взято із запусків 26 грудня 2026 року; час на твоїй машині буде іншим.</p>
 <h2 id="наївна-спроба-git-pull-на-сервері">Наївна спроба: <code>git pull</code> на сервері<a class="headerlink" href="#наївна-спроба-git-pull-на-сервері" title="Permanent link">&para;</a></h2>
 <p>Перший спосіб оновити сервер очевидний: зайти на нього, забрати код і доставити пакети.</p>
@@ -3611,20 +3617,21 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">COPY</span><span class="w"> </span>key.txt<span class="w"> </span>/tmp/key.txt
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">RUN</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"using </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>/tmp/key.txt
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span><span class="nb">history</span><span class="w"> </span>--no-trunc<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.CreatedBy}}'</span><span class="w"> </span>cafe:sec<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-2
+<p>Збережи цей Dockerfile в новій порожній теці. Використовуй лише вигадане значення з прикладу. Перед переглядом історії збери образ у цій теці.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span>demo-token<span class="w"> </span>&gt;<span class="w"> </span>key.txt
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">TOKEN</span><span class="o">=</span>demo-token<span class="w"> </span>-t<span class="w"> </span>cafe:sec<span class="w"> </span>.
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>docker<span class="w"> </span><span class="nb">history</span><span class="w"> </span>--no-trunc<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.CreatedBy}}'</span><span class="w"> </span>cafe:sec<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-2
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>RUN |1 TOKEN=demo-token /bin/sh -c echo "using $TOKEN" &gt; /dev/null &amp;&amp; rm /tmp/key.txt # buildkit
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>COPY key.txt /tmp/key.txt # buildkit
 </code></pre></div>
 <p>Токен видно в історії. Видалений файл теж на місці: з архіву <code>docker save</code> його дістали з попереднього шару, і всередині був той самий <code>demo-secret</code>. Шари лише додаються, тому <code>rm</code> ховає файл, а не стирає. Для збірки є <a href="https://docs.docker.com/build/building/secrets/">секретні монтування</a>, для роботи — змінні середовища або сховище секретів платформи.</p>
 <h3 id="даних">Даних<a class="headerlink" href="#даних" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>cafe<span class="w"> </span>python:3.14-slim<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo order-1 &gt; /srv/orders.txt; cat /srv/orders.txt'</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>docker<span class="w"> </span>rm<span class="w"> </span>cafe
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>cafe<span class="w"> </span>python:3.14-slim<span class="w"> </span>cat<span class="w"> </span>/srv/orders.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>cafe<span class="w"> </span>python:3.14-slim<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo order-1 &gt; /srv/orders.txt; cat /srv/orders.txt'</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>cafe<span class="w"> </span>python:3.14-slim<span class="w"> </span>cat<span class="w"> </span>/srv/orders.txt
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>order-1
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cafe
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>cat: /srv/orders.txt: No such file or directory
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cat: /srv/orders.txt: No such file or directory
 </code></pre></div>
 <p>Кожне оновлення створює новий контейнер, і все записане в старому зникає. Тож база живе в томі (<code>volume</code>) або в керованому сервісі, а завантажені файли — в <a href="../data_layers/">об'єктному сховищі</a>. Контейнер має бути таким, який не шкода видалити.</p>
 <h2 id="контейнер-треба-вміти-зупинити">Контейнер треба вміти зупинити<a class="headerlink" href="#контейнер-треба-вміти-зупинити" title="Permanent link">&para;</a></h2>

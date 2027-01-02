@@ -3448,8 +3448,14 @@
 
 <h1 id="django-vs-fastapi-vs-flask-which-one-to-choose">Django vs FastAPI vs Flask: Which One to Choose<a class="headerlink" href="#django-vs-fastapi-vs-flask-which-one-to-choose" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A framework is a list of decisions someone has already made for you. Django has decided almost everything: the database, migrations, login, the admin. FastAPI has decided only what happens at the HTTP entry. Flask has decided even less. Choose by <strong>which decisions you do not want to make yourself</strong>, and keep your rules in ordinary functions, so that a wrong choice does not cost a rewrite.</p>
 <p>Anna looks back to when Smachno was preparing to take orders online. Anna has read three articles: one says FastAPI is the fastest, the second that Django is the most reliable, the third that Flask is the simplest. "Which is better?" she asks. "For what?" answers Maksym. "In a month Iryna will ask for a page to correct a price. Then a login for the staff. Then a new column in the database. Which of the three can already do that, and where will you be writing it yourself?"</p>
+<p>Anna reread the headline about speed.</p>
+<p>“The fastest response could cost an extra week before launch. Which speed did I promise Iryna?”</p>
+<blockquote>
+<p>Instead of serving a blank home page, try changing a price as a staff member.</p>
+</blockquote>
+<p>“I’ll compare time to a working scenario with sign-in and permissions. Then measure response times under the same load.”</p>
+<p><strong>In short.</strong> A framework is a list of decisions someone has already made for you. Django has decided almost everything: the database, migrations, login, the admin. FastAPI has decided only what happens at the HTTP entry. Flask has decided even less. Choose by <strong>which decisions you do not want to make yourself</strong>, and keep your rules in ordinary functions, so that a wrong choice does not cost a rewrite.</p>
 <p>The first and the last examples run on the standard library. Three blocks in the middle need Flask, FastAPI and Django Ninja; their output comes from a real run, and the versions are given.</p>
 <h2 id="the-naive-attempt-no-framework-needed">The naive attempt: "no framework needed"<a class="headerlink" href="#the-naive-attempt-no-framework-needed" title="Permanent link">&para;</a></h2>
 <p>To see what a framework does, let us try without one. Python has a standard for web applications, <a href="https://docs.python.org/3/library/wsgiref.html">WSGI</a>: a function receives the request as a dictionary and returns bytes.</p>

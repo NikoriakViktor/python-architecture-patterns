@@ -3513,8 +3513,14 @@
 
 <h1 id="retry-health-check-і-резервні-копії-якщо-впала-хмара">Retry, health check і резервні копії: якщо впала хмара<a class="headerlink" href="#retry-health-check-і-резервні-копії-якщо-впала-хмара" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Хмара падає на кожному рівні: копія, зона, керована служба, цілий регіон. Короткий збій лікують <strong>тайм-аут</strong> і кілька <strong>повторів із випадковою паузою</strong>. Довгий переживають, якщо частина застосунку вміє працювати без зламаної залежності. А втрату регіону переживають лише з <strong>копією, яку вже хтось відновлював</strong>.</p>
 <p>Анна й Максим розігрують збій на тестовій копії «Смачно». За умовою вправи зараз вечір п’ятниці, каса мовчить. Максим відкриває сторінку статусу провайдера: «спостерігаємо підвищену кількість помилок». Код ніхто не чіпав. «То ми просто чекаємо?», питає Ірина. «Залежить від того, що ми зробили до п'ятниці», відповідає Максим.</p>
+<p>Анна вже простягнула руку до кнопки повтору.</p>
+<p>— Повторити запит хочеться всім касам одразу. Чи не зробимо ми найгіршу хвилину ще важчою?</p>
+<blockquote>
+<p>Розстав на шкалі часу десять повторів після одного сигналу. Де утворилася черга?</p>
+</blockquote>
+<p>— Обмежу спроби й рознесу їх у часі. Для оплати спочатку з’ясую, чи безпечний повтор. А втрату даних перевірю окремою вправою з відновлення.</p>
+<p><strong>Коротко.</strong> Хмара падає на кожному рівні: копія, зона, керована служба, цілий регіон. Короткий збій лікують <strong>тайм-аут</strong> і кілька <strong>повторів із випадковою паузою</strong>. Довгий переживають, якщо частина застосунку вміє працювати без зламаної залежності. А втрату регіону переживають лише з <strong>копією, яку вже хтось відновлював</strong>.</p>
 <p>Приклади на чистому Python можна запускати. Дослід із копією виконано на PostgreSQL 18 у Docker, вивід справжній.</p>
 <h2 id="що-саме-падає">Що саме падає<a class="headerlink" href="#що-саме-падає" title="Permanent link">&para;</a></h2>
 <table>
@@ -3723,12 +3729,19 @@
 </code></pre></div>
 <p>Нуль, тобто «успіх». Оболонка повідомляє код <strong>останньої</strong> команди в ланцюжку, а <code>gzip</code> чесно стиснув порожнечу у 20 байтів. Місяць зелених нічних звітів і жодної копії.</p>
 <p>У Bash це лікує <code>set -o pipefail</code>. Простіше прибрати ланцюжок: власний формат <a href="https://www.postgresql.org/docs/current/app-pgdump.html"><code>pg_dump</code></a> стискає сам.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pg_dump<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>cafe.dump<span class="w"> </span>cafe_prod<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"код: </span><span class="nv">$?</span><span class="s2">"</span><span class="w">       </span><span class="c1"># код: 1, розклад помітить</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>pg_dump<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>cafe.dump<span class="w"> </span>cafe<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"код: </span><span class="nv">$?</span><span class="s2">"</span><span class="w">            </span><span class="c1"># код: 0, 1 027 168 байтів</span>
+<p>— А якщо я виведу код помилки? — Анна затнулася. — Тоді розклад побачить код останньої команди, яка його вивела. Мені треба, щоб сам скрипт завершився з помилкою. І щоб учорашня копія вціліла.</p>
+<p>Збережи цей код у <code>backup.sh</code>. У навчальній теці запусти <code>bash backup.sh cafe_prod</code> зі старою назвою, потім <code>bash backup.sh cafe</code>. Одразу після кожного запуску перевір <code>echo $?</code>. Лише успішна копія замінить попередню.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">set</span><span class="w"> </span>-e
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">tmp</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>./cafe.dump.XXXXXX<span class="k">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -f "$tmp"'</span><span class="w"> </span>EXIT
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>pg_dump<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:?database name required</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>mv<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span><span class="w"> </span>cafe.dump
 </code></pre></div>
-<p>Та й правильний код ще не доводить, що з файлу можна відновитися. Доводить лише відновлення. Беремо <strong>порожній сервер</strong> і порівнюємо:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-d<span class="w"> </span>cafe<span class="w"> </span>--exit-on-error<span class="w"> </span>cafe.dump
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>psql<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-Atc<span class="w"> </span><span class="s2">"SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"</span>
+<p>— А якщо код нуль, я точно поверну замовлення? — Для репетиції Анна вибрала окрему базу. Запускай на тестовому сервері з правом створення баз. Якщо <code>cafe_check</code> уже існує, скрипт зупиниться. Порівняй результат із тим самим запитом до основної бази на момент копіювання.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">set</span><span class="w"> </span>-e
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>createdb<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>cafe_check
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-d<span class="w"> </span>cafe_check<span class="w"> </span>--exit-on-error<span class="w"> </span>cafe.dump
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>psql<span class="w"> </span>-U<span class="w"> </span>cafe<span class="w"> </span>-d<span class="w"> </span>cafe_check<span class="w"> </span>-Atc<span class="w"> </span><span class="s2">"SELECT count(*), sum(total), max(at AT TIME ZONE 'UTC') FROM orders"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>основна:     200000|5900000|2026-12-25 23:59:00
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>відновлена:  200000|5900000|2026-12-25 23:59:00

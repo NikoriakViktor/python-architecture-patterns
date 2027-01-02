@@ -3092,6 +3092,11 @@
 
 <h1 id="design-patterns-in-the-python-standard-library">Design Patterns in the Python Standard Library<a class="headerlink" href="#design-patterns-in-the-python-standard-library" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+<p>Anna wrote a class for sorting by price. Solomiia passed a key to sorted and got the same list. “Where did my entire class go?”</p>
+<blockquote>
+<p>Switch from price to distance. Which single piece had to change?</p>
+</blockquote>
+<p>“The key function. I already knew how to supply a calculation. I’ll check what min and max already give me.”</p>
 <p><strong>In short.</strong> Many patterns are ready in Python: <code>sorted(key=...)</code> is Strategy, the <code>for</code> loop is Iterator, <code>lru_cache</code> is Proxy, <code>singledispatch</code> is Visitor, <code>partial</code> is Command. Before you write your own class, check whether the standard library already has what you need.</p>
 <p>You already use patterns every day:</p>
 <table>
@@ -3260,6 +3265,7 @@
 <summary>Why will a cache not help a function that reads the current status of an order?</summary>
 <p><code>lru_cache</code> will return the old result because the argument is the same. The proxy is appropriate when the answer depends only on the arguments.</p>
 </details>
+<p><strong>Try another case.</strong> Requests have timestamps and urgency scores. Use one function with two keys to find the oldest and most urgent requests. How will you break ties?</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

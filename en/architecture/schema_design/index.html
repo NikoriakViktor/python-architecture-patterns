@@ -3492,8 +3492,14 @@
 
 <h1 id="database-schema-design-steps-normalization-example">Database Schema Design: Steps, Normalization, Example<a class="headerlink" href="#database-schema-design-steps-normalization-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A schema is designed from a list of facts about the domain. Two questions for every table: is each fact recorded <strong>once</strong>, and is every rule that binds everyone recorded as a <strong>constraint in the database</strong>. Code can be bypassed: there is a second service, a script, a manual fix. A database constraint cannot.</p>
 <p>Anna gives Solomiia a copy of an old spreadsheet with fictional names. For years Iryna kept the orders of "Smachno" in a spreadsheet: a row per order, with the customer, the phone, the list of dishes and the total in it. Anna moves it into a database as it is. A week later Olena changes her phone number, and she has two phones in the database. "Which one is right?" asks Iryna. "Both are recorded with the same confidence," says Maksym. "The database does not know that this is one fact: we did not tell it."</p>
+<p>Anna found both of Olena’s orders.</p>
+<p>“Overwrite the old number and I lose yesterday’s contact. Keep both and whom do I call today?”</p>
+<blockquote>
+<p>Ask what each number describes. The person now or a particular delivery then?</p>
+</blockquote>
+<p>“Two different facts. The current contact belongs to the customer. If history matters, I’ll also keep the number used for that delivery.”</p>
+<p><strong>In short.</strong> A schema is designed from a list of facts about the domain. Two questions for every table: is each fact recorded <strong>once</strong>, and is every rule that binds everyone recorded as a <strong>constraint in the database</strong>. Code can be bypassed: there is a second service, a script, a manual fix. A database constraint cannot.</p>
 <p>The examples on this page continue one another: run them from top to bottom. They run on SQLite from the <a href="https://docs.python.org/3/library/sqlite3.html"><code>sqlite3</code></a> module; the differences in PostgreSQL are collected in a table at the end.</p>
 <h2 id="the-naive-attempt-a-table-like-a-notebook">The naive attempt: a table like a notebook<a class="headerlink" href="#the-naive-attempt-a-table-like-a-notebook" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>

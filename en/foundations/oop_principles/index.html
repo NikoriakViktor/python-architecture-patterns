@@ -3144,7 +3144,6 @@
 
 <h1 id="oop-principles-in-python-examples-composition-or-inheritance">OOP Principles in Python: Examples, Composition or Inheritance<a class="headerlink" href="#oop-principles-in-python-examples-composition-or-inheritance" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.</p>
 <p>In an exercise from Anna’s old notebook, Olena has 100 UAH in her Smachno wallet. Anna stores it in the simplest way, in a dictionary:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wallet</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"balance"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -3159,7 +3158,13 @@
 <blockquote>
 <p><strong>Predict first:</strong> Python made no mistake, but the wallet should have refused the dinner. Where do you put the check: before the first line, before the second, or somewhere else? How many such places will there be in a year?</p>
 </blockquote>
-<p>If you check where the money is subtracted, every new file has to remember about it. It is safer when the wallet itself remembers. This is the first of the ideas that all patterns are made of.</p>
+<p>Anna counted out seventy hryvnias and tried to do it again.</p>
+<p>“I’d approve either purchase of seventy on its own. Who sees the thirty left after the first one?”</p>
+<blockquote>
+<p>Imagine a third debit in a new file. What data must it change?</p>
+</blockquote>
+<p>“The same balance. I’ll have the wallet check that balance before each debit. After a refusal it must still hold thirty.”</p>
+<p><strong>In short.</strong> There are four OOP principles: encapsulation, abstraction, inheritance and polymorphism. Three pieces of advice stand on them, and patterns grow from these: hide what changes; rely on an interface, not on an implementation; choose composition more often than inheritance.</p>
 <h2 id="an-object-that-protects-itself">An object that protects itself<a class="headerlink" href="#an-object-that-protects-itself" title="Permanent link">&para;</a></h2>
 <p>Encapsulation is not "a getter and a setter for every field". Its goal is an <strong>invariant</strong>: a rule that is always true for the object.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Wallet</span><span class="p">:</span>

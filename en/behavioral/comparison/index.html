@@ -1759,6 +1759,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Strategy or Template Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-requests-from-marta-petrivna" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two requests from Marta Petrivna
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2996,6 +3013,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Strategy or Template Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-requests-from-marta-petrivna" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two requests from Marta Petrivna
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3136,8 +3170,13 @@
 
 <h1 id="strategy-vs-state-pattern-observer-vs-mediator-in-python">Strategy vs State Pattern, Observer vs Mediator in Python<a class="headerlink" href="#strategy-vs-state-pattern-observer-vs-mediator-in-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> The caller chooses a strategy, and a state changes itself. A command says what to do, a strategy says in what way. An observer only reports an event, a mediator decides what happens next.</p>
 <p>After <a href="../visitor/#packing">talking to Marta Petrivna</a>, Anna looks through her notebook for two examples to show Solomiia. She draws two class diagrams, for the tariffs and for the order statuses, and they come out the same: an object holds another one and gives it the work. "Then why two names?" Maksym answers: "Ask not how they are built, but who changes whom."</p>
+<p>Anna compared two receipts.</p>
+<p>“A different rate changed the amount. Starting to cook changed it too. How can I tell which happened from a receipt?”</p>
+<blockquote>
+<p>Try getting both old amounts back by choosing another menu option.</p>
+</blockquote>
+<p>“I can quote the other rate again. I can’t turn the cooked meal back into raw ingredients. I need to reconstruct what happened before the change.”</p>
 <h2 id="strategy-or-state-who-changes-the-object-inside">Strategy or State: who changes the object inside<a class="headerlink" href="#strategy-or-state-who-changes-the-object-inside" title="Permanent link">&para;</a></h2>
 <p>Both patterns hold an object inside and hand the work to it, so their class diagrams are almost the same. The difference shows when you ask who replaces the inner object, and when.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">by_distance</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
@@ -3184,7 +3223,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>80 90
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cooking → on the way
 </code></pre></div>
-<p>The tariff was chosen once and knows nothing about other tariffs. The state "cooking" knows that "on the way" comes after it. So: <strong>if the variants do not know about each other, it is Strategy; if they turn into one another, it is State</strong>.</p>
+<p>Here Cooking knows which state comes next. Move that transition to a table and the order still has a lifecycle. Ask whether the variation represents a choice of algorithm or a change in what the order can do.</p>
 <h2 id="command-or-strategy-an-action-or-a-way">Command or Strategy: an action or a way<a class="headerlink" href="#command-or-strategy-an-action-or-a-way" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>🤔 <strong>Predict first:</strong> in Python both patterns can be an ordinary function. What has to be added when the dispatch office asks for an "Undo" button?</p>
@@ -3241,6 +3280,22 @@
 <p>The kitchen only announced the news, and that is Observer. The dispatcher knows who is free and decides who delivers, and that is Mediator. They are not rivals: here the mediator subscribes to the event just as the SMS does.</p>
 <h2 id="strategy-or-template-method">Strategy or Template Method<a class="headerlink" href="#strategy-or-template-method" title="Permanent link">&para;</a></h2>
 <p>Both change a part of an algorithm. Template Method does it by inheritance: the order of steps is in the parent class, and a subclass overrides a step. Strategy does it by composition: the step is passed in as an object or a function. In Python start with Strategy: a function is easier to replace in a test than a subclass is to create. Template Method is justified when there are several steps and they share data.</p>
+<h3 id="two-requests-from-marta-petrivna">Two requests from Marta Petrivna<a class="headerlink" href="#two-requests-from-marta-petrivna" title="Permanent link">&para;</a></h3>
+<p>“Save the request to move collection to Friday. And let me put everything back.”</p>
+<p>“I’ll write down Friday.” Anna crossed it out. “How will I know whether it used to be Thursday or whether we hadn’t set a date yet?”</p>
+<blockquote>
+<p>Which slip will you hand to the person doing the work tomorrow? Which will you keep in the drawer in case of a mistake?</p>
+</blockquote>
+<p>“One carries the request ID and new date. The other holds the earlier state, saved by the request itself. Now I see how <a href="../command/">Command</a> and <a href="../memento/">Memento</a> can work together. If people have already been notified, restoring the date alone won’t be enough.”</p>
+<p>“Shall we subscribe everyone to every change?” Solomiia suggested.</p>
+<p>Anna remembered the <a href="../mediator/#departure">driver’s confirmation</a>.</p>
+<p>“What if he confirmed Thursday after we’d asked for Friday? I can send an announcement. What exactly would I announce?”</p>
+<blockquote>
+<p>Who checks the reply against the current proposal? Can you skip the check if the display is switched off?</p>
+</blockquote>
+<p>“We still need the check. A mediator can coordinate departure. Once it’s confirmed, observers can update the display and report independently.”</p>
+<p><strong>Your turn.</strong> A partner sends distances in miles instead of kilometres and requests a different pricing formula. Which two changes would you test separately? What remains when the partner switches back to kilometres?</p>
+<p><strong>In short.</strong> Strategy supplies a way to calculate. State determines what the current stage permits. Command represents a request. Observer distributes news. Mediator coordinates decisions.</p>
 <h2 id="all-eleven-in-one-table">All eleven in one table<a class="headerlink" href="#all-eleven-in-one-table" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3256,7 +3311,7 @@
 <td><strong>Chain of Responsibility</strong></td>
 <td>pass it on if it is not yours</td>
 <td>Decorator</td>
-<td>a chain can stop; a decorator always passes the call on</td>
+<td>a chain selects handlers, a decorator extends behaviour</td>
 </tr>
 <tr>
 <td><strong>Command</strong></td>
@@ -3298,7 +3353,7 @@
 <td><strong>State</strong></td>
 <td>the behavior depends on the state</td>
 <td>Strategy</td>
-<td>a state changes itself</td>
+<td>the current stage governs the available actions</td>
 </tr>
 <tr>
 <td><strong>Strategy</strong></td>
@@ -3323,7 +3378,7 @@
 <h2 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h2>
 <details>
 <summary>The class diagrams of Strategy and State are almost the same. Which single question tells them apart?</summary>
-<p>Whether the variants know about each other. A state names the next state, while a strategy is chosen by whoever passed it in.</p>
+<p>What change does this object represent? A choice of calculation suggests Strategy. A stage governing available actions suggests State.</p>
 </details>
 <details>
 <summary>When is a plain function no longer enough, so that you need a command object?</summary>

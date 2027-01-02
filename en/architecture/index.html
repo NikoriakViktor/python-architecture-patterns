@@ -3035,8 +3035,14 @@
 
 <h1 id="architecture-patterns-in-python-repository-ddd-cqrs-and-more">Architecture Patterns in Python: Repository, DDD, CQRS and More<a class="headerlink" href="#architecture-patterns-in-python-repository-ddd-cqrs-and-more" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Architecture patterns decide where the rules, the database and the entrances live in an application and who calls whom. Unlike the GoF patterns, they concern the whole program, not a few classes. Start with the table of problems below: most applications need only one or two of them.</p>
 <p>Section <a href="../foundations/clean_architecture/">“Clean Architecture in Python: Example with Ports and Adapters”</a> drew the circles. This section has the patterns that fill these circles in Python. The main source is <em>Architecture Patterns with Python</em> by Harry Percival and Bob Gregory (2020, also known as "Cosmic Python"), which brings the ideas of DDD and clean architecture to Python with Flask, SQLAlchemy and pytest.</p>
+<p>Anna opened an empty project.</p>
+<p>“I’ll copy the folders from the diagram. But if someone taps Pay twice, which folder stops the second charge?”</p>
+<blockquote>
+<p>Follow one payment. Where is the decision made, where is it recorded and what must survive a restart?</p>
+</blockquote>
+<p>“Folder names guarantee nothing. I’ll start with our promise to the customer and find who keeps it at each step.”</p>
+<p><strong>In short.</strong> Architecture patterns decide where the rules, the database and the entrances live in an application and who calls whom. Unlike the GoF patterns, they concern the whole program, not a few classes. Start with the table of problems below: most applications need only one or two of them.</p>
 <p>But architecture is more than patterns. This part has five blocks; read them in order or start with the one you need now:</p>
 <ol>
 <li><strong>Patterns:</strong> the domain model, Repository, Unit of Work, Service Layer, events, CQRS and Composition Root in "Smachno + Taxi", in minimal code that you can run.</li>
@@ -3252,6 +3258,7 @@
 </tbody>
 </table>
 <p><strong>What comes next.</strong> Let us start with rules that know nothing about a database or a framework: <a href="ddd_building_blocks/">the entity, the value object and the aggregate</a>.</p>
+<p><strong>Try another case.</strong> After a restart the charity must contact only communities still waiting for a collection notice. What would you store and where would you check whether the subscription is current?</p>
 <!-- links -->
 
 <h2 id="related-pages-and-links">Related pages and links<a class="headerlink" href="#related-pages-and-links" title="Permanent link">&para;</a></h2>

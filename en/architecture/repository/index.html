@@ -3186,8 +3186,14 @@
 
 <h1 id="repository-pattern-in-python-example-with-sqlite-and-tests">Repository Pattern in Python: Example with SQLite and Tests<a class="headerlink" href="#repository-pattern-in-python-example-with-sqlite-and-tests" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> A repository hides the database behind a few methods, for example <code>get</code> and <code>save</code>. The use case asks for an order and knows nothing about SQL, and in tests a dictionary replaces the database. You need it when there are rules you want to check without a database; for simple forms an ORM is enough.</p>
 <p>Anna picks one rule from the practice project and writes a test: "a paid order cannot be paid twice". The test takes thirty lines: create a database, a table and a row, call the function, read the row back. "Are you testing the rule or SQLite?" asks Maksym.</p>
+<p>Anna selected the first twenty lines of the test. Her finger hovered over Delete.</p>
+<p>“Take out the database and the test gets shorter. How will the second call know there was a first?”</p>
+<blockquote>
+<p>Solomiia put the paid slip in a drawer. What would let you retrieve that same slip a minute later?</p>
+</blockquote>
+<p>“An ID, a lookup and a way to save. A dictionary can hold the slips in a test. I’ll check the actual database against the same agreement separately.”</p>
+<p><strong>In short.</strong> A repository hides the database behind a few methods, for example <code>get</code> and <code>save</code>. The use case asks for an order and knows nothing about SQL, and in tests a dictionary replaces the database. You need it when there are rules you want to check without a database; for simple forms an ORM is enough.</p>
 <table>
 <thead>
 <tr>

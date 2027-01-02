@@ -3100,7 +3100,6 @@
 
 <h1 id="функція-замість-класу-в-python-callable-partial-замикання">Функція замість класу в Python: Callable, partial, замикання<a class="headerlink" href="#функція-замість-класу-в-python-callable-partial-замикання" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Якщо в класі лише один метод і немає стану, у Python його замінює звичайна функція: її можна передати аргументом і покласти в словник. Налаштування запам'ятає замикання або <code>functools.partial</code>. Клас потрібен, коли є стан або кілька пов'язаних дій.</p>
 <p>Анна показує Соломії свою першу спробу описати три знижки «Смачно» «як у книжці про патерни»: інтерфейс і клас на кожну.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -3131,6 +3130,13 @@
 <blockquote>
 <p>🤔 <strong>Як думаєш:</strong> у <code>StudentDiscount</code> немає <code>__init__</code> і жодного поля. Що він знає такого, чого не знала б звичайна функція?</p>
 </blockquote>
+<p>Анна закрила долонею все, крім рядка з формулою.</p>
+<p>— Я хотіла передати знижку як річ. Якщо прибрати об’єкт, що ж я передам до каси?</p>
+<blockquote>
+<p>Що означає назва функції без дужок? Перевір на двох різних сумах.</p>
+</blockquote>
+<p>— Можу передати саме правило й викликати пізніше. Число знижки було б відповіддю лише для однієї покупки.</p>
+<p><strong>Коротко.</strong> Якщо в класі лише один метод і немає стану, у Python його замінює звичайна функція: її можна передати аргументом і покласти в словник. Налаштування запам'ятає замикання або <code>functools.partial</code>. Клас потрібен, коли є стан або кілька пов'язаних дій.</p>
 <details>
 <summary>Перевір себе</summary>
 <p>Нічого. Тут працює лише один рядок, решта потрібна, щоб його донести до <code>checkout</code>. У Python функцію можна передати й без обгортки.</p>

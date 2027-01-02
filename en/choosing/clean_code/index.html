@@ -3236,8 +3236,14 @@
 
 <h1 id="clean-code-in-python-code-smells-and-antipatterns">Clean Code in Python: Code Smells and Antipatterns<a class="headerlink" href="#clean-code-in-python-code-smells-and-antipatterns" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
-<p><strong>In short.</strong> Clean code is easy to read and safe to change. A code smell is a sign that something is built badly: a long <code>if</code> by type in several places, a method that works with someone else's data, a long chain of dots. Each smell suggests which refactoring is needed.</p>
 <p>Maksym is looking through Anna's code. He has not read a single line to the end yet, but he is already pointing at the screen: "Something is wrong here." "How do you know?" "It smells." This chapter is about what such a sense of smell is made of.</p>
+<p>Anna split the long method in two.</p>
+<p>“I’ll halve the function. But if I call the pieces part1 and part2, whose job gets easier?”</p>
+<blockquote>
+<p>Ask Solomiia to find where she can change just the message text. How many unrelated rules must she read?</p>
+</blockquote>
+<p>“There’s my experiment. Let her try again after I rename and split the code. Then I’ll check the calculation still gives the same answer.”</p>
+<p><strong>In short.</strong> Clean code is easy to read and safe to change. A code smell is a sign that something is built badly: a long <code>if</code> by type in several places, a method that works with someone else's data, a long chain of dots. Each smell suggests which refactoring is needed.</p>
 <p>Patterns answer the question "how do I arrange this?". <strong>Clean code</strong> (Robert Martin, <em>Clean Code</em>, 2008) answers the question "how do I see that something is arranged badly?". Its list of <strong>code smells</strong> (marked G1–G36 in chapter 17 of the book) is the best detector of places that need a pattern.</p>
 <h2 id="what-clean-code-is">What clean code is<a class="headerlink" href="#what-clean-code-is" title="Permanent link">&para;</a></h2>
 <p>Martin collected definitions from several authors. Bjarne Stroustrup: clean code is <strong>elegant and efficient</strong>, its logic is <strong>straightforward</strong>, so that it is hard for bugs to hide; dependencies are <strong>minimal</strong>; error handling is <strong>complete</strong>; and it <strong>does one thing well</strong>. Dave Thomas adds: code without tests cannot be clean.</p>
