@@ -191,6 +191,8 @@ plugins:
             "Як обрати патерн проєктування": "How to choose a design pattern"
             "Чистий код: запахи й антипатерни": "Clean code: smells and antipatterns"
             "Патерни у стандартній бібліотеці": "Patterns in the standard library"
+            "Частина VIII. Інформаційна система фонду": "Part VIII. Building the charity’s information system"
+            "1. Кому ми обіцяли передзвонити?": "1. Who did we promise to call back?"
             "Довідник": "Reference"
             "Питання з відповідями": "Questions and answers"
             "Глосарій": "Glossary"
@@ -293,6 +295,8 @@ nav:
     - "Як обрати патерн проєктування": choosing/how_to_choose.md
     - "Чистий код: запахи й антипатерни": choosing/clean_code.md
     - "Патерни у стандартній бібліотеці": choosing/standard_library.md
+  - "Частина VIII. Інформаційна система фонду":
+    - "1. Кому ми обіцяли передзвонити?": project/intake.md
   - "Довідник":
     - "Питання з відповідями": reference/self_check.md
     - "Глосарій": reference/glossary.md
