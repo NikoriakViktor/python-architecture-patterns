@@ -5,118 +5,209 @@ description: "The Flyweight pattern in Python: shared state for many objects, fu
 
 # Flyweight Pattern in Python: Example That Saves Memory
 
-**In short.** A flyweight saves memory when there are very many objects and their data repeats. The same immutable part is stored once and shared by all, and each object keeps its own part separately. In Python a function with `functools.cache` is enough for this. For hundreds of objects you do not need it.
+## Sunday. I clicked one { #one-taxi }
 
-Iryna wants to see all the rides of the day on a map. There are a hundred thousand of them, and every point has its icon and colour. The map opens, but it eats all the memory of the laptop.
+On Sunday Anna propped her phone at the far end of the [bench](facade.md#two-coffees), set the timer and sat down beside Maksym. The picture caught two sleeves, the tip of a blue pencil and a narrow strip of empty path.
+
+“Where’s the bench?” Maksym asked.
+
+“Under us. We’ve looked at it twice already. I wanted to see what the view was like from here with both of us in it.”
+
+He zoomed in.
+
+“That’s my pencil.”
+
+“Now you have proof.”
+
+On Monday Iryna asked Anna to put a hundred thousand rides from a single day on a map. Yellow for ordinary taxis, blue for wheelchair-accessible ones. Click a car and a ring should appear around it, with the ride number on the right.
+
+Anna started with a separate object holding the picture and colour for each point. Then she looked at all those identical yellow cars.
+
+“Why am I making the same thing over and over? I’ll make one yellow car for everyone. Three rides should be enough to test it.”
+
+She kept the numbers and coordinates in a separate list. The icon and the selection flag went into a dictionary together.
 
 ```python
-class PlainMarker:
-    def __init__(self, icon, color):
-        self.icon, self.color = icon, color
+taxi = {"icon": "🚕", "color": "yellow", "selected": False}
+rides = [taxi] * 3
+rides[1]["selected"] = True
 
-
-markers = [PlainMarker("🚕", "yellow") for _ in range(100_000)]
-print("objects:", len({id(m) for m in markers}))
-print("different in content:", len({(m.icon, m.color) for m in markers}))
+print([ride["selected"] for ride in rides])
+print(rides[0] is rides[1])
 ```
 
 ```text
-objects: 100000
-different in content: 1
+[True, True, True]
+True
 ```
 
-> 🤔 **Predict first:** a hundred thousand objects, and all of them say the same thing. What in a point is really its own, and what can be one for all?
+“I clicked one,” Solomiia said. “The number on the right is eighteen. But seventeen has a ring too. Which ride am I about to open?”
 
-Only the coordinates are its own. A yellow taxi is the same everywhere, so one object is enough, and all the points refer to it.
+Anna gave each ride its own copy of the dictionary. The extra rings disappeared. She was back to a hundred thousand dictionaries.
+
+“I’ll put the ride number in the key. That’ll keep them apart.”
+
+She wrote “yellow, 17”, “yellow, 18”, “yellow, 19”. Slowly she crossed out the numbers and put coordinates in their place.
+
+“Those two picked people up outside the same pharmacy,” Solomiia reminded her.
+
+Anna put down the pencil.
+
+“The moment I distinguish one ride from another, I lose all the savings. The moment I let them be the same, I can’t pick just one. I can see both the colour and the ring on the icon. What makes one part of the icon and the other something else?”
+
+> Cover the numbers and coordinates. What could you print in advance, before the first ride? What would you still be unable to tell after the last ride until Solomiia touched the screen?
+
+Solomiia took out her library card. After the children’s reading, the library had let the children stamp their own bookmarks. A slightly crooked owl sat on the back of her card too.
+
+“Taras was concentrating so hard on getting it straight he bit his tongue.”
+
+Anna put two sheets of paper side by side and drew an owl on each. She circled one in blue.
+
+“If I put the circle on the stamp, every owl I stamp from now on will have a circle. I want to circle just this one impression.”
+
+She drew a line down the middle of the page.
+
+“On the left, everything I can make in advance. The taxi picture and the colour. On the right, what belongs to a particular ride. Its number, its location and whether Solomiia picked it. Even if two cars stood in exactly the same place, I can still circle just one.”
+
+“How many stamps will you order?”
+
+“Two. And a hundred thousand places to use them.”
+
+The shared object Anna has just separated from the individual ride is called a **Flyweight**.
 
 ## Shared things apart, own things apart
+
+The style, `MarkerType`, holds **intrinsic state**. It makes sense without a ride. The point, `Point`, holds state **extrinsic** to the style. For now only one person is looking at the map.
+
+Predict two answers before running the code. Are rides 17 and 18 the same object? What about their styles?
 
 ```python
 from dataclasses import dataclass
 from functools import cache
 
 
-@dataclass(frozen=True)                       # immutable, so it can be shared
+@dataclass(frozen=True, slots=True)
 class MarkerType:
     icon: str
     color: str
 
 
-@cache                                        # FlyweightFactory
+@cache
 def marker(icon, color):
     return MarkerType(icon, color)
 
 
+@dataclass(slots=True)
 class Point:
-    __slots__ = ("lat", "lon", "kind")        # no __dict__, less memory
+    ride_id: int
+    lat: float
+    lon: float
+    kind: MarkerType
+    selected: bool = False
 
-    def __init__(self, lat, lon, kind):
-        self.lat, self.lon, self.kind = lat, lon, kind
 
+a = Point(17, 49.84, 24.03, marker("🚕", "yellow"))
+b = Point(18, 49.84, 24.03, marker("🚕", "yellow"))
+b.selected = True
 
-points = [Point(50 + i / 1e5, 30.5, marker("🚕", "yellow") if i % 3 else marker("🍲", "green"))
-          for i in range(100_000)]
-kinds = {id(p.kind) for p in points}
-print(len(points), "points,", len(kinds), "marker objects")
-print(marker("🚕", "yellow") is points[1].kind)
+print(a is b, a.kind is b.kind)
+print(a.selected, b.selected)
+print(a.kind == MarkerType("🚕", "yellow"))
 ```
 
-> 🤔 **Predict first:** there are 100,000 points. How many `MarkerType` objects does the program create?
-
 ```text
-100000 points, 2 marker objects
+False True
+False True
 True
 ```
 
-<details markdown="1">
-<summary>Check yourself</summary>
+The `is` operator checks whether two references lead to the same object. Here `==` compares field values. The new style on the final line has the same values even though it was created separately.
 
-Two, because the example has two kinds of markers. `@cache` returns the object that already exists for the same values.
+`@cache` remembers the function result for each pair of arguments. With `frozen=True`, ordinary assignment to the style fields is blocked. Both fields here are immutable strings. A list inside a frozen instance could still be mutated.
 
-</details>
+### A hundred thousand rides
 
-A shared immutable object that thousands of others refer to is called a **flyweight**.
-
-## How much memory it saves
-
-Let us not take it on trust, but measure. `tracemalloc` counts how much memory the code took:
+Every fourth car is blue. The coordinates form a synthetic grid. How many style objects should remain after selecting one car?
 
 ```python
-import tracemalloc
+def build(make_style, count=100_000):
+    points = []
+    for i in range(count):
+        color = "blue" if i % 4 == 3 else "yellow"
+        lat = 49.8 + (i // 400) / 10_000
+        lon = 24.0 + (i % 400) / 10_000
+        points.append(Point(i, lat, lon, make_style("🚕", color)))
+    return points
 
 
-def memory(build):
-    tracemalloc.start()
-    # keep it while we measure
-    data = build()
-    size = tracemalloc.get_traced_memory()[0]
-    tracemalloc.stop()
-    return size
-
-
-own = memory(lambda: [PlainMarker("🚕", "yellow") for _ in range(100_000)])
-shared = memory(lambda: [marker("🚕", "yellow") for _ in range(100_000)])
-print("the shared marker is more than 5 times lighter:", own > 5 * shared)
+points = build(marker)
+points[1].selected = True
+print(len(points), len({id(p.kind) for p in points}))
+print(sum(p.selected for p in points))
+print(points[0].kind is points[3].kind)
 ```
 
 ```text
-the shared marker is more than 5 times lighter: True
+100000 2
+1
+False
 ```
 
-In the second case each point costs only a reference in the list. For a hundred points this saving is invisible, so measure first and complicate later.
+“What if we use just the picture as the key?” Solomiia asked.
+
+“The blue and yellow cars have the same picture. Whichever gets into the cache first will decide the colour for both.”
+
+An incomplete key mixes different styles. An overly specific key, say one including a unique ride number, creates a separate entry for each ride. Since `@cache` has no size limit, the number of possible keys matters.
+
+## How much memory it saves
+
+“Fifty thousand times less?” Solomiia had divided a hundred thousand by two.
+
+“We counted the stamps. What about the paper?”
+
+We build the same points twice. First we pass the `MarkerType` constructor, then the `marker` function. Both versions use `slots=True`, keeping the effect of `__slots__` on field storage the same. We clear the cache before measuring. Run the blocks in order in one Python 3.10 or later session.
+
+```python
+import gc
+import tracemalloc
+
+
+def measure(make_style):
+    marker.cache_clear()
+    gc.collect()
+    tracemalloc.start()
+    try:
+        data = build(make_style)
+        current, peak = tracemalloc.get_traced_memory()
+        return current, peak
+    finally:
+        tracemalloc.stop()
+
+
+own, own_peak = measure(MarkerType)
+shared, shared_peak = measure(marker)
+print(shared < own)
+print(marker.cache_info().misses, marker.cache_info().hits)
+```
+
+```text
+True
+2 99998
+```
+
+In a test on CPython 3.12.16, individual styles gave **19.83 MiB** and shared styles **15.25 MiB**, a difference of about 4.58 MiB. Run `print(own / 2**20, shared / 2**20)` after the block to see your own numbers.
+
+Here `tracemalloc` reports tracked Python allocations while the list is still alive. We record the peak separately. Results depend on the environment. We didn’t measure browser tab memory or map rendering speed. The two cache misses correspond to two styles created in this sequential run. The other 99,998 lookups found an existing style.
 
 ## Flyweight: roles and diagram
 
-| Card | |
+| Role | In the example |
 |---|---|
-| **Intent** | Keep millions of small objects by sharing their **common immutable state** |
-| **Task in "Smachno + Taxi"** | The city map shows 100,000 ride points for one day. Each point has coordinates (unique) and a "marker type": an icon, a color and a caption (there are only 3 kinds). Storing the icon in every point wastes memory |
-| **Participants** | `Flyweight` (the intrinsic, shared, **immutable** state: the marker type); `FlyweightFactory` (returns an already created flyweight by its key); `Context` (the extrinsic, unique state: coordinates + a reference to the flyweight) |
-| **When to use it** | there are very many objects, and most of their state is repeated |
-| **When not to use it** | there are only hundreds of objects: the savings are not worth the complexity |
-| **The Pythonic way** | a caching factory (`functools.cache`), `__slots__`, tuples; Python shares small integers and interned strings in the same way |
-
-**The canonical GoF structure:**
+| Intrinsic state | `MarkerType` holds the icon and colour |
+| Factory | `marker(icon, color)` returns a shared style by key |
+| Context | `Point` holds the ride number, coordinates, selection and a reference to the style |
+| When to use it | Measurements show significant costs from repeated objects |
+| When to skip it | Every style differs or the cache costs more than it saves |
 
 ```mermaid
 classDiagram
@@ -137,52 +228,63 @@ classDiagram
     Context --> Flyweight : shared
 ```
 
-**In "Smachno + Taxi"**, as an object diagram: many points, few markers (two of the three kinds are shown):
+**The first four points before selection**
 
 ```mermaid
 flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    P1["point 1<br>50.46, 30.51"] --> T["taxi : MarkerType<br>🚕 yellow"]
-    P2["point 2<br>50.45, 30.52"] --> T
-    P3["point 3<br>50.44, 30.50"] --> F["food : MarkerType<br>🍲 green"]
-    P4["… 99,997 more points"] --> T
-    P4 --> F
-
-    class P1,P2,P3,P4 step
-    class T,F success
+    A["Point 0"] --> Y["🚕 yellow"]
+    B["Point 1"] --> Y
+    C["Point 2"] --> Y
+    D["Point 3"] --> U["🚕 blue"]
+    classDef shared fill:#e3f2fd,stroke:#1565c0,color:#1a1a1a
+    class Y,U shared
 ```
 
 ## Check your understanding
 
-<details markdown="1">
-<summary>Why must <code>MarkerType</code> be immutable?</summary>
+### When identical values need separate homes
 
-Tens of thousands of points share one object. A new colour in one of them would repaint them all.
+1. **Theatre.** Two people have tickets to the same performance. Could you store row, seat and admission status on the shared poster? What would happen after the first scan?
+2. **Print shop.** The word “mama” contains two copies of “m” in the same typeface and size. An editor highlights the second one. What can stay shared?
+3. **River gauges.** Two gauges both report a water level of 120 cm. Does that reading belong in the icon style? What happens when one rises to 135 cm?
+4. **Two dispatchers.** Solomiia selects ride 18. Anna opens the same map on another computer. Where should the selection live now?
+
+<details markdown="1">
+<summary>Compare your reasoning with Anna’s</summary>
+
+The poster is shared. The seat and admission status belong to the ticket for a particular performance. Otherwise the first visitor could invalidate someone else’s ticket.
+
+The glyph outline can be reused with the same rendering settings. Each occurrence has its own position. Selection belongs to the current editor view.
+
+The gauges can share a map symbol. The value, time and station code belong to the observation. Equal readings today don’t tie tomorrow’s measurements together.
+
+If the server shares one model between viewers, remove `selected` from the shared points. For single selection, each map window can keep its own `selected_ride_id` and compare it with the ride number when drawing.
 
 </details>
 
-<details markdown="1">
-<summary>What changes if you remove <code>@cache</code>?</summary>
+**Change one requirement.** A correction comes in for the second car’s type. How can you change just its style and keep the first car yellow?
 
-The markers stay equal by value, but every point gets its own object. The saving is gone.
+```python
+first, second = build(marker, 2)
+second.kind = marker("🚕", "blue")
+print(first.kind.color, second.kind.color)
+print(first.kind is second.kind)
+```
 
-</details>
+```text
+yellow blue
+False
+```
 
-<details markdown="1">
-<summary>Why can't the coordinates go into the flyweight?</summary>
+Anna closed the map. On her phone was a photo of two owl bookmarks. On one Taras had written “Seven tonight?” On the other Solomiia had drawn an arrow towards the familiar café and written “6:45”.
 
-Every point has its own, so there is nothing to share. Only what repeats goes into the shared part.
+“Why earlier?” Anna asked.
 
-</details>
+“I’d like to be the first to get there for once.”
 
-**Change one requirement.** Every point must also show the time of the ride. Is it shared state or its own? And the name of the district?
+A minute later Iryna wrote. “Our partner says we keep requesting the same menu. Didn’t you already save it?”
 
-**What comes next.** Here the cache keeps objects. And if you need to remember the answers of a slow service: [proxy](proxy.md).
+**Next.** Where else besides the menu page does the program call the partner? [Proxy](proxy.md).
 
 <!-- links -->
 

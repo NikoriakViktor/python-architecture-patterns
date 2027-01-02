@@ -343,7 +343,7 @@ Anna felt the pencil in her pocket.
 
 Solomiia sent a photo too. Three sugar packets and a note from Taras. “You order next time. I already know how you take yours.”
 
-**Next.** Iryna wants to see a hundred thousand rides on a map of the day. How many copies of the same car icon do we need? [Flyweight](flyweight.md).
+**Next.** Iryna wants to see a hundred thousand rides on a map of the day. How many copies of the same car icon do we need? [Flyweight](flyweight.md#one-taxi).
 
 <!-- links -->
 
