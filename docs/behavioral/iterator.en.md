@@ -383,7 +383,7 @@ Iryna came back with the phone in her hand.
 
 “I can see the drivers now. But the restaurant calls the driver, the driver calls the customer, and the customer calls the restaurant again. Who needs to know the departure time has changed?”
 
-**Next.** How can dispatch coordinate what they do? [Mediator](mediator.md).
+**Next.** How can dispatch coordinate what they do? [Mediator](mediator.md#departure).
 
 <!-- links -->
 
