@@ -369,7 +369,7 @@ Iterator: every <code>for</code> loop. And <code>sorted(..., key=...)</code> is 
 
 </details>
 
-**Next.** Before breakfast can be cancelled, the café has to accept it. Who checks opening hours, delivery distance and payment, and when should the checks stop? [Chain of Responsibility](chain_of_responsibility.md).
+**Next.** Before breakfast can be cancelled, the café has to accept it. Who checks opening hours, delivery distance and payment, and when should the checks stop? [Chain of Responsibility](chain_of_responsibility.md#first-refusal).
 
 <!-- links -->
 
