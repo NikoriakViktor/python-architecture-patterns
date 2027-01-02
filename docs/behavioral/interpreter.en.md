@@ -376,7 +376,7 @@ She wrote “Yes” and for the first time all morning put nothing in parenthese
 
 Meanwhile Iryna opened a report. Instead of the names of available drivers she saw district names.
 
-**Next.** How do we visit every driver when they’re grouped by district? [Iterator](iterator.md).
+**Next.** How do we visit every driver when they’re grouped by district? [Iterator](iterator.md#bookmarks).
 
 <!-- links -->
 
