@@ -391,6 +391,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/project/intake/" />
   </url>
   <url>
+    <loc>https://nikoriak.dev/python-architecture-patterns/project/returns/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/project/returns/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nikoriak.dev/python-architecture-patterns/en/project/returns/" />
+  </url>
+  <url>
     <loc>https://nikoriak.dev/python-architecture-patterns/project/stock/</loc>
     <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nikoriak.dev/python-architecture-patterns/project/stock/" />
