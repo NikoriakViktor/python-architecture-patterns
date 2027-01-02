@@ -374,7 +374,7 @@ Maksym sent a detail from the third photograph. At the edge of the frame, his sl
 
 His code review was waiting in the next tab. Anna had labelled a wrapper “Decorator”. Maksym had left one word. “Proxy?”
 
-**Next.** Cover the class names. What can you tell from the reason each class was written? [Comparing wrappers](comparison.md).
+**Next.** Cover the class names. What can you tell from the reason each class was written? [Comparing wrappers](comparison.md#intent).
 
 <!-- links -->
 
