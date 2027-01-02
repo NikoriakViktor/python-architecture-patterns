@@ -226,3 +226,5 @@ Anna wrote “nine” and reached for the eraser. She stopped.
 “They did ask for nine. Why am I rubbing that out?”
 
 **Next.** Where should we record the quantity promised if the original request has to stay in the log? Who at the charity decides whether a partial delivery is acceptable?
+
+[Episode 3. Nine out of eight](stock.md)
