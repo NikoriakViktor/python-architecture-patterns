@@ -1,0 +1,24 @@
+{
+  "series": "Nikoriak DevBooks",
+  "title": "Архітектура і патерни на Python",
+  "subtitle": "від принципів SOLID до вибору архітектури",
+  "given": "Viktor",
+  "family": "Nikoriak",
+  "orcid": "0009-0007-9934-4151",
+  "version": "1.0",
+  "publication_date": null,
+  "doi": null,
+  "isbn": null,
+  "keywords": [
+    "Python",
+    "SOLID",
+    "GoF",
+    "патерни проєктування",
+    "архітектура програмного забезпечення",
+    "тестування"
+  ],
+  "uk": "Коли для нового правила видачі допомоги вистачає функції, а коли варто виділити окрему стратегію? Анна працює над інформаційною системою благодійного фонду. Зміни вимог дають змогу порівняти рішення за кількістю залежностей, складністю тестів і ціною наступної зміни. Книга охоплює принципи SOLID, 23 патерни GoF, межі компонентів і вибір архітектури. Читач вчиться обґрунтовувати як застосування патерна, так і відмову від нього.",
+  "en": "When does a new aid distribution rule need a separate strategy, and when will a function do? Anna works on an information system for a charitable foundation. Changing requirements let readers compare dependencies, testing effort and the cost of the next change. The book covers SOLID principles, the 23 GoF patterns, component boundaries and architectural decisions. Readers learn to explain when a pattern is worth adopting.",
+  "practice": "Спочатку розв’яжіть задачу найпростішим способом. Додайте одну нову вимогу й порахуйте, скільки місць довелося змінити. Повторіть дослід із запропонованим патерном.",
+  "english_title": "Software Architecture and Design Patterns in Python"
+}

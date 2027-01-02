@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite the book using the preferred citation.
+authors:
+- family-names: Nikoriak
+  given-names: Viktor
+  orcid: https://orcid.org/0009-0007-9934-4151
+title: 'Архітектура і патерни на Python: від принципів SOLID до вибору архітектури'
+version: '1.0'
+repository-code: https://github.com/NikoriakViktor/python-architecture-patterns
+url: https://nikoriak.dev/python-architecture-patterns/
+preferred-citation:
+  type: book
+  authors:
+  - family-names: Nikoriak
+    given-names: Viktor
+    orcid: https://orcid.org/0009-0007-9934-4151
+  title: 'Архітектура і патерни на Python: від принципів SOLID до вибору архітектури'
+  version: '1.0'
+  url: https://nikoriak.dev/python-architecture-patterns/
+  languages:
+  - uk
+  collection-title: Nikoriak DevBooks

@@ -1,0 +1,1 @@
+Nikoriak, V. Архітектура і патерни на Python: від принципів SOLID до вибору архітектури. Nikoriak DevBooks, версія 1.0. https://nikoriak.dev/python-architecture-patterns/
