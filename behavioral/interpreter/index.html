@@ -1475,6 +1475,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#daytime-vip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Середа. Чи має Максим знижку?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#правило-як-дерево" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1482,6 +1493,56 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Правило як дерево">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#спочатку-складемо-дерево-руками" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спочатку складемо дерево руками
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#як-анна-відкрила-граматику" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Як Анна відкрила граматику
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#від-рядка-до-дерева" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Від рядка до дерева
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ірина-приймає-роботу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ірина приймає роботу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2922,6 +2983,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#daytime-vip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Середа. Чи має Максим знижку?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#правило-як-дерево" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2929,6 +3001,56 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Правило як дерево">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#спочатку-складемо-дерево-руками" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спочатку складемо дерево руками
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#як-анна-відкрила-граматику" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Як Анна відкрила граматику
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#від-рядка-до-дерева" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Від рядка до дерева
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ірина-приймає-роботу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ірина приймає роботу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3070,154 +3192,259 @@
 
 <h1 id="патерн-інтерпретатор-interpreter-на-python-мова-правил">Патерн Інтерпретатор (Interpreter) на Python: мова правил<a class="headerlink" href="#патерн-інтерпретатор-interpreter-на-python-мова-правил" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
-<p><strong>Коротко.</strong> Інтерпретатор описує маленьку мову класами: кожне правило – це вузол дерева з методом <code>evaluate</code>. Так умови акцій можна писати текстом і не випускати нову версію програми. Для великої граматики бери готовий парсер, а не цей патерн.</p>
-<p>Щотижня Ірина вигадує нову акцію: «уночі, якщо сума понад 500», «уночі для vip». Щоразу Анна дописує функцію й викочує нову версію.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">promo_1</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="n">order</span><span class="p">[</span><span class="s2">"ніч"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">order</span><span class="p">[</span><span class="s2">"сума"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">500</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">promo_2</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">return</span> <span class="n">order</span><span class="p">[</span><span class="s2">"ніч"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">order</span><span class="p">[</span><span class="s2">"vip"</span><span class="p">]</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># третю Ірина попросила в п'ятницю ввечері</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">PROMOS</span> <span class="o">=</span> <span class="p">[</span><span class="n">promo_1</span><span class="p">,</span> <span class="n">promo_2</span><span class="p">]</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">order</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">620</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">promo</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="k">for</span> <span class="n">promo</span> <span class="ow">in</span> <span class="n">PROMOS</span><span class="p">])</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[True, False]
-</code></pre></div>
+<h2 id="daytime-vip">Середа. Чи має Максим знижку?<a class="headerlink" href="#daytime-vip" title="Permanent link">&para;</a></h2>
+<p>О десятій Анна побачила на своєму місці <a href="../command/#two-drinks">конверт</a>. Під написом «Повернути Анні» стояла галочка. Навпроти сидів Максим. Другу каву він ще не замовляв.</p>
+<p>— Чому чекаєш?</p>
+<p>— Хотів хоч раз поснідати з тобою, поки кава гаряча.</p>
+<p>Анна сховала телефон. Вони встигли доїсти сирники, перш ніж Ірина принесла аркуш із двома вчорашніми акціями. За ніч вона об’єднала їх в одну.</p>
+<p>«Уночі для замовлень на суму понад 500 гривень або для VIP».</p>
+<p>— Нарешті, — сказала Анна. — Один рядок. Замінимо слова на знаки й готово.</p>
+<p>— Тоді порахуй мені, — попросив Максим. — Уявімо, що я VIP. Зараз ранок. У чеку двісті гривень.</p>
+<p>— Тобі належить знижка.</p>
+<p>— З якого дива? — здивувалася Ірина. — Я ж написала «уночі».</p>
 <blockquote>
-<p>🤔 <strong>Як думаєш:</strong> функції працюють, але пише їх лише програміст. Ірина вже вміє сказати правило словами. З яких цеглинок складено всі її акції?</p>
+<p>Перш ніж читати далі, підкресли слова, до яких, на твою думку, належить «уночі». Чи погодилася б із тобою Анна?</p>
 </blockquote>
-<p>Їх небагато: порівняння, «і», «або». Якщо дати кожній цеглинці свій клас, правило стане <strong>даними</strong>, які Ірина вводить у формі, а програма обчислює.</p>
+<p>У першій перевірці використаємо звичайний Python. <code>night</code> означає, що зараз ніч, <code>total</code> — суму в гривнях, <code>vip</code> — статус гостя. Виконуй усі п’ять блоків по черзі в одному сеансі.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">night</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">vip</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="kc">True</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">((</span><span class="n">night</span> <span class="ow">and</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">)</span> <span class="ow">or</span> <span class="n">vip</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">night</span> <span class="ow">and</span> <span class="p">(</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">500</span> <span class="ow">or</span> <span class="n">vip</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>True
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>False
+</code></pre></div>
+<p>— А якби було опівночі? — спитала Анна.</p>
+<p>— Тоді так.</p>
+<p>— Без VIP, але на шістсот?</p>
+<p>— Уночі так.</p>
+<p>В усіх нічних прикладах обидва записи давали однакові відповіді. Анна мало не викреслила перший. Потім згадала, що Соломія минулого тижня просила окрему знижку для постійних гостей на цілий день.</p>
+<p>— Якщо я назавжди поставлю дужки там, де хоче Ірина, як Соломія напише своє правило? А якщо нічого не вирішуватиму сама, як програма зрозуміє, кого з них слухати? Слова ті самі. Число те саме. Я навіть знаю, скільки Максим заплатив. Чого ще мені бракує?</p>
+<p>Вона ще раз прочитала речення. Спочатку зробила паузу після «п’ятисот». Потім перед «на суму». Ірина кивнула тільки вдруге.</p>
+<p>— От і спробуй зберегти паузу в комп’ютері, — сказала Анна й закрила зошит.</p>
+<p>Максим підсунув їй конверт.</p>
+<p>— А що ти поклала б усередину, якби на конверті вже було написано «відкрити тільки вночі»?</p>
+<p>Анна взяла два чеки. На одному написала «сума понад 500», на другому «VIP». Вклала обидва в конверт.</p>
+<p>— Досить будь-якого. Але до обох я дістануся тільки вночі.</p>
+<p>Витягнула VIP і поклала поряд із конвертом.</p>
+<p>— А ось так ти отримав би знижку зараз. Мені бракувало способу показати, що лежить усередині чого.</p>
 <h2 id="правило-як-дерево">Правило як дерево<a class="headerlink" href="#правило-як-дерево" title="Permanent link">&para;</a></h2>
-<p>Дерево виразу <code>ніч і (сума &gt; 500 або vip)</code>:</p>
+<p>Анна намалювала два варіанти. Закрий нижню частину кожного малюнка. Яке останнє запитання вирішує долю всього замовлення?</p>
+<p><code>(ніч і сума &gt; 500) або vip</code></p>
 <pre class="mermaid"><code>flowchart TD
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    A["And"] --&gt; N["Var ніч"]
-    A --&gt; O["Or"]
-    O --&gt; G["Greater"]
-    O --&gt; V["Var vip"]
-    G --&gt; S["Var сума"]
-    G --&gt; C["Const 500"]
-
-    class A,O,G decision
-    class N,V,S,C success</code></pre>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Var</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">return</span> <span class="n">ctx</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+    O[Or] --&gt; A[And]
+    O --&gt; V[vip]
+    A --&gt; N["ніч"]
+    A --&gt; G["сума &gt; 500"]</code></pre>
+<p><code>ніч і (сума &gt; 500 або vip)</code></p>
+<pre class="mermaid"><code>flowchart TD
+    A[And] --&gt; N["ніч"]
+    A --&gt; O[Or]
+    O --&gt; G["сума &gt; 500"]
+    O --&gt; V[vip]</code></pre>
+<p>У першому дереві достатньо, щоб одна з гілок дала «так». У другому обов’язково має бути ніч. Ірина вибрала друге й сама написала на конверті <code>ніч і (сума &gt; 500 або vip)</code>.</p>
+<p>— А якщо в конверті буде ще один конверт? — запитав Максим.</p>
+<p>— Кожен однаково відповідає «так» або «ні». Мені байдуже, чи там одне запитання, чи ціла вечеря з умов.</p>
+<p>Це знайомий <a href="../../structural/composite/">Компонувальник</a>. У цьому дереві листок перевіряє просту умову, а вузол над ним поєднує відповіді. Верхній вузол називають <strong>коренем</strong>. Він стоїть угорі малюнка, хоча дає остаточну відповідь.</p>
+<h3 id="спочатку-складемо-дерево-руками">Спочатку складемо дерево руками<a class="headerlink" href="#спочатку-складемо-дерево-руками" title="Permanent link">&para;</a></h3>
+<p><code>Flag</code> читає логічну ознаку. <code>Above</code> порівнює суму з порогом. <code>And</code> і <code>Or</code> тримають по два вирази. У кожного є метод <code>evaluate(ctx)</code>. Значення для конкретного замовлення передаємо у словнику <code>ctx</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Flag</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Const</span><span class="p">:</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="n">ctx</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">class</span><span class="w"> </span><span class="nc">Above</span><span class="p">:</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">Greater</span><span class="p">:</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="k">return</span> <span class="n">ctx</span><span class="p">[</span><span class="s2">"сума"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">And</span><span class="p">:</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">left</span><span class="p">:</span> <span class="nb">object</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">right</span><span class="p">:</span> <span class="nb">object</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">class</span><span class="w"> </span><span class="nc">And</span><span class="p">:</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">):</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="n">parts</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="k">class</span><span class="w"> </span><span class="nc">Or</span><span class="p">:</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">):</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="n">parts</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="k">class</span><span class="w"> </span><span class="nc">Or</span><span class="p">:</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="n">left</span><span class="p">:</span> <span class="nb">object</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">right</span><span class="p">:</span> <span class="nb">object</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
 <a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>                          <span class="c1"># крихітний парсер: «a і b», «a або b», «x &gt; n»</span>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>    <span class="k">if</span> <span class="s2">" і "</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
-<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>        <span class="k">return</span> <span class="n">And</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" і "</span><span class="p">)))</span>
-<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>    <span class="k">if</span> <span class="s2">" або "</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
-<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>        <span class="k">return</span> <span class="n">Or</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" або "</span><span class="p">)))</span>
-<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>    <span class="k">if</span> <span class="s2">" &gt; "</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
-<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>        <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" &gt; "</span><span class="p">)</span>
-<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>        <span class="k">return</span> <span class="n">Greater</span><span class="p">(</span><span class="n">Var</span><span class="p">(</span><span class="n">left</span><span class="p">),</span> <span class="n">Const</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">right</span><span class="p">)))</span>
-<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>    <span class="k">return</span> <span class="n">Var</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>
-<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>
-<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="n">rule</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="s2">"ніч і сума &gt; 500 або vip"</span><span class="p">)</span>  <span class="c1"># тут, на відміну від Python, «або» зв'язує сильніше: ніч і (сума&gt;500 або vip)</span>
-<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="k">for</span> <span class="n">ctx</span> <span class="ow">in</span> <span class="p">({</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">620</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
-<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>            <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>            <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">900</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}):</span>
-<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="n">tree</span> <span class="o">=</span> <span class="n">And</span><span class="p">(</span><span class="n">Flag</span><span class="p">(</span><span class="s2">"ніч"</span><span class="p">),</span> <span class="n">Or</span><span class="p">(</span><span class="n">Above</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span> <span class="n">Flag</span><span class="p">(</span><span class="s2">"vip"</span><span class="p">)))</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">day</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">day</span><span class="p">))</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="nb">print</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">evaluate</span><span class="p">({</span><span class="o">**</span><span class="n">day</span><span class="p">,</span> <span class="s2">"ніч"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
 </code></pre></div>
-<blockquote>
-<p>🤔 <strong>Як думаєш:</strong> сума лише 200, але клієнт має статус vip, і зараз ніч. Чи спрацює акція?</p>
-</blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{'ніч': True, 'сума': 620, 'vip': False} → True
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>{'ніч': True, 'сума': 200, 'vip': True} → True
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>{'ніч': False, 'сума': 900, 'vip': True} → False
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>False
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>True
 </code></pre></div>
-<details>
-<summary>Перевір себе</summary>
-<p>Так. У дужках <code>або</code>, тож вистачає vip, а ніч теж справджується.</p>
-</details>
-<p>Класи, що описують і обчислюють маленьку мову, звуться <strong>інтерпретатором</strong>. Це той самий <a href="../../structural/composite/">компонувальник</a>, лише замість ціни вузли повертають правду або неправду.</p>
+<p>Якщо вдень лівий вузол <code>And</code> уже повернув <code>False</code>, права гілка не обчислюється. Так само <code>Or</code> зупиняється після першого <code>True</code>. У вправі каса передає перевірені дані — дві логічні ознаки та невід’ємну цілу суму в гривнях.</p>
+<p>— Чудово, — сказала Ірина. — А хто завтра писатиме оце твоє <code>And(Flag(...))</code>?</p>
+<p>Анна забрала в неї ручку. Потім повернула.</p>
+<p>— Ти. Тільки своїми словами. Нам треба домовитися, які слова і в якому порядку можна писати.</p>
+<h3 id="як-анна-відкрила-граматику">Як Анна відкрила граматику<a class="headerlink" href="#як-анна-відкрила-граматику" title="Permanent link">&para;</a></h3>
+<p>Ірина написала «ніч», потім «vip», потім «сума». Анна спитала, як відповісти «так» чи «ні» на слово «сума». Ірина дописала <code>&gt; 500</code>.</p>
+<p>Вони назвали найменшу самостійну умову <strong>атомом</strong>. Кілька атомів можна з’єднати словом «і». Так утворюється група. Групи можна з’єднати словом «або». А цілий вираз у дужках на наступному рівні знову працює як один атом.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>вираз = група { "або" група }
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>група = атом { "і" атом }
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>атом  = "ніч" | "vip" | "сума" "&gt;" число | "(" вираз ")"
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>число = одна або більше цифр від 0 до 9
+</code></pre></div>
+<p>Лапки позначають буквальні слова й знаки. Вертикальна риска розділяє варіанти. Фігурні дужки дозволяють повторити частину нуль або більше разів. У самій акції їх не пишуть.</p>
+<p>Ця домовленість і є <strong>граматика</strong>. Без дужок «і» зв’язує сильніше за «або», як у Python. Тому голий рядок <code>ніч і сума &gt; 500 або vip</code> дає перше дерево. Для акції Ірини дужки обов’язкові. У попередній версії вправи пріоритет був протилежний. Якщо зберіг старі правила зі змішаними операторами, явно розстав дужки перед перенесенням.</p>
+<h3 id="від-рядка-до-дерева">Від рядка до дерева<a class="headerlink" href="#від-рядка-до-дерева" title="Permanent link">&para;</a></h3>
+<p>Спочатку розділимо запис на слова та окремі знаки. Кожен такий елемент називають <strong>токеном</strong>. Пробіли можна пропускати. Незнайомий знак має залишитися, щоб програма могла відхилити його.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">tokens</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">200</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max 200"</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\w+|[^\w\s]"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">offer</span> <span class="o">=</span> <span class="s2">"ніч і (сума &gt; 500 або vip)"</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">tokens</span><span class="p">(</span><span class="n">offer</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>['ніч', 'і', '(', 'сума', '&gt;', '500', 'або', 'vip', ')']
+</code></pre></div>
+<p>Тепер прочитай функції нижче поряд із граматикою. <code>atom</code> читає одну умову, <code>group</code> збирає «і», а <code>expression</code> збирає «або». Функція <code>take</code> звіряє поточний елемент з очікуваним і переходить на один крок уперед. Через <code>nonlocal</code> вона змінює спільну для цих функцій змінну <code>current</code>.</p>
+<p>Коли <code>atom</code> бачить відкриту дужку, він просить <code>expression</code> прочитати вкладений вираз. Звідси береться рекурсія. Для вправи обмежимо довжину правила 200 символами.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">words</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">tokens</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">current</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">take</span><span class="p">(</span><span class="n">expected</span><span class="p">):</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="k">nonlocal</span> <span class="n">current</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="k">if</span> <span class="n">current</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">expected</span><span class="si">!r}</span><span class="s2"> очікується, отримано </span><span class="si">{</span><span class="n">current</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="n">current</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">atom</span><span class="p">():</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        <span class="n">word</span> <span class="o">=</span> <span class="n">current</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="k">if</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ніч"</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">):</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>            <span class="n">take</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>            <span class="k">return</span> <span class="n">Flag</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="k">if</span> <span class="n">word</span> <span class="o">==</span> <span class="s2">"сума"</span><span class="p">:</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">"сума"</span><span class="p">)</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">"&gt;"</span><span class="p">)</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>            <span class="n">number</span> <span class="o">=</span> <span class="n">current</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">number</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[0-9]+"</span><span class="p">,</span> <span class="n">number</span><span class="p">):</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"очікується ціле число"</span><span class="p">)</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>            <span class="n">take</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>            <span class="k">return</span> <span class="n">Above</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">number</span><span class="p">))</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>        <span class="k">if</span> <span class="n">word</span> <span class="o">==</span> <span class="s2">"("</span><span class="p">:</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>            <span class="n">node</span> <span class="o">=</span> <span class="n">expression</span><span class="p">()</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">")"</span><span class="p">)</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>            <span class="k">return</span> <span class="n">node</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"очікується умова, отримано </span><span class="si">{</span><span class="n">word</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">group</span><span class="p">():</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>        <span class="n">node</span> <span class="o">=</span> <span class="n">atom</span><span class="p">()</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>        <span class="k">while</span> <span class="n">current</span> <span class="o">==</span> <span class="s2">"і"</span><span class="p">:</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">"і"</span><span class="p">)</span>
+<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>            <span class="n">node</span> <span class="o">=</span> <span class="n">And</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">atom</span><span class="p">())</span>
+<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a>        <span class="k">return</span> <span class="n">node</span>
+<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>
+<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">expression</span><span class="p">():</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a>        <span class="n">node</span> <span class="o">=</span> <span class="n">group</span><span class="p">()</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a>        <span class="k">while</span> <span class="n">current</span> <span class="o">==</span> <span class="s2">"або"</span><span class="p">:</span>
+<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>            <span class="n">take</span><span class="p">(</span><span class="s2">"або"</span><span class="p">)</span>
+<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a>            <span class="n">node</span> <span class="o">=</span> <span class="n">Or</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">group</span><span class="p">())</span>
+<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a>        <span class="k">return</span> <span class="n">node</span>
+<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>
+<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">expression</span><span class="p">()</span>
+<a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a>    <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"зайвий елемент: </span><span class="si">{</span><span class="n">current</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>    <span class="k">return</span> <span class="n">result</span>
+<a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a>
+<a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a>
+<a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a><span class="n">rule</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">offer</span><span class="p">)</span>
+<a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a><span class="nb">print</span><span class="p">(</span><span class="n">rule</span> <span class="o">==</span> <span class="n">tree</span><span class="p">)</span>
+<a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a><span class="nb">print</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">day</span><span class="p">))</span>
+<a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a><span class="nb">print</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="s2">"ніч і сума &gt; 500 або vip"</span><span class="p">)</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">day</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>True
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>False
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>True
+</code></pre></div>
+<p>Перше <code>True</code> означає, що програма побудувала точнісінько таке дерево, яке Анна складала руками. Два наступні рядки повернули нас до сніданку. Дужки змінили право на знижку.</p>
+<p>Анна розділила роботу. <strong>Парсер</strong> перетворює текст на дерево. <strong>Інтерпретатор</strong> надає вузлам значення через <code>evaluate</code>. Одне дерево можна побудувати раз і застосувати до багатьох чеків. У цьому й полягає патерн <strong>Interpreter</strong>.</p>
+<h3 id="ірина-приймає-роботу">Ірина приймає роботу<a class="headerlink" href="#ірина-приймає-роботу" title="Permanent link">&para;</a></h3>
+<p>— На п’ятсот рівно?</p>
+<p>— Ти написала «понад». Перевірмо дві суми, 500 і 501 гривню.</p>
+<p>Остання частина тесту перевіряє дев’ять некоректних записів. Передбач, чи помітить парсер помилку в <code>ніч або vipp</code>, навіть якщо зараз ніч.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">orders</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">501</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">]</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">for</span> <span class="n">is_night</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">is_vip</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">ctx</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ніч"</span><span class="p">:</span> <span class="n">is_night</span><span class="p">,</span> <span class="s2">"сума"</span><span class="p">:</span> <span class="n">amount</span><span class="p">,</span> <span class="s2">"vip"</span><span class="p">:</span> <span class="n">is_vip</span><span class="p">}</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">bad</span> <span class="o">=</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"vipp"</span><span class="p">,</span> <span class="s2">"ніч і"</span><span class="p">,</span> <span class="s2">"(vip"</span><span class="p">,</span> <span class="s2">"сума &gt;"</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>       <span class="s2">"vip vip"</span><span class="p">,</span> <span class="s2">"vip()"</span><span class="p">,</span> <span class="s2">"ніч або vipp"</span><span class="p">,</span> <span class="s2">"сума &gt;= 500"</span><span class="p">]</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">bad</span><span class="p">:</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="k">continue</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>False
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>False
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>True
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>True
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>9
+</code></pre></div>
+<p>Помітить. Спочатку він читає <strong>весь</strong> вираз. Тільки потім обчислення може пропустити непотрібну гілку. Невідома назва, пропущена дужка, зайве слово або спроба викликати функцію дають <code>ValueError</code>. Назви пишемо малими літерами. Вирази Python не виконуються. У мові є тільки конструкції, які ми явно описали.</p>
+<p>Ірина може змінити поріг або скласти нову комбінацію знайомих умов. Для «дня народження» доведеться додати ознаку до мови й отримати її від каси. За допомогою цього правила ми лише визначаємо право на акцію. Розмір знижки задається окремо.</p>
 <h2 id="інтерпретатор-ролі-й-схема">Інтерпретатор: ролі й схема<a class="headerlink" href="#інтерпретатор-ролі-й-схема" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Картка</th>
-<th></th>
+<th>Роль</th>
+<th>У прикладі</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Намір</strong></td>
-<td>Описати граматику маленької мови класами й обчислювати речення цієї мови, обходячи дерево</td>
+<td>Прості вирази</td>
+<td><code>Flag</code> і <code>Above</code> дають відповідь для одного чека</td>
 </tr>
 <tr>
-<td><strong>Задача в «Смачно + Таксі»</strong></td>
-<td>Маркетологи пишуть умови промоакцій самі: <code>ніч і (сума &gt; 500 або vip)</code>. Не хочемо міняти код на кожну акцію</td>
+<td>Складені вирази</td>
+<td><code>And</code> і <code>Or</code> поєднують два піддерева</td>
 </tr>
 <tr>
-<td><strong>Учасники</strong></td>
-<td><code>Expression</code> (інтерфейс <code>evaluate(context)</code>); <code>TerminalExpression</code> (лист: змінна чи число); <code>NonterminalExpression</code> (<code>And</code>, <code>Or</code>, <code>Greater</code> — містять інші вирази); <code>Context</code> (значення змінних)</td>
+<td>Контекст</td>
+<td><code>ctx</code> містить час у вигляді ознаки ночі, суму й статус VIP</td>
 </tr>
 <tr>
-<td><strong>Коли брати</strong></td>
-<td>маленька стабільна мова: правила знижок, фільтри пошуку, формули в таблицях, запити</td>
-</tr>
-<tr>
-<td><strong>Коли не брати</strong></td>
-<td>граматика велика — бери парсер-генератор (<code>lark</code>) чи готову мову (JSON-правила, SQL)</td>
-</tr>
-<tr>
-<td><strong>Пітонічно</strong></td>
-<td>модуль <code>ast</code> уже робить це для Python; дерево виразів — це Composite з методом <code>evaluate</code></td>
-</tr>
-<tr>
-<td><strong>Шар</strong></td>
-<td>сутності (правила)</td>
+<td>Клієнт</td>
+<td>Каса отримує дерево від <code>parse</code> й викликає <code>evaluate</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Канонічна структура GoF:</strong></p>
+<p>Для двох незмінних акцій вистачило б двох функцій. Тут Ірина хоче часто змінювати комбінації самостійно. Якщо мова зросте до десятків операторів, варто розглянути готовий інструмент для побудови парсерів.</p>
 <pre class="mermaid"><code>classDiagram
     direction LR
     class Expression {
@@ -3237,20 +3464,25 @@
     Expression &lt;|.. NonterminalExpression
     NonterminalExpression o-- Expression</code></pre>
 <h2 id="-перевір-розуміння">🧭 Перевір розуміння<a class="headerlink" href="#-перевір-розуміння" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Кінотеатр.</strong> «У будні для студентів або пенсіонерів». Склади два дерева. Який глядач допоможе відрізнити їх у суботу?</li>
+<li><strong>Бібліотека.</strong> Книжку можна продовжити, коли немає черги й читач має чинний квиток або окремий дозвіл. Чи дозволяє окремий дозвіл обійти чергу? Яке запитання поставиш бібліотекарці?</li>
+<li><strong>Гідропост.</strong> У навчальному фільтрі потрібні лише перевірені спостереження, для яких рівень перевищив поріг або зафіксовано швидкий підйом. Куди поставити дужки, щоб неперевірений підйом не потрапив у добірку?</li>
+</ol>
 <details>
-<summary>Що дав би для третього клієнта звичайний Python: <code>night and total &gt; 500 or vip</code>?</summary>
-<p><code>True</code>. У Python <code>and</code> зв'язує сильніше, тож vip вистачило б і вдень. Наша мова має інші правила, і про це треба сказати маркетологам.</p>
+<summary>Звір свої приклади</summary>
+<p>У суботу пенсіонер без студентського квитка розрізнить <code>(будень і студент) або пенсіонер</code> та <code>будень і (студент або пенсіонер)</code>.</p>
+<p>Запитай, чи можна продовжити книжку з чергою за наявності дозволу. Якщо черга завжди має пріоритет, потрібне <code>немає_черги і (квиток або дозвіл)</code>.</p>
+<p>Для поста підійде <code>перевірено і (вище_порога або швидкий_підйом)</code>. Це ескізи трьох інших мов. Поточна каса не знає цих назв.</p>
 </details>
-<details>
-<summary>Маркетолог помилився в назві змінної. Коли це стане видно?</summary>
-<p>Аж під час обчислення: <code>ctx[self.name]</code> кине <code>KeyError</code>. Краще перевіряти назви одразу в <code>parse</code>.</p>
-</details>
-<details>
-<summary>Чому б просто не викликати <code>eval</code>?</summary>
-<p><code>eval</code> виконає будь-який код Python, який хтось упише в правило. Наше дерево вміє лише порівняння, «і» та «або».</p>
-</details>
-<p><strong>Зміни одну вимогу.</strong> Ірина хоче умову «не vip». Який один клас додати, і що змінити в <code>parse</code>?</p>
-<p><strong>Далі.</strong> Дерево обходять рекурсією. А як обійти будь-яку колекцію, не знаючи її будови: <a href="../iterator/">ітератор</a>.</p>
+<p><strong>Зміни одну вимогу.</strong> Додай «не vip». Спробуй новий вузол <code>Not</code> з одним дочірнім виразом. У граматиці дозволь атому починатися з <code>"не" атом</code>. Перевір, чим відрізняються <code>не vip і ніч</code> та <code>не (vip і ніч)</code> для денного гостя.</p>
+<p>Соломія надіслала Анні фото двох чашок. Під однією лежав папірець «Тобі», який Тарас носив у чохлі телефона. Під другою — «А це знову тобі».</p>
+<p>«Він тепер щоранку так робить?»</p>
+<p>«Це я сьогодні прийшла першою».</p>
+<p>Анна перевернула свій конверт. Максим дописав під галочкою «А завтра можна й без доручення?»</p>
+<p>Вона написала «Можна» і вперше за весь ранок нічого не взяла в дужки.</p>
+<p>Ірина тим часом відкрила звіт. Замість імен вільних водіїв побачила назви районів.</p>
+<p><strong>Далі.</strong> Як пройти всіх водіїв, коли їх згрупували за районами? <a href="../iterator/">Ітератор</a>.</p>
 <!-- links -->
 
 <h2 id="далі-за-темою">Далі за темою<a class="headerlink" href="#далі-за-темою" title="Permanent link">&para;</a></h2>
