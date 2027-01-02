@@ -502,6 +502,7 @@ You can copy and run every code example: the output shown under it comes from a 
 - [Nine out of eight](project/stock.md)
 - [Who signed for the four kits?](project/delivery.md)
 - [The wet box](project/returns.md)
+- [Who changed it?](project/audit.md)
 
 ### Reference
 

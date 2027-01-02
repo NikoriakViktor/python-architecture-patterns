@@ -502,6 +502,7 @@ description: "Відкрита книга про архітектуру й па�
 - [Дев’ять із восьми](project/stock.md)
 - [Хто розписався за чотири набори?](project/delivery.md)
 - [Мокра коробка](project/returns.md)
+- [А хто це змінив?](project/audit.md)
 
 ### Довідник
 

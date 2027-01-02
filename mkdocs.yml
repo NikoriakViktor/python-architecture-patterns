@@ -197,6 +197,7 @@ plugins:
             "3. Дев’ять із восьми": "3. Nine out of eight"
             "4. Хто розписався за чотири набори?": "4. Who signed for the four kits?"
             "5. Мокра коробка": "5. The wet box"
+            "6. А хто це змінив?": "6. Who changed it?"
             "Довідник": "Reference"
             "Питання з відповідями": "Questions and answers"
             "Глосарій": "Glossary"
@@ -305,6 +306,7 @@ nav:
     - "3. Дев’ять із восьми": project/stock.md
     - "4. Хто розписався за чотири набори?": project/delivery.md
     - "5. Мокра коробка": project/returns.md
+    - "6. А хто це змінив?": project/audit.md
   - "Довідник":
     - "Питання з відповідями": reference/self_check.md
     - "Глосарій": reference/glossary.md
