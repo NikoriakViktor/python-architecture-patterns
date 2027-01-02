@@ -38,6 +38,9 @@ def receive(path, ticket, recipient):
     if not isinstance(recipient, str) or not recipient.strip():
         raise Refused("recipient")
     with closing(sqlite3.connect(path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("SELECT 1 FROM returns WHERE ticket = ?", (ticket,)).fetchone():
+            raise Refused("conflict")
         changed = db.execute(
             "UPDATE shipments SET received_by = ? WHERE ticket = ? AND received_by IS NULL",
             (recipient, ticket),

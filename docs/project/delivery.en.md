@@ -176,3 +176,5 @@ While she waited, Marta Petrivna handed her the last cup. On the bottom, in blue
 “It came back. The box is wet.”
 
 **Next.** Can we promise this kit to another community straight away?
+
+[Episode 5. The wet box](returns.md)

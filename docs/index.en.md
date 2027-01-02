@@ -501,6 +501,7 @@ You can copy and run every code example: the output shown under it comes from a 
 - [I’ve already taken it](project/claim.md)
 - [Nine out of eight](project/stock.md)
 - [Who signed for the four kits?](project/delivery.md)
+- [The wet box](project/returns.md)
 
 ### Reference
 

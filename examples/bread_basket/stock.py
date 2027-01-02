@@ -51,6 +51,11 @@ def open_stock(path, count):
                 quantity INTEGER NOT NULL CHECK(quantity > 0),
                 received_by TEXT
             );
+            CREATE TABLE IF NOT EXISTS returns (
+                ticket TEXT NOT NULL PRIMARY KEY REFERENCES shipments(ticket),
+                recipient TEXT NOT NULL,
+                state TEXT NOT NULL CHECK(state IN ('pending','cleared','restocked','rejected'))
+            );
             CREATE TABLE IF NOT EXISTS holds (
                 ref TEXT NOT NULL PRIMARY KEY REFERENCES requests(ref),
                 quantity INTEGER NOT NULL CHECK(quantity > 0)
