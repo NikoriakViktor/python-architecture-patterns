@@ -234,3 +234,5 @@ The same reference appeared on Marta Petrivna’s screen. She was already reachi
 **Next step.** How can two people see a request while only one can claim it? The log lives in the memory of one process. A check on screen won’t protect against two simultaneous actions.
 
 Later the warehouse will need the log to reserve kits, volunteers to arrange delivery and Solomiia to report the results. She’ll need separate figures for what people requested, what the warehouse reserved and what actually reached them.
+
+[Episode 2. I’ve already taken it](claim.md)
