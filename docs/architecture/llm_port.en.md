@@ -7,7 +7,7 @@ description: "Plug a language model into a Python application: a port, validatio
 
 **In short.** A language model is an external dependency like a database or Telegram, and a non-deterministic one. You hide it behind a port, validate its reply at the boundary, and leave the decisions to code.
 
-Customers write to the support of "Smachno" any way they like: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"
+For a practice session with Solomiia, Anna made up requests based on old messages to Smachno support: "where is my A-17?", "changed my mind, cancel it". Iryna wants the program to work out what a person wants. Anna plugs in a language model in one evening, and the demo works. The next day the same message gives three different results. "You are calling something you do not control," says Maksym. "What do you do with everything else that you do not control?"
 
 The examples on this page continue one another: run them from top to bottom. They work without an API key and without a network.
 

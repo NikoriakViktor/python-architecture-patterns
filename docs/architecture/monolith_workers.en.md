@@ -7,7 +7,7 @@ description: "Monolith or microservices: how to move long work out of a web requ
 
 **In short.** Long work is moved out of the web request: the API records the job, puts a message in a **queue** and answers at once, and a separate process, a **worker**, does the counting. The code, the database and the release stay shared, so this is still a **monolith**; it just runs as several types of processes. A **microservice** begins where a part has to be released separately and owns its own data.
 
-Iryna clicks "Report for the year". The browser spins its wheel and a minute later shows an error. During that same minute the till cannot record a single order. "We need microservices," says Anna. "Possibly," answers Maksym. "And what exactly do you want to split: the work or the application?"
+In a recording of an old Smachno outage, Iryna clicks “Report for the year”. The browser spins its wheel and a minute later shows an error. During that same minute the till cannot record a single order. "We need microservices," says Anna. "Possibly," answers Maksym. "And what exactly do you want to split: the work or the application?"
 
 The first example runs on the standard library. The full application with Docker Compose is in the folder [`examples/cafe_workers`](https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers), and the output comes from running it.
 

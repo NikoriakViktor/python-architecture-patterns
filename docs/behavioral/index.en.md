@@ -13,7 +13,7 @@ description: "The eleven behavioral design patterns in Python: Strategy, Observe
 
 “I was only asking.”
 
-Anna’s hand was already in the air. The barista saw her and switched off the grinder. For a few seconds the café was quiet enough for everyone to hear Maksym tapping a pencil against the edge of the table.
+Anna’s hand was already in the air. Everyone knew that gesture from her days at Smachno. Today she was sitting at a table with friends. The barista saw her and switched off the grinder. For a few seconds the café was quiet enough for everyone to hear Maksym tapping a pencil against the edge of the table.
 
 “Thanks, we’re fine,” Anna called. “We’re having a lesson.”
 

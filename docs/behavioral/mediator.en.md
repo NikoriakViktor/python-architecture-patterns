@@ -346,7 +346,7 @@ Anna sat down and took hold of half the book.
 
 “Hold your end. I’ll read.”
 
-Afterwards Iryna forwarded a question from Olena. “I changed my basket three times. Can I put it back the way it was when I first opened the menu?”
+Afterwards Anna went back to Bread Basket. Iryna was coming over with examples for a workshop. On the way she forwarded a question from Olena. “I changed my basket three times. Can I put it back the way it was when I first opened the menu?”
 
 **Next.** What should the basket itself save so it can restore its earlier state? [Memento](memento.md#opening).
 

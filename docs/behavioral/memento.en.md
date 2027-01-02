@@ -7,13 +7,13 @@ description: "The Memento pattern in Python: save the state of an object and ret
 
 ## Thursday. One bowl, two spoons { #opening }
 
-Back from [the bench](mediator.md#departure), Anna called Olena.
+After [the morning on the bench](mediator.md#departure), Anna opened a test version of the basket at the Bread Basket office. When Iryna arrived, she called Olena on speakerphone.
 
 “Do you want to undo the last change?”
 
 “All three. There was already one bowl of borshch in my basket when I opened the menu, with my HOME code. I added another bowl, added an uzvar and tried LUNCH. Mum and I have decided to share a bowl after all. Could you put in two spoons?”
 
-Anna wrote “Two spoons” on a slip of paper. She underlined it twice.
+Anna wrote “Two spoons” on a slip of paper, underlined it twice and passed it to Iryna, who called the kitchen.
 
 “Do you know what was on her screen before she started?” Iryna asked.
 
@@ -66,13 +66,13 @@ Anna pointed at the left window. Her finger moved towards the right and stopped 
 
 “If the history misses a detail, Olena gets a basket she never had. If it knows everything, I’ve written a second basket. How can I promise to put every little detail back if I don’t even know what those details are?”
 
-Maksym waited. Anna deleted both fields on the right. An empty function stared back at her.
+Maksym had stopped by the office after working with Dmytro. He quietly pulled up a chair. Anna deleted both fields on the right. An empty function stared back at her.
 
 “Remember leaving your coat at the cloakroom?” he finally asked. “What did you check when you got it back?”
 
 “My keys. I thought I’d lost… Hang on. The attendant didn’t even know about the keys. She just gave me my own coat back when I handed her the ticket.”
 
-Anna turned the slip marked “Two spoons” blank side up.
+Anna borrowed the “Two spoons” slip from Iryna, turned it blank side up and laid it between them.
 
 “There’s one snag with the coat. I can’t wear it while it’s hanging there. Olena keeps editing her basket. So the basket has to make a separate copy of whatever it’ll need. The history can hold on to it. And whoever packed it can unpack it. The basket itself!”
 
@@ -338,7 +338,7 @@ stateDiagram-v2
 
 **Change one requirement.** Add Redo. Before stepping back, capture the current state for a potential step forward. Keep it for Redo if the step succeeds. What happens to these versions after a fresh edit? Try “add uzvar → undo → add tea → redo”. In a linear history the uzvar should stay gone.
 
-Iryna took the slip to the kitchen. A minute later she came back.
+Iryna’s phone buzzed. She glanced at the screen and handed Anna the slip with its double underline.
 
 “Olena says two spoons, but one bowl will do.”
 

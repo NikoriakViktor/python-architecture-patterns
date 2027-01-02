@@ -7,7 +7,7 @@ description: "What a Celery queue on Redis promises: acknowledgement, visibility
 
 **In short.** A queue does not know whether the work is done: it only knows whether an **acknowledgement** has arrived. To acknowledge before the work is to risk a loss, after the work, a repeat. There is no third option, so the task is made **idempotent**: let it run twice, the effect will be the same as once.
 
-"Smachno" gives bonuses: 50 points per order. A worker adds them. One morning Olena sees 100 points instead of 50, and Taras has got nothing. The log is empty, the code has not changed. "But the queue is reliable," says Anna. "It reliably does what it promises," answers Maksym. "And what exactly does it promise?"
+The practice version of Smachno awards bonuses: 50 points per order. A worker adds them. One morning Olena sees 100 points instead of 50, and Taras has got nothing. The log is empty, the code has not changed. "But the queue is reliable," says Anna. "It reliably does what it promises," answers Maksym. "And what exactly does it promise?"
 
 This page continues the chapter ["A monolith with workers"](monolith_workers.md). The first examples are a model in plain Python: run them from top to bottom. The experiments with Celery 5.7 and Redis 8 are run by the script [`lab/run.py`](https://github.com/NikoriakViktor/python-architecture-patterns/tree/main/examples/cafe_workers/lab).
 

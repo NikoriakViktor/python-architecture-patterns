@@ -11,7 +11,7 @@ Iryna tapped the three on the basket icon with her fingernail.
 
 “Maybe it’s counting two spoons and one bowl?”
 
-“The spoons are on your slip of paper,” Anna laughed. “That’s two bowls of borshch and an uzvar. What we had [before we restored the basket](memento.md#opening). Watch.”
+“The spoons are on our slip of paper,” Anna laughed. “That’s two bowls of borshch and an uzvar. What we had [before we restored the basket](memento.md#opening). Watch.”
 
 She closed the menu and opened it again. The three turned into a one.
 
@@ -211,7 +211,7 @@ If the voice callback fails, `logging.exception` records the error and the other
 
 Anna flipped back to Monday in her notebook. Now she knew why she’d remembered that particular sheet of paper by the kettle.
 
-## Monday. Who needs to know? { #crates }
+## From Anna’s diary. That Monday at Bread Basket { #crates }
 
 [After Sunday](../sunday.md) Anna was first to arrive at Bread Basket. [Friday’s crates](../architecture/domain_events.md#friday) still stood in the passage. At ten they were collected. Solomiia counted the empties with the driver and took the note off the board.
 
@@ -617,7 +617,7 @@ Anna closed her notebook. Solomiia had sent a photo of two cups with a familiar 
 
 “No. He started laughing first, in exactly the same place.”
 
-Maksym was putting on his jacket.
+Maksym reached into his jacket pocket for the bookmark.
 
 “I’m still waiting for an answer to one question, by the way.”
 
@@ -625,7 +625,7 @@ Anna put down her phone.
 
 “Tomorrow at ten. Same bench. And this time you read.”
 
-Iryna brought over two receipts for the same amount.
+Iryna took two sample receipts for the same amount out of her workshop folder.
 
 “Both customers changed their minds. The kitchen hasn’t started the first order. They’re already cooking the second. How much do we refund each customer?”
 

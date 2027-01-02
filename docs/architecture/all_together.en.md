@@ -7,7 +7,7 @@ description: "An aggregate, Repository, Unit of Work, a service, events with an 
 
 **In short.** This is one program where an aggregate, Repository, Unit of Work, a service layer, events with an outbox, CQRS and a Composition Root work together. The Python standard library is enough for it, so you can run the example as it is. Treat it as a map: take only what your application really lacks.
 
-Last Friday everything failed at once: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."
+Anna combines three incidents from her old notebook into one test. Imagine everything failing at once on a Friday: a customer pressed "Pay" twice, Telegram did not answer, and the server restarted in the middle of the evening. Anna rewrote the payment following the chapters of this part. "It is Friday again," says Maksym. "Before you run it, tell me what happens in each of the three cases."
 
 Below is one program in four parts. It runs on SQLite from the Python library, so you can run it as it is. Each part repeats a chapter where it is explained in detail.
 

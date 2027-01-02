@@ -7,7 +7,7 @@ description: "Where to keep data for analytics: events instead of current state,
 
 **In short.** An application asks "what is the state now", a report asks "what happened". A report needs **events** that are only appended, and a **copy** apart from the working database. The copy grows in steps: files by day, then the columnar format Parquet and DuckDB on one machine, then a table format over the files, and only then a cloud platform. Every step has a reason you can name.
 
-Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"
+Anna shows Solomiia why Bread Basket needs a separate copy of the data for reporting. She recreates a Smachno incident on a test server. Iryna asks for a report: revenue by week and how many paid orders were cancelled. Anna writes a query to the working database. While it is counting, the till cannot take an order. And the database has no answer to the second question at all: the row says "cancelled", and nobody knows whether it was "paid" before that. "We need a data lake in the cloud," says Anna. "Maybe we do," answers Maksym. "And what will you put there if you have no history?"
 
 The examples on this page continue one another: run them from top to bottom. The main ones run on the standard library; two blocks with DuckDB need `pip install duckdb`.
 
