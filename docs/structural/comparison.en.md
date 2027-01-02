@@ -309,7 +309,7 @@ Solomiia turned in the doorway.
 
 Anna picked up the paper bag. None of the four requests had an answer for that.
 
-**Next.** Who decides whether an order can still be cancelled, and who needs to hear about it? [Behavioral patterns](../behavioral/index.md).
+**Next.** Who decides whether an order can still be cancelled, and who needs to hear about it? [Behavioral patterns](../behavioral/index.md#breakfast).
 
 <!-- links -->
 
