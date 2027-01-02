@@ -5,184 +5,358 @@ description: "The Memento pattern in Python: save the state of an object and ret
 
 # Memento Pattern in Python: Undo with Snapshots
 
-**In short.** A memento saves the state of an object so that you can return to it later. The object itself takes the snapshot and restores itself from it, and the history only stores snapshots. In Python an immutable `@dataclass(frozen=True)` or a tuple makes a handy snapshot.
+## Thursday. One bowl, two spoons { #opening }
 
-Olena fills her basket, changes her mind and presses "Back". Before every change Anna remembers the list of dishes.
+Back from [the bench](mediator.md#departure), Anna called Olena.
+
+“Do you want to undo the last change?”
+
+“All three. There was already one bowl of borshch in my basket when I opened the menu, with my HOME code. I added another bowl, added an uzvar and tried LUNCH. Mum and I have decided to share a bowl after all. Could you put in two spoons?”
+
+Anna wrote “Two spoons” on a slip of paper. She underlined it twice.
+
+“Do you know what was on her screen before she started?” Iryna asked.
+
+“I do now, because she told me. Where else could we get that information after the fact? Let me try it on a test basket. Next time, the moment she opens the menu, I’ll set her basket aside.”
+
+She gave the dictionary a second name. She added a bowl. The basket she’d set aside now held two as well.
+
+“Two labels on the same pot. All right, I’ll copy the list of order lines.”
+
+> Pause before the second `print`. How many lists are there? How many dictionaries hold the quantity?
 
 ```python
-basket = ["borscht"]
-history_list = []
+items = {"borshch": 1}
+before = items
+items["borshch"] = 2
+print(before is items, before)
 
-# remember the state
-history_list.append(basket)
-basket.append("uzvar")
-history_list.append(basket)
-basket.append("pampushky")
-
-# "Back"
-basket = history_list.pop()
-print(basket)
+lines = [{"dish": "borshch", "qty": 1}]
+saved = lines.copy()
+lines[0]["qty"] = 2
+print(saved is lines, saved[0] is lines[0], saved[0]["qty"])
 ```
 
 ```text
-['borscht', 'uzvar', 'pampushky']
+True {'borshch': 2}
+False True 2
 ```
 
-> 🤔 **Predict first:** the button worked, but the basket is the same. How many different lists are there in the history?
+“Two lists on the outside. Inside, I’ve stuck two labels on the same pot again.”
 
-<details markdown="1">
-<summary>Check yourself</summary>
+Anna remembered [Prototype](../creational/prototype.md). This time she copied out each dish name and quantity separately. She made all three changes and tapped “Back to opening”.
 
-One. A reference to the same list was put there twice, and the list went on changing.
+“One bowl!” she said.
 
-</details>
+Iryna covered the top half of the screen with her hand.
 
-The history needs an unchangeable copy. There is one more inconvenience: the history code now knows that a basket is a list. When the basket gets a promo code, the history has to change too. It is better if the basket makes its own snapshot.
+“Read the bottom line.”
 
-## The basket takes a picture of itself
+“LUNCH.”
+
+“And what did Olena ask for?”
+
+“HOME.”
+
+Anna added another field to the history. Then she opened two windows side by side. On the left, the basket put an order together. On the right, the Undo button took it apart and put it back together again.
+
+“Suppose tomorrow I allow two promo codes. Where will you change that?” Iryna asked.
+
+Anna pointed at the left window. Her finger moved towards the right and stopped halfway.
+
+“If the history misses a detail, Olena gets a basket she never had. If it knows everything, I’ve written a second basket. How can I promise to put every little detail back if I don’t even know what those details are?”
+
+Maksym waited. Anna deleted both fields on the right. An empty function stared back at her.
+
+“Remember leaving your coat at the cloakroom?” he finally asked. “What did you check when you got it back?”
+
+“My keys. I thought I’d lost… Hang on. The attendant didn’t even know about the keys. She just gave me my own coat back when I handed her the ticket.”
+
+Anna turned the slip marked “Two spoons” blank side up.
+
+“There’s one snag with the coat. I can’t wear it while it’s hanging there. Olena keeps editing her basket. So the basket has to make a separate copy of whatever it’ll need. The history can hold on to it. And whoever packed it can unpack it. The basket itself!”
+
+“What stays in the right window?”
+
+“When to save. Which version to return. That’s it.”
+
+Anna had arrived at **Memento**. An object saves enough information to restore its own state later. Other code can do its job through two operations, `save()` and `restore(...)`. That’s **encapsulation** at work.
+
+## What was there when the menu opened?
+
+Run the blocks in order with Python 3.10+. The first experiment is over. Anna now keeps quantities in a dictionary. For display, `summary()` returns a fresh list alongside the code. Undo never calls it.
+
+> Where would you put `save()` to keep the original code too? What would Olena get if you saved before loading her existing basket?
 
 ```python
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class Snapshot:                              # Memento: immutable
-    items: tuple
+class _Snapshot:
+    owner: object
+    lines: tuple[tuple[str, int], ...]
+    promo: str
 
 
-class Cart:                                  # Originator
+class Cart:
     def __init__(self):
-        self._items = []
+        self._owner = object()
+        self._items = {}
+        self._promo = ""
 
-    def add(self, dish):
-        self._items.append(dish)
+    def add(self, dish: str):
+        self._items[dish] = self._items.get(dish, 0) + 1
+
+    def apply(self, code: str):
+        self._promo = code
+
+    def summary(self):
+        return list(self._items.items()), self._promo
 
     def save(self):
-        return Snapshot(tuple(self._items))
+        return _Snapshot(self._owner, tuple(self._items.items()), self._promo)
 
     def restore(self, snapshot):
-        self._items = list(snapshot.items)
-
-    def __str__(self):
-        return str(self._items)
-
-
-class CartHistory:                           # Caretaker: does not know what a snapshot holds
-    def __init__(self, cart):
-        self.cart, self.stack = cart, []
-
-    def backup(self):
-        self.stack.append(self.cart.save())
-
-    def undo(self):
-        if self.stack:
-            self.cart.restore(self.stack.pop())
+        if snapshot.owner is not self._owner:
+            raise ValueError("wrong cart")
+        self._items = dict(snapshot.lines)
+        self._promo = snapshot.promo
 
 
 cart = Cart()
-history = CartHistory(cart)
-for dish in ("borscht", "uzvar", "pampushky"):
-    history.backup()
-    cart.add(dish)
-print(cart)
-history.undo()
-history.undo()
-print(cart)
+cart.add("borshch")
+cart.apply("HOME")
+opening = cart.save()
+cart.add("borshch")
+cart.add("uzvar")
+cart.apply("LUNCH")
+print(cart.summary())
+cart.restore(opening)
+print(cart.summary())
 ```
-
-> 🤔 **Predict first:** a snapshot was saved before each of the three dishes, and then "back" was pressed twice. What is in the cart?
 
 ```text
-['borscht', 'uzvar', 'pampushky']
-['borscht']
+([('borshch', 2), ('uzvar', 1)], 'LUNCH')
+([('borshch', 1)], 'HOME')
 ```
 
-<details markdown="1">
-<summary>Check yourself</summary>
+Anna traced a line from `opening` to `restore`.
 
-Only the first dish. The last snapshot was made before the third dish, and the one before it was made before the second.
+“Olena could have changed a hundred things. One bookmark at the start was enough. Two operations earlier and I’d have given her an empty basket.”
 
-</details>
+**Why does this work?** The snapshot stores a tuple of dish and quantity pairs. Strings and integers are immutable. On restore, `dict(...)` builds a fresh dictionary. While `frozen=True` prevents ordinary field reassignment, a list inside a frozen field would still be mutable.
 
-The history keeps such a **memento** without looking inside.
+The underscore in `_Snapshot` marks an internal implementation detail by Python convention. The fields are technically readable. History handles the snapshot as a unit and has no dependency on those fields. The `_owner` marker catches accidental mix-ups between baskets in memory. It provides no access control.
 
-## Remember the action or the whole state
+## What about a single step back?
 
-**Command or Memento for undo?** Command remembers the *action* and knows how to reverse it. This saves memory, but every command must know its own `undo`. Memento remembers the *whole state*. This is simple and reliable, but it takes more memory.
+“Suppose Mum wants the uzvar after all,” Iryna said. “Can we just undo LUNCH?”
 
-## Memento: roles and diagram
+“Then I need a bookmark before each change. Last one on, first one off. Like a stack of plates.”
 
-| Card | |
+> Predict the four lines. When does the drink disappear? Does the basket ever end up empty?
+
+```python
+class History:
+    def __init__(self, target):
+        self._target = target
+        self._stack = []
+
+    def backup(self):
+        self._stack.append(self._target.save())
+
+    def undo(self):
+        if not self._stack:
+            return False
+        self._target.restore(self._stack[-1])
+        self._stack.pop()
+        return True
+
+
+history = History(cart)
+history.backup()
+cart.add("borshch")
+history.backup()
+cart.add("uzvar")
+history.backup()
+cart.apply("LUNCH")
+
+for _ in range(4):
+    print(history.undo(), cart.summary())
+```
+
+```text
+True ([('borshch', 2), ('uzvar', 1)], 'HOME')
+True ([('borshch', 2)], 'HOME')
+True ([('borshch', 1)], 'HOME')
+False ([('borshch', 1)], 'HOME')
+```
+
+“That’s why I kept `opening` separately. Three steps back and one jump to the start take us to the same place here. If I jump straight back, the old steps will still be on the stack.”
+
+For “Back to opening”, Anna decided to start a fresh history with `history = History(cart)` after a successful jump. Undo can then never bring back the abandoned draft. In `undo()`, she removes the top snapshot only once restoration succeeds.
+
+“What if I mix up two orders?” Iryna slid a second phone across the counter.
+
+```python
+cart.add("tea")
+cart.restore(opening)
+assert cart.summary() == ([("borshch", 1)], "HOME")
+
+other = Cart()
+try:
+    other.restore(opening)
+except ValueError as error:
+    print(error)
+else:
+    raise AssertionError("accepted a foreign snapshot")
+print(other.summary())
+```
+
+```text
+wrong cart
+([], '')
+```
+
+## Does history really know so little?
+
+Two voice messages arrived from Solomiia. In the first she got halfway through the line on page 84 and burst out laughing. In the second she made it to the end.
+
+“Which one should I send Taras?”
+
+“Which one have you listened to twice?”
+
+“The first.”
+
+Anna turned to Maksym.
+
+“Want to test my button? Take the basket away altogether. I’ll give it a voice recorder.”
+
+In this model, the text of each take stands in for the audio. Find the line in `History` you’ll need to change when the snapshot becomes a plain string.
+
+```python
+class Recorder:
+    def __init__(self):
+        self._take = ""
+
+    def record(self, text):
+        self._take = text
+
+    def play(self):
+        return self._take
+
+    def save(self):
+        return self._take
+
+    def restore(self, take):
+        self._take = take
+
+
+mic = Recorder()
+takes = History(mic)
+mic.record("Take 1")
+takes.backup()
+mic.record("Take 2")
+print(takes.undo(), mic.play())
+```
+
+```text
+True Take 1
+```
+
+“Not a single line,” Anna smiled. “And this morning I was going to teach that button to count bowls.”
+
+## Remember the action or the state?
+
+With [Command](command.md#two-drinks), Anna could record “add one bowl”. Reversing that is simple if the bowl really was added. But “replace the code with LUNCH” tells you nothing about whether the previous code was HOME, a different code or a blank field.
+
+A command can take a snapshot before it runs and pass it back during `undo()`. For a single code, the old value may suffice. For a basket of *n* distinct dishes, copying every pair takes O(n) time and space per snapshot. For a long history, consider limiting the number of versions or storing changes.
+
+## Memento roles and diagrams
+
+| Role | Responsibility |
 |---|---|
-| **Intent** | Save the state of an object so that you can restore it later, without exposing its internal fields |
-| **Task in "Smachno + Taxi"** | A customer fills a cart and then "goes back": the cart must return to how it looked before. The history code should not know how the cart is built |
-| **Participants** | `Originator` (the cart: creates a snapshot and restores itself from it); `Memento` (an immutable snapshot of the state); `Caretaker` (the history: keeps the snapshots but does not look inside) |
-| **When to use** | undo without commands; drafts; rollback after an error (a transaction in memory); save points |
-| **When not to use** | the state is huge: store the changes (Command), not full copies |
-| **Pythonic** | a snapshot is a `@dataclass(frozen=True)` or a tuple; `copy.deepcopy` for a complex state |
-| **Layer** | entities |
+| `Cart` · Originator | Chooses what to save and how to reconstruct a valid basket |
+| `_Snapshot` · Memento | Records the contents at one instant and which basket they belong to |
+| `History` · Caretaker | Stores versions on request and selects the one to return |
 
 ```mermaid
 classDiagram
-    direction LR
+    direction TB
     class Cart {
-        -list _items
-        +add(dish)
-        +save() Snapshot
+        -dict _items
+        -str _promo
+        +save() _Snapshot
         +restore(snapshot)
     }
-    class Snapshot {
+    class _Snapshot {
         <<frozen>>
-        +tuple items
+        owner
+        lines
+        promo
     }
-    class CartHistory {
-        -list~Snapshot~ stack
+    class History {
+        -list _stack
         +backup()
         +undo()
     }
-    Cart ..> Snapshot : creates
-    CartHistory o-- Snapshot : stores, does not read
-    CartHistory --> Cart
+    History --> Cart : calls
+    History o-- _Snapshot : stores
+    Cart ..> _Snapshot : creates and reads
 ```
 
 ```mermaid
 stateDiagram-v2
-    direction LR
-    s0: [] empty
-    s1: [borscht]
-    s2: [borscht, uzvar]
-    s0 --> s1 : backup, add borscht
-    s1 --> s2 : backup, add uzvar
-    s2 --> s1 : undo
-    s1 --> s0 : undo
+    A: 1 bowl · HOME
+    B: 2 bowls · HOME
+    C: 2 bowls + uzvar · HOME
+    D: 2 bowls + uzvar · LUNCH
+    A --> B : add
+    B --> C : add
+    C --> D : apply
+    D --> C : undo
+    C --> B : undo
+    B --> A : undo
+    D --> A : restore(opening)
 ```
 
-## Check your understanding
+## 🧭 Check your understanding
+
+1. **Photo editor.** Olena tries five filters. How would you implement “Revert to original” if the source photo is immutable and filters run in sequence?
+2. **Flood map.** Solomiia wants to show the same map tomorrow. Will zoom, centre and time suffice if the forecast is recalculated overnight?
+3. **Two spoons.** Should Olena’s request disappear when she restores the original basket? What if HOME has expired?
 
 <details markdown="1">
-<summary>Why does the snapshot keep a tuple although the class is <code>frozen</code>?</summary>
+<summary>Compare your choices with Anna’s</summary>
 
-`frozen` forbids replacing the field, but not changing a list inside it. With the same list the next `add` would spoil the old snapshot.
+1. Keep a reference to the immutable original and the initial editing settings. For intermediate versions, preserve the filter order and parameters. Five copies of every pixel would be excessive here.
+2. Include the specific model run ID, layer and colour scale. The old data must remain available. If all you need is an illustration, export the rendered image.
+3. Olena asked to restore the dishes and code. Anna kept the spoon request separately. Check code validity, prices and availability at checkout. Restoring a draft cannot reverse a payment or recall an order from the kitchen.
 
 </details>
 
-<details markdown="1">
-<summary>What happens if you press "back" two more times?</summary>
+**Change one requirement.** Add Redo. Before stepping back, capture the current state for a potential step forward. Keep it for Redo if the step succeeds. What happens to these versions after a fresh edit? Try “add uzvar → undo → add tea → redo”. In a linear history the uzvar should stay gone.
 
-After the third time the cart is empty. The fourth changes nothing: there are no snapshots left, and `if self.stack` checks it.
+Iryna took the slip to the kitchen. A minute later she came back.
 
-</details>
+“Olena says two spoons, but one bowl will do.”
 
-<details markdown="1">
-<summary>What is missing for a "redo" button?</summary>
+Solomiia’s reply lit up the phone. “Sent the first one. Taras wants to know if he can hear the rest in person.”
 
-A second stack: before going back, you put the current state there.
+Maksym pushed Anna’s cold coffee towards her.
 
-</details>
+“You stopped halfway down the page this morning.”
 
-**Change one requirement.** The basket now has a promo code. Which classes change: `Cart`, `Snapshot` or `CartHistory`?
+“I thought you were in a hurry.”
 
-**What comes next.** A memento stores a state. And who finds out that the state has changed: [observer](observer.md).
+“I was. That’s why I’m asking if you’ll finish it tomorrow.”
+
+Anna opened her calendar. Ten was free.
+
+“Now look,” Iryna pointed at the screen. “One bowl in the basket, and the badge still says three. Who tells the counter we went back?”
+
+**Next.** Anna had faced a similar question at Bread Basket when the bakery collected the crates. [Remember who needed to hear about that change?](observer.md#crates)
 
 <!-- links -->
 

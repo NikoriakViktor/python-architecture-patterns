@@ -348,7 +348,7 @@ Anna sat down and took hold of half the book.
 
 Afterwards Iryna forwarded a question from Olena. “I changed my basket three times. Can I put it back the way it was when I first opened the menu?”
 
-**Next.** What should the basket itself save so it can restore its earlier state? [Memento](memento.md).
+**Next.** What should the basket itself save so it can restore its earlier state? [Memento](memento.md#opening).
 
 <!-- links -->
 
