@@ -5,131 +5,276 @@ description: "The Chain of Responsibility pattern in Python: independent checks 
 
 # Chain of Responsibility Pattern in Python: Example and UML
 
-**In short.** A chain of responsibility passes a request from handler to handler. Each one either answers or passes it on, so checks can be added and reordered without touching the others. In Python it is often just a list of functions and a loop that stops at the first error.
+## Tuesday. Who needs to know about kilometre eighteen? { #first-refusal }
 
-Before accepting an order, "Smachno" checks whether the restaurant is open and whether the address is close enough. Anna nested the checks one inside another. Then Iryna asked to add the payment.
+Taras finally came for [his half of the cookie](index.md#breakfast). Solomiia handed him the bag.
+
+“Careful. There’s a whole lesson on there.”
+
+He read “For you” on the flap, looked inside and handed it back.
+
+“Here.”
+
+“You haven’t taken it yet.”
+
+“I want to cut out the bit you wrote. Got any scissors?”
+
+While Solomiia looked for scissors, Iryna set two empty cups in front of Anna. She labelled one “Counter” and the other “Payment review”.
+
+“You’ve learnt how to cancel breakfast. Which orders would you accept in the first place?”
+
+They agreed on three rules for the exercise. Smachno opens at 10 a.m. and is closed from 10 p.m. Delivery covers up to and including 15 km. Payment must be confirmed before acceptance. The ticket already holds all the data. The payment check reads a flag. No money changes hands.
+
+“Give me three conditions and I’ll nest them,” Anna said. “Whoever looks at the ticket should get the same answer.”
+
+Before running the code, predict what the customer gets at 23:00. Then change only the time to 13:00. Assume the hour and distance are valid inputs. Run the five Python blocks in order.
 
 ```python
-def accept_nested(order):
+def first_try(order):
     if 10 <= order["hour"] < 22:
         if order["km"] <= 15:
             if order["paid"]:
                 return "accepted"
-            return "the payment failed"
-        return "the address is outside the zone"
+            return "unpaid"
+        return "too far"
 
 
-print(accept_nested({"hour": 13, "km": 4, "paid": False}))
-print(accept_nested({"hour": 23, "km": 4, "paid": True}))
+late = {"hour": 23, "km": 18, "paid": False}
+far = {"hour": 13, "km": 18, "paid": False}
+print(first_try(late))
+print(first_try(far))
 ```
 
 ```text
-the payment failed
 None
+too far
 ```
 
-> 🤔 **Predict first:** at night the customer got `None` instead of an answer. What do you have to do to move the payment check to the first place? How many lines change?
+“Eleven at night and the program says nothing,” Solomiia said.
 
-Almost all of them: in nested `if`s the order is written with indentation. Yet the checks have nothing to do with each other. Each could be a separate link: it either stops the order or passes it on.
+Anna added `return "closed"` at the bottom. Without it the function reached the end and returned `None`.
+
+“Now the daytime ticket.” Iryna slipped it under the cup marked “Counter”. “What would you tell someone about to pay?”
+
+“We don’t deliver eighteen kilometres away. Why ask someone to pay for something we won’t bring them?”
+
+Iryna moved the same ticket under “Payment review”.
+
+“I’m looking for orders with no payment confirmation. Why is this ticket filed under delivery problems?”
+
+“Because I haven’t got to payment yet.”
+
+Anna swapped the two conditions. Payment review now showed “unpaid”. So did the counter.
+
+“I’ll write two functions.”
+
+“Tomorrow the delivery limit drops to twelve kilometres. Where do you change it?”
+
+Anna pointed to two places. Iryna said nothing. Anna added a third heading herself. “Pickup.” She had to cross out distance beside it.
+
+“If I keep one function, someone always gets the wrong message. If I write three, each gets its own version of the rules. I haven’t changed a single rule. Why am I rewriting all three?”
+
+She handed the ticket back.
+
+> Both staff members will decline the order. What gives each of them a reason to stop? What can stay fixed on the ticket and what needs to move?
+
+Solomiia brought the scissors. Taras cut out “For you” and slipped it inside his phone case. Three narrow strips of paper were left on the table.
+
+Maksym put a finger on the end of one strip to keep it from blowing away in the draught.
+
+“You keep moving the ticket. Who’s got the scissors?”
+
+Anna wrote “Hours”, “Address” and “Payment” on the strips. She slid the ticket up to the first one.
+
+“One in the afternoon. Go on. Eighteen kilometres. Stop.”
+
+She turned the last strip face down.
+
+“Did the payment go through?” Maksym asked.
+
+“At the counter I haven’t checked that yet. Even if you and I can see the answer on paper.”
+
+Anna swapped the last two strips.
+
+“Now I’m reviewing payments. The time is fine. No confirmation. Stop. I never reached the address. That’s what I had tangled up. Each strip gets one question. I decide where to put it separately. And once I have a reason to stop, I don’t even turn over the next one.”
+
+Anna had built a **Chain of Responsibility**. In this version each link either returns a refusal or passes the request along. The order is accepted once the final check passes.
 
 ## Each check apart, the order apart
+
+Inside `check`, the team has agreed on a meaning for `None`. This check found no problem. The outer method `handle` always returns a specific outcome. The `trace` records only the checks the ticket actually reached.
+
+Predict both traces for the same daytime order, `far`.
 
 ```python
 class Check:
     def __init__(self):
         self.next = None
 
-    def then(self, handler):                  # build the chain: a.then(b).then(c)
+    def then(self, handler):
         self.next = handler
         return handler
 
-    def handle(self, order):
+    def handle(self, order, trace):
+        trace.append(type(self).__name__)
         problem = self.check(order)
-        if problem:
-            return f"rejected: {problem}"
-        return self.next.handle(order) if self.next else "accepted"
+        if problem is not None:
+            return problem
+        if self.next is None:
+            return "accepted"
+        return self.next.handle(order, trace)
 
 
 class RestaurantOpen(Check):
     def check(self, order):
-        return None if 10 <= order["hour"] < 22 else "the restaurant is closed"
+        return None if 10 <= order["hour"] < 22 else "closed"
 
 
 class InZone(Check):
     def check(self, order):
-        return None if order["km"] <= 15 else "the address is outside the zone"
+        return None if order["km"] <= 15 else "too far"
 
 
 class Paid(Check):
     def check(self, order):
-        return None if order["paid"] else "the payment did not go through"
+        return None if order["paid"] else "unpaid"
 
 
-chain = RestaurantOpen()
-chain.then(InZone()).then(Paid())
+counter = RestaurantOpen()
+counter.then(InZone()).then(Paid())
 
-print(chain.handle({"hour": 13, "km": 4, "paid": True}))
-print(chain.handle({"hour": 23, "km": 4, "paid": True}))
-print(chain.handle({"hour": 13, "km": 30, "paid": False}))
+desk = RestaurantOpen()
+desk.then(Paid()).then(InZone())
+
+for chain in (counter, desk):
+    trace = []
+    print(chain.handle(far, trace), trace)
 ```
-
-> 🤔 **Predict first:** the third order has two problems: the address is outside the zone and the payment failed. How many reasons does the customer see?
 
 ```text
-accepted
-rejected: the restaurant is closed
-rejected: the address is outside the zone
+too far ['RestaurantOpen', 'InZone']
+unpaid ['RestaurantOpen', 'Paid']
 ```
 
-<details markdown="1">
-<summary>Check yourself</summary>
+“You’ve got two versions again,” Maksym pointed out.
 
-One. `InZone` returns a refusal, and the request never reaches `Paid`.
+“Two sequences. I can now change the distance limit in one place, in `InZone.check`.”
 
-</details>
+Each chain has its own handler instances. The `then` method changes the `next` reference. Reusing the same first link for both chains could break the first when you build the second.
 
-This is a **chain of responsibility**. The order of the checks is now visible in the one line where the links are joined.
+### Where does the ticket stop?
+
+Try the late ticket, then a paid order at exactly 10:00 and 15 km, then the same order at exactly 22:00. Which ticket reaches all three checks?
+
+```python
+valid = {"hour": 10, "km": 15, "paid": True}
+closing = {**valid, "hour": 22}
+
+for order in (late, valid, closing):
+    trace = []
+    print(counter.handle(order, trace), trace)
+```
+
+```text
+closed ['RestaurantOpen']
+accepted ['RestaurantOpen', 'InZone', 'Paid']
+closed ['RestaurantOpen']
+```
+
+The late ticket has three problems. The trace has one entry. That tells us nothing about whether the address and payment would have passed.
 
 ## Shorter: a list of functions
 
-> 🤔 **Predict first:** every link stores only a reference to the next one. What in Python already knows how to keep things in order?
+Solomiia lined up the strips.
 
-**Pythonic**: a list of functions:
+“Why does each one need to know who’s next? I can already see the order.”
+
+Anna took the same `check` methods without the parentheses. Each is already bound to its object, so all we need to pass it later is the order. Now the loop picks the next check.
+
+For pickup, remove only the distance check. What happens if the customer eighteen kilometres away pays and collects the order in person?
 
 ```python
-CHECKS = [
-    lambda o: None if 10 <= o["hour"] < 22 else "the restaurant is closed",
-    lambda o: None if o["km"] <= 15 else "the address is outside the zone",
-]
+hours = RestaurantOpen().check
+zone = InZone().check
+payment = Paid().check
 
 
-def accept(order):
-    for check in CHECKS:
-        if problem := check(order):
-            return f"rejected: {problem}"
+def accept(order, checks):
+    for check in checks:
+        problem = check(order)
+        if problem is not None:
+            return problem
     return "accepted"
 
 
-print(accept({"hour": 13, "km": 30}))
+delivery = [hours, zone, payment]
+review = [hours, payment, zone]
+pickup = [hours, payment]
+
+print(accept(far, delivery))
+print(accept(far, review))
+print(accept({**far, "paid": True}, pickup))
 ```
 
 ```text
-rejected: the address is outside the zone
+too far
+unpaid
+accepted
 ```
+
+Anna would keep the list here. Objects with a `next` reference are useful when each handler decides how to pass a request along. A single loop handles a uniform stopping rule.
+
+### How can we prove the next check never ran?
+
+“You could check everything and show only the first reason,” Solomiia said. “You couldn’t tell from the screen.”
+
+Anna wrote a check that would fail the test immediately if reached. Then Iryna asked for a separate report listing every problem on the daytime ticket. Predict why the report needs a different way of going through the checks.
+
+```python
+def must_not_run(order):
+    raise AssertionError("the chain did not stop")
+
+
+assert accept(far, [hours, zone, must_not_run]) == "too far"
+assert accept(late, [hours, must_not_run]) == "closed"
+
+for order in (late, far, valid, closing, {**valid, "paid": False}):
+    assert accept(order, delivery) == counter.handle(order, [])
+    assert accept(order, review) == desk.handle(order, [])
+
+print([reason for check in delivery
+       if (reason := check(far)) is not None])
+```
+
+```text
+['too far', 'unpaid']
+```
+
+In `accept` the first `return` ends the function. The report’s list comprehension calls every check. Both reasons answer “What needs fixing?” The counter needed one answer to “Why are we stopping now?”
 
 ## Chain of Responsibility: roles and diagram
 
-| Card | |
+| Role | At Smachno |
 |---|---|
-| **Intent** | Pass a request along a chain of handlers; each one decides for itself whether to process it, reject it or pass it on |
-| **Task in "Smachno + Taxi"** | Before an order is accepted: is the restaurant open? is the address in the delivery zone? did the payment go through? Checks get added and change places |
-| **Participants** | `Handler` (the interface `handle(request)` + a reference to the next one); `ConcreteHandler` (one check); the client (knows only the first handler) |
-| **When to use** | several independent processing steps whose order and set change: validation, middleware in Django/FastAPI, logging filters |
-| **When not to use** | there are two steps and they do not change: plain `if` statements are enough |
-| **Pythonic** | a list of functions and a loop; the first one that returns an error stops the chain |
-| **Layer** | adapters (middleware) and use cases (validation) |
+| Request | A ticket with the hour, distance and payment flag |
+| Handler | `Check.handle` decides whether to pass the ticket on |
+| Concrete rule | `RestaurantOpen`, `InZone` or `Paid` checks one condition |
+| Chain assembly | The counter and payment review arrange the same rules differently |
+| When to skip it | Two fixed conditions may need only ordinary `if` statements |
 
-**The canonical GoF structure:**
+**The ticket’s path at the counter**
+
+```mermaid
+flowchart TD
+    H{"hour ∈ [10, 22)?"} -->|yes| Z{"km ≤ 15?"}
+    H -->|no| A["closed"]
+    Z -->|no| B["too far"]
+    Z -->|yes| P{"paid?"}
+    P -->|no| C["unpaid"]
+    P -->|yes| D["accepted"]
+```
+
+**Class structure**
 
 ```mermaid
 classDiagram
@@ -137,37 +282,13 @@ classDiagram
     class Handler {
         <<abstract>>
         -Handler next
-        +set_next(handler) Handler
+        +then(handler) Handler
         +handle(request)
     }
     Client --> Handler
     Handler --> Handler : next
     Handler <|-- ConcreteHandlerA
     Handler <|-- ConcreteHandlerB
-```
-
-**In "Smachno + Taxi":**
-
-```mermaid
-flowchart LR
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
-
-    R["order"] --> H1{"restaurant<br>open?"}
-    H1 -- yes --> H2{"address<br>in the zone?"}
-    H2 -- yes --> H3{"payment<br>went through?"}
-    H3 -- yes --> OK["accepted"]
-    H1 -- no --> X["rejected"]
-    H2 -- no --> X
-    H3 -- no --> X
-
-    class R step
-    class H1,H2,H3 decision
-    class OK success
-    class X error
 ```
 
 ## Check your understanding
@@ -193,9 +314,45 @@ So that the next `then` attaches to the last link. With `self` the third check w
 
 </details>
 
-**Change one requirement.** Regular customers may pay after the delivery. A new link, or a change in `Paid`?
+### When the strips can’t change places
 
-**What comes next.** Here a request travels from link to link. And if the action itself must be stored and later undone: [command](command.md).
+1. **Cinema.** A ticket has yesterday’s date and the wrong screen number. The foyer attendant checks the date first. The usher at the door checks the screen first. What different advice will the viewer get? Why wait until all checks pass before marking the ticket as used?
+2. **Library.** Renewal requires a valid library card and no holds on the book. Both conditions fail. What changes if we check holds first? When would the reader prefer to see both reasons?
+3. **River gauge.** A record has an empty water level field and a stale timestamp. Can you check the numeric range before converting text to a number? Can you check the timestamp before checking for a missing level?
+
+<details markdown="1">
+<summary>Check your reasoning</summary>
+
+The foyer attendant points out the date. The usher points out the screen. Marking the ticket as used changes its state. Wait until the checks succeed.
+
+At the library the first response becomes “Someone has placed a hold on this book.” When planning a visit it also helps to know the card needs renewing. If access rules restrict information about holds, check permission first.
+
+At the gauge, the time and the presence of a reading can be checked independently once the timestamp has been parsed. A numeric check needs a number. An empty field is different from a water level of zero.
+
+</details>
+
+**Change one requirement.** Regular customers may now pay after delivery. Replace `payment` with a rule called `paid_or_regular` in the relevant list. Why wouldn’t appending it after the old check work?
+
+<details markdown="1">
+<summary>Anna’s hint</summary>
+
+The old check would stop the unpaid order first. The new rule can return `None` when `order.get("regular", False)` is true and return `payment(order)` otherwise.
+
+</details>
+
+Maksym ran a finger along the edge of the print.
+
+“Still got the crumb?”
+
+Anna folded the corner of the envelope over it. “Now I have.”
+
+Iryna handed them one more exercise. A dispatcher had added uzvar to the wrong order.
+
+“All the checks passed,” Solomiia said. “What if we send the ticket backwards?”
+
+Anna moved the strips from right to left. The uzvar was still on the bill.
+
+**Next.** What should we remember when adding uzvar so we can remove that exact item later? [Command](command.md).
 
 <!-- links -->
 
