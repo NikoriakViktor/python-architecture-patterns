@@ -56,6 +56,17 @@ def open_stock(path, count):
                 recipient TEXT NOT NULL,
                 state TEXT NOT NULL CHECK(state IN ('pending','cleared','restocked','rejected'))
             );
+            CREATE TABLE IF NOT EXISTS return_audit (
+                seq INTEGER PRIMARY KEY,
+                recorded_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                ticket TEXT NOT NULL REFERENCES returns(ticket),
+                actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+                fact TEXT NOT NULL,
+                before_state TEXT,
+                after_state TEXT NOT NULL,
+                stock_delta INTEGER NOT NULL,
+                UNIQUE(ticket, fact)
+            );
             CREATE TABLE IF NOT EXISTS holds (
                 ref TEXT NOT NULL PRIMARY KEY REFERENCES requests(ref),
                 quantity INTEGER NOT NULL CHECK(quantity > 0)

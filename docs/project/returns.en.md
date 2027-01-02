@@ -142,9 +142,9 @@ On each slip Anna wrote down what the corresponding class would do. Two slips st
 
 For the [SQLite example](https://github.com/NikoriakViktor/python-architecture-patterns/blob/main/examples/bread_basket/returns.py), run `open_stock(path, 8)` again on the previous episode’s database. This adds the `returns` table and preserves the current count. Start with T1 dispatched for four kits and no receipt recorded. If you already confirmed the entire load, replay the exercise on a fresh database.
 
-1. `accept_return(path, "T1", "R", 3)` records the verified note and one kit physically returned. `received(path, "C-03")` gives three. Confirming the entire load now would contradict the record.
-2. `apply_event(path, "T1", "approve")` records the inspection decision. Zero kits are available.
-3. `apply_event(path, "T1", "shelve")` changes the state and adds one to `on_hand` in a single transaction. One kit is now available. Pressing the button again returns `False`. There’s no loop in the table because the function handles this retry before calling `advance`.
+1. `accept_return(path, "T1", "R", 3, actor="desk")` records the verified note and one kit physically returned. `received(path, "C-03")` gives three. Confirming the entire load now would contradict the record.
+2. `apply_event(path, "T1", "approve", actor="inspector")` records the inspection decision. Zero kits are available.
+3. `apply_event(path, "T1", "shelve", actor="store")` changes the state and adds one to `on_hand` in a single transaction. One kit is now available. Pressing the button again returns `False`. There’s no loop in the table because the function handles this retry before calling `advance`.
 
 Here `on_hand` counts stock on the picking shelf. Once shelved, a cleared kit joins the shared stock. The coordinator handles the shortfall for C-03 separately. This model supports exactly one returned kit per ticket and leaves the assessment of its contents to the inspector.
 
@@ -188,3 +188,5 @@ Marta Petrivna caught up with her at the door, carrying two sheets of paper.
 Anna opened the record. “Back in stock.” Nothing else.
 
 **Next.** How do you piece together yesterday evening if the database only remembers the present?
+
+[Episode 6. Who changed it?](audit.md)
