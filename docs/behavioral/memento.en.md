@@ -356,7 +356,7 @@ Anna opened her calendar. Ten was free.
 
 “Now look,” Iryna pointed at the screen. “One bowl in the basket, and the badge still says three. Who tells the counter we went back?”
 
-**Next.** Anna had faced a similar question at Bread Basket when the bakery collected the crates. [Remember who needed to hear about that change?](observer.md#crates)
+**Next.** [Why does the badge still say three?](observer.md#badge) Anna remembers [the crates at Bread Basket](observer.md#crates).
 
 <!-- links -->
 
